@@ -1,0 +1,36 @@
+# Tells XQ55 My Box that this app changed, so the store builds and publishes it within minutes
+# instead of waiting for its own check. Needs the STORE_SYNC_TOKEN secret; without it nothing fails
+# and the store still finds the change on its own schedule.
+name: Notify store
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask the store to update
+        env:
+          TOKEN: ${{ secrets.STORE_SYNC_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "STORE_SYNC_TOKEN is not set: the store will find this change on its own schedule."
+            exit 0
+          fi
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+              -H "Authorization: Bearer $TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              https://api.github.com/repos/XQ55Page/xq55-mybox/actions/workflows/sync-apps.yml/dispatches \
+              -d '{"ref":"main"}')
+            if [ "$code" = 204 ]; then echo "Store update requested."; exit 0; fi
+            echo "Attempt $i: GitHub answered $code"
+            sleep $((i * 10))
+          done
+          echo "::warning::The store was not reached; it will find this change on its own schedule."
