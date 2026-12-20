@@ -3,16 +3,16 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 21,
-      "versionName": "3.0",
+      "versionCode": 22,
+      "versionName": "3.1",
       "name": "XQ55 Browser",
       "minSdk": 30,
-      "assetId": 905363681,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.0-21/xq55-browser-3.0.apk",
+      "assetId": 909427683,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.1-22/xq55-browser-3.1.apk",
       "size": 137599,
-      "changelog": "XQ55 Browser 3.0: secure window blocks mirroring, casting, recording and screenshots; page covered while another screen is connected; page dialogs in secure windows",
-      "updatedAt": "2026-12-19T09:50:50Z",
-      "release": "xq55-browser-v3.0-21",
+      "changelog": "Store notice paused until Actions can run in this repository",
+      "updatedAt": "2026-12-20T06:47:31Z",
+      "release": "xq55-browser-v3.1-22",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -21,16 +21,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 28,
-      "versionName": "1.9.1",
+      "versionCode": 29,
+      "versionName": "1.9.2",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 908833456,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.9.1-28/xq55-calendar-1.9.1.apk",
+      "assetId": 909434670,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.9.2-29/xq55-calendar-1.9.2.apk",
       "size": 5578656,
-      "changelog": "1.9.1: search events and go to a date",
-      "updatedAt": "2026-12-20T03:18:28Z",
-      "release": "xq55-calendar-v1.9.1-28",
+      "changelog": "1.9.2: Arabic text keeps to the right in the English interface",
+      "updatedAt": "2026-12-20T06:50:20Z",
+      "release": "xq55-calendar-v1.9.2-29",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-20T03:19:02Z"
+  "generatedAt": "2026-12-20T06:52:34Z"
 }
