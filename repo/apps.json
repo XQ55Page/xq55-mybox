@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 15,
-      "versionName": "1.14",
+      "versionCode": 16,
+      "versionName": "1.15",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 905995853,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.14-15/xq55-guard-1.14.apk",
-      "size": 2492291,
-      "changelog": "Own three dots menu with icons and right aligned Arabic, icons on every dialog button, version 1.14",
-      "updatedAt": "2026-12-19T12:58:43Z",
-      "release": "xq55-guard-v1.14-15",
+      "assetId": 916581479,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.15-16/xq55-guard-1.15.apk",
+      "size": 2496387,
+      "changelog": "Stop casting from apps like YouTube, automatic order of connection switches, version 1.15",
+      "updatedAt": "2026-12-21T15:44:30Z",
+      "release": "xq55-guard-v1.15-16",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-21T12:56:47Z"
+  "generatedAt": "2026-12-21T15:45:10Z"
 }
