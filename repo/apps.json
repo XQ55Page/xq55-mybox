@@ -93,35 +93,35 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 35,
-      "versionName": "0.8.6",
+      "versionCode": 36,
+      "versionName": "0.8.7",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 904820318,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.8.6-35/xq55-keyboard-0.8.6.apk",
+      "assetId": 915585513,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.8.7-36/xq55-keyboard-0.8.7.apk",
       "size": 34650023,
-      "changelog": "0.8.6: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
-      "updatedAt": "2026-12-19T06:59:31Z",
-      "release": "xq55-keyboard-v0.8.6-35",
+      "changelog": "0.8.7: bank payment messages — the code after «رمز التحقق» or OTP is chosen, never the card ending, amount or date",
+      "updatedAt": "2026-12-21T11:46:35Z",
+      "release": "xq55-keyboard-v0.8.7-36",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef",
-      "beta": true
+      "beta": true,
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef"
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 87,
-      "versionName": "9.6",
+      "versionCode": 88,
+      "versionName": "9.7",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 914243393,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v9.6-87/xq55-launcher-9.6.apk",
+      "assetId": 915578630,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v9.7-88/xq55-launcher-9.7.apk",
       "size": 199545,
-      "changelog": "9.6: a picture for every choice in place of round buttons",
-      "updatedAt": "2026-12-21T05:49:25Z",
-      "release": "xq55-launcher-v9.6-87",
+      "changelog": "9.7: version shown as v9.7 in both languages",
+      "updatedAt": "2026-12-21T11:44:44Z",
+      "release": "xq55-launcher-v9.7-88",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-21T05:51:54Z"
+  "generatedAt": "2026-12-21T11:47:42Z"
 }
