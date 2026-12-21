@@ -93,16 +93,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 36,
-      "versionName": "0.8.7",
+      "versionCode": 41,
+      "versionName": "0.9.2",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 915585513,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.8.7-36/xq55-keyboard-0.8.7.apk",
-      "size": 34650023,
-      "changelog": "0.8.7: bank payment messages — the code after «رمز التحقق» or OTP is chosen, never the card ending, amount or date",
-      "updatedAt": "2026-12-21T11:46:35Z",
-      "release": "xq55-keyboard-v0.8.7-36",
+      "assetId": 915865078,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.9.2-41/xq55-keyboard-0.9.2.apk",
+      "size": 34670615,
+      "changelog": "0.9.2: default key height follows the screen (61dp on the owner's phone); the old fixed 54 follows it once",
+      "updatedAt": "2026-12-21T12:55:46Z",
+      "release": "xq55-keyboard-v0.9.2-41",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-21T11:47:42Z"
+  "generatedAt": "2026-12-21T12:56:47Z"
 }
