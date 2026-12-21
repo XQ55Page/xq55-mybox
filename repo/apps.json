@@ -93,16 +93,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 42,
-      "versionName": "0.9.3",
+      "versionCode": 43,
+      "versionName": "0.9.4",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 916597999,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.9.3-42/xq55-keyboard-0.9.3.apk",
+      "assetId": 917919051,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.9.4-43/xq55-keyboard-0.9.4.apk",
       "size": 34670615,
-      "changelog": "0.9.3: long-press choices in one rounded row as on Google's keyboard; Arabic letters without diacritic variants",
-      "updatedAt": "2026-12-21T15:48:30Z",
-      "release": "xq55-keyboard-v0.9.3-42",
+      "changelog": "0.9.4: fix crash on long-press when the finger moves before the choices are first drawn",
+      "updatedAt": "2026-12-21T21:14:13Z",
+      "release": "xq55-keyboard-v0.9.4-43",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-21T16:12:11Z"
+  "generatedAt": "2026-12-21T21:15:21Z"
 }
