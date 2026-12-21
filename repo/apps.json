@@ -93,16 +93,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 41,
-      "versionName": "0.9.2",
+      "versionCode": 42,
+      "versionName": "0.9.3",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 915865078,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.9.2-41/xq55-keyboard-0.9.2.apk",
+      "assetId": 916597999,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.9.3-42/xq55-keyboard-0.9.3.apk",
       "size": 34670615,
-      "changelog": "0.9.2: default key height follows the screen (61dp on the owner's phone); the old fixed 54 follows it once",
-      "updatedAt": "2026-12-21T12:55:46Z",
-      "release": "xq55-keyboard-v0.9.2-41",
+      "changelog": "0.9.3: long-press choices in one rounded row as on Google's keyboard; Arabic letters without diacritic variants",
+      "updatedAt": "2026-12-21T15:48:30Z",
+      "release": "xq55-keyboard-v0.9.3-42",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-21T15:45:10Z"
+  "generatedAt": "2026-12-21T15:49:33Z"
 }
