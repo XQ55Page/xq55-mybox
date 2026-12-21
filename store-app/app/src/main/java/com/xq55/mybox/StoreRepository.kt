@@ -27,6 +27,8 @@ data class StoreApp(
     val about: Map<String, String> = emptyMap(),
     /** False for an app that is listed but not ready to download yet. */
     val available: Boolean = true,
+    /** True for an app that can be installed but is still being finished: shown with a Beta badge. */
+    val beta: Boolean = false,
     /** SHA-256 of the APK in lowercase hex, when the index gives one. */
     val sha256: String? = null,
 )
@@ -125,6 +127,7 @@ object StoreRepository {
             minSdk = o.optInt("minSdk", 1),
             about = o.optJSONObject("about")?.let { a -> mapOf("ar" to a.optString("ar"), "en" to a.optString("en")) } ?: emptyMap(),
             available = o.optBoolean("available", true),
+            beta = o.optBoolean("beta", false),
             sha256 = sha256,
         )
     }

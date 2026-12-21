@@ -314,7 +314,14 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
                 AppIcon(app)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(app.name, fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(app.name, fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1,
+                            overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                        if (app.beta) {
+                            Spacer(Modifier.width(8.dp))
+                            BetaBadge()
+                        }
+                    }
                     val version = stringResource(R.string.version, app.versionName)
                     val size = stringResource(R.string.size_mb, String.format(java.util.Locale.ROOT, "%.1f", app.size / 1_048_576.0))
                     val sub = if (app.size > 0) "$version • $size" else version
@@ -355,6 +362,19 @@ private fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (StoreA
         entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }, shape = ControlShape) { ButtonLabel(stringResource(R.string.update)) }
         else -> OutlinedButton(onClick = onOpen, shape = ControlShape) { ButtonLabel(stringResource(R.string.open)) }
     }
+}
+
+/** Marks an app that can be installed but is still being finished. */
+@Composable
+private fun BetaBadge() {
+    Text(
+        stringResource(R.string.beta),
+        color = colorResource(R.color.text_on_secondary), fontSize = 11.sp, fontWeight = FontWeight.Bold,
+        maxLines = 1, softWrap = false,
+        modifier = Modifier
+            .background(colorResource(R.color.bg_secondary), ControlShape)
+            .padding(horizontal = 8.dp, vertical = 2.dp),
+    )
 }
 
 /** A button's label: always one line, and it shrinks to fit instead of breaking or being cut. */

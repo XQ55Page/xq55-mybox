@@ -27,6 +27,8 @@
     <string name="list_separator">, </string>
     <string name="language">Language</string>
     <string name="coming_soon">Soon</string>
+    <!-- Badge beside the name of an app that is still being finished -->
+    <string name="beta">Beta</string>
     <string name="more_options">More options</string>
     <string name="retry">Retry</string>
     <string name="load_reason_network">check the internet connection and try again.</string>

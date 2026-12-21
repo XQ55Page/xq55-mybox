@@ -80,6 +80,12 @@ class StoreRepositoryTest {
         assertEquals(listOf(AppStatus.COMING_SOON, AppStatus.NOT_INSTALLED), status)
     }
 
+    @Test fun betaIsOfferedWithItsBadge() {
+        val apps = StoreRepository.parse(index(entry("com.xq55.beta").put("beta", true), entry("com.xq55.ready")))
+        assertTrue(apps[0].beta && apps[0].available)
+        assertFalse(apps[1].beta)
+    }
+
     @Test fun httpsOnly() {
         assertTrue(StoreRepository.isHttps("https://raw.githubusercontent.com/XQ55Page/xq55-mybox/main/repo/apps.json"))
         assertFalse(StoreRepository.isHttps("http://raw.githubusercontent.com/apps.json"))

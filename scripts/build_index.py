@@ -190,6 +190,7 @@ def main():
             return json.load(f)
     about = load("about.json", {})
     soon = set(load("coming-soon.json", []))
+    beta = set(load("beta.json", []))
     for e in best.values():
         e["name"] = names.get(e["packageName"], e["name"])
         a = about.get(e["packageName"], {})
@@ -198,6 +199,10 @@ def main():
             e["available"] = False
         else:
             e.pop("available", None)
+        if e["packageName"] in beta:
+            e["beta"] = True
+        else:
+            e.pop("beta", None)
         e.pop("_iconPath", None)
         # A committed icon in repo/icons wins; the version in the URL refreshes phone caches.
         icon = os.path.join(ICONS, e["packageName"] + ".png")
