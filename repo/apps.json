@@ -21,16 +21,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 30,
-      "versionName": "1.9.3",
+      "versionCode": 31,
+      "versionName": "1.9.4",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 912896284,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.9.3-30/xq55-calendar-1.9.3.apk",
-      "size": 5578656,
-      "changelog": "1.9.3: month grid always six weeks",
-      "updatedAt": "2026-12-20T22:48:10Z",
-      "release": "xq55-calendar-v1.9.3-30",
+      "assetId": 914247970,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.9.4-31/xq55-calendar-1.9.4.apk",
+      "size": 5582752,
+      "changelog": "1.9.4: show me as and privacy for events, private by default",
+      "updatedAt": "2026-12-21T05:50:49Z",
+      "release": "xq55-calendar-v1.9.4-31",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -107,21 +107,21 @@
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
       },
-      "available": false,
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef",
+      "beta": true
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 85,
-      "versionName": "9.4",
+      "versionCode": 87,
+      "versionName": "9.6",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 906413890,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v9.4-85/xq55-launcher-9.4.apk",
-      "size": 195449,
-      "changelog": "9.4: long-press menus with icons, right to left in Arabic",
-      "updatedAt": "2026-12-19T14:58:11Z",
-      "release": "xq55-launcher-v9.4-85",
+      "assetId": 914243393,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v9.6-87/xq55-launcher-9.6.apk",
+      "size": 199545,
+      "changelog": "9.6: a picture for every choice in place of round buttons",
+      "updatedAt": "2026-12-21T05:49:25Z",
+      "release": "xq55-launcher-v9.6-87",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -130,16 +130,16 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 29,
-      "versionName": "1.0.29",
+      "versionCode": 30,
+      "versionName": "1.0.30",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 905366781,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.29/xq55-mybox.apk",
-      "size": 1549968,
-      "changelog": "Store header: the store's own icon beside the name instead of the site logo",
-      "updatedAt": "2026-12-19T09:51:46Z",
-      "release": "store-v1.0.29",
+      "assetId": 914242305,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.30/xq55-mybox.apk",
+      "size": 1550388,
+      "changelog": "XQ55 Keyboard can be installed again, marked Beta in the store",
+      "updatedAt": "2026-12-21T05:49:06Z",
+      "release": "store-v1.0.30",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-20T22:48:49Z"
+  "generatedAt": "2026-12-21T05:51:54Z"
 }
