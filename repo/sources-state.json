@@ -1,8 +1,8 @@
 {
   "XQ55Page/xq55-click": {
-    "sha": "86a3b3989c2929b1e5262460334394df35410a95",
+    "sha": "21a8d50383767c0fb91f6cbcd566a7b3c326ef92",
     "package": "com.xq55.click",
-    "versionCode": 29
+    "versionCode": 30
   },
   "XQ55Page/xq55-browser": {
     "sha": "8e992d5f49e500f20df4f740c695d58a45f6559d",
@@ -20,9 +20,9 @@
     "versionCode": 29
   },
   "XQ55Page/xq55-launcher": {
-    "sha": "2e066cfe1d92e5cff2665c4e149f170c7c84a8f7",
+    "sha": "2304f1780a7d6a456abe9287ef016995403f3e98",
     "package": "com.xq55.launcher",
-    "versionCode": 90
+    "versionCode": 91
   },
   "XQ55Page/xq55-keyboard": {
     "sha": "010675a7d1172714e304637798ab0ab860906da4",

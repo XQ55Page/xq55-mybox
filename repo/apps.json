@@ -39,16 +39,16 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 29,
-      "versionName": "3.8",
+      "versionCode": 30,
+      "versionName": "3.9",
       "name": "XQ55 Click",
       "minSdk": 23,
-      "assetId": 904817208,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v3.8-29/xq55-click-3.8.apk",
+      "assetId": 922870437,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v3.9-30/xq55-click-3.9.apk",
       "size": 63137,
-      "changelog": "3.8: lightly rounded corners, 12dp cards and dialogs, 8dp buttons, fields and menus",
-      "updatedAt": "2026-12-19T06:58:09Z",
-      "release": "xq55-click-v3.8-29",
+      "changelog": "3.9: keep the leading zero where it belongs to the number, shortest length per country",
+      "updatedAt": "2026-12-22T17:12:23Z",
+      "release": "xq55-click-v3.9-30",
       "about": {
         "ar": "راسل رقماً غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -112,16 +112,16 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 90,
-      "versionName": "9.9",
+      "versionCode": 91,
+      "versionName": "10.0",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 919899099,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v9.9-90/xq55-launcher-9.9.apk",
+      "assetId": 922873745,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v10.0-91/xq55-launcher-10.0.apk",
       "size": 203641,
-      "changelog": "9.9: Pause app removed, Digital Wellbeing refuses other launchers",
-      "updatedAt": "2026-12-22T06:07:58Z",
-      "release": "xq55-launcher-v9.9-90",
+      "changelog": "10.0: fewer app list scans and redraws, disabled apps return to their place, paused apps grey in folder previews",
+      "updatedAt": "2026-12-22T17:13:10Z",
+      "release": "xq55-launcher-v10.0-91",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-22T17:00:17Z"
+  "generatedAt": "2026-12-22T17:13:15Z"
 }
