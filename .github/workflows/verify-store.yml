@@ -6,6 +6,9 @@ on:
       api:
         description: Android version of the test phone, e.g. 34, 36 or 37.0
         default: "34"
+      only:
+        description: Leave empty for every check, or "offline" for just the store without internet
+        default: ""
 
 jobs:
   verify:
@@ -26,6 +29,7 @@ jobs:
       - name: Install, update and open every app
         uses: reactivecircus/android-emulator-runner@v2
         env:
+          ONLY: ${{ inputs.only }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STORE_CERT_SHA256: bcdc5b9fa9a10b821aa480b9fb9d62656975875b08846733cc189be0519c7503
         with:

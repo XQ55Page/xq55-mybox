@@ -43,7 +43,8 @@ index = json.load(open(os.path.join(ROOT, "repo", "apps.json")))["apps"]
 rels = releases()
 work = os.path.join(ROOT, "apks"); os.makedirs(work, exist_ok=True)
 rows, bad = [], 0
-for app in index:
+OFFLINE_ONLY = os.environ.get("ONLY") == "offline"  # the quick run: just the store without internet
+for app in [] if OFFLINE_ONLY else index:
     pkg, code, name = app["packageName"], app["versionCode"], app["name"]
     notes = []
     try:
@@ -143,7 +144,15 @@ store = "com.xq55.mybox"
 others = [a["packageName"] for a in index if a["packageName"] != store and a.get("available", True)]
 # Apps marked "coming soon" must show Soon and must not get installed from the store.
 soon = [a["packageName"] for a in index if not a.get("available", True)]
-if installed_code(store) is not None:
+if OFFLINE_ONLY:  # install the store and let it load the list once
+    mine = next(a for a in index if a["packageName"] == store)
+    adb("install", "-r", "-g", get(mine["apkUrl"], os.path.join(work, "store.apk")))
+    adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
+    for _ in range(30):
+        time.sleep(2)
+        if re.search(r'text="(Install|Open)"', ui()):
+            break
+elif installed_code(store) is not None:
     for p in others + soon:
         adb("uninstall", p, check=False)
     adb("shell", "appops", "set", store, "REQUEST_INSTALL_PACKAGES", "allow", check=False)
@@ -252,6 +261,10 @@ if installed_code(store) is not None:
         adb("shell", "am", "force-stop", store, check=False)
         open_store()
         offline = wait_for(lambda x: saved in x and "XQ55 Browser" in x, 30)
+        print("without internet, screen shows:", re.findall(r'text="([^"]+)"', offline or ui())[:30])
+        print("still connected:", adb("shell", "ping", "-c", "1", "-W", "3", "8.8.8.8", check=False).strip()[-200:],
+              re.findall(r"NetworkAgentInfo\{[^}]{0,160}", adb("shell", "dumpsys", "connectivity", check=False))[:3])
+        print("store log:", "\n".join(l for l in adb("logcat", "-d", "-v", "time", check=False).splitlines() if "XQ55Store" in l)[-1500:])
         with open(os.path.join(OUT, "store-offline.png"), "wb") as f:
             f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
         adb("shell", "input", "keyevent", "KEYCODE_HOME", check=False)
