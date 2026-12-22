@@ -327,13 +327,20 @@ if installed_code(store) is not None:
                 if near:
                     adb("shell", "input", "tap", *map(str, near[0]), check=False)
                     return True
-                time.sleep(1)
-            else:
-                y1, y2 = (h * 3 // 4, h // 2) if i < 5 else (h // 2, h * 3 // 4)
-                adb("shell", "input", "swipe", str(w // 2), str(y1), str(w // 2), str(y2), "600", check=False)
-                time.sleep(1)
+                if y0 < h * 2 // 3:
+                    time.sleep(1)
+                    continue
+                # The name is at the bottom edge and its button may still be under it.
+            y1, y2 = (h * 3 // 4, h // 2) if i < 5 else (h // 2, h * 3 // 4)
+            adb("shell", "input", "swipe", str(w // 2), str(y1), str(w // 2), str(y2), "600", check=False)
+            time.sleep(1)
+        print(f"no {label} button for {big['name']}; screen:", re.findall(r'text="([^"]+)"', xml)[:40])
         return False
+    def partial():
+        """The part of the download kept on the phone (the test phone allows root)."""
+        return adb("shell", "ls", "-l", f"/data/data/{store}/cache/apks/", check=False).strip().replace("\n", " / ")
     steps = {}
+    adb("root", check=False); time.sleep(4); adb("wait-for-device")
     try:
         adb("uninstall", big["packageName"], check=False)
         adb("shell", "appops", "set", store, "REQUEST_INSTALL_PACKAGES", "allow", check=False)
@@ -346,8 +353,10 @@ if installed_code(store) is not None:
         wait_for(lambda x: "XQ55 Browser" in x)
         steps["started"] = button("Install")
         time.sleep(6)
+        print("before cancel:", partial())
         steps["cancelled"] = steps["started"] and button("Cancel")
         time.sleep(2)
+        print("after cancel:", partial())
         steps["button back"] = steps["cancelled"] and button("Install")
         time.sleep(4)
     finally:
