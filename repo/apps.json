@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 19,
-      "versionName": "1.18",
+      "versionCode": 20,
+      "versionName": "1.19",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 920214681,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.18-19/xq55-guard-1.18.apk",
-      "size": 2512827,
-      "changelog": "Customizable panel widget cells, version 1.18",
-      "updatedAt": "2026-12-22T07:28:35Z",
-      "release": "xq55-guard-v1.18-19",
+      "assetId": 922896146,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.19-20/xq55-guard-1.19.apk",
+      "size": 2516979,
+      "changelog": "Live state in widgets, gray for uncertain, alert when the service stops, version 1.19",
+      "updatedAt": "2026-12-22T17:17:38Z",
+      "release": "xq55-guard-v1.19-20",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -130,16 +130,16 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 31,
-      "versionName": "1.0.31",
+      "versionCode": 32,
+      "versionName": "1.0.32",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 922796914,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.31/xq55-mybox.apk",
+      "assetId": 922893512,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.32/xq55-mybox.apk",
       "size": 1551368,
-      "changelog": "What's new on every app card, updates first, the last list without internet, and a fresh list on return",
-      "updatedAt": "2026-12-22T16:56:51Z",
-      "release": "store-v1.0.31",
+      "changelog": "What's new on every app card, updates first, works without internet, and new items at the top stay in sight",
+      "updatedAt": "2026-12-22T17:17:10Z",
+      "release": "store-v1.0.32",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-22T17:14:34Z"
+  "generatedAt": "2026-12-22T17:17:44Z"
 }
