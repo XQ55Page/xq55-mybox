@@ -57,16 +57,16 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 40,
-      "versionName": "4.9",
+      "versionCode": 41,
+      "versionName": "5.0",
       "name": "XQ55 Docs",
       "minSdk": 30,
-      "assetId": 906410810,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v4.9-40/xq55-docs-4.9.apk",
-      "size": 249345,
-      "changelog": "4.9: choice dialogs keep one fixed layout whatever is selected; preview sized for both favorite labels",
-      "updatedAt": "2026-12-19T14:57:22Z",
-      "release": "xq55-docs-v4.9-40",
+      "assetId": 919136747,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v5.0-41/xq55-docs-5.0.apk",
+      "size": 253441,
+      "changelog": "5.0: scanner finds the page edges reliably, also a white page on a light desk or in shadow",
+      "updatedAt": "2026-12-22T02:40:58Z",
+      "release": "xq55-docs-v5.0-41",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-21T21:15:21Z"
+  "generatedAt": "2026-12-22T02:42:26Z"
 }
