@@ -74,3 +74,8 @@ jobs:
             sleep 5
           done
           exit 1
+
+      - name: Delete old releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/prune_releases.py
