@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 20,
-      "versionName": "1.19",
+      "versionCode": 21,
+      "versionName": "1.20",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 922896146,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.19-20/xq55-guard-1.19.apk",
+      "assetId": 924118479,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.20-21/xq55-guard-1.20.apk",
       "size": 2516979,
-      "changelog": "Live state in widgets, gray for uncertain, alert when the service stops, version 1.19",
-      "updatedAt": "2026-12-22T17:17:38Z",
-      "release": "xq55-guard-v1.19-20",
+      "changelog": "Customize the panel widget from the home screen, version 1.20",
+      "updatedAt": "2026-12-22T21:48:39Z",
+      "release": "xq55-guard-v1.20-21",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-22T21:43:07Z"
+  "generatedAt": "2026-12-22T21:48:43Z"
 }
