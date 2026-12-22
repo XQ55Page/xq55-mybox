@@ -57,16 +57,16 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 44,
-      "versionName": "5.3",
+      "versionCode": 45,
+      "versionName": "5.4",
       "name": "XQ55 Docs",
       "minSdk": 30,
-      "assetId": 922441420,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v5.3-44/xq55-docs-5.3.apk",
-      "size": 253441,
-      "changelog": "XQ55 Docs 5.3: menus aligned with the language",
-      "updatedAt": "2026-12-22T15:42:46Z",
-      "release": "xq55-docs-v5.3-44",
+      "assetId": 922982787,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v5.4-45/xq55-docs-5.4.apk",
+      "size": 261633,
+      "changelog": "XQ55 Docs 5.4: rename, Arabic search, scan order and continuous scan",
+      "updatedAt": "2026-12-22T17:35:20Z",
+      "release": "xq55-docs-v5.4-45",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-22T17:17:44Z"
+  "generatedAt": "2026-12-22T17:35:26Z"
 }
