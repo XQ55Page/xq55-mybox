@@ -192,7 +192,7 @@ elif installed_code(store) is not None:
         if "packageinstaller" in xml:
             confirms += tap_texts(xml, {"Install", "Update", "INSTALL", "UPDATE"})
         elif store in xml:
-            if "Working" in xml:
+            if "Working" in xml or 'text="Cancel"' in xml:
                 pass  # an install is under way: leave the screen alone, as a person would
             elif tap_texts(xml, {"Install"}):
                 retaps += 1
@@ -305,6 +305,70 @@ if installed_code(store) is not None:
     ok = looks["start"] > 200 and looks["dark"] < 60 and looks["dark after restart"] < 60 and looks["light"] > 200
     bad += not ok
     rows.append(("Light and dark", "", "OK" if ok else "FAIL", ", ".join(f"{k}: {v}" for k, v in looks.items())))
+
+# Fifth check: on a slow connection, cancel the largest app's download, start it again, and
+# see it continue from where it stopped and install.
+if installed_code(store) is not None:
+    big = max((a for a in index if a["packageName"] in others), key=lambda a: a["size"])
+    def button(label):
+        """Taps [label] on the big app's card, scrolling to it; True when tapped."""
+        w, h = map(int, re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size")).groups())
+        for i in range(8):
+            xml = ui()
+            at = {}
+            for node in re.findall(r"<node [^>]*>", xml) if store in xml and "packageinstaller" not in xml else []:
+                t = re.search(r'text="([^"]*)"', node); b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node)
+                if t and b and t.group(1) in (big["name"], label):
+                    x1, y1, x2, y2 = map(int, b.groups())
+                    at.setdefault(t.group(1), []).append(((x1 + x2) // 2, (y1 + y2) // 2))
+            if big["name"] in at:
+                y0 = at[big["name"]][0][1]
+                near = [p for p in at.get(label, []) if abs(p[1] - y0) < h // 14]
+                if near:
+                    adb("shell", "input", "tap", *map(str, near[0]), check=False)
+                    return True
+                time.sleep(1)
+            else:
+                y1, y2 = (h * 3 // 4, h // 2) if i < 5 else (h // 2, h * 3 // 4)
+                adb("shell", "input", "swipe", str(w // 2), str(y1), str(w // 2), str(y2), "600", check=False)
+                time.sleep(1)
+        return False
+    steps = {}
+    try:
+        adb("uninstall", big["packageName"], check=False)
+        adb("shell", "appops", "set", store, "REQUEST_INSTALL_PACKAGES", "allow", check=False)
+        adb("shell", "svc", "wifi", "disable", check=False)  # the emulator's speed limit is for mobile data
+        adb("emu", "network", "speed", "4000:4000", check=False)
+        time.sleep(6)
+        adb("logcat", "-c", check=False)
+        adb("shell", "am", "force-stop", store, check=False)
+        adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
+        wait_for(lambda x: "XQ55 Browser" in x)
+        steps["started"] = button("Install")
+        time.sleep(6)
+        steps["cancelled"] = steps["started"] and button("Cancel")
+        time.sleep(2)
+        steps["button back"] = steps["cancelled"] and button("Install")
+        time.sleep(4)
+    finally:
+        adb("emu", "network", "speed", "full", check=False)
+        adb("shell", "svc", "wifi", "enable", check=False)
+    end = time.time() + 150
+    while time.time() < end and installed_code(big["packageName"]) is None:
+        xml = ui()
+        if "packageinstaller" in xml:
+            tap_texts(xml, {"Install", "INSTALL"})
+        time.sleep(2)
+    steps["installed"] = installed_code(big["packageName"]) == big["versionCode"]
+    log = adb("logcat", "-d", "-v", "brief", check=False)
+    cont = re.findall(r"download continues from (\d+) of (\d+)", log)
+    steps["continued"] = bool(cont)
+    ok = all(steps.values())
+    bad += not ok
+    if not ok:
+        print("cancel check, store log:", "\n".join(l for l in log.splitlines() if "XQ55Store" in l)[-2000:])
+    rows.append(("Cancel and continue a download", big["name"], "OK" if ok else "FAIL",
+                 ", ".join(f"{k}: {v}" for k, v in steps.items()) + (f", from byte {cont[0][0]} of {cont[0][1]}" if cont else "")))
 
 summary = ["| App | Version | Result | Notes |", "|---|---|---|---|"] + [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows]
 print("\n".join(summary))

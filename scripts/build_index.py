@@ -140,6 +140,8 @@ def main():
                     "assetId": asset["id"],
                     "apkUrl": asset["browser_download_url"],
                     "size": asset["size"],
+                    # GitHub's own checksum of the file: the store refuses a download that differs.
+                    "sha256": (asset.get("digest") or "").removeprefix("sha256:") or None,
                     "changelog": (rel.get("body") or "").strip(),
                     "updatedAt": rel.get("published_at") or rel.get("created_at"),
                     "release": rel["tag_name"],

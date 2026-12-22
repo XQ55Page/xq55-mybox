@@ -14,6 +14,7 @@
     <string name="size_mb">%s MB</string>
     <string name="working">Working…</string>
     <string name="incompatible">Not supported</string>
+    <string name="cancel">Cancel</string>
     <string name="install">Install</string>
     <string name="update">Update</string>
     <string name="open">Open</string>
@@ -22,6 +23,10 @@
     <plurals name="notif_updated">
         <item quantity="one">Updated 1 app</item>
         <item quantity="other">Updated %d apps</item>
+    </plurals>
+    <plurals name="notif_new_app">
+        <item quantity="one">New app in the store</item>
+        <item quantity="other">%d new apps in the store</item>
     </plurals>
     <string name="notif_available">Updates available: %d</string>
     <string name="list_separator">, </string>

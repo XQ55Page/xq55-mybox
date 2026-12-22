@@ -32,9 +32,8 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
     override suspend fun doWork(): Result {
         val ctx = Settings.localized(applicationContext)
-        val updates = try {
+        val entries = try {
             StoreRepository.withStatusInBackground(ctx, StoreRepository.fetchIndex(ctx))
-                .filter { it.status == AppStatus.UPDATE_AVAILABLE }
         } catch (e: IOException) {
             XLog.w("update check: index not reachable, will retry", e)
             return Result.retry()
@@ -42,6 +41,12 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             XLog.w("update check: index damaged, will retry", e)
             return Result.retry()
         }
+        val unseen = Settings.newApps(ctx, entries.map { it.app }).toSet()
+        val new = entries.filter { it.status == AppStatus.NOT_INSTALLED && it.app in unseen }.map { it.app }
+        if (new.isNotEmpty()) {
+            post(ctx, NEW_APP_NOTIFICATION_ID, ctx.resources.getQuantityString(R.plurals.notif_new_app, new.size, new.size), new.map { it.name })
+        }
+        val updates = entries.filter { it.status == AppStatus.UPDATE_AVAILABLE }
         if (updates.isEmpty()) return Result.success()
 
         val autoInstall = Settings.autoUpdate(ctx) && Build.VERSION.SDK_INT >= 31 &&
@@ -64,6 +69,15 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
     /** One notification: updates still waiting for the person first, else what was updated. */
     private fun notify(ctx: Context, updated: List<String>, waiting: List<String>) {
         if (updated.isEmpty() && waiting.isEmpty()) return
+        val title = if (waiting.isNotEmpty()) {
+            ctx.getString(R.string.notif_available, waiting.size)
+        } else {
+            ctx.resources.getQuantityString(R.plurals.notif_updated, updated.size, updated.size)
+        }
+        post(ctx, NOTIFICATION_ID, title, waiting.ifEmpty { updated })
+    }
+
+    private fun post(ctx: Context, id: Int, title: String, names: List<String>) {
         if (Build.VERSION.SDK_INT >= 33 &&
             ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
@@ -74,25 +88,21 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         val open = PendingIntent.getActivity(
             ctx, 0, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
         )
-        val names = waiting.ifEmpty { updated }
-        val title = if (waiting.isNotEmpty()) {
-            ctx.getString(R.string.notif_available, waiting.size)
-        } else {
-            ctx.resources.getQuantityString(R.plurals.notif_updated, updated.size, updated.size)
-        }
         val n = NotificationCompat.Builder(ctx, CHANNEL)
-            .setSmallIcon(android.R.drawable.stat_sys_download_done)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setColor(ctx.getColor(R.color.brand_gold_dark))
             .setContentTitle(title)
             .setContentText(names.joinToString(ctx.getString(R.string.list_separator)))
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
-        NotificationManagerCompat.from(ctx).notify(NOTIFICATION_ID, n)
+        NotificationManagerCompat.from(ctx).notify(id, n)
     }
 
     companion object {
         private const val CHANNEL = "updates"
         private const val NOTIFICATION_ID = 1
+        private const val NEW_APP_NOTIFICATION_ID = 2
 
         fun schedule(context: Context) {
             val req = PeriodicWorkRequestBuilder<UpdateWorker>(6, TimeUnit.HOURS)
@@ -108,6 +118,21 @@ object Settings {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
     fun autoUpdate(ctx: Context) = prefs(ctx).getBoolean("auto_update", true)
     fun setAutoUpdate(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("auto_update", v).apply()
+
+    /**
+     * The apps of [apps] that were never seen in the store before, and remembers them all.
+     * The first time everything is new, so nothing is.
+     */
+    @Synchronized
+    fun newApps(ctx: Context, apps: List<StoreApp>): List<StoreApp> {
+        val ready = apps.filter { it.available }
+        val known = prefs(ctx).getStringSet("known_apps", null)
+        val names = ready.map { it.packageName }.toSet()
+        if (known == null || !known.containsAll(names)) {
+            prefs(ctx).edit().putStringSet("known_apps", known.orEmpty() + names).apply()
+        }
+        return if (known == null) emptyList() else ready.filter { it.packageName !in known }
+    }
 
     /** The look chosen in the app. Light unless the person picks dark, whatever the phone uses. */
     fun darkTheme(ctx: Context) = prefs(ctx).getBoolean("dark_theme", false)

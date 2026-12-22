@@ -9,6 +9,7 @@
     <string name="size_mb">%s ميغابايت</string>
     <string name="working">جار…</string>
     <string name="incompatible">غير متوافق</string>
+    <string name="cancel">إلغاء</string>
     <string name="install">تثبيت</string>
     <string name="update">تحديث</string>
     <string name="open">فتح</string>
@@ -21,6 +22,14 @@
         <item quantity="few">تم تحديث %d تطبيقات</item>
         <item quantity="many">تم تحديث %d تطبيقا</item>
         <item quantity="other">تم تحديث %d تطبيق</item>
+    </plurals>
+    <plurals name="notif_new_app">
+        <item quantity="zero">لا تطبيقات جديدة</item>
+        <item quantity="one">تطبيق جديد في المتجر</item>
+        <item quantity="two">تطبيقان جديدان في المتجر</item>
+        <item quantity="few">%d تطبيقات جديدة في المتجر</item>
+        <item quantity="many">%d تطبيقا جديدا في المتجر</item>
+        <item quantity="other">%d تطبيق جديد في المتجر</item>
     </plurals>
     <string name="notif_available">تحديثات متوفرة: %d</string>
     <string name="list_separator">، </string>

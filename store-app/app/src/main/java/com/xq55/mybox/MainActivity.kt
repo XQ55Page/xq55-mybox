@@ -271,7 +271,9 @@ fun StoreScreen(
             error = null
             try {
                 if (apps.isEmpty()) StoreRepository.savedIndex(context).let { if (it.isNotEmpty()) show(it) }
-                show(fetch(context))
+                val fetched = fetch(context)
+            Settings.newApps(context, fetched) // seen in the list: no need to tell about them later
+            show(fetched)
                 lastLoad = SystemClock.elapsedRealtime()
             } catch (e: IOException) {
                 XLog.w("store: index not loaded, network", e)
@@ -444,9 +446,10 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
 
 @Composable
 private fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onOpen: () -> Unit) {
-    val busy = task is TaskState.Downloading || task == TaskState.Waiting || task == TaskState.Installing
     when {
-        busy -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape) { ButtonLabel(stringResource(R.string.working)) }
+        task is TaskState.Downloading || task == TaskState.Waiting ->
+            OutlinedButton(onClick = { Installer.cancel(entry.app.packageName) }, shape = ControlShape) { ButtonLabel(stringResource(R.string.cancel)) }
+        task == TaskState.Installing -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape) { ButtonLabel(stringResource(R.string.working)) }
         entry.status == AppStatus.COMING_SOON -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape) { ButtonLabel(stringResource(R.string.coming_soon)) }
         entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape) { ButtonLabel(stringResource(R.string.incompatible)) }
         entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }, shape = ControlShape) { ButtonLabel(stringResource(R.string.install)) }

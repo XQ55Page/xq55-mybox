@@ -12,9 +12,15 @@ import android.os.Build
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -24,6 +30,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -50,6 +57,7 @@ object Installer {
     private val HTTP_REDIRECT = 300..399
     private const val BUFFER_BYTES = 64 * 1024
     private const val PROGRESS_STEP_BYTES = 128 * 1024
+    private val RETRY_WAITS_MS = longArrayOf(2_000, 4_000, 8_000)
     private const val CONFIRM_TIMEOUT_MS = 5 * 60_000L
     private const val RESUME_SETTLE_MS = 10_000L
 
@@ -69,6 +77,25 @@ object Installer {
     /** Starts [downloadAndInstall] for an app the person tapped, independent of the screen's life. */
     fun start(context: Context, app: StoreApp) {
         work.launch { downloadAndInstall(context.applicationContext, app, byUser = true) }
+    }
+
+    private class Task(val job: Job) { @Volatile var connection: HttpURLConnection? = null }
+
+    /** What is under way, by package: at most one task for each app. */
+    private val running = ConcurrentHashMap<String, Task>()
+
+    /**
+     * Stops the download of [pkg], or its wait for its turn, and gives its button back at once.
+     * What was downloaded stays, so the next try continues from there. An install that
+     * already started is left to the system's own confirmation.
+     */
+    fun cancel(pkg: String) {
+        val state = _tasks.value[pkg]
+        if (state !is TaskState.Downloading && state != TaskState.Waiting) return
+        val task = running[pkg] ?: return
+        task.job.cancel()
+        set(pkg, null)
+        io.launch { task.connection?.disconnect() } // ends a read that is waiting for the network
     }
 
     private val _tasks = MutableStateFlow<Map<String, TaskState>>(emptyMap())
@@ -95,15 +122,40 @@ object Installer {
 
     /** [byUser]: the person tapped Install or Update, so a confirmation may be shown. */
     suspend fun downloadAndInstall(context: Context, app: StoreApp, byUser: Boolean = false) {
-        val pkg = app.packageName
-        when (_tasks.value[pkg]) {
-            is TaskState.Downloading, TaskState.Waiting, TaskState.Installing -> return
-            else -> Unit
+        try {
+            coroutineScope {
+                val task = Task(launch(start = CoroutineStart.LAZY) { run(context, app, byUser) })
+                while (true) {
+                    val other = running.putIfAbsent(app.packageName, task) ?: break
+                    if (other.job.isActive) { // already on its way
+                        task.job.cancel()
+                        return@coroutineScope
+                    }
+                    other.job.join() // cancelled a moment ago: let it leave the file first
+                    running.remove(app.packageName, other)
+                }
+                try {
+                    task.job.join()
+                } finally {
+                    task.job.cancelAndJoin()
+                    running.remove(app.packageName, task)
+                }
+            }
+        } finally {
+            // A cancelled task may have reported progress once more after its button came back.
+            if (!running.containsKey(app.packageName) && _tasks.value[app.packageName] is TaskState.Downloading) {
+                set(app.packageName, null)
+            }
         }
+    }
+
+    private suspend fun run(context: Context, app: StoreApp, byUser: Boolean) {
+        val pkg = app.packageName
         try {
             val apk = download(context, app)
             set(pkg, TaskState.Waiting)
             installLock.withLock {
+                currentCoroutineContext().ensureActive()
                 set(pkg, TaskState.Installing)
                 targets[pkg] = app.versionCode
                 val done = CompletableDeferred<Unit>().also { finished[pkg] = it }
@@ -113,7 +165,7 @@ object Installer {
                 finished.remove(pkg)
             }
         } catch (e: CancellationException) {
-            // The screen that started it is gone: give the app its button back.
+            // Cancelled by the person or the system: give the app its button back.
             set(pkg, null)
             finished.remove(pkg)?.complete(Unit)
             throw e
@@ -193,25 +245,56 @@ object Installer {
         }
     }
 
-    /** Downloads and verifies the APK. The file is deleted if any check fails. */
+    /**
+     * Downloads and verifies the APK. A download that is cut short keeps what it has, and
+     * continues from there: by itself after a moment, and later when the person tries again.
+     * The file is deleted if any check fails.
+     */
     private suspend fun download(context: Context, app: StoreApp): File = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "apks").apply { mkdirs() }
         val out = File(dir, "${app.packageName}-${app.versionCode}.apk")
-        // Earlier downloads of this app that were never installed, e.g. a confirmation left unanswered.
-        dir.listFiles { f -> f.name.startsWith("${app.packageName}-") }?.forEach { it.delete() }
-        set(app.packageName, TaskState.Downloading(0f))
+        // Other versions of this app that were never installed, e.g. a confirmation left unanswered.
+        dir.listFiles { f -> f.name.startsWith("${app.packageName}-") && f != out }?.forEach { it.delete() }
+        set(app.packageName, TaskState.Downloading(fraction(out.length(), app.size)))
+        val continued = out.length() > 0
         try {
-            val sha256 = fetch(app, out)
-            verify(context, app, out, sha256)
-            out
-        } catch (e: Exception) {
+            verify(context, app, out, fetchPatiently(app, out))
+        } catch (e: VerificationException) {
             out.delete()
-            throw e
+            if (!continued) throw e
+            // The part from an earlier try may be what was wrong: once more from the start.
+            XLog.w("install: ${app.packageName} continued download refused, ${e.message}; starting over")
+            try {
+                verify(context, app, out, fetchPatiently(app, out))
+            } catch (again: VerificationException) {
+                out.delete()
+                throw again
+            }
         }
+        out
     }
 
-    /** Opens [address], following redirects (GitHub release downloads go to another host), https only. */
-    private fun connect(address: String): HttpURLConnection {
+    /** [fetch], tried again after each of [RETRY_WAITS_MS] when the connection is cut on the way. */
+    private suspend fun fetchPatiently(app: StoreApp, out: File): String {
+        for (wait in RETRY_WAITS_MS) {
+            try {
+                return fetch(app, out)
+            } catch (e: IOException) {
+                currentCoroutineContext().ensureActive() // cancelled, not cut
+                if (out.length() == 0L) throw e // nothing came at all: no connection
+                XLog.w("install: ${app.packageName} download cut at ${out.length()}, continuing", e)
+                delay(wait)
+            }
+        }
+        return fetch(app, out)
+    }
+
+    private fun fraction(done: Long, total: Long): Float =
+        if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f
+
+    /** Opens [address], following redirects (GitHub release downloads go to another host), https only.
+     * With [from] it asks for the rest of the file after that many bytes. */
+    private fun connect(address: String, from: Long): HttpURLConnection {
         var url = URL(address)
         var hops = 0
         while (true) {
@@ -220,6 +303,10 @@ object Installer {
                 instanceFollowRedirects = false
                 connectTimeout = CONNECT_TIMEOUT_MS
                 readTimeout = READ_TIMEOUT_MS
+                if (from > 0) {
+                    setRequestProperty("Range", "bytes=$from-")
+                    setRequestProperty("Accept-Encoding", "identity")
+                }
             }
             val code = conn.responseCode
             if (code in HTTP_REDIRECT && hops++ < MAX_REDIRECTS) {
@@ -229,7 +316,7 @@ object Installer {
                 url = URL(url, location)
                 continue
             }
-            if (code != HTTP_OK) {
+            if (code != HTTP_OK && !(from > 0 && code == HttpURLConnection.HTTP_PARTIAL)) {
                 conn.disconnect()
                 throw IOException("HTTP $code")
             }
@@ -237,35 +324,69 @@ object Installer {
         }
     }
 
-    /** Writes the APK to [out] and returns its SHA-256 in lowercase hex. */
-    private fun fetch(app: StoreApp, out: File): String {
-        val conn = connect(app.apkUrl)
+    /**
+     * Writes the APK to [out], after what is already in it, and returns the SHA-256 of the
+     * whole file in lowercase hex. When it is cut short, [out] keeps what came.
+     */
+    internal suspend fun fetch(
+        app: StoreApp, out: File, open: (String, Long) -> HttpURLConnection = ::connect,
+    ): String {
+        val context = currentCoroutineContext()
+        // Without a size in the index there is no telling whether a part is really a part.
+        if (app.size <= 0 || out.length() > app.size) out.delete()
+        var done = out.length()
         val digest = MessageDigest.getInstance("SHA-256")
+        val buf = ByteArray(BUFFER_BYTES)
+        if (done > 0) out.inputStream().use { have ->
+            while (true) {
+                val n = have.read(buf)
+                if (n < 0) break
+                digest.update(buf, 0, n)
+            }
+        }
+        if (done > 0 && done == app.size) return digest.digest().toHex() // it is all here
+        val conn = open(app.apkUrl, done)
+        val task = running[app.packageName]
+        task?.connection = conn
         try {
-            val total = conn.contentLengthLong.takeIf { it > 0 } ?: app.size
+            context.ensureActive()
+            if (done > 0 && !continuesAt(conn, done)) {
+                // The server sent the whole file again.
+                done = 0
+                digest.reset()
+            }
+            if (done > 0) XLog.i("${app.packageName}: download continues from $done of ${app.size}")
+            val total = if (app.size > 0) app.size else conn.contentLengthLong
             conn.inputStream.use { input ->
-                out.outputStream().use { output ->
-                    val buf = ByteArray(BUFFER_BYTES)
-                    var done = 0L
-                    var lastReport = 0L
+                FileOutputStream(out, done > 0).use { output ->
+                    var lastReport = done
                     while (true) {
                         val n = input.read(buf)
                         if (n < 0) break
+                        context.ensureActive()
                         output.write(buf, 0, n)
                         digest.update(buf, 0, n)
                         done += n
+                        if (app.size in 1 until done) throw VerificationException("larger than the index says")
                         if (total > 0 && done - lastReport > PROGRESS_STEP_BYTES) {
                             lastReport = done
-                            set(app.packageName, TaskState.Downloading(done.toFloat() / total))
+                            set(app.packageName, TaskState.Downloading(fraction(done, total)))
                         }
                     }
                 }
             }
         } finally {
+            task?.connection = null
             conn.disconnect()
         }
+        if (done < app.size) throw IOException("the download ended early")
         return digest.digest().toHex()
     }
+
+    /** True when the answer is the rest of the file from byte [from] on. */
+    private fun continuesAt(conn: HttpURLConnection, from: Long): Boolean =
+        conn.responseCode == HttpURLConnection.HTTP_PARTIAL &&
+            conn.getHeaderField("Content-Range")?.trim()?.startsWith("bytes $from-") == true
 
     /** Size and SHA-256 as the index gives them, the package name, and the store's signing key. */
     private fun verify(context: Context, app: StoreApp, apk: File, sha256: String) {
