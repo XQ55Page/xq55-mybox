@@ -93,16 +93,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 49,
-      "versionName": "0.10.0",
+      "versionCode": 50,
+      "versionName": "0.10.1",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 919795210,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.10.0-49/xq55-keyboard-0.10.0.apk",
-      "size": 34699567,
-      "changelog": "0.10.0: personal dictionary page sharing one word engine with the keyboard; floating keyboard",
-      "updatedAt": "2026-12-22T05:39:54Z",
-      "release": "xq55-keyboard-v0.10.0-49",
+      "assetId": 919903689,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.10.1-50/xq55-keyboard-0.10.1.apk",
+      "size": 34703719,
+      "changelog": "0.10.1: tools grid, full clipboard and emoji panels in Google keyboard's arrangement; translate tool highlighted; panel back under the bar",
+      "updatedAt": "2026-12-22T06:09:21Z",
+      "release": "xq55-keyboard-v0.10.1-50",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -112,16 +112,16 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 89,
-      "versionName": "9.8",
+      "versionCode": 90,
+      "versionName": "9.9",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 919786883,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v9.8-89/xq55-launcher-9.8.apk",
-      "size": 203697,
-      "changelog": "9.8: Pause app from Digital Wellbeing, paused apps grey",
-      "updatedAt": "2026-12-22T05:37:45Z",
-      "release": "xq55-launcher-v9.8-89",
+      "assetId": 919899099,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v9.9-90/xq55-launcher-9.9.apk",
+      "size": 203641,
+      "changelog": "9.9: Pause app removed, Digital Wellbeing refuses other launchers",
+      "updatedAt": "2026-12-22T06:07:58Z",
+      "release": "xq55-launcher-v9.9-90",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-22T05:49:59Z"
+  "generatedAt": "2026-12-22T06:09:29Z"
 }
