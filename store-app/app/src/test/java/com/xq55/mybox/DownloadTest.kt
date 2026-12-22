@@ -114,6 +114,15 @@ class DownloadTest {
         assertNull(Installer.tasks.value["com.xq55.nothing"])
     }
 
+    @Test fun aSilentNetworkGetsAnAnswerInTime() = runBlocking {
+        assertEquals("here", StoreRepository.withDeadline(5_000) { "here" })
+        val start = System.nanoTime()
+        try { StoreRepository.withDeadline(200) { Thread.sleep(5_000); "late" }; fail("waited") } catch (_: IOException) {}
+        assertTrue((System.nanoTime() - start) / 1_000_000 < 3_000)
+        // A failure comes through as it is.
+        try { StoreRepository.withDeadline(5_000) { throw IOException("cut") }; fail("accepted") } catch (e: IOException) { assertEquals("cut", e.message) }
+    }
+
     @Test fun onlyAppsAddedLaterAreNew() {
         val ctx = RuntimeEnvironment.getApplication()
         val a = app("com.xq55.a"); val b = app("com.xq55.b"); val soon = app("com.xq55.soon").copy(available = false)

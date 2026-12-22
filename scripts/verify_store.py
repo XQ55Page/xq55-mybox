@@ -339,20 +339,30 @@ if installed_code(store) is not None:
     def partial():
         """The part of the download kept on the phone (the test phone allows root)."""
         return adb("shell", "ls", "-l", f"/data/data/{store}/cache/apks/", check=False).strip().replace("\n", " / ")
+    def slow(on):
+        """Lets only some of the incoming packets through, so a download takes a while."""
+        for tool in ("iptables", "ip6tables"):
+            # Each goes in at the top, so the one that lets some through ends up first.
+            for rule in (["-p", "tcp", "--sport", "443", "-j", "DROP"],
+                         ["-p", "tcp", "--sport", "443", "-m", "limit", "--limit", "150/s", "--limit-burst", "50", "-j", "ACCEPT"]):
+                r = subprocess.run(["adb", "shell", tool, *(["-I"] if on else ["-D"]), "INPUT", *rule], capture_output=True, text=True)
+                if r.returncode:
+                    print("slow:", tool, (r.stdout + r.stderr).strip()[-200:])
     steps = {}
     adb("root", check=False); time.sleep(4); adb("wait-for-device")
     try:
         adb("uninstall", big["packageName"], check=False)
         adb("shell", "appops", "set", store, "REQUEST_INSTALL_PACKAGES", "allow", check=False)
-        adb("shell", "svc", "wifi", "disable", check=False)  # the emulator's speed limit is for mobile data
-        adb("emu", "network", "speed", "4000:4000", check=False)
-        time.sleep(6)
         adb("logcat", "-c", check=False)
         adb("shell", "am", "force-stop", store, check=False)
         adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
         wait_for(lambda x: "XQ55 Browser" in x)
+        slow(True)
         steps["started"] = button("Install")
-        time.sleep(6)
+        for _ in range(60):  # until something of it is on the phone
+            if re.search(r" [1-9]\d{5,} ", partial()):
+                break
+            time.sleep(0.5)
         print("before cancel:", partial())
         steps["cancelled"] = steps["started"] and button("Cancel")
         time.sleep(2)
@@ -360,8 +370,7 @@ if installed_code(store) is not None:
         steps["button back"] = steps["cancelled"] and button("Install")
         time.sleep(4)
     finally:
-        adb("emu", "network", "speed", "full", check=False)
-        adb("shell", "svc", "wifi", "enable", check=False)
+        slow(False)
     end = time.time() + 150
     while time.time() < end and installed_code(big["packageName"]) is None:
         xml = ui()

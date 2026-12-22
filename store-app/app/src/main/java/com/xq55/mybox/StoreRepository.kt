@@ -4,8 +4,12 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.util.AtomicFile
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.File
@@ -50,6 +54,19 @@ object StoreRepository {
     private const val CONNECT_TIMEOUT_MS = 15_000
     private const val READ_TIMEOUT_MS = 20_000
     private const val HTTP_OK = 200
+    /** The most one address may take, whatever it is waiting for. */
+    private const val LOAD_DEADLINE_MS = 12_000L
+    private val background = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /**
+     * [block], or an [IOException] after [ms]. A phone joined to a network without internet
+     * tries every address of a server in turn, which can take minutes and cannot be
+     * interrupted: it is left to end by itself while the person gets an answer.
+     */
+    internal suspend fun <T : Any> withDeadline(ms: Long, block: () -> T): T {
+        val work = background.async { block() }
+        return withTimeoutOrNull(ms) { work.await() } ?: throw IOException("no answer in $ms ms")
+    }
     private const val HTTPS = "https"
 
     /** A package name as Android allows it: also keeps it safe to use in a file name. */
@@ -78,8 +95,8 @@ object StoreRepository {
         }
     }
 
-    private fun load(context: Context, address: String): List<StoreApp> {
-        val json = download(address)
+    private suspend fun load(context: Context, address: String): List<StoreApp> {
+        val json = withDeadline(LOAD_DEADLINE_MS) { download(address) }
         return parse(json).also { if (it.isNotEmpty()) saveIndex(context, json) }
     }
 
