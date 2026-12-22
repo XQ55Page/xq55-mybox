@@ -3,10 +3,12 @@ package com.xq55.mybox
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import android.util.AtomicFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONException
 import org.json.JSONObject
+import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -31,7 +33,13 @@ data class StoreApp(
     val beta: Boolean = false,
     /** SHA-256 of the APK in lowercase hex, when the index gives one. */
     val sha256: String? = null,
-)
+) {
+    /** What changed, without the "XQ55 Docs 5.3:" in front: the card already says both. */
+    val whatsNew: String
+        get() = changelog.trim().replaceFirst(
+            Regex("^(?:${Regex.escape(name)}\\s+)?v?${Regex.escape(versionName)}\\s*[:：-]\\s*"), ""
+        ).replaceFirstChar { it.uppercaseChar() }
+}
 
 enum class AppStatus { NOT_INSTALLED, UPDATE_AVAILABLE, UP_TO_DATE, INCOMPATIBLE, COMING_SOON }
 
@@ -56,18 +64,61 @@ object StoreRepository {
     }
 
     /**
-     * Reads the store index from GitHub Pages, or from the fallback address when Pages fails.
+     * Reads the store index from GitHub Pages, or from the fallback address when Pages fails,
+     * and keeps it on the phone for [savedIndex].
      * Throws [IOException] for network or HTTP errors, [JSONException] for a damaged index.
      */
-    suspend fun fetchIndex(): List<StoreApp> = withContext(Dispatchers.IO) {
+    suspend fun fetchIndex(context: Context): List<StoreApp> = withContext(Dispatchers.IO) {
         try {
-            parse(download(BuildConfig.INDEX_URL))
+            load(context, BuildConfig.INDEX_URL)
         } catch (e: IOException) {
-            parse(download(BuildConfig.FALLBACK_INDEX_URL))
+            load(context, BuildConfig.FALLBACK_INDEX_URL)
         } catch (e: JSONException) {
-            parse(download(BuildConfig.FALLBACK_INDEX_URL))
+            load(context, BuildConfig.FALLBACK_INDEX_URL)
         }
     }
+
+    private fun load(context: Context, address: String): List<StoreApp> {
+        val json = download(address)
+        return parse(json).also { if (it.isNotEmpty()) saveIndex(context, json) }
+    }
+
+    private fun savedFile(context: Context) = AtomicFile(File(context.noBackupFilesDir, "apps.json"))
+
+    /** Keeps [json] for the next start without internet. Failing to keep it never fails the load. */
+    internal fun saveIndex(context: Context, json: String) {
+        val file = savedFile(context)
+        try {
+            val out = file.startWrite()
+            try {
+                out.write(json.toByteArray())
+                file.finishWrite(out)
+            } catch (e: IOException) {
+                file.failWrite(out)
+                throw e
+            }
+        } catch (e: IOException) {
+            XLog.w("index: not saved on the phone", e)
+        }
+    }
+
+    /** The last list that loaded, or an empty one when there is none or it is damaged. */
+    suspend fun savedIndex(context: Context): List<StoreApp> = withContext(Dispatchers.IO) {
+        try {
+            parse(savedFile(context).readFully().decodeToString())
+        } catch (_: IOException) {
+            emptyList() // nothing saved yet
+        } catch (e: JSONException) {
+            XLog.w("index: the saved list is damaged", e)
+            emptyList()
+        }
+    }
+
+    /** [apps] with those that have an update first; the rest keep their order. */
+    suspend fun updatesFirst(context: Context, apps: List<StoreApp>): List<StoreApp> =
+        withStatusInBackground(context, apps)
+            .sortedByDescending { it.status == AppStatus.UPDATE_AVAILABLE } // stable
+            .map { it.app }
 
     /** Downloads the text at [address]. The server's short cache is kept so many visitors stay cheap. */
     private fun download(address: String): String {

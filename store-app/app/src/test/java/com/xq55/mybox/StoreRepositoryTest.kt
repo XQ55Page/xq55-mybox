@@ -2,6 +2,7 @@ package com.xq55.mybox
 
 import android.content.pm.PackageInfo
 import android.content.pm.Signature
+import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -13,6 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.io.File
 
@@ -84,6 +86,34 @@ class StoreRepositoryTest {
         val apps = StoreRepository.parse(index(entry("com.xq55.beta").put("beta", true), entry("com.xq55.ready")))
         assertTrue(apps[0].beta && apps[0].available)
         assertFalse(apps[1].beta)
+    }
+
+    @Test fun lastListIsKeptOnThePhone() = runBlocking {
+        val context = RuntimeEnvironment.getApplication()
+        assertTrue(StoreRepository.savedIndex(context).isEmpty())
+        StoreRepository.saveIndex(context, index(entry("com.xq55.one"), entry("com.xq55.two")))
+        assertEquals(listOf("com.xq55.one", "com.xq55.two"), StoreRepository.savedIndex(context).map { it.packageName })
+        StoreRepository.saveIndex(context, "{ damaged")
+        assertTrue(StoreRepository.savedIndex(context).isEmpty())
+    }
+
+    @Test fun appsWithAnUpdateComeFirst() = runBlocking {
+        val context = RuntimeEnvironment.getApplication()
+        listOf("com.xq55.b" to 3, "com.xq55.c" to 2, "com.xq55.e" to 1).forEach { (pkg, code) ->
+            @Suppress("DEPRECATION")
+            shadowOf(context.packageManager).installPackage(PackageInfo().apply { packageName = pkg; versionCode = code })
+        }
+        val apps = StoreRepository.parse(index(*"abcde".map { entry("com.xq55.$it") }.toTypedArray()))
+        assertEquals(listOf("c", "e", "a", "b", "d"), StoreRepository.updatesFirst(context, apps).map { it.packageName.takeLast(1) })
+    }
+
+    @Test fun whatsNewLeavesOutTheVersionInFront() {
+        fun news(text: String) = StoreRepository.parse(index(entry().put("changelog", text))).single().whatsNew
+        assertEquals("Menus aligned", news("XQ55 Test 1.2: menus aligned"))
+        assertEquals("Menus aligned", news("1.2: menus aligned"))
+        assertEquals("1.20: other", news("1.20: other"))
+        assertEquals("Panel cells, version 1.2", news("Panel cells, version 1.2"))
+        assertEquals("", news(""))
     }
 
     @Test fun httpsOnly() {

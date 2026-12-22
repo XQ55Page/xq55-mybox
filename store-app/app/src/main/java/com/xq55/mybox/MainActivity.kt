@@ -7,22 +7,28 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.StrictMode
+import android.os.SystemClock
 import android.provider.Settings as SysSettings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -36,11 +42,14 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import coil.Coil
+import coil.ImageLoader
 import coil.compose.AsyncImage
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.text.BasicText
@@ -61,6 +70,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.json.JSONException
 import java.io.IOException
@@ -78,6 +88,9 @@ class MainActivity : ComponentActivity() {
                 StrictMode.ThreadPolicy.Builder().detectDiskReads().detectDiskWrites().detectNetwork().penaltyLog().build()
             )
         }
+        // Icon addresses change with the icon (?v=…), so a saved icon stays good without internet.
+        val app = applicationContext
+        Coil.setImageLoader { ImageLoader.Builder(app).respectCacheHeaders(false).build() }
         UpdateWorker.schedule(this)
         if (Build.VERSION.SDK_INT >= 33) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         setContent {
@@ -192,6 +205,9 @@ fun XQ55Theme(content: @Composable () -> Unit) {
     }
 }
 
+/** Coming back to the store reads the list again when the one shown is older than this. */
+private const val STALE_AFTER_MS = 2 * 60_000L
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StoreScreen(
@@ -207,35 +223,56 @@ fun StoreScreen(
     var refreshTick by remember { mutableIntStateOf(0) }
     val tasks by Installer.tasks.collectAsState()
     val installEvents by Installer.installEvents.collectAsState()
+    val list = rememberLazyListState()
+    var loadJob by remember { mutableStateOf<Job?>(null) }
+    var lastLoad by remember { mutableLongStateOf(0L) }
 
-    fun reload() = scope.launch {
-        loading = true
-        error = null
-        try {
-            apps = StoreRepository.fetchIndex()
-        } catch (e: IOException) {
-            XLog.w("store: index not loaded, network", e)
-            error = context.getString(R.string.load_error, context.getString(R.string.load_reason_network))
-        } catch (e: JSONException) {
-            XLog.w("store: index not loaded, damaged", e)
-            error = context.getString(R.string.load_error, context.getString(R.string.load_reason_data))
-        } catch (e: CancellationException) {
-            throw e // the screen is gone: not an error
-        } catch (e: RuntimeException) {
-            XLog.w("store: index not loaded, unexpected ${e.javaClass.simpleName}", e)
-            error = context.getString(R.string.load_error, context.getString(R.string.load_reason_data))
-        } finally {
-            loading = false
+    // The order is set when a list arrives, not while apps update: cards don't jump under a finger.
+    suspend fun show(loaded: List<StoreApp>) {
+        val sorted = StoreRepository.updatesFirst(context, loaded)
+        if (list.firstVisibleItemIndex == 0) list.requestScrollToItem(0)
+        apps = sorted
+    }
+
+    /** [quiet]: refreshes behind the list, without the loading sign. */
+    fun reload(quiet: Boolean = false) {
+        if (loadJob?.isActive == true) return
+        loadJob = scope.launch {
+            loading = !quiet
+            error = null
+            try {
+                if (apps.isEmpty()) StoreRepository.savedIndex(context).let { if (it.isNotEmpty()) show(it) }
+                show(StoreRepository.fetchIndex(context))
+                lastLoad = SystemClock.elapsedRealtime()
+            } catch (e: IOException) {
+                XLog.w("store: index not loaded, network", e)
+                error = context.getString(R.string.load_error, context.getString(R.string.load_reason_network))
+            } catch (e: JSONException) {
+                XLog.w("store: index not loaded, damaged", e)
+                error = context.getString(R.string.load_error, context.getString(R.string.load_reason_data))
+            } catch (e: CancellationException) {
+                throw e // the screen is gone: not an error
+            } catch (e: RuntimeException) {
+                XLog.w("store: index not loaded, unexpected ${e.javaClass.simpleName}", e)
+                error = context.getString(R.string.load_error, context.getString(R.string.load_reason_data))
+            } finally {
+                loading = false
+            }
         }
     }
 
-    LaunchedEffect(Unit) {
-        if (preview == null) reload()
-    }
-    // Re-read installed versions when returning to the app or after an install.
+    // Re-read installed versions when returning to the app or after an install, and the list
+    // itself when it is old. Not during installs: every confirmation leaves and comes back.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         refreshTick++
-        if (preview == null) scope.launch { Installer.onStoreResumed(context.applicationContext) }
+        if (preview == null) {
+            scope.launch { Installer.onStoreResumed(context.applicationContext) }
+            val busy = tasks.values.any { it !is TaskState.Failed }
+            when {
+                lastLoad == 0L -> reload()
+                !busy && SystemClock.elapsedRealtime() - lastLoad > STALE_AFTER_MS -> reload(quiet = true)
+            }
+        }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { Installer.onStorePaused() }
     // Installed versions come from the package manager, so they are read off the main thread.
@@ -266,7 +303,7 @@ fun StoreScreen(
         },
     ) { pad ->
         PullToRefreshBox(isRefreshing = loading, onRefresh = { reload() }, modifier = Modifier.padding(pad)) {
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp)) {
+            LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(12.dp)) {
                 if (updates.size > 1) {
                     item {
                         Button(
@@ -278,7 +315,11 @@ fun StoreScreen(
                 error?.let { msg ->
                     item(key = "error") {
                         Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                            Text(msg, color = MaterialTheme.colorScheme.error)
+                            // With a saved list on screen, say so instead of a bare error.
+                            Text(
+                                if (apps.isEmpty()) msg else stringResource(R.string.saved_list),
+                                color = if (apps.isEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+                            )
                             Spacer(Modifier.height(8.dp))
                             Button(onClick = { reload() }, shape = ControlShape, modifier = Modifier.heightIn(min = 48.dp)) {
                                 ButtonLabel(stringResource(R.string.retry))
@@ -301,6 +342,8 @@ fun StoreScreen(
 fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) {
     val context = LocalContext.current
     val app = entry.app
+    val news = app.whatsNew
+    var open by rememberSaveable(app.packageName) { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
         shape = CardShape,
@@ -309,7 +352,9 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
             contentColor = colorResource(R.color.text_on_muted),
         ),
     ) {
-        Column(Modifier.padding(16.dp)) {
+        val newsLabel = stringResource(R.string.whats_new)
+        val tap = if (news.isEmpty()) Modifier else Modifier.clickable(onClickLabel = newsLabel) { open = !open }
+        Column(tap.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppIcon(app)
                 Spacer(Modifier.width(12.dp))
@@ -327,11 +372,18 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
                     val sub = if (app.size > 0) "$version • $size" else version
                     val about = app.about[Settings.language(context).collectAsState().value].orEmpty()
                     if (about.isNotBlank()) {
-                        Text(about, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(about, fontSize = 13.sp, maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
                     }
                     // Version and size stay on one line: numbers never break.
-                    Text(sub, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(sub, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false))
+                        if (news.isNotEmpty()) {
+                            Icon(if (open) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, null,
+                                Modifier.padding(start = 4.dp).size(18.dp), MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
                 }
                 Spacer(Modifier.width(8.dp))
                 ActionButton(entry, task, onInstall, onOpen = {
@@ -346,6 +398,14 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
                 is TaskState.Failed -> Text(task.message, color = MaterialTheme.colorScheme.error, fontSize = 12.sp,
                     modifier = Modifier.padding(top = 8.dp))
                 null -> Unit
+            }
+            if (open && news.isNotEmpty()) {
+                HorizontalDivider(Modifier.padding(vertical = 12.dp))
+                Text(newsLabel, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(4.dp))
+                // Release notes may be in the other language: each reads in its own direction.
+                Text(news, fontSize = 13.sp, modifier = Modifier.fillMaxWidth(),
+                    style = LocalTextStyle.current.copy(textDirection = TextDirection.Content))
             }
         }
     }
@@ -390,8 +450,9 @@ private fun ButtonLabel(text: String) {
 @Composable
 private fun AppIcon(app: StoreApp) {
     val mod = Modifier.size(52.dp).clip(CardShape)
-    if (app.iconUrl != null) {
-        AsyncImage(model = app.iconUrl, contentDescription = null, modifier = mod)
+    var failed by remember(app.iconUrl) { mutableStateOf(false) }
+    if (app.iconUrl != null && !failed) {
+        AsyncImage(model = app.iconUrl, contentDescription = null, modifier = mod, onError = { failed = true })
     } else {
         Box(mod.background(colorResource(R.color.bg_secondary)), contentAlignment = Alignment.Center) {
             Text(app.name.take(1), color = colorResource(R.color.text_on_secondary), fontSize = 22.sp, fontWeight = FontWeight.Bold)

@@ -230,6 +230,40 @@ if installed_code(store) is not None:
                  f"{sum('Session was abandoned' in l for l in mine)} confirmation(s) dropped by the store"
                  + (f"; missing: {', '.join(left)}" if left else "")))
 
+# Third check: without internet the store still lists the apps from its saved list and says so,
+# and coming back to it with internet refreshes the list without a tap.
+if installed_code(store) is not None:
+    def net(on):
+        for kind in ("wifi", "data"):
+            adb("shell", "svc", kind, "enable" if on else "disable", check=False)
+        time.sleep(8)
+    def wait_for(test, tries=15):
+        for _ in range(tries):
+            xml = ui()
+            if store in xml and test(xml):
+                return xml
+            time.sleep(2)
+        return ""
+    def open_store():
+        adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
+    saved = "This is the last saved one"
+    try:
+        net(False)
+        adb("shell", "am", "force-stop", store, check=False)
+        open_store()
+        offline = wait_for(lambda x: saved in x and "XQ55 Browser" in x, 30)
+        with open(os.path.join(OUT, "store-offline.png"), "wb") as f:
+            f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+        adb("shell", "input", "keyevent", "KEYCODE_HOME", check=False)
+    finally:
+        net(True)
+    open_store()
+    back = wait_for(lambda x: saved not in x and "XQ55 Browser" in x)
+    ok = bool(offline and back)
+    bad += not ok
+    rows.append(("Store without internet", "", "OK" if ok else "FAIL",
+                 f"saved list shown: {bool(offline)}, refreshed on return: {bool(back)}"))
+
 summary = ["| App | Version | Result | Notes |", "|---|---|---|---|"] + [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows]
 print("\n".join(summary))
 if os.environ.get("GITHUB_STEP_SUMMARY"):

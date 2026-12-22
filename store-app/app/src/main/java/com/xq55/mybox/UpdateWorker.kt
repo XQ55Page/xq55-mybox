@@ -33,7 +33,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
     override suspend fun doWork(): Result {
         val ctx = Settings.localized(applicationContext)
         val updates = try {
-            StoreRepository.withStatusInBackground(ctx, StoreRepository.fetchIndex())
+            StoreRepository.withStatusInBackground(ctx, StoreRepository.fetchIndex(ctx))
                 .filter { it.status == AppStatus.UPDATE_AVAILABLE }
         } catch (e: IOException) {
             XLog.w("update check: index not reachable, will retry", e)
