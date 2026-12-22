@@ -112,16 +112,16 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 91,
-      "versionName": "10.0",
+      "versionCode": 92,
+      "versionName": "10.1",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 922873745,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v10.0-91/xq55-launcher-10.0.apk",
-      "size": 203641,
-      "changelog": "10.0: fewer app list scans and redraws, disabled apps return to their place, paused apps grey in folder previews",
-      "updatedAt": "2026-12-22T17:13:10Z",
-      "release": "xq55-launcher-v10.0-91",
+      "assetId": 922879812,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v10.1-92/xq55-launcher-10.1.apk",
+      "size": 211889,
+      "changelog": "10.1: app search, icons load in the background, badges keep counting during downloads, widget resize and dark theme fixes",
+      "updatedAt": "2026-12-22T17:14:29Z",
+      "release": "xq55-launcher-v10.1-92",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-22T17:13:15Z"
+  "generatedAt": "2026-12-22T17:14:34Z"
 }
