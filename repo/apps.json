@@ -57,16 +57,16 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 43,
-      "versionName": "5.2",
+      "versionCode": 44,
+      "versionName": "5.3",
       "name": "XQ55 Docs",
       "minSdk": 30,
-      "assetId": 920106381,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v5.2-43/xq55-docs-5.2.apk",
+      "assetId": 922441420,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v5.3-44/xq55-docs-5.3.apk",
       "size": 253441,
-      "changelog": "XQ55 Docs 5.2: center dialogs, menus and the add button",
-      "updatedAt": "2026-12-22T07:01:57Z",
-      "release": "xq55-docs-v5.2-43",
+      "changelog": "XQ55 Docs 5.3: menus aligned with the language",
+      "updatedAt": "2026-12-22T15:42:46Z",
+      "release": "xq55-docs-v5.3-44",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-22T08:04:18Z"
+  "generatedAt": "2026-12-22T15:42:52Z"
 }
