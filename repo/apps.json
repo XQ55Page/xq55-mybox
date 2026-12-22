@@ -3,16 +3,16 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 22,
-      "versionName": "3.1",
+      "versionCode": 24,
+      "versionName": "3.3",
       "name": "XQ55 Browser",
       "minSdk": 30,
-      "assetId": 909427683,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.1-22/xq55-browser-3.1.apk",
+      "assetId": 920359578,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.3-24/xq55-browser-3.3.apk",
       "size": 137599,
-      "changelog": "Store notice paused until Actions can run in this repository",
-      "updatedAt": "2026-12-20T06:47:31Z",
-      "release": "xq55-browser-v3.1-22",
+      "changelog": "XQ55 Browser 3.3: bottom bar removed, back, forward, home and clear are the first row of the top menu",
+      "updatedAt": "2026-12-22T08:04:11Z",
+      "release": "xq55-browser-v3.3-24",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-22T07:28:40Z"
+  "generatedAt": "2026-12-22T08:04:18Z"
 }
