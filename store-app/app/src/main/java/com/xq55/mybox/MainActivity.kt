@@ -2,6 +2,7 @@ package com.xq55.mybox
 
 import android.Manifest
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -17,7 +18,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -214,6 +214,7 @@ fun StoreScreen(
     onInstall: (StoreApp) -> Unit,
     preview: List<StoreApp>? = null,
     onInstallAll: (List<StoreApp>) -> Unit = { apps -> apps.forEach(onInstall) },
+    fetch: suspend (Context) -> List<StoreApp> = StoreRepository::fetchIndex,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -223,15 +224,12 @@ fun StoreScreen(
     var refreshTick by remember { mutableIntStateOf(0) }
     val tasks by Installer.tasks.collectAsState()
     val installEvents by Installer.installEvents.collectAsState()
-    val list = rememberLazyListState()
     var loadJob by remember { mutableStateOf<Job?>(null) }
     var lastLoad by remember { mutableLongStateOf(0L) }
 
     // The order is set when a list arrives, not while apps update: cards don't jump under a finger.
     suspend fun show(loaded: List<StoreApp>) {
-        val sorted = StoreRepository.updatesFirst(context, loaded)
-        if (list.firstVisibleItemIndex == 0) list.requestScrollToItem(0)
-        apps = sorted
+        apps = StoreRepository.updatesFirst(context, loaded)
     }
 
     /** [quiet]: refreshes behind the list, without the loading sign. */
@@ -242,7 +240,7 @@ fun StoreScreen(
             error = null
             try {
                 if (apps.isEmpty()) StoreRepository.savedIndex(context).let { if (it.isNotEmpty()) show(it) }
-                show(StoreRepository.fetchIndex(context))
+                show(fetch(context))
                 lastLoad = SystemClock.elapsedRealtime()
             } catch (e: IOException) {
                 XLog.w("store: index not loaded, network", e)
@@ -303,26 +301,28 @@ fun StoreScreen(
         },
     ) { pad ->
         PullToRefreshBox(isRefreshing = loading, onRefresh = { reload() }, modifier = Modifier.padding(pad)) {
-            LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(12.dp)) {
-                if (updates.size > 1) {
-                    item {
-                        Button(
-                            onClick = { onInstallAll(updates.map { it.app }) }, shape = ControlShape,
-                            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
-                        ) { ButtonLabel(stringResource(R.string.update_all, updates.size)) }
-                    }
-                }
-                error?.let { msg ->
-                    item(key = "error") {
-                        Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                            // With a saved list on screen, say so instead of a bare error.
-                            Text(
-                                if (apps.isEmpty()) msg else stringResource(R.string.saved_list),
-                                color = if (apps.isEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
-                            )
-                            Spacer(Modifier.height(8.dp))
-                            Button(onClick = { reload() }, shape = ControlShape, modifier = Modifier.heightIn(min = 48.dp)) {
-                                ButtonLabel(stringResource(R.string.retry))
+            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp)) {
+                // One item that is always there: the list holds on to its first item, so whatever
+                // appears here, or changes order below, stays in sight instead of above the edge.
+                item(key = "top") {
+                    Column(Modifier.fillMaxWidth().heightIn(min = 1.dp)) {
+                        if (updates.size > 1) {
+                            Button(
+                                onClick = { onInstallAll(updates.map { it.app }) }, shape = ControlShape,
+                                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
+                            ) { ButtonLabel(stringResource(R.string.update_all, updates.size)) }
+                        }
+                        error?.let { msg ->
+                            Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                                // With a saved list on screen, say so instead of a bare error.
+                                Text(
+                                    if (apps.isEmpty()) msg else stringResource(R.string.saved_list),
+                                    color = if (apps.isEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+                                )
+                                Spacer(Modifier.height(8.dp))
+                                Button(onClick = { reload() }, shape = ControlShape, modifier = Modifier.heightIn(min = 48.dp)) {
+                                    ButtonLabel(stringResource(R.string.retry))
+                                }
                             }
                         }
                     }
