@@ -130,16 +130,16 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 30,
-      "versionName": "1.0.30",
+      "versionCode": 31,
+      "versionName": "1.0.31",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 914242305,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.30/xq55-mybox.apk",
-      "size": 1550388,
-      "changelog": "XQ55 Keyboard can be installed again, marked Beta in the store",
-      "updatedAt": "2026-12-21T05:49:06Z",
-      "release": "store-v1.0.30",
+      "assetId": 922796914,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.31/xq55-mybox.apk",
+      "size": 1551368,
+      "changelog": "What's new on every app card, updates first, the last list without internet, and a fresh list on return",
+      "updatedAt": "2026-12-22T16:56:51Z",
+      "release": "store-v1.0.31",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-22T15:42:52Z"
+  "generatedAt": "2026-12-22T16:57:11Z"
 }
