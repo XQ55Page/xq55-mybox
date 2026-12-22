@@ -137,22 +137,22 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 33,
-      "versionName": "1.0.33",
+      "versionCode": 34,
+      "versionName": "1.0.34",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 924095142,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.33/xq55-mybox.apk",
-      "size": 1552648,
-      "changelog": "Light and dark appearance in the store's menu",
-      "updatedAt": "2026-12-22T21:42:46Z",
-      "release": "store-v1.0.33",
+      "assetId": 924170772,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.34/xq55-mybox.apk",
+      "size": 1571400,
+      "sha256": "a1ecd2aa35c4b440f0fcc955e10ef963353970bf2b956c015c590b9bff1a78c3",
+      "changelog": "Cancel a download and continue it later, a checksum for every app, and news of apps added to the store",
+      "updatedAt": "2026-12-22T22:01:31Z",
+      "release": "store-v1.0.34",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.mybox.png?v=dd2dd904c0",
-      "sha256": "eafa018ee5a098b20afce1f52408fedf4956a9709f575f581a0006bae35888b2"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.mybox.png?v=dd2dd904c0"
     },
     {
       "packageName": "com.xq55.website",
@@ -174,5 +174,5 @@
       "sha256": "178ec053c83904efac93fc50ef02c591756d5e61369c03b8b880e2f328dd9b37"
     }
   ],
-  "generatedAt": "2026-12-22T21:57:36Z"
+  "generatedAt": "2026-12-22T22:01:54Z"
 }
