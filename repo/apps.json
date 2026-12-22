@@ -75,16 +75,16 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 18,
-      "versionName": "1.17",
+      "versionCode": 19,
+      "versionName": "1.18",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 920192887,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.17-18/xq55-guard-1.17.apk",
-      "size": 2500483,
-      "changelog": "Green widget cells when protected, version 1.17",
-      "updatedAt": "2026-12-22T07:23:22Z",
-      "release": "xq55-guard-v1.17-18",
+      "assetId": 920214681,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.18-19/xq55-guard-1.18.apk",
+      "size": 2512827,
+      "changelog": "Customizable panel widget cells, version 1.18",
+      "updatedAt": "2026-12-22T07:28:35Z",
+      "release": "xq55-guard-v1.18-19",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-22T07:23:28Z"
+  "generatedAt": "2026-12-22T07:28:40Z"
 }
