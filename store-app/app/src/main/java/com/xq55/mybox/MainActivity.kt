@@ -4,6 +4,9 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.app.Activity
+import android.app.UiModeManager
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -11,6 +14,7 @@ import android.os.StrictMode
 import android.os.SystemClock
 import android.provider.Settings as SysSettings
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -64,6 +68,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
@@ -80,8 +86,17 @@ class MainActivity : ComponentActivity() {
     private val notifPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
+    /** The chosen look, light or dark, picks the colours and the system bars from the first frame. */
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        val night = if (Settings.darkTheme(base)) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+        val type = base.resources.configuration.uiMode and Configuration.UI_MODE_TYPE_MASK
+        applyOverrideConfiguration(Configuration().apply { uiMode = type or night })
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        tellSystemTheTheme(this)
         if (BuildConfig.DEBUG) {
             // Debug builds only: report disk and network work on the main thread in logcat.
             StrictMode.setThreadPolicy(
@@ -94,7 +109,7 @@ class MainActivity : ComponentActivity() {
         UpdateWorker.schedule(this)
         if (Build.VERSION.SDK_INT >= 33) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         setContent {
-            // Follows the phone: Arabic or English (with its reading direction), light or dark.
+            // Arabic or English with its reading direction, light or dark, as chosen in the ⋮ menu.
             AppLanguage { XQ55Theme { StoreScreen(onInstall = { install(listOf(it)) }, onInstallAll = ::install) } }
         }
     }
@@ -114,6 +129,22 @@ class MainActivity : ComponentActivity() {
         }
         apps.forEach { Installer.start(applicationContext, it) }
     }
+}
+
+/** Android 12+: the opening screen, drawn before the app starts, uses the chosen look too. */
+private fun tellSystemTheTheme(context: Context) {
+    if (Build.VERSION.SDK_INT < 31) return
+    context.getSystemService(UiModeManager::class.java).setApplicationNightMode(
+        if (Settings.darkTheme(context)) UiModeManager.MODE_NIGHT_YES else UiModeManager.MODE_NIGHT_NO
+    )
+}
+
+/** Saves the look and redraws the store in it. Installs under way are not touched. */
+private fun chooseTheme(activity: Activity?, context: Context, dark: Boolean) {
+    if (Settings.darkTheme(context) == dark) return
+    Settings.setDarkTheme(context, dark)
+    // On Android 12+ the system redraws the screen when told; before it, ask for that here.
+    if (Build.VERSION.SDK_INT >= 31) tellSystemTheTheme(context) else activity?.recreate()
 }
 
 // XQ55 colours come from res/values/colors.xml (light) and res/values-night/colors.xml (dark),
@@ -531,12 +562,14 @@ fun XQ55Header(title: String, actions: @Composable RowScope.() -> Unit) {
     }
 }
 
-/** The ⋮ menu: auto-update on/off and the app language. */
+/** The ⋮ menu: auto-update on/off, light or dark, and the app language. */
 @Composable
 fun SettingsMenuItems() {
     val context = LocalContext.current
     var autoUpdate by remember { mutableStateOf(Settings.autoUpdate(context)) }
     val lang by Settings.language(context).collectAsState()
+    val activity = LocalActivity.current
+    val dark = isSystemInDarkTheme() // the store's own look: MainActivity sets it from the choice
     DropdownMenuItem(
         text = { Text(stringResource(R.string.auto_update)) },
         onClick = { autoUpdate = !autoUpdate; Settings.setAutoUpdate(context, autoUpdate) },
@@ -545,21 +578,37 @@ fun SettingsMenuItems() {
         },
     )
     HorizontalDivider()
+    MenuTitle(stringResource(R.string.appearance))
+    ChoiceItem(stringResource(R.string.theme_light), chosen = !dark) { chooseTheme(activity, context, false) }
+    ChoiceItem(stringResource(R.string.theme_dark), chosen = dark) { chooseTheme(activity, context, true) }
+    HorizontalDivider()
+    MenuTitle(stringResource(R.string.language))
+    // Language names are written in their own language, so each is readable whatever is chosen.
+    listOf("ar" to "العربية", "en" to "English").forEach { (code, label) ->
+        ChoiceItem(label, chosen = lang == code) { Settings.setLanguage(context, code) }
+    }
+}
+
+@Composable
+private fun MenuTitle(text: String) {
     Text(
-        stringResource(R.string.language),
+        text,
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
     )
-    // Language names are written in their own language, so each is readable whatever is chosen.
-    listOf("ar" to "العربية", "en" to "English").forEach { (code, label) ->
-        DropdownMenuItem(
-            text = { Text(label) },
-            onClick = { Settings.setLanguage(context, code) },
-            leadingIcon = {
-                if (lang == code) Icon(Icons.Default.Check, null, tint = MaterialTheme.colorScheme.primary)
-                else Spacer(Modifier.size(24.dp))
-            },
-        )
-    }
+}
+
+/** One of several choices: the check mark keeps its place in every row, so no text moves. */
+@Composable
+private fun ChoiceItem(label: String, chosen: Boolean, onClick: () -> Unit) {
+    DropdownMenuItem(
+        text = { Text(label) },
+        onClick = onClick,
+        modifier = Modifier.semantics { selected = chosen },
+        leadingIcon = {
+            if (chosen) Icon(Icons.Default.Check, null, tint = MaterialTheme.colorScheme.primary)
+            else Spacer(Modifier.size(24.dp))
+        },
+    )
 }

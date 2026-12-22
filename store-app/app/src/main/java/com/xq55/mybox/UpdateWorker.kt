@@ -109,6 +109,10 @@ object Settings {
     fun autoUpdate(ctx: Context) = prefs(ctx).getBoolean("auto_update", true)
     fun setAutoUpdate(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("auto_update", v).apply()
 
+    /** The look chosen in the app. Light unless the person picks dark, whatever the phone uses. */
+    fun darkTheme(ctx: Context) = prefs(ctx).getBoolean("dark_theme", false)
+    fun setDarkTheme(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("dark_theme", v).apply()
+
     /** App language: "ar" or "en". Starts as the phone's language when it is Arabic, else English. */
     private var language: MutableStateFlow<String>? = null
 

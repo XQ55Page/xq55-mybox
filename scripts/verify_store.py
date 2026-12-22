@@ -277,6 +277,35 @@ if installed_code(store) is not None:
     rows.append(("Store without internet", "", "OK" if ok else "FAIL",
                  f"saved list shown: {bool(offline)}, refreshed on return: {bool(back)}"))
 
+# Fourth check: Dark and Light in the store's menu change its look at once, and the choice stays.
+if installed_code(store) is not None:
+    import struct
+    def background():
+        """Brightness 0-255 of the store's background, beside the cards."""
+        raw = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True).stdout
+        w, h = struct.unpack("<II", raw[:8])
+        head = len(raw) - w * h * 4
+        at = head + (int(h * 0.6) * w + 6) * 4
+        return sum(raw[at:at + 3]) // 3
+    def choose(label):
+        for node in re.findall(r"<node [^>]*>", wait_for(lambda x: 'content-desc="More options"' in x)):
+            if 'content-desc="More options"' in node:
+                x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node).groups())
+                adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2), check=False)
+        tap_texts(wait_for(lambda x: f'text="{label}"' in x), {label})
+        time.sleep(4)
+        adb("shell", "screencap", "-p", "/sdcard/s.png", check=False)
+        adb("pull", "/sdcard/s.png", os.path.join(OUT, f"store-{label}.png"), check=False)
+    looks = {"start": background()}
+    choose("Dark"); looks["dark"] = background()
+    adb("shell", "am", "force-stop", store, check=False)
+    adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
+    wait_for(lambda x: "XQ55 Browser" in x); looks["dark after restart"] = background()
+    choose("Light"); looks["light"] = background()
+    ok = looks["start"] > 200 and looks["dark"] < 60 and looks["dark after restart"] < 60 and looks["light"] > 200
+    bad += not ok
+    rows.append(("Light and dark", "", "OK" if ok else "FAIL", ", ".join(f"{k}: {v}" for k, v in looks.items())))
+
 summary = ["| App | Version | Result | Notes |", "|---|---|---|---|"] + [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows]
 print("\n".join(summary))
 if os.environ.get("GITHUB_STEP_SUMMARY"):

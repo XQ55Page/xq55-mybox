@@ -24,6 +24,9 @@
     </plurals>
     <string name="notif_available">تحديثات متوفرة: %d</string>
     <string name="list_separator">، </string>
+    <string name="appearance">المظهر</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
     <string name="language">اللغة</string>
     <string name="coming_soon">قريبا</string>
     <string name="beta">تجريبي</string>

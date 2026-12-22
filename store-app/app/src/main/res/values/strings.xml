@@ -25,6 +25,9 @@
     </plurals>
     <string name="notif_available">Updates available: %d</string>
     <string name="list_separator">, </string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
     <string name="language">Language</string>
     <string name="coming_soon">Soon</string>
     <!-- Badge beside the name of an app that is still being finished -->
