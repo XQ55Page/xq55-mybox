@@ -46,8 +46,20 @@ jobs:
         with:
           path: site
 
-      - id: deploy
+      # GitHub sometimes cannot find the artifact it has just uploaded: wait and try again.
+      - id: first
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+
+      - if: steps.first.outcome == 'failure'
+        run: sleep 30
+
+      - id: second
+        if: steps.first.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+
+      - id: deploy
+        run: echo "page_url=${{ steps.first.outputs.page_url || steps.second.outputs.page_url }}" >> "$GITHUB_OUTPUT"
 
       - name: Check the published list
         run: |
