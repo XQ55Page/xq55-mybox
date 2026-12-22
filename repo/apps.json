@@ -21,16 +21,16 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 31,
-      "versionName": "1.9.4",
+      "versionCode": 32,
+      "versionName": "1.9.5",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 914247970,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.9.4-31/xq55-calendar-1.9.4.apk",
-      "size": 5582752,
-      "changelog": "1.9.4: show me as and privacy for events, private by default",
-      "updatedAt": "2026-12-21T05:50:49Z",
-      "release": "xq55-calendar-v1.9.4-31",
+      "assetId": 919411256,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v1.9.5-32/xq55-calendar-1.9.5.apk",
+      "size": 5574224,
+      "changelog": "1.9.5: remove unused icons, texts, lists and old task settings",
+      "updatedAt": "2026-12-22T03:54:16Z",
+      "release": "xq55-calendar-v1.9.5-32",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -93,16 +93,16 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 43,
-      "versionName": "0.9.4",
+      "versionCode": 44,
+      "versionName": "0.9.5",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 917919051,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.9.4-43/xq55-keyboard-0.9.4.apk",
-      "size": 34670615,
-      "changelog": "0.9.4: fix crash on long-press when the finger moves before the choices are first drawn",
-      "updatedAt": "2026-12-21T21:14:13Z",
-      "release": "xq55-keyboard-v0.9.4-43",
+      "assetId": 919403863,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.9.5-44/xq55-keyboard-0.9.5.apk",
+      "size": 34670559,
+      "changelog": "0.9.5: remove old settings screenshots and unused icon, string and dimen",
+      "updatedAt": "2026-12-22T03:52:31Z",
+      "release": "xq55-keyboard-v0.9.5-44",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -165,5 +165,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-22T02:42:26Z"
+  "generatedAt": "2026-12-22T03:56:38Z"
 }
