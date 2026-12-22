@@ -17,7 +17,8 @@
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.browser.png?v=37417115c9"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.browser.png?v=37417115c9",
+      "sha256": "6f9e37f8ac66123203be385a89857192edf9be3109dedc41ada1ddfc151aab51"
     },
     {
       "packageName": "com.xq55.calendar",
@@ -35,7 +36,8 @@
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.calendar.png?v=397bf9cba0"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.calendar.png?v=397bf9cba0",
+      "sha256": "93a8f8e635eb381b380c995f336e6f49c96f1bcea4042501906eb93e03fa1551"
     },
     {
       "packageName": "com.xq55.click",
@@ -53,7 +55,8 @@
         "ar": "راسل رقماً غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.click.png?v=76b9971059"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.click.png?v=76b9971059",
+      "sha256": "38509a879b453a075c802c7d1858e05b451abd091011791759fcd77e7ccb9859"
     },
     {
       "packageName": "com.xq55.docs",
@@ -71,7 +74,8 @@
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.docs.png?v=4289792d37"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.docs.png?v=4289792d37",
+      "sha256": "ba38779a1fe311a568db4821c4e690b7b71c2c78d31d2d6bedae652d23f64208"
     },
     {
       "packageName": "com.xq55.guard",
@@ -89,7 +93,8 @@
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.guard.png?v=94ec9d2c11"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.guard.png?v=94ec9d2c11",
+      "sha256": "6b7369d73a89b68645efc6a66c1345d3e0bf25a14ee24cdc7296ccc7edb9ca15"
     },
     {
       "packageName": "com.xq55.keyboard",
@@ -108,7 +113,8 @@
         "en": "Arabic and English keyboard"
       },
       "beta": true,
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef",
+      "sha256": "236fb4d8127d70431fb29e4cceb4fec4c65005765fb65980b03c26487bd75b45"
     },
     {
       "packageName": "com.xq55.launcher",
@@ -126,7 +132,8 @@
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.launcher.png?v=26921e2cca"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.launcher.png?v=26921e2cca",
+      "sha256": "3d26963ba511fe31d7fd278a9d0bf857b95f570b96cc4a1fd889168ddf31031c"
     },
     {
       "packageName": "com.xq55.mybox",
@@ -144,7 +151,8 @@
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.mybox.png?v=dd2dd904c0"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.mybox.png?v=dd2dd904c0",
+      "sha256": "eafa018ee5a098b20afce1f52408fedf4956a9709f575f581a0006bae35888b2"
     },
     {
       "packageName": "com.xq55.website",
@@ -162,8 +170,9 @@
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de",
+      "sha256": "178ec053c83904efac93fc50ef02c591756d5e61369c03b8b880e2f328dd9b37"
     }
   ],
-  "generatedAt": "2026-12-22T21:48:43Z"
+  "generatedAt": "2026-12-22T21:57:36Z"
 }
