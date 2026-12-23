@@ -22,17 +22,17 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 38,
-      "versionName": "2.0.1",
+      "versionCode": 39,
+      "versionName": "2.0.2",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 928271007,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v2.0.1-38/xq55-calendar-2.0.1.apk",
-      "size": 5598969,
-      "sha256": "83b253bfbe8a79f28350f12e39572e5d422f0a4bba7c8b58733cc84abe5a8dd4",
-      "changelog": "2.0.1: full name XQ55 Calendar everywhere, short name only under the launcher icon",
-      "updatedAt": "2026-12-23T13:43:09Z",
-      "release": "xq55-calendar-v2.0.1-38",
+      "assetId": 931092986,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v2.0.2-39/xq55-calendar-2.0.2.apk",
+      "size": 5599025,
+      "sha256": "2f150f9148a69400511854f8e7c81d6d4a3f4cf3d772de2e5be4f3a31373dcf9",
+      "changelog": "2.0.2: month title in the app as text or numbers",
+      "updatedAt": "2026-12-23T23:28:14Z",
+      "release": "xq55-calendar-v2.0.2-39",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -174,5 +174,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-23T23:24:03Z"
+  "generatedAt": "2026-12-23T23:28:20Z"
 }
