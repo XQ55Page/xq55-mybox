@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     
-    <!-- Launcher label: the short name (XQ, not XQ55) -->
-    <string name="app_name" translatable="false">XQ My Box</string>
+    <string name="app_name" translatable="false">XQ55 My Box</string>
+    <!-- Under the launcher icon only: the short name (XQ, not XQ55) -->
+    <string name="launcher_name" translatable="false">XQ My Box</string>
     <!-- Full name, shown inside the app -->
     <string name="store_title" translatable="false">XQ55 My Box</string>
     <string name="refresh">Refresh</string>

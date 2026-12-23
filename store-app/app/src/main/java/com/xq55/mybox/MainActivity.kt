@@ -96,6 +96,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // The full name outside the launcher icon: recent apps and screen readers.
+        setTitle(R.string.app_name)
+        @Suppress("DEPRECATION")
+        setTaskDescription(android.app.ActivityManager.TaskDescription(getString(R.string.app_name)))
         tellSystemTheTheme(this)
         if (BuildConfig.DEBUG) {
             // Debug builds only: report disk and network work on the main thread in logcat.
