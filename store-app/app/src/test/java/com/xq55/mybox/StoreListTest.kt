@@ -1,6 +1,8 @@
 package com.xq55.mybox
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -45,6 +47,16 @@ class StoreListTest {
         waitFor("last saved one")
         rule.onNodeWithText("last saved one", substring = true).assertIsDisplayed()
         rule.onNodeWithText("App 3").assertIsDisplayed()
+    }
+
+    @Test fun anAppThatIsNotReadyHasNoButton() {
+        val soon = StoreRepository.parse(JSONObject().put("apps", JSONArray().put(entry(1).put("available", false)).put(entry(2))).toString())
+        val answer = CompletableDeferred<List<StoreApp>>()
+        start { answer.await() }
+        answer.complete(soon)
+        waitFor("Soon")
+        rule.onNodeWithText("Soon").assertIsDisplayed().assertHasNoClickAction()
+        rule.onAllNodesWithText("Install").assertCountEquals(1) // App 2's
     }
 
     @Test fun appsAddedAboveAreInSight() {

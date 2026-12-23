@@ -30,9 +30,9 @@ class ScreensTest {
         StoreApp("com.xq55.browser", "XQ55 Browser", 12, "2.1", "", null, "XQ55 Browser 2.1: back, forward, home and clear are the first row of the top menu", 130_000, "", 26,
             mapOf("ar" to "متصفح للمشاهدة فقط، لا يجمع أي معلومات", "en" to "View-only browser that collects nothing")),
         StoreApp("com.xq55.keyboard", "XQ55 Keyboard", 7, "0.3.2", "", null, "", 34_000_000, "", 26,
-            mapOf("ar" to "لوحة مفاتيح عربية وإنجليزية", "en" to "Arabic and English keyboard"), beta = true),
+            mapOf("ar" to "لوحة مفاتيح عربية وإنجليزية", "en" to "Arabic and English keyboard"), available = false),
         StoreApp("com.xq55.docs", "XQ55 Docs", 31, "4.0", "", null, "4.0: القوائم تتبع اتجاه اللغة", 230_000, "", 26,
-            mapOf("ar" to "كل مستنداتك في مكان واحد", "en" to "All your documents in one place")),
+            mapOf("ar" to "كل مستنداتك في مكان واحد", "en" to "All your documents in one place"), beta = true),
     )
 
     private fun shot(name: String, appLanguage: String? = null, menu: Boolean = false, open: List<String> = emptyList()) {

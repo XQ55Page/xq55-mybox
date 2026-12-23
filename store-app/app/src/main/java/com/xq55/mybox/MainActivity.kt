@@ -402,7 +402,7 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
                             overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                         if (app.beta) {
                             Spacer(Modifier.width(8.dp))
-                            BetaBadge()
+                            Badge(stringResource(R.string.beta))
                         }
                     }
                     val version = stringResource(R.string.version, app.versionName)
@@ -455,7 +455,7 @@ private fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (StoreA
         task is TaskState.Downloading || task == TaskState.Waiting ->
             OutlinedButton(onClick = { Installer.cancel(entry.app.packageName) }, shape = ControlShape) { ButtonLabel(stringResource(R.string.cancel)) }
         task == TaskState.Installing -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape) { ButtonLabel(stringResource(R.string.working)) }
-        entry.status == AppStatus.COMING_SOON -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape) { ButtonLabel(stringResource(R.string.coming_soon)) }
+        entry.status == AppStatus.COMING_SOON -> Badge(stringResource(R.string.coming_soon)) // a word, not a button: there is nothing to tap
         entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape) { ButtonLabel(stringResource(R.string.incompatible)) }
         entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }, shape = ControlShape) { ButtonLabel(stringResource(R.string.install)) }
         entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }, shape = ControlShape) { ButtonLabel(stringResource(R.string.update)) }
@@ -463,11 +463,11 @@ private fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (StoreA
     }
 }
 
-/** Marks an app that can be installed but is still being finished. */
+/** A word about an app: "Beta" for one still being finished, "Soon" for one that cannot be installed yet. */
 @Composable
-private fun BetaBadge() {
+private fun Badge(text: String) {
     Text(
-        stringResource(R.string.beta),
+        text,
         color = colorResource(R.color.text_on_secondary), fontSize = 11.sp, fontWeight = FontWeight.Bold,
         maxLines = 1, softWrap = false,
         modifier = Modifier
