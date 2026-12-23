@@ -3,17 +3,17 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 25,
-      "versionName": "3.4",
+      "versionCode": 26,
+      "versionName": "3.5",
       "name": "XQ55 Browser",
       "minSdk": 30,
-      "assetId": 924315938,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.4-25/xq55-browser-3.4.apk",
+      "assetId": 928252110,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.5-26/xq55-browser-3.5.apk",
       "size": 154404,
-      "sha256": "809a1d8ca001d3978c210af0cb70093c1822c59c4960ab9b51d6f548a7b79480",
-      "changelog": "XQ55 Browser 3.4: tabs, secure connection first, find in page, bar that hides while reading, text size, clear button in the bar",
-      "updatedAt": "2026-12-22T22:35:30Z",
-      "release": "xq55-browser-v3.4-25",
+      "sha256": "fd1f65426d825e4e5abc075361abafc0bc8552d6d02357320fda045bcafa97d2",
+      "changelog": "XQ55 Browser 3.5: full name everywhere, short name only under the launcher icon",
+      "updatedAt": "2026-12-23T13:39:29Z",
+      "release": "xq55-browser-v3.5-26",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -22,60 +22,60 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 37,
-      "versionName": "2.0.0",
+      "versionCode": 38,
+      "versionName": "2.0.1",
       "name": "XQ55 Calendar",
       "minSdk": 26,
-      "assetId": 922812160,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v2.0.0-37/xq55-calendar-2.0.0.apk",
+      "assetId": 928271007,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v2.0.1-38/xq55-calendar-2.0.1.apk",
       "size": 5598969,
-      "changelog": "2.0.0: reminders, repeats, events across days as one bar, live updates and five fixes",
-      "updatedAt": "2026-12-22T17:00:11Z",
-      "release": "xq55-calendar-v2.0.0-37",
+      "sha256": "83b253bfbe8a79f28350f12e39572e5d422f0a4bba7c8b58733cc84abe5a8dd4",
+      "changelog": "2.0.1: full name XQ55 Calendar everywhere, short name only under the launcher icon",
+      "updatedAt": "2026-12-23T13:43:09Z",
+      "release": "xq55-calendar-v2.0.1-38",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.calendar.png?v=397bf9cba0",
-      "sha256": "93a8f8e635eb381b380c995f336e6f49c96f1bcea4042501906eb93e03fa1551"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.calendar.png?v=397bf9cba0"
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 30,
-      "versionName": "3.9",
+      "versionCode": 31,
+      "versionName": "4.0",
       "name": "XQ55 Click",
       "minSdk": 23,
-      "assetId": 922870437,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v3.9-30/xq55-click-3.9.apk",
+      "assetId": 928251513,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v4.0-31/xq55-click-4.0.apk",
       "size": 63137,
-      "changelog": "3.9: keep the leading zero where it belongs to the number, shortest length per country",
-      "updatedAt": "2026-12-22T17:12:23Z",
-      "release": "xq55-click-v3.9-30",
+      "sha256": "ce8900af35b17d4dbed8d347b568dccbfb5b1b0896f81af27f8ee79baf82d602",
+      "changelog": "4.0: full name XQ55 Click in settings, short name only under the launcher icon",
+      "updatedAt": "2026-12-23T13:39:22Z",
+      "release": "xq55-click-v4.0-31",
       "about": {
         "ar": "راسل رقماً غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.click.png?v=76b9971059",
-      "sha256": "38509a879b453a075c802c7d1858e05b451abd091011791759fcd77e7ccb9859"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.click.png?v=76b9971059"
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 45,
-      "versionName": "5.4",
+      "versionCode": 46,
+      "versionName": "5.5",
       "name": "XQ55 Docs",
       "minSdk": 30,
-      "assetId": 922982787,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v5.4-45/xq55-docs-5.4.apk",
+      "assetId": 928253022,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v5.5-46/xq55-docs-5.5.apk",
       "size": 261633,
-      "changelog": "XQ55 Docs 5.4: rename, Arabic search, scan order and continuous scan",
-      "updatedAt": "2026-12-22T17:35:20Z",
-      "release": "xq55-docs-v5.4-45",
+      "sha256": "79ed490ea464524fa460aece5eb20714d50053c3af82eef81afe940353bff0e1",
+      "changelog": "XQ55 Docs 5.5: full name everywhere, short name only under the launcher icon",
+      "updatedAt": "2026-12-23T13:39:40Z",
+      "release": "xq55-docs-v5.5-46",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.docs.png?v=4289792d37",
-      "sha256": "ba38779a1fe311a568db4821c4e690b7b71c2c78d31d2d6bedae652d23f64208"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.docs.png?v=4289792d37"
     },
     {
       "packageName": "com.xq55.guard",
@@ -98,23 +98,23 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 50,
-      "versionName": "0.10.1",
+      "versionCode": 51,
+      "versionName": "0.10.2",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
-      "assetId": 919903689,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.10.1-50/xq55-keyboard-0.10.1.apk",
+      "assetId": 928263403,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.10.2-51/xq55-keyboard-0.10.2.apk",
       "size": 34703719,
-      "changelog": "0.10.1: tools grid, full clipboard and emoji panels in Google keyboard's arrangement; translate tool highlighted; panel back under the bar",
-      "updatedAt": "2026-12-22T06:09:21Z",
-      "release": "xq55-keyboard-v0.10.1-50",
+      "sha256": "e034f9b7e98d080755ea4732183af2d3aede18816a6e40ba54ffdc3f1bd1dbf1",
+      "changelog": "0.10.2: full name XQ55 Keyboard everywhere, short name only under the launcher icon",
+      "updatedAt": "2026-12-23T13:41:40Z",
+      "release": "xq55-keyboard-v0.10.2-51",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
       },
       "beta": true,
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef",
-      "sha256": "236fb4d8127d70431fb29e4cceb4fec4c65005765fb65980b03c26487bd75b45"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef"
     },
     {
       "packageName": "com.xq55.launcher",
@@ -156,23 +156,23 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 29,
-      "versionName": "2.3.4",
+      "versionCode": 31,
+      "versionName": "2.4.0",
       "name": "XQ55 Website",
       "minSdk": 24,
-      "assetId": 907578205,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.3.4-29/xq55-website-2.3.4.apk",
-      "size": 423100,
-      "changelog": "README: Android 7.0 or later",
-      "updatedAt": "2026-12-19T20:24:26Z",
-      "release": "xq55-website-v2.3.4-29",
+      "assetId": 928253774,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.4.0-31/xq55-website-2.4.0.apk",
+      "size": 427403,
+      "sha256": "71e2fcf44af8ccbdfe46adb63e690e0a2681aacbf1da0b57a08adce2085f24ca",
+      "changelog": "2.4.0: saved articles update themselves, alerts list every new article, resume reading, search inside the article, keep screen on",
+      "updatedAt": "2026-12-23T13:39:48Z",
+      "release": "xq55-website-v2.4.0-31",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de",
-      "sha256": "178ec053c83904efac93fc50ef02c591756d5e61369c03b8b880e2f328dd9b37"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-23T13:33:36Z"
+  "generatedAt": "2026-12-23T13:43:16Z"
 }
