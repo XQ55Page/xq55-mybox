@@ -35,8 +35,8 @@
     "versionCode": 38
   },
   "XQ55Page/xq55-guard": {
-    "sha": "5cf47d962a3150310c050710dc08070cfd0a7198",
+    "sha": "512ee7eb8e579780ddd4a57f36ae2aa7d1cd23c9",
     "package": "com.xq55.guard",
-    "versionCode": 22
+    "versionCode": 23
   }
 }

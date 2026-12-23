@@ -79,17 +79,17 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 22,
-      "versionName": "1.21",
+      "versionCode": 23,
+      "versionName": "1.22",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 930986935,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.21-22/xq55-guard-1.21.apk",
-      "size": 2537628,
-      "sha256": "05823a46185f28c4200a998bcd8afcdcf0c33933d3646f509a6e22350b60ea29",
-      "changelog": "Check data permissions, keyboard, certificates and VPN, version 1.21",
-      "updatedAt": "2026-12-23T23:04:16Z",
-      "release": "xq55-guard-v1.21-22",
+      "assetId": 931038262,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.22-23/xq55-guard-1.22.apk",
+      "size": 2545876,
+      "sha256": "a8a591c9de5bb2bc4cac5b65245a781bc1fee17391d32f9379fcbbf007df212d",
+      "changelog": "Fingerprint lock for opening protection, version 1.22",
+      "updatedAt": "2026-12-23T23:15:27Z",
+      "release": "xq55-guard-v1.22-23",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -174,5 +174,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-23T23:04:22Z"
+  "generatedAt": "2026-12-23T23:15:34Z"
 }
