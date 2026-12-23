@@ -1,0 +1,70 @@
+package com.xq55.mybox
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/**
+ * The ⋮ menu as it really opens, in a window of its own: in the language chosen in the app
+ * whatever the phone's is, every row starting at the right in Arabic and at the left in English.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34])
+class MenuTest {
+    @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
+
+    private fun open(lang: String, button: String) {
+        Settings.setLanguage(rule.activity, lang)
+        rule.setContent { AppLanguage { XQ55Theme { StoreScreen(onInstall = {}, preview = emptyList()) } } }
+        rule.onNodeWithContentDescription(button).performClick()
+        rule.waitForIdle()
+    }
+
+    private fun bounds(text: String) = rule.onNodeWithText(text, useUnmergedTree = true).getUnclippedBoundsInRoot()
+
+    private fun shot(name: String) {
+        val views = Class.forName("android.view.WindowManagerGlobal").let { c ->
+            val global = c.getMethod("getInstance").invoke(null)
+            @Suppress("UNCHECKED_CAST")
+            (c.getDeclaredField("mViews").apply { isAccessible = true }.get(global) as List<android.view.View>)
+        }
+        val menu = views.last()
+        val dir = File(System.getProperty("shots.dir") ?: "build/shots").apply { mkdirs() }
+        val bmp = Bitmap.createBitmap(menu.width, menu.height, Bitmap.Config.ARGB_8888)
+        menu.draw(Canvas(bmp))
+        File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun arabic(name: String) {
+        open("ar", "خيارات أخرى")
+        shot(name)
+        val rows = listOf("التحديث التلقائي", "المظهر", "فاتح", "داكن", "اللغة", "العربية", "English")
+        assertEquals(rows.associateWith { bounds(rows[0]).right.value.toInt() }, rows.associateWith { bounds(it).right.value.toInt() })
+    }
+
+    private fun english(name: String) {
+        open("en", "More options")
+        shot(name)
+        val rows = listOf("Auto-update", "Appearance", "Light", "Dark", "Language", "العربية", "English")
+        assertEquals(rows.associateWith { bounds(rows[0]).left.value.toInt() }, rows.associateWith { bounds(it).left.value.toInt() })
+    }
+
+    @Test @Config(qualifiers = "en-w400dp-h700dp-notnight") fun arabicOnAnEnglishPhone() = arabic("popup-ar-on-en")
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun arabicOnAnArabicPhone() = arabic("popup-ar")
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun englishOnAnArabicPhone() = english("popup-en-on-ar")
+    @Test @Config(qualifiers = "en-w400dp-h700dp-notnight") fun englishOnAnEnglishPhone() = english("popup-en")
+}

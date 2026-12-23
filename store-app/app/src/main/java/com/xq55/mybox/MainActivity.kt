@@ -327,7 +327,8 @@ fun StoreScreen(
                         expanded = menu, onDismissRequest = { menu = false },
                         containerColor = colorResource(R.color.bg_elevated),
                     ) {
-                        SettingsMenuItems()
+                        // A menu is a window of its own, which starts from the phone's language again.
+                        AppLanguage { SettingsMenuItems() }
                     }
                 }
             }
@@ -602,16 +603,17 @@ private fun MenuTitle(text: String) {
     )
 }
 
-/** One of several choices: the check mark keeps its place in every row, so no text moves. */
+/** One of several choices. The check mark is at the end, under the checkbox, so all rows start at one edge. */
 @Composable
 private fun ChoiceItem(label: String, chosen: Boolean, onClick: () -> Unit) {
     DropdownMenuItem(
         text = { Text(label) },
         onClick = onClick,
         modifier = Modifier.semantics { selected = chosen },
-        leadingIcon = {
-            if (chosen) Icon(Icons.Default.Check, null, tint = MaterialTheme.colorScheme.primary)
-            else Spacer(Modifier.size(24.dp))
+        trailingIcon = {
+            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                if (chosen) Icon(Icons.Default.Check, null, tint = MaterialTheme.colorScheme.primary)
+            }
         },
     )
 }
