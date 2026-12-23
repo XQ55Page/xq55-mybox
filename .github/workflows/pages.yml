@@ -38,6 +38,16 @@ jobs:
           cp repo/apps.json site/apps.json
           cp repo/icons/*.png site/icons/ 2>/dev/null || true
           touch site/.nojekyll
+          # The newest store app under one address that never changes, for the website's download button.
+          python3 - <<'PY'
+          import hashlib, json, urllib.request
+          app = next(a for a in json.load(open("repo/apps.json", encoding="utf-8"))["apps"] if a["packageName"] == "com.xq55.mybox")
+          data = urllib.request.urlopen(app["apkUrl"], timeout=60).read()
+          if hashlib.sha256(data).hexdigest() != app["sha256"]:
+              raise SystemExit("the store APK does not match its checksum")
+          open("site/XQ55_My_Box.apk", "wb").write(data)
+          print("store app", app["versionName"], len(data))
+          PY
           ls -la site site/icons
 
       - uses: actions/configure-pages@v5
@@ -68,6 +78,9 @@ jobs:
           for i in 1 2 3 4 5 6; do
             if curl -fsSL "$url" -o got.json && cmp -s got.json site/apps.json; then
               echo "RESULT OK"
+              apk="${url%apps.json}XQ55_My_Box.apk"
+              curl -fsSL "$apk" -o got.apk && cmp got.apk site/XQ55_My_Box.apk && echo "RESULT download OK: $apk"
+              curl -sI "$apk" | grep -iE "^(HTTP|content-type|content-length)"
               curl -sI "$url" | grep -iE "^(HTTP|cache-control|age|location)"
               exit 0
             fi
