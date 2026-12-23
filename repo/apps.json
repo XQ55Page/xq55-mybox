@@ -137,17 +137,17 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 37,
-      "versionName": "1.0.37",
+      "versionCode": 38,
+      "versionName": "1.0.38",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 928219974,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.37/xq55-mybox.apk",
-      "size": 1571788,
-      "sha256": "df07700dd6ee9f6493edbf27c2eeb0e53c6140318d1e6a22d43338d566dfc23f",
-      "changelog": "Full name XQ55 My Box everywhere, short name only under the launcher icon",
-      "updatedAt": "2026-12-23T13:33:12Z",
-      "release": "store-v1.0.37",
+      "assetId": 931055278,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.38/xq55-mybox.apk",
+      "size": 1571792,
+      "sha256": "5b4bd8d6d35994bcf7380aa5a55c72b0225c8a355edbcfee2264b43a1d60b9f6",
+      "changelog": "Apps that are not ready yet show the word Soon instead of a button",
+      "updatedAt": "2026-12-23T23:19:15Z",
+      "release": "store-v1.0.38",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -174,5 +174,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-23T23:15:34Z"
+  "generatedAt": "2026-12-23T23:19:34Z"
 }
