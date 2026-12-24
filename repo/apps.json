@@ -72,7 +72,7 @@
       "size": 311139,
       "sha256": "2ba3a56773aac16f989e75ec119ba04e177e74aef7b4562d190cf76f82185ea3",
       "changelog": "5.9: password protection, hidden information, smaller copies that keep text, both sides of a card, text and dates, stamps on every page",
-      "changelogAr": "",
+      "changelogAr": "حماية الملف بكلمة مرور، وإخفاء المعلومات بالأسود، وتصغير الحجم مع بقاء النص واضحا، ومسح وجهي البطاقة، وإضافة نص وتاريخ، وختم على كل الصفحات",
       "updatedAt": "2026-12-24T18:48:38Z",
       "release": "xq55-docs-v5.9-50",
       "about": {
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-24T18:48:43Z"
+  "generatedAt": "2026-12-24T18:50:16Z"
 }
