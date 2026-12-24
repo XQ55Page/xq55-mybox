@@ -28,10 +28,11 @@ class ScreensTest {
 
     private val apps = listOf(
         StoreApp("com.xq55.browser", "XQ55 Browser", 12, "2.1", "", null, "XQ55 Browser 2.1: back, forward, home and clear are the first row of the top menu", 130_000, "", 26,
-            mapOf("ar" to "متصفح للمشاهدة فقط، لا يجمع أي معلومات", "en" to "View-only browser that collects nothing")),
+            mapOf("ar" to "متصفح للمشاهدة فقط، لا يجمع أي معلومات", "en" to "View-only browser that collects nothing"),
+            changelogAr = "الرجوع والتقدم والرئيسية والمسح في أول صف من القائمة العلوية"),
         StoreApp("com.xq55.keyboard", "XQ55 Keyboard", 7, "0.3.2", "", null, "", 34_000_000, "", 26,
             mapOf("ar" to "لوحة مفاتيح عربية وإنجليزية", "en" to "Arabic and English keyboard"), available = false),
-        StoreApp("com.xq55.docs", "XQ55 Docs", 31, "4.0", "", null, "4.0: القوائم تتبع اتجاه اللغة", 230_000, "", 26,
+        StoreApp("com.xq55.docs", "XQ55 Docs", 31, "4.0", "", null, "4.0: menus follow the language", 230_000, "", 26,
             mapOf("ar" to "كل مستنداتك في مكان واحد", "en" to "All your documents in one place"), beta = true),
     )
 

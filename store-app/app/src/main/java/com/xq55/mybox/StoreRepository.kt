@@ -37,10 +37,15 @@ data class StoreApp(
     val beta: Boolean = false,
     /** SHA-256 of the APK in lowercase hex, when the index gives one. */
     val sha256: String? = null,
+    /** What changed, in Arabic; empty when the release came without it. */
+    val changelogAr: String = "",
 ) {
-    /** What changed, without the "XQ55 Docs 5.3:" in front: the card already says both. */
-    val whatsNew: String
-        get() = changelog.trim().replaceFirst(
+    /**
+     * What changed, in [language] ("ar" or "en"), without the "XQ55 Docs 5.3:" in front: the card
+     * already says both. Arabic falls back to English when a release has no Arabic text.
+     */
+    fun whatsNew(language: String): String =
+        (if (language == "ar") changelogAr.ifBlank { changelog } else changelog).trim().replaceFirst(
             Regex("^(?:${Regex.escape(name)}\\s+)?v?${Regex.escape(versionName)}\\s*[:：-]\\s*"), ""
         ).replaceFirstChar { it.uppercaseChar() }
 }
@@ -197,6 +202,7 @@ object StoreRepository {
             available = o.optBoolean("available", true),
             beta = o.optBoolean("beta", false),
             sha256 = sha256,
+            changelogAr = o.optString("changelogAr", ""),
         )
     }
 

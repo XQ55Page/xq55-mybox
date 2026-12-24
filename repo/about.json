@@ -1,7 +1,7 @@
 {
   "com.xq55.browser": {"ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات", "en": "View-only browser that collects nothing"},
   "com.xq55.calendar": {"ar": "تقويم شهري متزامن مع تقويم قوقل", "en": "Monthly calendar synced with Google Calendar"},
-  "com.xq55.click": {"ar": "راسل رقماً غير محفوظ عبر واتساب", "en": "Message an unsaved number on WhatsApp"},
+  "com.xq55.click": {"ar": "راسل رقما غير محفوظ عبر واتساب", "en": "Message an unsaved number on WhatsApp"},
   "com.xq55.docs": {"ar": "كل مستنداتك في مكان واحد", "en": "All your documents in one place"},
   "com.xq55.launcher": {"ar": "لانشر لأندرويد بلا درج تطبيقات", "en": "Android launcher without an app drawer"},
   "com.xq55.guard": {"ar": "يقفل الكاميرا والمايك والموقع تلقائيا", "en": "Locks the camera, mic and location automatically"},

@@ -380,7 +380,8 @@ fun StoreScreen(
 fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) {
     val context = LocalContext.current
     val app = entry.app
-    val news = app.whatsNew
+    val language = Settings.language(context).collectAsState().value
+    val news = app.whatsNew(language)
     var open by rememberSaveable(app.packageName) { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
@@ -408,7 +409,7 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
                     val version = stringResource(R.string.version, app.versionName)
                     val size = stringResource(R.string.size_mb, String.format(java.util.Locale.ROOT, "%.1f", app.size / 1_048_576.0))
                     val sub = if (app.size > 0) "$version • $size" else version
-                    val about = app.about[Settings.language(context).collectAsState().value].orEmpty()
+                    val about = app.about[language].orEmpty()
                     if (about.isNotBlank()) {
                         Text(about, fontSize = 13.sp, maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
                     }
@@ -441,7 +442,7 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
                 HorizontalDivider(Modifier.padding(vertical = 12.dp))
                 Text(newsLabel, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
-                // Release notes may be in the other language: each reads in its own direction.
+                // A release without Arabic text shows the English one: each reads in its own direction.
                 Text(news, fontSize = 13.sp, modifier = Modifier.fillMaxWidth(),
                     style = LocalTextStyle.current.copy(textDirection = TextDirection.Content))
             }

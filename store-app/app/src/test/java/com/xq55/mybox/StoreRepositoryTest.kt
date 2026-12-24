@@ -108,12 +108,20 @@ class StoreRepositoryTest {
     }
 
     @Test fun whatsNewLeavesOutTheVersionInFront() {
-        fun news(text: String) = StoreRepository.parse(index(entry().put("changelog", text))).single().whatsNew
+        fun news(text: String) = StoreRepository.parse(index(entry().put("changelog", text))).single().whatsNew("en")
         assertEquals("Menus aligned", news("XQ55 Test 1.2: menus aligned"))
         assertEquals("Menus aligned", news("1.2: menus aligned"))
         assertEquals("1.20: other", news("1.20: other"))
         assertEquals("Panel cells, version 1.2", news("Panel cells, version 1.2"))
         assertEquals("", news(""))
+    }
+
+    @Test fun whatsNewFollowsTheLanguage() {
+        val both = StoreRepository.parse(index(entry().put("changelog", "1.2: menus aligned").put("changelogAr", "1.2: محاذاة القوائم"))).single()
+        assertEquals("محاذاة القوائم", both.whatsNew("ar"))
+        assertEquals("Menus aligned", both.whatsNew("en"))
+        val english = StoreRepository.parse(index(entry().put("changelog", "1.2: menus aligned"))).single()
+        assertEquals("Menus aligned", english.whatsNew("ar"))
     }
 
     @Test fun httpsOnly() {

@@ -75,7 +75,7 @@ jobs:
         run: |
           gh release create "store-v1.0.${{ github.run_number }}" "$RUNNER_TEMP/xq55-mybox.apk" \
             --title "XQ55 My Box 1.0.${{ github.run_number }}" \
-            --notes "$(git log -1 --pretty=%s)"
+            --notes "$(git log -1 --pretty=%s; echo; git log -1 --pretty=%b | grep -m1 '^ما الجديد:' || true)"
 
   index:
     needs: build

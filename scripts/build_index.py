@@ -41,11 +41,18 @@ def find_aapt2():
 
 AAPT2 = None
 
-# Corrected "what's new" text by release tag, used instead of the release notes.
+# "What's new" by release tag, {"en": ..., "ar": ...}: used instead of the release notes.
 NOTES = {}
 if os.path.exists(os.path.join(ROOT, "repo", "notes.json")):
     with open(os.path.join(ROOT, "repo", "notes.json"), encoding="utf-8") as f:
         NOTES = json.load(f)
+
+
+def whats_new(rel):
+    """The release notes in both languages; the Arabic ones follow "ما الجديد:"."""
+    english, _, arabic = (rel.get("body") or "").partition("ما الجديد:")
+    fixed = NOTES.get(rel["tag_name"], {})
+    return {"changelog": (fixed.get("en") or english).strip(), "changelogAr": (fixed.get("ar") or arabic).strip()}
 
 
 def api(path):
@@ -148,7 +155,7 @@ def main():
                     "size": asset["size"],
                     # GitHub's own checksum of the file: the store refuses a download that differs.
                     "sha256": (asset.get("digest") or "").removeprefix("sha256:") or None,
-                    "changelog": (NOTES.get(rel["tag_name"]) or rel.get("body") or "").strip(),
+                    **whats_new(rel),
                     "updatedAt": rel.get("published_at") or rel.get("created_at"),
                     "release": rel["tag_name"],
                 })

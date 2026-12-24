@@ -111,11 +111,20 @@ def readme_title(src):
     return None
 
 
-def whats_new(subjects, vname):
-    """The newest commit that names this version: a later commit may be about tests only."""
-    clean = [re.sub(r"\s*\[skip ci\]", "", x).strip() for x in subjects]
-    named = [x for x in clean if re.search(rf"(?<![\d.]){re.escape(vname)}(?!\.?\d)", x)]
-    return (named or clean or [vname])[0] or vname
+def whats_new(commits, vname):
+    """Release notes from the newest commit that names this version (a later one may be about
+    tests only): its first line in English, and its Arabic line, "ما الجديد: ...", when it has one."""
+    found = []
+    for message in commits:
+        lines = [x.strip() for x in message.strip().splitlines()]
+        if not lines:
+            continue
+        subject = re.sub(r"\s*\[skip ci\]", "", lines[0])
+        arabic = next((x for x in lines[1:] if re.match(r"ما الجديد:\s*\S", x)), None)
+        found.append((subject, arabic))
+    named = [x for x in found if re.search(rf"(?<![\d.]){re.escape(vname)}(?!\.?\d)", x[0])]
+    subject, arabic = (named or found or [(vname, None)])[0]
+    return (subject or vname) + (f"\n\n{arabic}" if arabic else "")
 
 
 def published_versions():
@@ -164,7 +173,7 @@ def main():
                 print(f"::error::{repo}: {e}")
                 failures.append(repo)
                 continue
-            subjects = sh(["git", "log", "-30", "--format=%s"], cwd=src).stdout.splitlines()
+            commits = sh(["git", "log", "-30", "--format=%B%x1e"], cwd=src).stdout.split("\x1e")
             full_name = readme_title(src)
             try:
                 apk, pkg, code, vname, label = build(src, work, s.get("build", "plain"), s.get("prep"))
@@ -186,7 +195,7 @@ def main():
                 final = os.path.join(work, f"{name}-{vname}.apk")
                 shutil.move(apk, final)
                 sh(["gh", "release", "create", tag, final, "--repo", os.environ["GITHUB_REPOSITORY"],
-                    "--title", f"{full_name or label} {vname}", "--notes", whats_new(subjects, vname)])
+                    "--title", f"{full_name or label} {vname}", "--notes", whats_new(commits, vname)])
                 published[pkg] = code
             if full_name:
                 names[pkg] = full_name
