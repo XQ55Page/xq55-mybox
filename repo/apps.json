@@ -118,17 +118,17 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 96,
-      "versionName": "10.5",
+      "versionCode": 97,
+      "versionName": "10.6",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 933953468,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v10.5-96/xq55-launcher-10.5.apk",
-      "size": 224345,
-      "sha256": "aaa3b4cd7e613b3af19d7e7e8b536022a378379183e60ad8f4a782325ea6cc67",
-      "changelog": "10.5: a dropped widget pushes apps aside to the nearest free place",
-      "updatedAt": "2026-12-24T10:52:25Z",
-      "release": "xq55-launcher-v10.5-96",
+      "assetId": 933999904,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v10.6-97/xq55-launcher-10.6.apk",
+      "size": 228497,
+      "sha256": "2d0cab665876e317daee4a3bbc6d0b884c9b9602737cd65f50fe2e1e7cf14127",
+      "changelog": "10.6: optional right to left home screen in Arabic",
+      "updatedAt": "2026-12-24T11:02:33Z",
+      "release": "xq55-launcher-v10.6-97",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -174,5 +174,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-24T10:52:33Z"
+  "generatedAt": "2026-12-24T11:02:39Z"
 }
