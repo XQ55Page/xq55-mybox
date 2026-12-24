@@ -60,17 +60,17 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 48,
-      "versionName": "5.7",
+      "versionCode": 49,
+      "versionName": "5.8",
       "name": "XQ55 Docs",
       "minSdk": 30,
-      "assetId": 929801749,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v5.7-48/xq55-docs-5.7.apk",
-      "size": 274064,
-      "sha256": "c6c28700d466c82c28a059ffb2cb59f7b8e3efd874e3f117975228add8d33a4f",
-      "changelog": "XQ55 Docs 5.7: menu labels stay on one line in Arabic",
-      "updatedAt": "2026-12-23T18:47:37Z",
-      "release": "xq55-docs-v5.7-48",
+      "assetId": 935342173,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v5.8-49/xq55-docs-5.8.apk",
+      "size": 298710,
+      "sha256": "5ce4a99af8b87f315437bdc7a1b9aca27f92796ae14af349abb4d5497ad1c9b9",
+      "changelog": "tests: wait only while the app is working; the shape check takes 3 minutes",
+      "updatedAt": "2026-12-24T15:46:18Z",
+      "release": "xq55-docs-v5.8-49",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -174,5 +174,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-24T15:10:12Z"
+  "generatedAt": "2026-12-24T15:46:23Z"
 }
