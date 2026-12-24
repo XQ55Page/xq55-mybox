@@ -118,17 +118,17 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 94,
-      "versionName": "10.3",
+      "versionCode": 95,
+      "versionName": "10.4",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 924190896,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v10.3-94/xq55-launcher-10.3.apk",
-      "size": 220249,
-      "sha256": "b0b8545253e5532a5b9d23bde0c44a6756c86f64b22e347f9e6142f8566ae857",
-      "changelog": "10.3: customize a widget from its long-press menu",
-      "updatedAt": "2026-12-22T22:06:21Z",
-      "release": "xq55-launcher-v10.3-94",
+      "assetId": 933607880,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v10.4-95/xq55-launcher-10.4.apk",
+      "size": 224345,
+      "sha256": "422af1dfd1a819371e813cc88972f3b0c3e167444f64e92ba3820f8bef4915f8",
+      "changelog": "10.4: content size for each widget, from its long-press menu",
+      "updatedAt": "2026-12-24T09:37:52Z",
+      "release": "xq55-launcher-v10.4-95",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -174,5 +174,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-24T01:10:45Z"
+  "generatedAt": "2026-12-24T09:37:58Z"
 }
