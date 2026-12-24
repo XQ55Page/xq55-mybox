@@ -27,6 +27,12 @@ def step(f):
     except Exception as e: print("ERR", f.__name__, repr(e)[:300], flush=True)
 URL = "https://xq55page.github.io/xq55-mybox/XQ55_My_Box.apk"
 urllib.request.urlretrieve(URL, "/tmp/box.apk")
+print("SET", sh("settings put system system_locales ar-SA; cmd locale set-device-locale ar-SA"))
+adb("reboot"); time.sleep(10); adb("wait-for-device")
+for _ in range(60):
+    if sh("getprop sys.boot_completed").strip() == "1": break
+    time.sleep(3)
+time.sleep(25); sh("input keyevent 82; input keyevent 3"); time.sleep(4)
 print("LOCALE", sh("getprop persist.sys.locale; getprop ro.build.version.release"))
 sh("settings put global sysui_demo_allowed 1")
 for c in ("enter", "clock -e hhmm 1200", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e mobile hide", "notifications -e visible false"):
@@ -34,22 +40,17 @@ for c in ("enter", "clock -e hhmm 1200", "battery -e level 100 -e plugged false"
 def chrome():
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line; am set-debug-app --persistent com.android.chrome")
     sh("pm grant com.android.chrome android.permission.POST_NOTIFICATIONS")
-    sh(f"am start -a android.intent.action.VIEW -d {URL} -p com.android.chrome"); time.sleep(15)
-    shot("c1")
-    if tap("تنزيل على أي حال|على أيّ حال|على أي حال|^تنزيل$|Download anyway|^Download$", 10, 3): shot("c2")
-    if tap("^فتح|^Open", 5, 5): shot("c3")
-def files():
-    adb("push", "/tmp/box.apk", "/sdcard/Download/XQ55_My_Box.apk")
-    sh("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/XQ55_My_Box.apk")
-    sh("am start -n com.google.android.documentsui/com.android.documentsui.files.FilesActivity"); time.sleep(6)
-    shot("f1"); tap(r"XQ55_My_Box.*apk", 5, 3); shot("f2")
-    tap("^الإعدادات$|^الإعدادات|^Settings", 4, 3); shot("f3")
-    tap("السماح من هذا المصدر|السماح|Allow from", 3, 2); shot("f4")
-    sh("input keyevent 4"); time.sleep(4); shot("f5")
-    tap("^تثبيت$|^Install$", 12, 3); shot("f6")
-    time.sleep(6); shot("f7")
+    sh(f"am start -a android.intent.action.VIEW -d {URL} -p com.android.chrome"); time.sleep(15); shot("c1")
+    if not tap("^فتح$|^Open$", 5, 4):
+        adb("push", "/tmp/box.apk", "/sdcard/Download/XQ55_My_Box.apk")
+        sh("am start -n com.google.android.documentsui/com.android.documentsui.files.FilesActivity"); time.sleep(6); tap(r"XQ55_My_Box.*apk", 5, 3)
+    shot("c2")
+    tap("^الإعدادات|^الضبط|^Settings$", 4, 3); shot("c3")
+    tap("السماح|Allow from", 4, 2); shot("c4")
+    tap("^تثبيت$|^Install$", 4, 3); shot("c5"); time.sleep(8); shot("c6")
+    if tap("تفاصيل|details", 3, 1): shot("c7")
 def setting(n, cmd, w=5):
-    def f(): sh("am start -W " + cmd); time.sleep(w); shot(n)
+    def f(): sh("input keyevent 3"); print("AM", n, sh("am start -W " + cmd).replace("\n", " ")[:300]); time.sleep(w); shot(n)
     f.__name__ = n; return f
 def bad():
     open("/tmp/bad.apk", "wb").write(open("/tmp/box.apk", "rb").read()[:700000])
@@ -58,15 +59,16 @@ def bad():
     sh("am start -n com.google.android.documentsui/com.android.documentsui.files.FilesActivity"); time.sleep(5)
     tap("Broken", 6, 3); shot("b1"); tap("^تثبيت$|^تحديث$", 8, 1); shot("b2")
 def store():
-    sh("am start -n com.xq55.mybox/.MainActivity"); time.sleep(9); shot("s1")
+    sh("am force-stop com.google.android.packageinstaller; input keyevent 3"); print(adb("install", "/tmp/box.apk"))
+    sh("am start -n com.xq55.mybox/com.xq55.mybox.MainActivity"); time.sleep(9); shot("s1")
     tap("^السماح$|^Allow$", 3, 1); tap("^تثبيت$", 12, 3); shot("s2")
 A = "-a android.settings."
-for f in (chrome, files,
+def protect():
+    print("AM", sh("am start -W -a com.google.android.gms.settings.VERIFY_APPS_SETTINGS")); time.sleep(8); shot("p1")
+    tap("^الإعدادات$|^الضبط$|^Settings$", 5, 2); shot("p3")
+for f in (chrome,
     setting("u0", A + "MANAGE_UNKNOWN_APP_SOURCES"),
     setting("u1", A + "MANAGE_UNKNOWN_APP_SOURCES -d package:com.android.chrome"),
-    setting("p1", "-a com.google.android.gms.settings.VERIFY_APPS_SETTINGS", 8),
-    setting("p2", "-n com.google.android.gms/.security.settings.VerifyAppsSettingsActivity", 8),
-    setting("a1", A + "ADVANCED_PROTECTION_SETTINGS"),
-    setting("d1", A + "DEVICE_INFO_SETTINGS"),
-    bad, store,
-    setting("u2", A + "MANAGE_UNKNOWN_APP_SOURCES -d package:com.xq55.mybox")): step(f)
+    protect, setting("a1", A + "ADVANCED_PROTECTION_SETTINGS"),
+    store,
+    setting("u2", A + "MANAGE_UNKNOWN_APP_SOURCES -d package:com.xq55.mybox"), bad): step(f)
