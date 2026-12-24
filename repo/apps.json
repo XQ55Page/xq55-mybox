@@ -118,17 +118,17 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 101,
-      "versionName": "11.0",
+      "versionCode": 102,
+      "versionName": "11.1",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 935135181,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.0-101/xq55-launcher-11.0.apk",
+      "assetId": 935167516,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.1-102/xq55-launcher-11.1.apk",
       "size": 240841,
-      "sha256": "f746d4d59fe3dff804bfeaedb1b734dd16fcc6ad56a2f0f3761dd3c193a2ac48",
-      "changelog": "11.0: widget stacks, undo, latest notifications in the app menu; direction options removed",
-      "updatedAt": "2026-12-24T15:03:31Z",
-      "release": "xq55-launcher-v11.0-101",
+      "sha256": "6fbb42cd2a4a55bf12b91544028f28a1c9207949040f489ae1a379ae5d60b1ab",
+      "changelog": "11.1: Home returns to the app's page, a page before the first, calmer widget long press, widgets follow the phone's direction",
+      "updatedAt": "2026-12-24T15:10:06Z",
+      "release": "xq55-launcher-v11.1-102",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -174,5 +174,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-24T15:03:36Z"
+  "generatedAt": "2026-12-24T15:10:12Z"
 }
