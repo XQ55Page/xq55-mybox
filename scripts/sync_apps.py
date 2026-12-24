@@ -111,6 +111,13 @@ def readme_title(src):
     return None
 
 
+def whats_new(subjects, vname):
+    """The newest commit that names this version: a later commit may be about tests only."""
+    clean = [re.sub(r"\s*\[skip ci\]", "", x).strip() for x in subjects]
+    named = [x for x in clean if re.search(rf"(?<![\d.]){re.escape(vname)}(?!\.?\d)", x)]
+    return (named or clean or [vname])[0] or vname
+
+
 def published_versions():
     if not os.path.exists(INDEX):
         return {}
@@ -152,13 +159,12 @@ def main():
         with tempfile.TemporaryDirectory() as work:
             src = os.path.join(work, "src")
             try:
-                sh(["git", "clone", "-q", "--depth", "1", clone_url(repo), src], cwd=work)
+                sh(["git", "clone", "-q", "--depth", "30", clone_url(repo), src], cwd=work)
             except RuntimeError as e:
                 print(f"::error::{repo}: {e}")
                 failures.append(repo)
                 continue
-            subject = sh(["git", "log", "-1", "--format=%s"], cwd=src).stdout.strip()
-            subject = re.sub(r"\s*\[skip ci\]", "", subject)
+            subjects = sh(["git", "log", "-30", "--format=%s"], cwd=src).stdout.splitlines()
             full_name = readme_title(src)
             try:
                 apk, pkg, code, vname, label = build(src, work, s.get("build", "plain"), s.get("prep"))
@@ -180,7 +186,7 @@ def main():
                 final = os.path.join(work, f"{name}-{vname}.apk")
                 shutil.move(apk, final)
                 sh(["gh", "release", "create", tag, final, "--repo", os.environ["GITHUB_REPOSITORY"],
-                    "--title", f"{full_name or label} {vname}", "--notes", subject or vname])
+                    "--title", f"{full_name or label} {vname}", "--notes", whats_new(subjects, vname)])
                 published[pkg] = code
             if full_name:
                 names[pkg] = full_name

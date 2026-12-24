@@ -41,6 +41,12 @@ def find_aapt2():
 
 AAPT2 = None
 
+# Corrected "what's new" text by release tag, used instead of the release notes.
+NOTES = {}
+if os.path.exists(os.path.join(ROOT, "repo", "notes.json")):
+    with open(os.path.join(ROOT, "repo", "notes.json"), encoding="utf-8") as f:
+        NOTES = json.load(f)
+
 
 def api(path):
     req = urllib.request.Request(API + path, headers={
@@ -142,7 +148,7 @@ def main():
                     "size": asset["size"],
                     # GitHub's own checksum of the file: the store refuses a download that differs.
                     "sha256": (asset.get("digest") or "").removeprefix("sha256:") or None,
-                    "changelog": (rel.get("body") or "").strip(),
+                    "changelog": (NOTES.get(rel["tag_name"]) or rel.get("body") or "").strip(),
                     "updatedAt": rel.get("published_at") or rel.get("created_at"),
                     "release": rel["tag_name"],
                 })
