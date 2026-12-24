@@ -18,7 +18,8 @@
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.browser.png?v=37417115c9"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.browser.png?v=37417115c9",
+      "changelogAr": "الاسم الكامل في كل مكان، والاسم المختصر تحت الأيقونة فقط"
     },
     {
       "packageName": "com.xq55.calendar",
@@ -37,7 +38,8 @@
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.calendar.png?v=397bf9cba0"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.calendar.png?v=397bf9cba0",
+      "changelogAr": "المهام محفوظة في تقويم خاص بها داخل تقويم قوقل، مع أداة للمهام على الشاشة الرئيسية"
     },
     {
       "packageName": "com.xq55.click",
@@ -53,10 +55,11 @@
       "updatedAt": "2026-12-23T13:39:22Z",
       "release": "xq55-click-v4.0-31",
       "about": {
-        "ar": "راسل رقماً غير محفوظ عبر واتساب",
+        "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.click.png?v=76b9971059"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.click.png?v=76b9971059",
+      "changelogAr": "الاسم الكامل XQ55 Click في الإعدادات، والاسم المختصر تحت الأيقونة فقط"
     },
     {
       "packageName": "com.xq55.docs",
@@ -75,7 +78,8 @@
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.docs.png?v=4289792d37"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.docs.png?v=4289792d37",
+      "changelogAr": "توقيع المستندات وختمها، وحفظ التوقيعات مشفرة، واختيار الكاميرا أو المعرض عند المسح"
     },
     {
       "packageName": "com.xq55.guard",
@@ -94,7 +98,8 @@
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.guard.png?v=94ec9d2c11"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.guard.png?v=94ec9d2c11",
+      "changelogAr": "يستمر في العمل إذا رفض النظام تشغيل المراقبة، مع زر لنسخ تقرير التعطل"
     },
     {
       "packageName": "com.xq55.keyboard",
@@ -114,7 +119,8 @@
         "en": "Arabic and English keyboard"
       },
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef",
-      "available": false
+      "available": false,
+      "changelogAr": "الاسم الكامل XQ55 Keyboard في كل مكان، والاسم المختصر تحت الأيقونة فقط"
     },
     {
       "packageName": "com.xq55.launcher",
@@ -133,21 +139,23 @@
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.launcher.png?v=26921e2cca"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.launcher.png?v=26921e2cca",
+      "changelogAr": "زر الشاشة الرئيسية يعيدك إلى صفحة التطبيق، وإضافة صفحة قبل الأولى، وضغط مطول أهدأ على الأدوات، والأدوات تتبع اتجاه الجهاز"
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 38,
-      "versionName": "1.0.38",
+      "versionCode": 39,
+      "versionName": "1.0.39",
       "name": "XQ55 My Box",
       "minSdk": 26,
-      "assetId": 931055278,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.38/xq55-mybox.apk",
+      "assetId": 936076025,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.39/xq55-mybox.apk",
       "size": 1571792,
-      "sha256": "5b4bd8d6d35994bcf7380aa5a55c72b0225c8a355edbcfee2264b43a1d60b9f6",
-      "changelog": "Apps that are not ready yet show the word Soon instead of a button",
-      "updatedAt": "2026-12-23T23:19:15Z",
-      "release": "store-v1.0.38",
+      "sha256": "c390b9641b764b9d06cbb8db35fb94c5e0aed28780a8693ea4b129011fb5733a",
+      "changelog": "What's new is shown in Arabic or English, following the app language",
+      "changelogAr": "«ما الجديد» لكل تطبيق يظهر بالعربية أو الإنجليزية حسب لغة المتجر",
+      "updatedAt": "2026-12-24T18:22:14Z",
+      "release": "store-v1.0.39",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -171,8 +179,9 @@
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de",
+      "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-24T17:00:58Z"
+  "generatedAt": "2026-12-24T18:22:34Z"
 }
