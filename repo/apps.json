@@ -68,7 +68,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v5.8-49/xq55-docs-5.8.apk",
       "size": 298710,
       "sha256": "5ce4a99af8b87f315437bdc7a1b9aca27f92796ae14af349abb4d5497ad1c9b9",
-      "changelog": "tests: wait only while the app is working; the shape check takes 3 minutes",
+      "changelog": "5.8: sign and stamp documents, encrypted saved signatures, choose camera or gallery for scanning",
       "updatedAt": "2026-12-24T15:46:18Z",
       "release": "xq55-docs-v5.8-49",
       "about": {
@@ -174,5 +174,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-24T15:46:23Z"
+  "generatedAt": "2026-12-24T17:00:58Z"
 }
