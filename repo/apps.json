@@ -3,23 +3,23 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 26,
-      "versionName": "3.5",
+      "versionCode": 27,
+      "versionName": "3.6",
       "name": "XQ55 Browser",
       "minSdk": 30,
-      "assetId": 928252110,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.5-26/xq55-browser-3.5.apk",
+      "assetId": 937107745,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.6-27/xq55-browser-3.6.apk",
       "size": 154404,
-      "sha256": "fd1f65426d825e4e5abc075361abafc0bc8552d6d02357320fda045bcafa97d2",
-      "changelog": "XQ55 Browser 3.5: full name everywhere, short name only under the launcher icon",
-      "updatedAt": "2026-12-23T13:39:29Z",
-      "release": "xq55-browser-v3.5-26",
+      "sha256": "8ad18831316a61f7b923bec3cd1ce2be306bf7314264a1fdef29495a7ba0ed02",
+      "changelog": "XQ55 Browser 3.6: back passes over pages that forward by themselves and addresses that never opened",
+      "changelogAr": "",
+      "updatedAt": "2026-12-24T22:33:51Z",
+      "release": "xq55-browser-v3.6-27",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.browser.png?v=37417115c9",
-      "changelogAr": "الاسم الكامل في كل مكان، والاسم المختصر تحت الأيقونة فقط"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.browser.png?v=37417115c9"
     },
     {
       "packageName": "com.xq55.calendar",
@@ -124,23 +124,23 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 102,
-      "versionName": "11.1",
+      "versionCode": 103,
+      "versionName": "11.2",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 935167516,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.1-102/xq55-launcher-11.1.apk",
+      "assetId": 937110936,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.2-103/xq55-launcher-11.2.apk",
       "size": 240841,
-      "sha256": "6fbb42cd2a4a55bf12b91544028f28a1c9207949040f489ae1a379ae5d60b1ab",
-      "changelog": "11.1: Home returns to the app's page, a page before the first, calmer widget long press, widgets follow the phone's direction",
-      "updatedAt": "2026-12-24T15:10:06Z",
-      "release": "xq55-launcher-v11.1-102",
+      "sha256": "58b0de58c6923624ea945906a74fde9479b84cb3d76b6a1d17d53b27d59fb764",
+      "changelog": "11.2: version line in About lines up with the app name in Arabic",
+      "changelogAr": "",
+      "updatedAt": "2026-12-24T22:34:39Z",
+      "release": "xq55-launcher-v11.2-103",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.launcher.png?v=26921e2cca",
-      "changelogAr": "زر الشاشة الرئيسية يعيدك إلى صفحة التطبيق، وإضافة صفحة قبل الأولى، وضغط مطول أهدأ على الأدوات، والأدوات تتبع اتجاه الجهاز"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.launcher.png?v=26921e2cca"
     },
     {
       "packageName": "com.xq55.mybox",
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-24T18:50:16Z"
+  "generatedAt": "2026-12-24T22:34:45Z"
 }
