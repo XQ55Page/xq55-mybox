@@ -79,17 +79,17 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 24,
-      "versionName": "1.23",
+      "versionCode": 25,
+      "versionName": "1.24",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 931075689,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.23-24/xq55-guard-1.23.apk",
-      "size": 2558276,
-      "sha256": "1334422ed68ee61a70294ea4f8d9e5a34ac774130902fd60aa2f528d3984b8c2",
-      "changelog": "Show apps that start with the device, version 1.23",
-      "updatedAt": "2026-12-23T23:23:57Z",
-      "release": "xq55-guard-v1.23-24",
+      "assetId": 931522984,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.24-25/xq55-guard-1.24.apk",
+      "size": 2562428,
+      "sha256": "f59e61e5e84f499506c5fb12ee12115e3c2088fdb77f0d31406c982cd3afb26f",
+      "changelog": "Keep running when the system refuses the monitor, add crash report, version 1.24",
+      "updatedAt": "2026-12-24T01:10:41Z",
+      "release": "xq55-guard-v1.24-25",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -174,5 +174,5 @@
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de"
     }
   ],
-  "generatedAt": "2026-12-23T23:28:20Z"
+  "generatedAt": "2026-12-24T01:10:45Z"
 }
