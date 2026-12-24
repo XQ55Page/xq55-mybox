@@ -27,22 +27,29 @@ def step(f):
     except Exception as e: print("ERR", f.__name__, repr(e)[:300], flush=True)
 URL = "https://xq55page.github.io/xq55-mybox/XQ55_My_Box.apk"
 urllib.request.urlretrieve(URL, "/tmp/box.apk")
-print("SET", sh("settings put system system_locales ar-SA; cmd locale set-device-locale ar-SA"))
-adb("reboot"); time.sleep(10); adb("wait-for-device")
+print("SET", adb("root")); time.sleep(4); adb("wait-for-device")
+print("SET", sh("setprop persist.sys.locale ar-SA; settings put system system_locales ar-SA; setprop ctl.restart zygote")); time.sleep(20)
 for _ in range(60):
-    if sh("getprop sys.boot_completed").strip() == "1": break
+    if sh("getprop sys.boot_completed").strip() == "1" and "mCurrentFocus" in sh("dumpsys window"): break
     time.sleep(3)
 time.sleep(25); sh("input keyevent 82; input keyevent 3"); time.sleep(4)
-print("LOCALE", sh("getprop persist.sys.locale; getprop ro.build.version.release"))
+print("SET now", sh("getprop persist.sys.locale; am get-config | head -2; pm path com.android.chrome").replace("\n", " "))
 sh("settings put global sysui_demo_allowed 1")
 for c in ("enter", "clock -e hhmm 1200", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e mobile hide", "notifications -e visible false"):
     sh("am broadcast -a com.android.systemui.demo -e command " + c)
 def chrome():
     sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line; am set-debug-app --persistent com.android.chrome")
     sh("pm grant com.android.chrome android.permission.POST_NOTIFICATIONS")
-    sh(f"am start -a android.intent.action.VIEW -d {URL} -p com.android.chrome"); time.sleep(15); shot("c1")
-    if not tap("^فتح$|^Open$", 5, 4):
-        adb("push", "/tmp/box.apk", "/sdcard/Download/XQ55_My_Box.apk")
+    sh(f"am start -a android.intent.action.VIEW -d {URL} -p com.android.chrome")
+    ok = False
+    for _ in range(12):
+        d = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout
+        hit = [b for t, c, r, b in nodes(ui()) if re.search("^فتح$|^Open$", t)]
+        if hit:
+            b = hit[0]; sh(f"input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}"); ok = True; print("TAP chrome open", flush=True); time.sleep(5); break
+        time.sleep(1)
+    if not ok:
+        shot("c1"); adb("push", "/tmp/box.apk", "/sdcard/Download/XQ55_My_Box.apk")
         sh("am start -n com.google.android.documentsui/com.android.documentsui.files.FilesActivity"); time.sleep(6); tap(r"XQ55_My_Box.*apk", 5, 3)
     shot("c2")
     tap("^الإعدادات|^الضبط|^Settings$", 4, 3); shot("c3")
@@ -65,10 +72,15 @@ def store():
 A = "-a android.settings."
 def protect():
     print("AM", sh("am start -W -a com.google.android.gms.settings.VERIFY_APPS_SETTINGS")); time.sleep(8); shot("p1")
-    tap("^الإعدادات$|^الضبط$|^Settings$", 5, 2); shot("p3")
+    sh("input tap 65 200"); time.sleep(5); shot("p3")
+def security():
+    sh("input keyevent 3; am start -W -a android.settings.SECURITY_SETTINGS"); time.sleep(6); shot("a1")
+    for _ in range(3):
+        if tap("الحماية المتقدمة|Advanced Protection", 5, 1): shot("a2"); return
+        sh("input swipe 540 1900 540 700 400"); time.sleep(2)
 for f in (chrome,
     setting("u0", A + "MANAGE_UNKNOWN_APP_SOURCES"),
     setting("u1", A + "MANAGE_UNKNOWN_APP_SOURCES -d package:com.android.chrome"),
-    protect, setting("a1", A + "ADVANCED_PROTECTION_SETTINGS"),
+    protect, security,
     store,
     setting("u2", A + "MANAGE_UNKNOWN_APP_SOURCES -d package:com.xq55.mybox"), bad): step(f)
