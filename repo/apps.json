@@ -3,18 +3,18 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 27,
-      "versionName": "3.6",
+      "versionCode": 28,
+      "versionName": "3.7",
       "name": "XQ55 Browser",
       "minSdk": 30,
-      "assetId": 937107745,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.6-27/xq55-browser-3.6.apk",
-      "size": 154404,
-      "sha256": "8ad18831316a61f7b923bec3cd1ce2be306bf7314264a1fdef29495a7ba0ed02",
-      "changelog": "XQ55 Browser 3.6: back passes over pages that forward by themselves and addresses that never opened",
-      "changelogAr": "زر الرجوع يتجاوز الصفحات التي تحولك وحدها إلى غيرها والعناوين التي لم تفتح",
-      "updatedAt": "2026-12-24T22:33:51Z",
-      "release": "xq55-browser-v3.6-27",
+      "assetId": 937555255,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.7-28/xq55-browser-3.7.apk",
+      "size": 167341,
+      "sha256": "45c7dbc6fd06c2038804a13e4ab1640c831a18ce47db31fefbb528496af0991f",
+      "changelog": "XQ55 Browser 3.7: logo for every search engine, four more engines, star on the most private",
+      "changelogAr": "",
+      "updatedAt": "2026-12-25T00:27:03Z",
+      "release": "xq55-browser-v3.7-28",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-24T22:36:37Z"
+  "generatedAt": "2026-12-25T00:27:09Z"
 }
