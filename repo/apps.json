@@ -12,7 +12,7 @@
       "size": 167413,
       "sha256": "b64ac96e1d76b3aec9db091b0bf321a8a625da70dc3c9e6076b3476d8c7a66b6",
       "changelog": "XQ55 Browser 3.8: Yandex added to the search engines",
-      "changelogAr": "",
+      "changelogAr": "إضافة ياندكس إلى محركات البحث",
       "updatedAt": "2026-12-25T06:40:12Z",
       "release": "xq55-browser-v3.8-29",
       "about": {
@@ -92,7 +92,7 @@
       "size": 2583190,
       "sha256": "3fb98af11edd8d2204ca3e8adf91d0a7adb40cf28ff970aecb424115a053ec73",
       "changelog": "Uniform cards with explanations behind an info button, live risk status, update shortcuts, version 1.25",
-      "changelogAr": "",
+      "changelogAr": "بطاقات موحدة وشرح كل إعداد خلف زر المعلومات، والخطر يظهر فورا في سطر الحالة، واختصارات لتحديثات النظام والحماية",
       "updatedAt": "2026-12-25T09:24:17Z",
       "release": "xq55-guard-v1.25-26",
       "about": {
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-25T09:24:20Z"
+  "generatedAt": "2026-12-25T09:26:51Z"
 }
