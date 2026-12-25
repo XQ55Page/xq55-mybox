@@ -3,18 +3,18 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 29,
-      "versionName": "3.8",
+      "versionCode": 30,
+      "versionName": "3.9",
       "name": "XQ55 Browser",
       "minSdk": 30,
-      "assetId": 939021389,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.8-29/xq55-browser-3.8.apk",
+      "assetId": 939843725,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.9-30/xq55-browser-3.9.apk",
       "size": 167413,
-      "sha256": "b64ac96e1d76b3aec9db091b0bf321a8a625da70dc3c9e6076b3476d8c7a66b6",
-      "changelog": "XQ55 Browser 3.8: Yandex added to the search engines",
-      "changelogAr": "إضافة ياندكس إلى محركات البحث",
-      "updatedAt": "2026-12-25T06:40:12Z",
-      "release": "xq55-browser-v3.8-29",
+      "sha256": "59b1b91ddff28975f8abffeeab6982618fd55ead430ae8f312c6d4454da787a6",
+      "changelog": "XQ55 Browser 3.9: every item of the start page fits one line",
+      "changelogAr": "",
+      "updatedAt": "2026-12-25T09:53:08Z",
+      "release": "xq55-browser-v3.9-30",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -83,18 +83,18 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 26,
-      "versionName": "1.25",
+      "versionCode": 27,
+      "versionName": "1.26",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 939717628,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.25-26/xq55-guard-1.25.apk",
+      "assetId": 939851501,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.26-27/xq55-guard-1.26.apk",
       "size": 2583190,
-      "sha256": "3fb98af11edd8d2204ca3e8adf91d0a7adb40cf28ff970aecb424115a053ec73",
-      "changelog": "Uniform cards with explanations behind an info button, live risk status, update shortcuts, version 1.25",
-      "changelogAr": "بطاقات موحدة وشرح كل إعداد خلف زر المعلومات، والخطر يظهر فورا في سطر الحالة، واختصارات لتحديثات النظام والحماية",
-      "updatedAt": "2026-12-25T09:24:17Z",
-      "release": "xq55-guard-v1.25-26",
+      "sha256": "140fad0a9f0779803101a672f7258461f3c2b07880420a3d5a4ef39e694dffa8",
+      "changelog": "Arabic card titles stay on the right after automatic order, version 1.26",
+      "changelogAr": "",
+      "updatedAt": "2026-12-25T09:54:59Z",
+      "release": "xq55-guard-v1.26-27",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-25T09:26:51Z"
+  "generatedAt": "2026-12-25T09:55:04Z"
 }
