@@ -83,23 +83,23 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 25,
-      "versionName": "1.24",
+      "versionCode": 26,
+      "versionName": "1.25",
       "name": "XQ55 Guard",
       "minSdk": 29,
-      "assetId": 931522984,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.24-25/xq55-guard-1.24.apk",
-      "size": 2562428,
-      "sha256": "f59e61e5e84f499506c5fb12ee12115e3c2088fdb77f0d31406c982cd3afb26f",
-      "changelog": "Keep running when the system refuses the monitor, add crash report, version 1.24",
-      "updatedAt": "2026-12-24T01:10:41Z",
-      "release": "xq55-guard-v1.24-25",
+      "assetId": 939717628,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.25-26/xq55-guard-1.25.apk",
+      "size": 2583190,
+      "sha256": "3fb98af11edd8d2204ca3e8adf91d0a7adb40cf28ff970aecb424115a053ec73",
+      "changelog": "Uniform cards with explanations behind an info button, live risk status, update shortcuts, version 1.25",
+      "changelogAr": "",
+      "updatedAt": "2026-12-25T09:24:17Z",
+      "release": "xq55-guard-v1.25-26",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.guard.png?v=94ec9d2c11",
-      "changelogAr": "يستمر في العمل إذا رفض النظام تشغيل المراقبة، مع زر لنسخ تقرير التعطل"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.guard.png?v=94ec9d2c11"
     },
     {
       "packageName": "com.xq55.keyboard",
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-25T06:40:17Z"
+  "generatedAt": "2026-12-25T09:24:20Z"
 }
