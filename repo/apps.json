@@ -12,7 +12,7 @@
       "size": 167413,
       "sha256": "59b1b91ddff28975f8abffeeab6982618fd55ead430ae8f312c6d4454da787a6",
       "changelog": "XQ55 Browser 3.9: every item of the start page fits one line",
-      "changelogAr": "",
+      "changelogAr": "كل عنصر في صفحة البداية يظهر في سطر واحد",
       "updatedAt": "2026-12-25T09:53:08Z",
       "release": "xq55-browser-v3.9-30",
       "about": {
@@ -92,7 +92,7 @@
       "size": 2583190,
       "sha256": "140fad0a9f0779803101a672f7258461f3c2b07880420a3d5a4ef39e694dffa8",
       "changelog": "Arabic card titles stay on the right after automatic order, version 1.26",
-      "changelogAr": "",
+      "changelogAr": "عناوين بطاقات الاتصالات تبقى في اليمين في العربية بعد الترتيب التلقائي",
       "updatedAt": "2026-12-25T09:54:59Z",
       "release": "xq55-guard-v1.26-27",
       "about": {
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-25T09:55:04Z"
+  "generatedAt": "2026-12-25T09:57:37Z"
 }
