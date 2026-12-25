@@ -3,18 +3,18 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 28,
-      "versionName": "3.7",
+      "versionCode": 29,
+      "versionName": "3.8",
       "name": "XQ55 Browser",
       "minSdk": 30,
-      "assetId": 937555255,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.7-28/xq55-browser-3.7.apk",
-      "size": 167341,
-      "sha256": "45c7dbc6fd06c2038804a13e4ab1640c831a18ce47db31fefbb528496af0991f",
-      "changelog": "XQ55 Browser 3.7: logo for every search engine, four more engines, star on the most private",
+      "assetId": 939021389,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.8-29/xq55-browser-3.8.apk",
+      "size": 167413,
+      "sha256": "b64ac96e1d76b3aec9db091b0bf321a8a625da70dc3c9e6076b3476d8c7a66b6",
+      "changelog": "XQ55 Browser 3.8: Yandex added to the search engines",
       "changelogAr": "",
-      "updatedAt": "2026-12-25T00:27:03Z",
-      "release": "xq55-browser-v3.7-28",
+      "updatedAt": "2026-12-25T06:40:12Z",
+      "release": "xq55-browser-v3.8-29",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-25T00:27:09Z"
+  "generatedAt": "2026-12-25T06:40:17Z"
 }
