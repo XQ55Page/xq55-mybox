@@ -52,7 +52,16 @@ for i, url in enumerate(sys.argv[1:]):
     print(f"    screen: {shown}")
     for l in hits[-25:] if verbose else []:
         print("    " + l[:220])
-    verdict = "BLOCKED" if any("Harmful app blocked" in d or "harmful" in " ".join(d).lower() for d in dialogs) else ("OK" if installed else "NOT INSTALLED")
+    crashed = ""
+    if installed:  # and it opens: nothing that stops on start is published
+        adb("logcat", "-b", "all", "-c")
+        adb("shell", "monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1")
+        time.sleep(10)
+        crash = adb("logcat", "-d", "-b", "crash").stdout
+        if f"Process: {pkg}" in crash or not adb("shell", "pidof", pkg).stdout.strip():
+            crashed = crash[-1500:] or "closed by itself after opening"
+            print(f"    does not stay open: {crashed}")
+    verdict = "BLOCKED" if any("Harmful app blocked" in d or "harmful" in " ".join(d).lower() for d in dialogs) else "NOT INSTALLED" if not installed else "CRASHED" if crashed else "OK"
     print(f"RESULT {url.rsplit('/', 2)[-2] if url.startswith('http') else url}: {verdict}")
     if verdict != "OK":
         failed.append(url)

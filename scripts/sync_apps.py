@@ -2,12 +2,14 @@
 """Build the apps listed in sources.json and publish new versions as store releases.
 
 For each source repository: if its newest commit has not been seen yet, clone it,
-build an APK, sign it with the store key, and publish a release when its
-versionCode is higher than the one in the store. State is kept in repo/sources-state.json.
+build an APK and sign it with the store key. A versionCode higher than the one in the store
+goes to PENDING_DIR; smoke_check.py opens it on an emulator, and then `sync_apps.py --publish`
+releases the ones that opened. State is kept in repo/sources-state.json.
 
 Env: APPS_TOKEN (read access to the app repositories), GH_TOKEN (to create releases),
 ANDROID_HOME, STORE_KEYSTORE_FILE/PASSWORD, STORE_KEY_ALIAS/PASSWORD.
 --dry-run builds and signs but publishes nothing and keeps the state unchanged.
+ONLY=<repo name> builds that app alone, even when it has nothing new (for testing the check).
 """
 import glob
 import json
@@ -26,7 +28,8 @@ NAMES = os.path.join(ROOT, "repo", "names.json")
 STORE_REV = subprocess.run(["git", "log", "-1", "--format=%H", "--", "scripts", "builders", "sources.json"],
                            cwd=ROOT, capture_output=True, text=True).stdout.strip()
 DRY = "--dry-run" in sys.argv
-OUT_DIR = os.environ.get("SYNC_OUT_DIR")  # keep built APKs here (for testing)
+ONLY = os.environ.get("ONLY")
+PENDING_DIR = os.environ.get("PENDING_DIR") or os.path.join(ROOT, "pending")
 
 
 def sh(cmd, cwd=None, check=True):
@@ -134,9 +137,58 @@ def published_versions():
         return {a["packageName"]: a["versionCode"] for a in json.load(f).get("apps", [])}
 
 
+def write_json(path, data, **kw):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, **kw)
+        f.write("\n")
+
+
+def publish():
+    """Release what opened on the emulator; an app that crashed waits for its next commit."""
+    def load(path):
+        if not os.path.exists(path):
+            return {}
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    pending = load(os.path.join(PENDING_DIR, "pending.json")) or []
+    results = load(os.path.join(PENDING_DIR, "results.json"))
+    state, names, stopped = load(STATE), load(NAMES), []
+    for p in pending:
+        got = results.get(p["tag"], {"result": "not checked", "why": "the emulator did not finish"})
+        print(f"{p['tag']}: {got['result']}: {got['why']}")
+        if got["result"] != "ok":
+            print(f"::error::{p['tag']} NOT PUBLISHED, {got['result']}: {got['why'][:300]}")
+            stopped.append(p["tag"])
+            if got["result"] == "crash":
+                state[p["repo"]] = {**state.get(p["repo"], {}), "failedSha": p["sha"], "failedStoreRev": STORE_REV}
+            continue
+        if DRY:
+            print("  would be published")
+            continue
+        sh(["gh", "release", "create", p["tag"], os.path.join(PENDING_DIR, p["file"]),
+            "--repo", os.environ["GITHUB_REPOSITORY"], "--title", p["title"], "--notes", p["notes"]])
+        icon = os.path.join(PENDING_DIR, p["package"] + ".png")
+        if os.path.exists(icon):
+            shutil.copy(icon, os.path.join(ROOT, "repo", "icons"))
+        if p["fullName"]:
+            names[p["package"]] = p["fullName"]
+        state[p["repo"]] = {"sha": p["sha"], "package": p["package"], "versionCode": p["versionCode"]}
+        # Saved after each release, so a failure later on never publishes the same one twice.
+        write_json(NAMES, names, ensure_ascii=False)
+        write_json(STATE, state)
+    if not DRY:
+        write_json(STATE, state)
+    if stopped:
+        sys.exit(f"Not published: {', '.join(stopped)}")
+
+
 def main():
     with open(os.path.join(ROOT, "sources.json"), encoding="utf-8") as f:
         sources = json.load(f)
+    if ONLY:
+        sources = [s for s in sources if s["repo"].endswith("/" + ONLY)]
+    os.makedirs(PENDING_DIR, exist_ok=True)
+    pending = []
     state = {}
     if os.path.exists(STATE):
         with open(STATE, encoding="utf-8") as f:
@@ -185,32 +237,33 @@ def main():
             print(f"{repo}: {pkg} {vname} ({code}), store has {published.get(pkg)}")
             # Draw the launcher icon from the app's own source, as the phone shows it.
             r = sh([sys.executable, os.path.join(ROOT, "scripts", "render_icon.py"), src,
-                    os.path.join(ROOT, "repo", "icons", f"{pkg}.png"), "192"], check=False)
+                    os.path.join(PENDING_DIR, f"{pkg}.png"), "192"], check=False)
             if r.returncode != 0:
                 print(f"::warning::{repo}: icon not drawn: {r.stderr.strip()[-500:]}")
-            if OUT_DIR:
-                shutil.copy(apk, os.path.join(OUT_DIR, f"{name}.apk"))
-            if code > published.get(pkg, -1) and not DRY:
-                tag = f"{name}-v{vname}-{code}"
-                final = os.path.join(work, f"{name}-{vname}.apk")
-                shutil.move(apk, final)
-                sh(["gh", "release", "create", tag, final, "--repo", os.environ["GITHUB_REPOSITORY"],
-                    "--title", f"{full_name or label} {vname}", "--notes", whats_new(commits, vname)])
-                published[pkg] = code
+            if code > published.get(pkg, -1) or ONLY:
+                file = f"{name}-{vname}.apk"
+                shutil.move(apk, os.path.join(PENDING_DIR, file))
+                pending.append({"repo": repo, "sha": sha, "package": pkg, "versionCode": code, "file": file,
+                                "tag": f"{name}-v{vname}-{code}", "title": f"{full_name or label} {vname}",
+                                "notes": whats_new(commits, vname), "fullName": full_name})
+                continue  # its state is written when it is published
+            icon = os.path.join(PENDING_DIR, f"{pkg}.png")
+            if os.path.exists(icon) and not DRY:
+                shutil.copy(icon, os.path.join(ROOT, "repo", "icons"))
             if full_name:
                 names[pkg] = full_name
             state[repo] = {"sha": sha, "package": pkg, "versionCode": code}
 
+    write_json(os.path.join(PENDING_DIR, "pending.json"), pending, ensure_ascii=False)
+    if pending and os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write("pending=true\n")
     if not DRY:
-        with open(NAMES, "w", encoding="utf-8") as f:
-            json.dump(names, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-        with open(STATE, "w", encoding="utf-8") as f:
-            json.dump(state, f, indent=2)
-            f.write("\n")
+        write_json(NAMES, names, ensure_ascii=False)
+        write_json(STATE, state)
     if failures:
         sys.exit(f"Failed: {', '.join(failures)}")
 
 
 if __name__ == "__main__":
-    main()
+    publish() if "--publish" in sys.argv else main()

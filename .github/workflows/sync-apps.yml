@@ -1,11 +1,19 @@
 # Every 15 minutes: builds any app in sources.json that has new commits,
-# signs it with the store key, and publishes it to the store.
+# signs it with the store key, opens it on an emulator, and publishes it to the store
+# only when it opened without a crash.
 name: Sync apps
 
 on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      test:
+        description: "Try the check and publish nothing: open (must pass) or crash (must be stopped)"
+        default: ""
+      app:
+        description: The app to try it with
+        default: xq55-click
 
 permissions:
   contents: write
@@ -18,7 +26,13 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      DRY: ${{ inputs.test && '--dry-run' || '' }}
+      ONLY: ${{ inputs.test && inputs.app || '' }}
     steps:
+      - name: Folder for new versions
+        run: echo "PENDING_DIR=$RUNNER_TEMP/pending" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -41,7 +55,8 @@ jobs:
       - name: Android SDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
 
-      - name: Build and publish new versions
+      - name: Build new versions
+        id: build
         env:
           APPS_TOKEN: ${{ secrets.APPS_READ_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -53,7 +68,57 @@ jobs:
           if [ -z "$APPS_TOKEN" ]; then echo "::warning::APPS_READ_TOKEN secret is missing: skipping"; exit 0; fi
           export STORE_KEYSTORE_FILE="$RUNNER_TEMP/store.jks"
           echo "$STORE_KEYSTORE_BASE64" | base64 -d > "$STORE_KEYSTORE_FILE"
-          python3 scripts/sync_apps.py
+          python3 scripts/sync_apps.py $DRY
+
+      - name: Enable KVM
+        if: ${{ !cancelled() && steps.build.outputs.pending }}
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Open new versions on a phone
+        id: phone
+        if: ${{ !cancelled() && steps.build.outputs.pending }}
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          SMOKE_CRASH: ${{ inputs.test == 'crash' && '1' || '' }}
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 scripts/smoke_check.py "$PENDING_DIR"
+
+      - name: Open new versions on a phone, second try
+        if: ${{ !cancelled() && steps.phone.outcome == 'failure' }}
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          SMOKE_CRASH: ${{ inputs.test == 'crash' && '1' || '' }}
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 scripts/smoke_check.py "$PENDING_DIR"
+
+      - name: Keep screenshots
+        if: ${{ !cancelled() && steps.build.outputs.pending }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots/
+          retention-days: 14
+
+      - name: Publish what opened
+        if: ${{ !cancelled() && steps.build.outputs.pending }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_apps.py --publish $DRY
 
       - name: Update store index
         if: always()
@@ -76,6 +141,7 @@ jobs:
           exit 1
 
       - name: Delete old releases
+        if: ${{ !inputs.test }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/prune_releases.py
