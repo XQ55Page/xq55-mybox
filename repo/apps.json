@@ -3,18 +3,18 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 30,
-      "versionName": "3.9",
+      "versionCode": 31,
+      "versionName": "4.0",
       "name": "XQ55 Browser",
       "minSdk": 30,
-      "assetId": 939843725,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v3.9-30/xq55-browser-3.9.apk",
-      "size": 167413,
-      "sha256": "59b1b91ddff28975f8abffeeab6982618fd55ead430ae8f312c6d4454da787a6",
-      "changelog": "XQ55 Browser 3.9: every item of the start page fits one line",
-      "changelogAr": "كل عنصر في صفحة البداية يظهر في سطر واحد",
-      "updatedAt": "2026-12-25T09:53:08Z",
-      "release": "xq55-browser-v3.9-30",
+      "assetId": 943997107,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v4.0-31/xq55-browser-4.0.apk",
+      "size": 171581,
+      "sha256": "521a803ea8e0c1c8b3d55fa56643167a092bbcd2e563047e8590a53ba7d44a58",
+      "changelog": "XQ55 Browser 4.0: wipe on leaving, links without tracking marks, count of what was blocked",
+      "changelogAr": "",
+      "updatedAt": "2026-12-26T02:26:04Z",
+      "release": "xq55-browser-v4.0-31",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -43,23 +43,23 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 31,
-      "versionName": "4.0",
+      "versionCode": 32,
+      "versionName": "4.1",
       "name": "XQ55 Click",
       "minSdk": 23,
-      "assetId": 928251513,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v4.0-31/xq55-click-4.0.apk",
-      "size": 63137,
-      "sha256": "ce8900af35b17d4dbed8d347b568dccbfb5b1b0896f81af27f8ee79baf82d602",
-      "changelog": "4.0: full name XQ55 Click in settings, short name only under the launcher icon",
-      "updatedAt": "2026-12-23T13:39:22Z",
-      "release": "xq55-click-v4.0-31",
+      "assetId": 943996983,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v4.1-32/xq55-click-4.1.apk",
+      "size": 67374,
+      "sha256": "cb691f52acf163b9830d73076652ec2efed4ec41bcf02024036fc6b0ab533374",
+      "changelog": "4.1: open from selected text, a Quick Settings tile, and an option to remember the last country code",
+      "changelogAr": "فتح الرقم المحدد في أي تطبيق مباشرة، ومربع في الإعدادات السريعة، وخيار لتذكر آخر رمز دولة",
+      "updatedAt": "2026-12-26T02:26:02Z",
+      "release": "xq55-click-v4.1-32",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.click.png?v=76b9971059",
-      "changelogAr": "الاسم الكامل XQ55 Click في الإعدادات، والاسم المختصر تحت الأيقونة فقط"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.click.png?v=76b9971059"
     },
     {
       "packageName": "com.xq55.docs",
@@ -124,18 +124,18 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 104,
-      "versionName": "11.3",
+      "versionCode": 105,
+      "versionName": "11.4",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 943858197,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.3-104/xq55-launcher-11.3.apk",
-      "size": 240841,
-      "sha256": "80ed1695e029e52b02d2653ae4ffbf0fbd6ff7102c752b3ca36bcf511f8c8daa",
-      "changelog": "11.3: the Undo button is an option in Settings, off by default",
-      "changelogAr": "زر التراجع صار خيارا في الإعدادات، وهو متوقف من البداية",
-      "updatedAt": "2026-12-26T01:49:28Z",
-      "release": "xq55-launcher-v11.3-104",
+      "assetId": 943997210,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.4-105/xq55-launcher-11.4.apk",
+      "size": 249033,
+      "sha256": "fa97daf73fd7ffb07b2e037190a965970da5a5203abeb60380c049cb2351dd4f",
+      "changelog": "11.4: automatic backup to a folder you choose, and apps not installed yet keep their place after a restore",
+      "changelogAr": "نسخ احتياطي تلقائي في مجلد تختاره، وعند الاستعادة يبقى مكان التطبيقات غير المثبتة محفوظا حتى تثبتها",
+      "updatedAt": "2026-12-26T02:26:06Z",
+      "release": "xq55-launcher-v11.4-105",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-26T01:50:51Z"
+  "generatedAt": "2026-12-26T02:26:10Z"
 }
