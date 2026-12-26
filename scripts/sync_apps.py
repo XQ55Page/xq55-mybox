@@ -157,7 +157,7 @@ def publish():
         got = results.get(p["tag"], {"result": "not checked", "why": "the emulator did not finish"})
         print(f"{p['tag']}: {got['result']}: {got['why']}")
         if got["result"] != "ok":
-            print(f"::error::{p['tag']} NOT PUBLISHED, {got['result']}: {got['why'][:300]}")
+            print(f"::error::{p['tag']} NOT PUBLISHED, {got['result']}: {' '.join(got['why'].split())[:400]}")
             stopped.append(p["tag"])
             if got["result"] == "crash":
                 state[p["repo"]] = {**state.get(p["repo"], {}), "failedSha": p["sha"], "failedStoreRev": STORE_REV}
