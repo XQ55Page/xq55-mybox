@@ -12,7 +12,7 @@
       "size": 609853,
       "sha256": "3bcaf78c6bfdfdd41989f4d1d8993cdf2332ea8d81b2324f8c5abad29f9852b6",
       "changelog": "XQ55 Browser 4.1: far larger block list, rotating ad networks caught by the shape of their addresses",
-      "changelogAr": "",
+      "changelogAr": "قائمة حجب أكبر بكثير، وحجب الإشعارات المزيفة وإعلانات ملء الصفحة حتى إن تبدلت عناوينها، ومنع الضغط الذي يتحول إلى صفحة إعلان",
       "updatedAt": "2026-12-26T18:42:42Z",
       "release": "xq55-browser-v4.1-32",
       "about": {
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-26T18:42:48Z"
+  "generatedAt": "2026-12-26T18:44:20Z"
 }
