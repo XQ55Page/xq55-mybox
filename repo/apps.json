@@ -124,18 +124,18 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 105,
-      "versionName": "11.4",
+      "versionCode": 106,
+      "versionName": "11.5",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 943997210,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.4-105/xq55-launcher-11.4.apk",
-      "size": 249033,
-      "sha256": "fa97daf73fd7ffb07b2e037190a965970da5a5203abeb60380c049cb2351dd4f",
-      "changelog": "11.4: automatic backup to a folder you choose, and apps not installed yet keep their place after a restore",
-      "changelogAr": "نسخ احتياطي تلقائي في مجلد تختاره، وعند الاستعادة يبقى مكان التطبيقات غير المثبتة محفوظا حتى تثبتها",
-      "updatedAt": "2026-12-26T02:26:06Z",
-      "release": "xq55-launcher-v11.4-105",
+      "assetId": 948127187,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.5-106/xq55-launcher-11.5.apk",
+      "size": 244937,
+      "sha256": "5864672fb02cada8c06ca0ed1adac608bf3a159ef391a0d3edee67c4933b4d89",
+      "changelog": "11.5: a new install starts without ready-made folders",
+      "changelogAr": "التثبيت الجديد يبدأ بلا مجلدات جاهزة، ومجلداتك الحالية تبقى كما هي",
+      "updatedAt": "2026-12-26T19:05:03Z",
+      "release": "xq55-launcher-v11.5-106",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-26T18:44:20Z"
+  "generatedAt": "2026-12-26T19:05:07Z"
 }
