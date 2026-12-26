@@ -62,6 +62,10 @@ def check(app):
         if os.environ.get("SMOKE_CRASH"):
             adb("shell", "am", "crash", pkg)
             time.sleep(3)
+        # A launcher's icon opens its settings: open its home screen as well.
+        if "Starting" in (home := adb("shell", "am", "start", "-a", "android.intent.action.MAIN", "-c",
+                                      "android.intent.category.HOME", "-p", pkg)) and "Error" not in home:
+            time.sleep(WAIT)
         why = crash_of(pkg)
         if not why and not adb("shell", "pidof", pkg):
             why = "closed by itself after opening"
