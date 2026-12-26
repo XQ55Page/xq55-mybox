@@ -124,18 +124,18 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 103,
-      "versionName": "11.2",
+      "versionCode": 104,
+      "versionName": "11.3",
       "name": "XQ55 Launcher",
       "minSdk": 31,
-      "assetId": 937110936,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.2-103/xq55-launcher-11.2.apk",
+      "assetId": 943858197,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.3-104/xq55-launcher-11.3.apk",
       "size": 240841,
-      "sha256": "58b0de58c6923624ea945906a74fde9479b84cb3d76b6a1d17d53b27d59fb764",
-      "changelog": "11.2: version line in About lines up with the app name in Arabic",
-      "changelogAr": "سطر الإصدار في شاشة حول التطبيق صار محاذيا لاسم التطبيق في العربية",
-      "updatedAt": "2026-12-24T22:34:39Z",
-      "release": "xq55-launcher-v11.2-103",
+      "sha256": "80ed1695e029e52b02d2653ae4ffbf0fbd6ff7102c752b3ca36bcf511f8c8daa",
+      "changelog": "11.3: the Undo button is an option in Settings, off by default",
+      "changelogAr": "",
+      "updatedAt": "2026-12-26T01:49:28Z",
+      "release": "xq55-launcher-v11.3-104",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-25T09:57:37Z"
+  "generatedAt": "2026-12-26T01:49:33Z"
 }
