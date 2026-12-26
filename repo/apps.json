@@ -63,18 +63,18 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 50,
-      "versionName": "5.9",
+      "versionCode": 51,
+      "versionName": "6.0",
       "name": "XQ55 Docs",
       "minSdk": 30,
-      "assetId": 936191809,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v5.9-50/xq55-docs-5.9.apk",
-      "size": 311139,
-      "sha256": "2ba3a56773aac16f989e75ec119ba04e177e74aef7b4562d190cf76f82185ea3",
-      "changelog": "5.9: password protection, hidden information, smaller copies that keep text, both sides of a card, text and dates, stamps on every page",
-      "changelogAr": "حماية الملف بكلمة مرور، وإخفاء المعلومات بالأسود، وتصغير الحجم مع بقاء النص واضحا، ومسح وجهي البطاقة، وإضافة نص وتاريخ، وختم على كل الصفحات",
-      "updatedAt": "2026-12-24T18:48:38Z",
-      "release": "xq55-docs-v5.9-50",
+      "assetId": 948564189,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.0-51/xq55-docs-6.0.apk",
+      "size": 315235,
+      "sha256": "e9d4cd7ec0be363ba41c49537f09b8de1d379cffdced68fb87f71c685bac5457",
+      "changelog": "6.0: choose the pages to save or share as pictures: the open page, some, or all",
+      "changelogAr": "اختيار الصفحات التي تريد حفظها أو مشاركتها كصور، الصفحة الحالية أو صفحات محددة أو كل الصفحات",
+      "updatedAt": "2026-12-26T20:51:29Z",
+      "release": "xq55-docs-v6.0-51",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-26T19:05:07Z"
+  "generatedAt": "2026-12-26T20:51:33Z"
 }
