@@ -63,18 +63,18 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 51,
-      "versionName": "6.0",
+      "versionCode": 52,
+      "versionName": "6.1",
       "name": "XQ55 Docs",
       "minSdk": 30,
-      "assetId": 948564189,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.0-51/xq55-docs-6.0.apk",
-      "size": 315235,
-      "sha256": "e9d4cd7ec0be363ba41c49537f09b8de1d379cffdced68fb87f71c685bac5457",
-      "changelog": "6.0: choose the pages to save or share as pictures: the open page, some, or all",
-      "changelogAr": "اختيار الصفحات التي تريد حفظها أو مشاركتها كصور، الصفحة الحالية أو صفحات محددة أو كل الصفحات",
-      "updatedAt": "2026-12-26T20:51:29Z",
-      "release": "xq55-docs-v6.0-51",
+      "assetId": 948595181,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.1-52/xq55-docs-6.1.apk",
+      "size": 319331,
+      "sha256": "24a49f07afc472ec49661c61f467ea5962bddc6b8281e747318cd996a68aa997",
+      "changelog": "6.1: four themes to choose from, two of them new: light blue and dark green",
+      "changelogAr": "أربعة ثيمات تختار منها في المظهر، والجديد أزرق فاتح وأخضر داكن",
+      "updatedAt": "2026-12-26T20:59:16Z",
+      "release": "xq55-docs-v6.1-52",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-26T20:51:33Z"
+  "generatedAt": "2026-12-26T20:59:22Z"
 }
