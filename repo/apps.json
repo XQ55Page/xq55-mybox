@@ -220,6 +220,37 @@
       }
     },
     {
+      "packageName": "com.xq55.filemanager",
+      "versionCode": 8,
+      "versionName": "1.1.0",
+      "minSdk": 30,
+      "name": "XQ55 File Manager",
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
+      "size": 0,
+      "about": {
+        "ar": "إدارة ملفاتك وأرشيفاتك وخوادمك",
+        "en": "Your files, archives and servers"
+      },
+      "available": false,
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.filemanager.png?v=f82094a102",
+      "page": {
+        "features": [
+          {
+            "ar": "ينسخ الملفات وينقلها ويفتح الأرشيفات",
+            "en": "Copies and moves files, and opens archives"
+          },
+          {
+            "ar": "خزنة مشفرة لملفاتك الخاصة",
+            "en": "An encrypted vault for your private files"
+          },
+          {
+            "ar": "يتصل بخوادم شبكتك ويشارك الملفات معها",
+            "en": "Connects to the servers on your network and shares files"
+          }
+        ]
+      }
+    },
+    {
       "packageName": "com.xq55.guard",
       "versionCode": 27,
       "versionName": "1.26",
@@ -539,5 +570,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T08:26:06Z"
+  "generatedAt": "2026-12-27T08:26:12Z"
 }

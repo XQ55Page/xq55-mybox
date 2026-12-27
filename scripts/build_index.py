@@ -240,15 +240,20 @@ def main():
         for pkg in [p for p in best if p not in current]:
             print(f"Dropping {pkg}: no source builds it any more")
             del best[pkg]
-    # A half-line description in Arabic and English, and apps that are not ready yet.
     def load(name, default):
         path = os.path.join(ROOT, "repo", name)
         if not os.path.exists(path):
             return default
         with open(path, encoding="utf-8") as f:
             return json.load(f)
+    # Apps shown as "Soon" before their first release: nothing of theirs is public yet. The store
+    # needs an https address for every app, so theirs is the page of the releases.
+    announced = {p: a for p, a in load("announced.json", {}).items() if p not in best}
+    for pkg, a in announced.items():
+        best[pkg] = {"packageName": pkg, **a, "name": pkg, "apkUrl": f"https://github.com/{REPO}/releases", "size": 0}
+    # A half-line description in Arabic and English, and apps that are not ready yet.
     about = load("about.json", {})
-    soon = set(load("coming-soon.json", []))
+    soon = set(load("coming-soon.json", [])) | set(announced)
     beta = set(load("beta.json", []))
     details = load("details.json", {})
     for e in best.values():

@@ -1,0 +1,7 @@
+{
+  "com.xq55.filemanager": {
+    "versionCode": 8,
+    "versionName": "1.1.0",
+    "minSdk": 30
+  }
+}

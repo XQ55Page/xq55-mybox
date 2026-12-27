@@ -45,6 +45,8 @@ work = os.path.join(ROOT, "apks"); os.makedirs(work, exist_ok=True)
 rows, bad = [], 0
 OFFLINE_ONLY = os.environ.get("ONLY") == "offline"  # the quick run: just the store without internet
 for app in [] if OFFLINE_ONLY else index:
+    if "assetId" not in app:  # only announced: there is no file to install yet
+        continue
     pkg, code, name = app["packageName"], app["versionCode"], app["name"]
     notes = []
     try:
