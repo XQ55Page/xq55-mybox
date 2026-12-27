@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 32,
-      "versionName": "4.1",
+      "versionCode": 33,
+      "versionName": "5.0",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 948032171,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v4.1-32/xq55-browser-4.1.apk",
-      "size": 609853,
-      "sha256": "3bcaf78c6bfdfdd41989f4d1d8993cdf2332ea8d81b2324f8c5abad29f9852b6",
-      "changelog": "XQ55 Browser 4.1: far larger block list, rotating ad networks caught by the shape of their addresses",
-      "changelogAr": "قائمة حجب أكبر بكثير، وحجب الإشعارات المزيفة وإعلانات ملء الصفحة حتى إن تبدلت عناوينها، ومنع الضغط الذي يتحول إلى صفحة إعلان",
-      "updatedAt": "2026-12-26T18:42:42Z",
-      "release": "xq55-browser-v4.1-32",
+      "assetId": 954846831,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.0-33/xq55-browser-5.0.apk",
+      "size": 1724151,
+      "sha256": "a7c1037471bbf82e422a59155a486a61e45c2335911245ffb77e99be2a7d157f",
+      "changelog": "5.0: new Material 3 design in the colours of your wallpaper, the look follows your device, and sites without a background stay readable in the dark look",
+      "changelogAr": "تصميم جديد بألوان خلفية جهازك مع بقاء ألوان XQ55 خيارا، ومظهر يتبع جهازك، وصفحات مقروءة في المظهر الداكن للمواقع التي لا تحدد خلفية",
+      "updatedAt": "2026-12-27T22:43:29Z",
+      "release": "xq55-browser-v5.0-33",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T22:27:02Z"
+  "generatedAt": "2026-12-27T22:43:35Z"
 }
