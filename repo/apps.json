@@ -43,7 +43,17 @@
             "ar": "الإنترنت: لفتح المواقع",
             "en": "Internet: to open websites"
           }
-        ]
+        ],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.browser-ar-1.webp?v=fece0244db",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.browser-ar-2.webp?v=bb12963c7e"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.browser-en-1.webp?v=a8ac0f58e9",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.browser-en-2.webp?v=87c9827cc2"
+          ]
+        }
       }
     },
     {
@@ -101,10 +111,12 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-ar-1.webp?v=ef82b397b6"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-ar-1.webp?v=ef82b397b6",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-ar-2.webp?v=52e58c5e1e"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-en-1.webp?v=27eb624e89"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-en-1.webp?v=6092c17550",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-en-2.webp?v=0fd27e407e"
           ]
         }
       }
@@ -247,7 +259,17 @@
             "ar": "يتصل بخوادم شبكتك ويشارك الملفات معها",
             "en": "Connects to the servers on your network and shares files"
           }
-        ]
+        ],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-ar-1.webp?v=8173e2512d",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-ar-2.webp?v=80f7f992b4"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-en-1.webp?v=56462216f7",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-en-2.webp?v=8ee517ee5b"
+          ]
+        }
       }
     },
     {
@@ -332,7 +354,17 @@
       "available": false,
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef",
       "page": {
-        "features": []
+        "features": [],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-ar-1.webp?v=82c278f4e9",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-ar-2.webp?v=8801629f21"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-en-1.webp?v=1000c0526b",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-en-2.webp?v=2d5f6250a2"
+          ]
+        }
       }
     },
     {
@@ -465,12 +497,12 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-ar-1.webp?v=54932a5d73",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-ar-2.webp?v=4682a27429"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-ar-1.webp?v=c7ee565127",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-ar-2.webp?v=61e26a1f25"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-en-1.webp?v=edba8bb16c",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-en-2.webp?v=d5880afd3a"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-en-1.webp?v=9b1451bb25",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-en-2.webp?v=6c357d5b61"
           ]
         },
         "article": "https://xq55.com/xq55-my-box/"
@@ -504,7 +536,17 @@
             "ar": "يعمل دون إنترنت ولا يجمع أي معلومات",
             "en": "Works without internet and collects nothing"
           }
-        ]
+        ],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-1.webp?v=41ec4049de",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-2.webp?v=e86ad74a37"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-1.webp?v=22deec1bf0",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-2.webp?v=e0794d753b"
+          ]
+        }
       }
     },
     {
@@ -573,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T17:28:34Z"
+  "generatedAt": "2026-12-27T17:55:45Z"
 }

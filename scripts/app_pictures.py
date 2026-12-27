@@ -185,18 +185,10 @@ def calendar(pkg, lang):
     print(sh("content query --uri content://com.android.calendar/events --projection _id:calendar_id:title:dtstart:visible"))
     launch(pkg)
     picture(pkg, lang, 1)
-    # Prayer times of a chosen city, here Kuwait: the choice is written straight into the settings.
     adb("root")
     time.sleep(3)
     sh(f"am force-stop {pkg}")
-    prefs = f"/data/data/{pkg}/shared_prefs/{pkg}_preferences.xml"
-    chosen = "".join(f'<string name="{k}">{v}</string>' for k, v in (
-        ("country", "KW"), ("city_index", "0"), ("lat", "29.3759"), ("lng", "47.9774")))
-    folder = os.path.dirname(prefs)
-    sh(f"""[ -f {prefs} ] || {{ mkdir -p {folder}; echo '<map></map>' > {prefs}; chown -R $(stat -c %u:%g /data/data/{pkg}) {folder}; restorecon -R {folder}; }}""")
-    sh(f"""sed -i -e 's#<map */>#<map></map>#' -e 's#</map>#{chosen}<boolean name="prayer" value="true" /></map>#' {prefs}""")
-    print(sh(f"cat {prefs}"), flush=True)
-    print(sh(f"am start -n {pkg}/.ui.PrayerTimesActivity"), flush=True)
+    print(sh(f"am start -n {pkg}/.ui.EventEditActivity"), flush=True)
     time.sleep(6)
     picture(pkg, lang, 2)
 

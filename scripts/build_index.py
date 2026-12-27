@@ -109,6 +109,8 @@ def app_page(app, details):
         files = sorted(glob.glob(os.path.join(ROOT, "repo", "pictures", f"{pkg}-{lang}-*.webp")))
         base = icon_url(pkg).rsplit("/icons/", 1)[0] + "/pictures/"
         pictures[lang] = [base + os.path.basename(f) + "?v=" + hashlib.sha256(open(f, "rb").read()).hexdigest()[:10] for f in files]
+        if len(files) < 2:  # the owner's rule: two pictures for every app, in each language
+            print(f"::warning::{pkg} has {len(files)} picture(s) in {lang}, not two")
     if any(pictures.values()):
         out["pictures"] = pictures
     if d.get("article"):
