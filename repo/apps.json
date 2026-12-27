@@ -43,18 +43,18 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 32,
-      "versionName": "4.1",
+      "versionCode": 33,
+      "versionName": "4.2",
       "name": "XQ55 Click",
       "minSdk": 23,
-      "assetId": 943996983,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v4.1-32/xq55-click-4.1.apk",
+      "assetId": 950252976,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v4.2-33/xq55-click-4.2.apk",
       "size": 67374,
-      "sha256": "cb691f52acf163b9830d73076652ec2efed4ec41bcf02024036fc6b0ab533374",
-      "changelog": "4.1: open from selected text, a Quick Settings tile, and an option to remember the last country code",
-      "changelogAr": "فتح الرقم المحدد في أي تطبيق مباشرة، ومربع في الإعدادات السريعة، وخيار لتذكر آخر رمز دولة",
-      "updatedAt": "2026-12-26T02:26:02Z",
-      "release": "xq55-click-v4.1-32",
+      "sha256": "a88a1d3b3b5dcc2d6e6c8375fd34575d0000e761e144f1230bfe52bdfd72b30c",
+      "changelog": "4.2: Arabic shows correctly when the device also has English",
+      "changelogAr": "إصلاح ظهور التطبيق بالإنجليزية مع اختيار العربية له",
+      "updatedAt": "2026-12-27T04:17:24Z",
+      "release": "xq55-click-v4.2-33",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-27T03:38:36Z"
+  "generatedAt": "2026-12-27T04:17:28Z"
 }
