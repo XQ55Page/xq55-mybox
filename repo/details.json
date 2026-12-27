@@ -189,6 +189,10 @@
       "android.permission.EXPAND_STATUS_BAR": {
         "ar": "فتح لوحة الإشعارات: لإيماءات السحب والنقر التي تختارها",
         "en": "Open the notification panel: for the swipe and tap gestures you choose"
+      },
+      "android.permission.BIND_ACCESSIBILITY_SERVICE": {
+        "ar": "إمكانية الوصول، اختيارية: لإغلاق الشاشة بإيماءة، ولا تُستعمل لغير ذلك",
+        "en": "Accessibility, optional: to turn the screen off by a gesture, and nothing else"
       }
     }
   },

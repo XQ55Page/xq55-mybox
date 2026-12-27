@@ -410,8 +410,8 @@
         ],
         "access": [
           {
-            "ar": "صلاحية BIND_ACCESSIBILITY_SERVICE",
-            "en": "Permission BIND_ACCESSIBILITY_SERVICE"
+            "ar": "إمكانية الوصول، اختيارية: لإغلاق الشاشة بإيماءة، ولا تُستعمل لغير ذلك",
+            "en": "Accessibility, optional: to turn the screen off by a gesture, and nothing else"
           },
           {
             "ar": "الوصول إلى الإشعارات: لعرض عددها على الأيقونات",
@@ -575,5 +575,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T08:38:03Z"
+  "generatedAt": "2026-12-27T08:39:24Z"
 }
