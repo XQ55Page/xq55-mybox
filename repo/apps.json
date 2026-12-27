@@ -407,8 +407,8 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 40,
-      "versionName": "1.0.40",
+      "versionCode": 42,
+      "versionName": "1.0.42",
       "name": "XQ55 My Box",
       "minSdk": 26,
       "permissions": [
@@ -417,14 +417,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 950462676,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.40/xq55-mybox.apk",
-      "size": 1596172,
-      "sha256": "1a4fbc66cc8199dda28af0070bfa3dfb4b8024e0f3ec1e4c6baec492a939dec1",
-      "changelog": "A page for every app: features, pictures, permissions and a way to report a problem",
-      "changelogAr": "صفحة لكل تطبيق فيها المميزات والصور والصلاحيات وزر للإبلاغ عن مشكلة",
-      "updatedAt": "2026-12-27T05:16:30Z",
-      "release": "store-v1.0.40",
+      "assetId": 953504157,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.42/xq55-mybox.apk",
+      "size": 1600902,
+      "sha256": "648fba3286276791316ab5cde29c9c372850542264a8709868b17459ef1f2ad5",
+      "changelog": "New look: colours from your wallpaper, light or dark as on your device, and XQ55 colours as a choice in the menu",
+      "changelogAr": "شكل جديد بألوان خلفية جهازك، والمظهر الفاتح أو الداكن يتبع الجهاز، وألوان XQ55 خيار في القائمة",
+      "updatedAt": "2026-12-27T17:28:18Z",
+      "release": "store-v1.0.42",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -573,5 +573,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T16:42:12Z"
+  "generatedAt": "2026-12-27T17:28:34Z"
 }
