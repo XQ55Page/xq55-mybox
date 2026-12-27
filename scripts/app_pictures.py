@@ -53,9 +53,9 @@ def screen():
     return found
 
 
-def tap(*names):
-    """Taps the first thing on the screen called one of [names]; False when there is none."""
-    for text, x, y in screen():
+def tap(*names, highest=False):
+    """Taps the first thing on the screen called one of [names], or the highest; False when there is none."""
+    for text, x, y in sorted(screen(), key=lambda t: t[2]) if highest else screen():
         if text in names:
             sh(f"input tap {x} {y}")
             time.sleep(3)
@@ -224,7 +224,7 @@ def browser(pkg, lang):
     picture(pkg, lang, 1, outside)
     sh(f"am start -a android.intent.action.VIEW -d https://xq55.com/ -p {pkg}")
     time.sleep(20)
-    tap("القائمة", "Menu")  # the first one is the browser's own, above the page
+    tap("القائمة", "Menu", highest=True)  # the browser's own, above the page and its menu
     picture(pkg, lang, 2, outside)
 
 
