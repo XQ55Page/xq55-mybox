@@ -370,23 +370,24 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 107,
-      "versionName": "11.6",
+      "versionCode": 108,
+      "versionName": "11.7",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
+        "android.permission.BIND_ACCESSIBILITY_SERVICE",
         "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 951148606,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.6-107/xq55-launcher-11.6.apk",
-      "size": 257673,
-      "sha256": "b67680c5cf7c93da2a7caf5445cc1c58f894809d3e716b42be029ada12d00c9f",
-      "changelog": "11.6: choose what swiping up or down and double tapping do; all gestures are off until you turn them on in Settings, search by swiping down included",
-      "changelogAr": "اختر من الإعدادات ما يفعله السحب إلى أسفل وإلى أعلى بإصبع أو بإصبعين والنقر مرتين، وكلها متوقفة حتى تفعّلها ومنها البحث بالسحب إلى أسفل",
-      "updatedAt": "2026-12-27T08:24:54Z",
-      "release": "xq55-launcher-v11.6-107",
+      "assetId": 951200043,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.7-108/xq55-launcher-11.7.apk",
+      "size": 261881,
+      "sha256": "1c757e2f85cbbd001df095706596d24777285b4cb8b20a37c60e3c9e0f40ee31",
+      "changelog": "11.7: gestures can turn the screen off, for example by a double tap; the assistant gesture opens the assistant chosen in your device's settings",
+      "changelogAr": "إغلاق الشاشة بإيماءة مثل النقر مرتين على مكان فارغ، وإيماءة المساعد تفتح المساعد المختار في إعدادات جهازك",
+      "updatedAt": "2026-12-27T08:37:58Z",
+      "release": "xq55-launcher-v11.7-108",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -408,6 +409,10 @@
           }
         ],
         "access": [
+          {
+            "ar": "صلاحية BIND_ACCESSIBILITY_SERVICE",
+            "en": "Permission BIND_ACCESSIBILITY_SERVICE"
+          },
           {
             "ar": "الوصول إلى الإشعارات: لعرض عددها على الأيقونات",
             "en": "Notification access: to show counts on icons"
@@ -570,5 +575,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T08:26:12Z"
+  "generatedAt": "2026-12-27T08:38:03Z"
 }
