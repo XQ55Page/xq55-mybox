@@ -159,8 +159,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 60,
-      "versionName": "6.9",
+      "versionCode": 61,
+      "versionName": "7.0",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -168,14 +168,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 952762782,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.9-60/xq55-docs-6.9.apk",
-      "size": 360427,
-      "sha256": "5c06173e93e39bb52a2e124eba638581033b99715fd7f29f9b8d3c607e29eda5",
-      "changelog": "6.9 Shortcuts for sending files by mail, to a folder or to OneDrive",
-      "changelogAr": "احفظ اختصارا لبريد أو مجلد أو تطبيق ون درايف، ثم أرسل إليه الملف بعد المسح أو عند المشاركة.",
-      "updatedAt": "2026-12-27T14:46:05Z",
-      "release": "xq55-docs-v6.9-60",
+      "assetId": 952917099,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v7.0-61/xq55-docs-7.0.apk",
+      "size": 364735,
+      "sha256": "1bd5d24fa74784b213b9f421c51a39e9a812d6e7d6ed5eaef919e73d9e854d97",
+      "changelog": "7.0 Shorter file menu with groups",
+      "changelogAr": "قائمة الملف أصبحت أقصر، ستة أسطر والخيارات المتقاربة في مجموعات.",
+      "updatedAt": "2026-12-27T15:20:22Z",
+      "release": "xq55-docs-v7.0-61",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -573,5 +573,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T14:47:25Z"
+  "generatedAt": "2026-12-27T15:20:26Z"
 }
