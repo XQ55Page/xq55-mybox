@@ -134,7 +134,7 @@ object Settings {
         return if (known == null) emptyList() else ready.filter { it.packageName !in known }
     }
 
-    /** Light, dark or the phone's own. Whoever chose light or dark before 1.0.41 keeps it. */
+    /** Light, dark or the phone's own. Whoever chose light or dark before 1.0.42 keeps it. */
     private var look: MutableStateFlow<Look>? = null
 
     @Synchronized
