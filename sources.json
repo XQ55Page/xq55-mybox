@@ -1,5 +1,5 @@
 [
-  {"repo": "XQ55Page/xq55-click", "build": "plain"},
+  {"repo": "XQ55Page/xq55-click", "build": "gradle"},
   {"repo": "XQ55Page/xq55-browser", "build": "plain"},
   {"repo": "XQ55Page/xq55-docs", "build": "plain"},
   {"repo": "XQ55Page/xq55-website", "build": "plain"},

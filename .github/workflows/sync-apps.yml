@@ -53,7 +53,7 @@ jobs:
         run: mkdir -p ~/.gradle/init.d && cp builders/maven-mirror.gradle ~/.gradle/init.d/
 
       - name: Android SDK
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "platforms;android-37.0" "build-tools;36.0.0" > /dev/null
 
       - name: Build new versions
         id: build
