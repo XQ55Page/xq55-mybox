@@ -370,8 +370,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 108,
-      "versionName": "11.7",
+      "versionCode": 109,
+      "versionName": "11.8",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -380,14 +380,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 951200043,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.7-108/xq55-launcher-11.7.apk",
-      "size": 261881,
-      "sha256": "1c757e2f85cbbd001df095706596d24777285b4cb8b20a37c60e3c9e0f40ee31",
-      "changelog": "11.7: gestures can turn the screen off, for example by a double tap; the assistant gesture opens the assistant chosen in your device's settings",
-      "changelogAr": "إغلاق الشاشة بإيماءة مثل النقر مرتين على مكان فارغ، وإيماءة المساعد تفتح المساعد المختار في إعدادات جهازك",
-      "updatedAt": "2026-12-27T08:37:58Z",
-      "release": "xq55-launcher-v11.7-108",
+      "assetId": 951233862,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.8-109/xq55-launcher-11.8.apk",
+      "size": 261825,
+      "sha256": "1f88fd2bc5456ea1cbd5a6354912dd876d302b29b5b1bdaa33f8654c26032015",
+      "changelog": "11.8: the assistant gesture is removed; choose Open an app to open Gemini, ChatGPT, Claude or any other app by a gesture",
+      "changelogAr": "حُذف المساعد من الإيماءات، ولفتح Gemini أو ChatGPT أو Claude أو أي تطبيق آخر بإيماءة اختر فتح تطبيق",
+      "updatedAt": "2026-12-27T08:47:37Z",
+      "release": "xq55-launcher-v11.8-109",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -606,5 +606,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T08:43:30Z"
+  "generatedAt": "2026-12-27T08:47:40Z"
 }

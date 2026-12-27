@@ -110,7 +110,7 @@
   },
   "xq55-launcher-v11.6-107": {
    "app": "xq55-launcher",
-   "count": 4
+   "count": 8
   },
   "xq55-launcher-v11.7-108": {
    "app": "xq55-launcher",
@@ -118,6 +118,10 @@
   },
   "xq55-docs-v6.8-59": {
    "app": "xq55-docs",
+   "count": 0
+  },
+  "xq55-launcher-v11.8-109": {
+   "app": "xq55-launcher",
    "count": 0
   }
  },
@@ -130,7 +134,7 @@
    "xq55-docs": 583,
    "xq55-guard": 164,
    "xq55-keyboard": 157,
-   "xq55-launcher": 185,
+   "xq55-launcher": 189,
    "xq55-website": 238
   }
  }
