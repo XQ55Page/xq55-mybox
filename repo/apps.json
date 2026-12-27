@@ -455,6 +455,16 @@
             "en": "Install apps: to install and update what you choose"
           }
         ],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-ar-1.webp?v=54932a5d73",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-ar-2.webp?v=4682a27429"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-en-1.webp?v=edba8bb16c",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-en-2.webp?v=d5880afd3a"
+          ]
+        },
         "article": "https://xq55.com/xq55-my-box/"
       }
     },
@@ -524,5 +534,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T05:16:50Z"
+  "generatedAt": "2026-12-27T05:25:10Z"
 }
