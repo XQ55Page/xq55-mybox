@@ -63,18 +63,18 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 55,
-      "versionName": "6.4",
+      "versionCode": 56,
+      "versionName": "6.5",
       "name": "XQ55 Docs",
       "minSdk": 30,
-      "assetId": 950114061,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.4-55/xq55-docs-6.4.apk",
+      "assetId": 950320506,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.5-56/xq55-docs-6.5.apk",
       "size": 331689,
-      "sha256": "1228191e0c93333cc761e94c33e8f2491651a6213fa4010d453e13c1cf75104e",
-      "changelog": "6.4: open links inside PDF files",
-      "changelogAr": "فتح الروابط داخل ملفات PDF مثل المواقع والخرائط، مع عرض العنوان كاملا قبل فتحه",
-      "updatedAt": "2026-12-27T03:38:31Z",
-      "release": "xq55-docs-v6.4-55",
+      "sha256": "dc449702daebfeceb6eff12df920b4e2e13dfaedf473a4a93336c8195bd8564b",
+      "changelog": "6.5: closer zoom for large plans",
+      "changelogAr": "تكبير أعلى للمخططات الكبيرة مثل A0 مع بقاء الخطوط والأرقام الصغيرة واضحة",
+      "updatedAt": "2026-12-27T04:36:36Z",
+      "release": "xq55-docs-v6.5-56",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-27T04:21:24Z"
+  "generatedAt": "2026-12-27T04:36:39Z"
 }
