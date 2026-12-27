@@ -369,8 +369,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 110,
-      "versionName": "11.9",
+      "versionCode": 111,
+      "versionName": "12.0",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -379,14 +379,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 953103434,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.9-110/xq55-launcher-11.9.apk",
-      "size": 261825,
-      "sha256": "f60140c86b4ee068ebaf1ca48ccc61acdadbba2b25bb3450a9f9217c9b304291",
-      "changelog": "11.9: hidden apps stay hidden and app gestures keep working after an app update renames its launcher entry; automatic backup can be turned off when its folder is gone",
-      "changelogAr": "إصلاحات، منها بقاء التطبيق المخفي مخفيا وعمل إيماءة فتح التطبيق بعد تحديث ذلك التطبيق، وإيقاف النسخ التلقائي حتى لو حُذف مجلده",
-      "updatedAt": "2026-12-27T16:01:27Z",
-      "release": "xq55-launcher-v11.9-110",
+      "assetId": 954616847,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.0-111/xq55-launcher-12.0.apk",
+      "size": 270607,
+      "sha256": "e50410e904738eb3ff6ef5883e5706c3ee952187343f2241d91f164423dade56",
+      "changelog": "12.0: a new Material 3 look for Settings, windows and menus, with colors from your wallpaper, a theme that can follow your device, and XQ55 black and gold as an option",
+      "changelogAr": "تصميم جديد للإعدادات والنوافذ والقوائم بألوان من خلفية جهازك، ومظهر مثل الجهاز أو فاتح أو داكن، وألوان XQ55 بالأسود والذهبي خيار في الإعدادات",
+      "updatedAt": "2026-12-27T21:46:52Z",
+      "release": "xq55-launcher-v12.0-111",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T21:35:27Z"
+  "generatedAt": "2026-12-27T21:46:57Z"
 }
