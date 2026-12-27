@@ -61,7 +61,16 @@ def tap(*names):
     return False
 
 
+def tidy_bar():
+    """A quiet status bar: ten o'clock, full battery, no notifications."""
+    for extra in ("enter", "clock -e hhmm 1000", "notifications -e visible false", "battery -e level 100 -e plugged false",
+                  "network -e wifi show -e level 4 -e fully true", "network -e mobile hide"):
+        sh(f"am broadcast -a com.android.systemui.demo -e command {extra}")
+    time.sleep(1)
+
+
 def picture(pkg, lang, n):
+    tidy_bar()
     png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout
     im = Image.open(io.BytesIO(png)).convert("RGB")
     im = im.resize((WIDTH, round(im.height * WIDTH / im.width)), Image.LANCZOS)
@@ -125,9 +134,14 @@ def docs(pkg, lang):
 
 
 def guard(pkg, lang):
-    sh(f"dumpsys deviceidle whitelist +{pkg}")
+    sh(f"settings put secure enabled_accessibility_services {pkg}/.system.GuardA11yService; settings put secure accessibility_enabled 1")
+    time.sleep(3)
     launch(pkg)
     picture(pkg, lang, 1)
+    # Reading the screen for the log stops the accessibility service: start it again.
+    sh("settings put secure enabled_accessibility_services ''")
+    sh(f"settings put secure enabled_accessibility_services {pkg}/.system.GuardA11yService")
+    launch(pkg)
     sh("input swipe 540 1900 540 700 600")
     time.sleep(3)
     picture(pkg, lang, 2)
@@ -147,9 +161,13 @@ def calendar(pkg, lang):
         start = int((today + datetime.timedelta(days=day, hours=i)).timestamp() * 1000)
         print(sh(f"content insert --uri content://com.android.calendar/events --bind calendar_id:i:{row.group(1)} --bind 'title:s:{title}' "
                  f"--bind dtstart:l:{start} --bind dtend:l:{start + 3600000} --bind eventTimezone:s:UTC"))
+    print(sh("content query --uri content://com.android.calendar/events --projection _id:calendar_id:title:dtstart:visible"))
+    adb("root")
+    time.sleep(3)
+    sh(f"am force-stop {pkg}")
     launch(pkg)
     picture(pkg, lang, 1)
-    sh(f"am start -n {pkg}/.ui.SettingsActivity")
+    print(sh(f"am start -n {pkg}/.ui.PrayerTimesActivity"))
     time.sleep(4)
     picture(pkg, lang, 2)
 
@@ -157,6 +175,7 @@ def calendar(pkg, lang):
 def launcher(pkg, lang):
     adb("root")
     time.sleep(3)
+    sh("pm disable-user --user 0 com.android.stk")
     launch(pkg)
     sh(f"am force-stop {pkg}")
     prefs = f"/data/data/{pkg}/shared_prefs/xq55home.xml"
@@ -173,7 +192,7 @@ def website(pkg, lang):
     launch(pkg)
     time.sleep(12)
     picture(pkg, lang, 1)
-    sh("input tap 540 1300")
+    sh("input tap 540 900")
     time.sleep(12)
     picture(pkg, lang, 2)
 
@@ -195,9 +214,6 @@ with open(os.path.join(ROOT, "repo", "apps.json"), encoding="utf-8") as f:
 only = [p for p in os.environ.get("ONLY", "").split(",") if p] or list(SCREENS)
 print(sh("wm size"), sh("wm density"))
 sh("settings put global sysui_demo_allowed 1")
-for extra in ("enter", "clock -e hhmm 1000", "notifications -e visible false", "battery -e level 100 -e plugged false",
-              "network -e wifi show -e level 4 -e mobile hide"):
-    sh(f"am broadcast -a com.android.systemui.demo -e command {extra}")
 failed = False
 for pkg in only:
     apk = os.path.join(TMP, "app.apk")
@@ -205,7 +221,11 @@ for pkg in only:
     for lang in ("ar", "en"):
         adb("uninstall", pkg)
         print(pkg, INDEX[pkg]["versionName"], adb("install", "-g", apk)[-40:], flush=True)
+        # A language chosen before the first start can be lost: some apps write their own then.
+        launch(pkg)
+        sh(f"am force-stop {pkg}")
         sh(f"cmd locale set-app-locales {pkg} --user 0 --locales {lang}")
+        print(sh(f"cmd locale get-app-locales {pkg} --user 0"), flush=True)
         try:
             SCREENS[pkg](pkg, lang)
         except Exception as e:
