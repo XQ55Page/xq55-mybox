@@ -478,8 +478,8 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 12,
-      "versionName": "1.9",
+      "versionCode": 13,
+      "versionName": "2.0",
       "minSdk": 26,
       "name": "XQ55 System Info",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -573,5 +573,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T14:46:09Z"
+  "generatedAt": "2026-12-27T14:47:25Z"
 }
