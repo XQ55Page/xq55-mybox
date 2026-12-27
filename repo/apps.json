@@ -7,6 +7,9 @@
       "versionName": "4.1",
       "name": "XQ55 Browser",
       "minSdk": 30,
+      "permissions": [
+        "android.permission.INTERNET"
+      ],
       "assetId": 948032171,
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v4.1-32/xq55-browser-4.1.apk",
       "size": 609853,
@@ -19,7 +22,29 @@
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.browser.png?v=37417115c9"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.browser.png?v=37417115c9",
+      "page": {
+        "features": [
+          {
+            "ar": "يمسح كل شيء عند خروجك منه",
+            "en": "Clears everything when you leave it"
+          },
+          {
+            "ar": "يحجب الإعلانات وأدوات التتبع",
+            "en": "Blocks ads and trackers"
+          },
+          {
+            "ar": "يحذف رموز التتبع من الروابط",
+            "en": "Removes tracking codes from links"
+          }
+        ],
+        "access": [
+          {
+            "ar": "الإنترنت: لفتح المواقع",
+            "en": "Internet: to open websites"
+          }
+        ]
+      }
     },
     {
       "packageName": "com.xq55.calendar",
@@ -27,11 +52,17 @@
       "versionName": "2.1.0",
       "name": "XQ55 Calendar",
       "minSdk": 26,
+      "permissions": [
+        "android.permission.READ_CALENDAR",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.WRITE_CALENDAR"
+      ],
       "assetId": 934449856,
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v2.1.0-40/xq55-calendar-2.1.0.apk",
       "size": 5661418,
       "sha256": "71dfdc6fdca118bc3d51d67fe9cab3622eccdc34639625d88a8d14ce9f938313",
       "changelog": "2.1.0: tasks kept in a Google Calendar of their own, with a tasks widget",
+      "changelogAr": "المهام محفوظة في تقويم خاص بها داخل تقويم قوقل، مع أداة للمهام على الشاشة الرئيسية",
       "updatedAt": "2026-12-24T12:40:44Z",
       "release": "xq55-calendar-v2.1.0-40",
       "about": {
@@ -39,7 +70,44 @@
         "en": "Monthly calendar synced with Google Calendar"
       },
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.calendar.png?v=397bf9cba0",
-      "changelogAr": "المهام محفوظة في تقويم خاص بها داخل تقويم قوقل، مع أداة للمهام على الشاشة الرئيسية"
+      "page": {
+        "features": [
+          {
+            "ar": "مواعيد تقويم قوقل ومهامك في شهر واحد",
+            "en": "Google Calendar events and tasks in one month"
+          },
+          {
+            "ar": "التاريخ الهجري وأوقات الصلاة وإمساكية رمضان",
+            "en": "Hijri date, prayer times and the Ramadan imsakiya"
+          },
+          {
+            "ar": "ويدجت للشهر والمهام وأوقات الصلاة",
+            "en": "Widgets for the month, tasks and prayer times"
+          }
+        ],
+        "access": [
+          {
+            "ar": "قراءة التقويم: لعرض مواعيدك",
+            "en": "Read calendar: to show your events"
+          },
+          {
+            "ar": "العمل بعد تشغيل الجهاز: لتحديث الويدجت",
+            "en": "Run after a restart: to update the widgets"
+          },
+          {
+            "ar": "تعديل التقويم: لإضافة المواعيد وتعديلها",
+            "en": "Change calendar: to add and edit events"
+          }
+        ],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-ar-1.webp?v=ef82b397b6"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-en-1.webp?v=27eb624e89"
+          ]
+        }
+      }
     },
     {
       "packageName": "com.xq55.click",
@@ -47,6 +115,7 @@
       "versionName": "4.3",
       "name": "XQ55 Click",
       "minSdk": 23,
+      "permissions": [],
       "assetId": 950266226,
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v4.3-34/xq55-click-4.3.apk",
       "size": 67374,
@@ -59,7 +128,34 @@
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.click.png?v=76b9971059"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.click.png?v=76b9971059",
+      "page": {
+        "features": [
+          {
+            "ar": "مراسلة رقم غير محفوظ عبر واتساب أو الرسائل",
+            "en": "Message an unsaved number by WhatsApp or SMS"
+          },
+          {
+            "ar": "يأخذ الرقم من نص تحدده في أي تطبيق",
+            "en": "Takes the number from text you select in any app"
+          },
+          {
+            "ar": "يعمل دون إنترنت ولا يحفظ الأرقام",
+            "en": "Works without internet and keeps no numbers"
+          }
+        ],
+        "access": [],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-ar-1.webp?v=af1588f9a5",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-ar-2.webp?v=fef874d9e5"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-en-1.webp?v=315c245f0a",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-en-2.webp?v=e8bd92e31b"
+          ]
+        }
+      }
     },
     {
       "packageName": "com.xq55.docs",
@@ -67,6 +163,11 @@
       "versionName": "6.5",
       "name": "XQ55 Docs",
       "minSdk": 30,
+      "permissions": [
+        "android.permission.MANAGE_EXTERNAL_STORAGE",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.USE_BIOMETRIC"
+      ],
       "assetId": 950320506,
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.5-56/xq55-docs-6.5.apk",
       "size": 331689,
@@ -79,7 +180,44 @@
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.docs.png?v=4289792d37"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.docs.png?v=4289792d37",
+      "page": {
+        "features": [
+          {
+            "ar": "يعرض PDF و Word و Excel و PowerPoint",
+            "en": "Shows PDF, Word, Excel and PowerPoint"
+          },
+          {
+            "ar": "مسح المستندات ودمجها وتوقيعها",
+            "en": "Scan, merge and sign documents"
+          },
+          {
+            "ar": "ملفاتك تبقى في جهازك، فالتطبيق بلا صلاحية إنترنت",
+            "en": "Your files stay on your device: it has no internet permission"
+          }
+        ],
+        "access": [
+          {
+            "ar": "الوصول إلى كل الملفات: ليجد مستنداتك",
+            "en": "All files access: to find your documents"
+          },
+          {
+            "ar": "البصمة: لفتح التوقيعات المحفوظة",
+            "en": "Fingerprint: to open your saved signatures"
+          }
+        ],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-ar-1.webp?v=69bd84de71",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-ar-2.webp?v=c07a096e55"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-en-1.webp?v=3e092f1472",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-en-2.webp?v=d4ac6ddb60"
+          ]
+        },
+        "article": "https://xq55.com/xq55-docs/"
+      }
     },
     {
       "packageName": "com.xq55.guard",
@@ -87,6 +225,16 @@
       "versionName": "1.26",
       "name": "XQ55 Guard",
       "minSdk": 29,
+      "permissions": [
+        "android.permission.BIND_ACCESSIBILITY_SERVICE",
+        "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_BIOMETRIC"
+      ],
       "assetId": 939851501,
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.26-27/xq55-guard-1.26.apk",
       "size": 2583190,
@@ -99,7 +247,67 @@
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.guard.png?v=94ec9d2c11"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.guard.png?v=94ec9d2c11",
+      "page": {
+        "features": [
+          {
+            "ar": "يقفل الكاميرا والمايك والموقع بضغطة واحدة",
+            "en": "Locks the camera, mic and location in one tap"
+          },
+          {
+            "ar": "ينبهك إذا استخدمها تطبيق",
+            "en": "Alerts you when an app uses them"
+          },
+          {
+            "ar": "يكشف التطبيقات التي لها صلاحيات تجسس",
+            "en": "Finds apps with spyware-grade access"
+          }
+        ],
+        "access": [
+          {
+            "ar": "إمكانية الوصول: ليضغط أزرار القفل في النظام نيابة عنك",
+            "en": "Accessibility: to press the system's lock buttons for you"
+          },
+          {
+            "ar": "الوصول إلى الإشعارات: لإيقاف البث إلى التلفاز",
+            "en": "Notification access: to stop casting to a TV"
+          },
+          {
+            "ar": "إعدادات الصوت: لكتم المايك",
+            "en": "Audio settings: to mute the microphone"
+          },
+          {
+            "ar": "الإشعارات: لتنبيهات الحماية",
+            "en": "Notifications: for protection alerts"
+          },
+          {
+            "ar": "رؤية التطبيقات المثبتة: لفحص صلاحياتها",
+            "en": "See installed apps: to check their permissions"
+          },
+          {
+            "ar": "العمل بعد تشغيل الجهاز: لتستمر الحماية",
+            "en": "Run after a restart: to keep protecting"
+          },
+          {
+            "ar": "المنبهات: ليعيد القفل في وقته",
+            "en": "Alarms: to lock again on time"
+          },
+          {
+            "ar": "البصمة: لحماية فتح القفل",
+            "en": "Fingerprint: to protect unlocking"
+          }
+        ],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.guard-ar-1.webp?v=2b8a15a2e7",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.guard-ar-2.webp?v=6dd8d83487"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.guard-en-1.webp?v=e61e7096fa",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.guard-en-2.webp?v=218ca4141b"
+          ]
+        }
+      }
     },
     {
       "packageName": "com.xq55.keyboard",
@@ -107,20 +315,27 @@
       "versionName": "0.10.2",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.RECORD_AUDIO"
+      ],
       "assetId": 928263403,
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.10.2-51/xq55-keyboard-0.10.2.apk",
       "size": 34703719,
       "sha256": "e034f9b7e98d080755ea4732183af2d3aede18816a6e40ba54ffdc3f1bd1dbf1",
       "changelog": "0.10.2: full name XQ55 Keyboard everywhere, short name only under the launcher icon",
+      "changelogAr": "الاسم الكامل XQ55 Keyboard في كل مكان، والاسم المختصر تحت الأيقونة فقط",
       "updatedAt": "2026-12-23T13:41:40Z",
       "release": "xq55-keyboard-v0.10.2-51",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef",
       "available": false,
-      "changelogAr": "الاسم الكامل XQ55 Keyboard في كل مكان، والاسم المختصر تحت الأيقونة فقط"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef",
+      "page": {
+        "features": []
+      }
     },
     {
       "packageName": "com.xq55.launcher",
@@ -128,6 +343,10 @@
       "versionName": "11.5",
       "name": "XQ55 Launcher",
       "minSdk": 31,
+      "permissions": [
+        "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+        "android.permission.REQUEST_DELETE_PACKAGES"
+      ],
       "assetId": 948127187,
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.5-106/xq55-launcher-11.5.apk",
       "size": 244937,
@@ -140,7 +359,43 @@
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.launcher.png?v=26921e2cca"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.launcher.png?v=26921e2cca",
+      "page": {
+        "features": [
+          {
+            "ar": "كل تطبيقاتك على الشاشة، بلا درج تطبيقات",
+            "en": "All your apps on the screen, with no app drawer"
+          },
+          {
+            "ar": "عدد الإشعارات على الأيقونات والمجلدات",
+            "en": "Notification counts on icons and folders"
+          },
+          {
+            "ar": "نسخة احتياطية من شاشتك في ملف واحد",
+            "en": "Back up your home screen to one file"
+          }
+        ],
+        "access": [
+          {
+            "ar": "الوصول إلى الإشعارات: لعرض عددها على الأيقونات",
+            "en": "Notification access: to show counts on icons"
+          },
+          {
+            "ar": "طلب إلغاء التثبيت: لحذف تطبيق من قائمته",
+            "en": "Request uninstall: to remove an app from its menu"
+          }
+        ],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-ar-1.webp?v=fd92e84d81",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-ar-2.webp?v=b211d4fb8f"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-en-1.webp?v=4a2e06f2f9",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-en-2.webp?v=d003fd8b0a"
+          ]
+        }
+      }
     },
     {
       "packageName": "com.xq55.mybox",
@@ -148,6 +403,12 @@
       "versionName": "1.0.39",
       "name": "XQ55 My Box",
       "minSdk": 26,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.REQUEST_INSTALL_PACKAGES"
+      ],
       "assetId": 936076025,
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.39/xq55-mybox.apk",
       "size": 1571792,
@@ -160,7 +421,42 @@
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
       },
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.mybox.png?v=dd2dd904c0"
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.mybox.png?v=dd2dd904c0",
+      "page": {
+        "features": [
+          {
+            "ar": "يثبت تطبيقات XQ55 ويحدثها من مكان واحد",
+            "en": "Installs and updates XQ55 apps in one place"
+          },
+          {
+            "ar": "يفحص كل ملف قبل تثبيته",
+            "en": "Checks every file before installing it"
+          },
+          {
+            "ar": "تحديث تلقائي يمكنك إيقافه",
+            "en": "Automatic updates that you can turn off"
+          }
+        ],
+        "access": [
+          {
+            "ar": "الإنترنت: لتنزيل التطبيقات",
+            "en": "Internet: to download apps"
+          },
+          {
+            "ar": "الإشعارات: لتنبيهك بالتحديثات",
+            "en": "Notifications: to tell you about updates"
+          },
+          {
+            "ar": "العمل بعد تشغيل الجهاز: للبحث عن التحديثات",
+            "en": "Run after a restart: to look for updates"
+          },
+          {
+            "ar": "تثبيت التطبيقات: لتثبيت ما تختاره وتحديثه",
+            "en": "Install apps: to install and update what you choose"
+          }
+        ],
+        "article": "https://xq55.com/xq55-my-box/"
+      }
     },
     {
       "packageName": "com.xq55.website",
@@ -168,11 +464,17 @@
       "versionName": "2.4.0",
       "name": "XQ55 Website",
       "minSdk": 24,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ],
       "assetId": 928253774,
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.4.0-31/xq55-website-2.4.0.apk",
       "size": 427403,
       "sha256": "71e2fcf44af8ccbdfe46adb63e690e0a2681aacbf1da0b57a08adce2085f24ca",
       "changelog": "2.4.0: saved articles update themselves, alerts list every new article, resume reading, search inside the article, keep screen on",
+      "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة",
       "updatedAt": "2026-12-23T13:39:48Z",
       "release": "xq55-website-v2.4.0-31",
       "about": {
@@ -180,8 +482,47 @@
         "en": "The XQ55.com website app"
       },
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de",
-      "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
+      "page": {
+        "features": [
+          {
+            "ar": "كل مقالات XQ55.com في تطبيق واحد",
+            "en": "Every XQ55.com article in one app"
+          },
+          {
+            "ar": "حفظ المقالات وقراءتها دون إنترنت",
+            "en": "Save articles and read them offline"
+          },
+          {
+            "ar": "إشعار عند نشر مقال جديد",
+            "en": "A notification when a new article is out"
+          }
+        ],
+        "access": [
+          {
+            "ar": "الإنترنت: لجلب المقالات",
+            "en": "Internet: to load the articles"
+          },
+          {
+            "ar": "الإشعارات: لتنبيهك بالمقالات الجديدة",
+            "en": "Notifications: to tell you about new articles"
+          },
+          {
+            "ar": "العمل بعد تشغيل الجهاز: للبحث عن مقالات جديدة",
+            "en": "Run after a restart: to look for new articles"
+          }
+        ],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.website-ar-1.webp?v=c3da1fa47d",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.website-ar-2.webp?v=b511711cd2"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.website-en-1.webp?v=c3da1fa47d",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.website-en-2.webp?v=3fafbff991"
+          ]
+        }
+      }
     }
   ],
-  "generatedAt": "2026-12-27T04:36:39Z"
+  "generatedAt": "2026-12-27T05:10:17Z"
 }

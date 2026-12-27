@@ -47,4 +47,22 @@
     <string name="download_failed">Download failed. Check the connection and try again.</string>
     <string name="verify_failed">The downloaded file failed the safety check, so it was not installed.</string>
     <string name="install_error">Couldn\'t start the install. Try again.</string>
+    <!-- An app's own page -->
+    <string name="details">Details</string>
+    <string name="back">Back</string>
+    <string name="features">Features</string>
+    <string name="pictures">Pictures</string>
+    <string name="picture_of">Picture %1$d of %2$d</string>
+    <string name="access">Permissions</string>
+    <string name="access_none">Asks for no permissions.</string>
+    <string name="article">Full guide on XQ55.com</string>
+    <string name="report">Report a problem</string>
+    <string name="report_how">The store copies these details and opens the contact page on XQ55.com. Paste them into the message and write what happened. The store sends nothing by itself.</string>
+    <string name="report_send">Copy and open contact page</string>
+    <string name="report_app">App: %s</string>
+    <string name="report_not_installed">%s, not installed</string>
+    <string name="report_device">Device: %s</string>
+    <string name="report_android">Android: %s</string>
+    <string name="report_store">XQ55 My Box: %s</string>
+    <string name="no_browser">There is no browser to open the link.</string>
 </resources>

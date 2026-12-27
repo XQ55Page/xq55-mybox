@@ -1,0 +1,240 @@
+{
+  "com.xq55.browser": {
+    "features": [
+      {
+        "ar": "يمسح كل شيء عند خروجك منه",
+        "en": "Clears everything when you leave it"
+      },
+      {
+        "ar": "يحجب الإعلانات وأدوات التتبع",
+        "en": "Blocks ads and trackers"
+      },
+      {
+        "ar": "يحذف رموز التتبع من الروابط",
+        "en": "Removes tracking codes from links"
+      }
+    ],
+    "permissions": {
+      "android.permission.INTERNET": {
+        "ar": "الإنترنت: لفتح المواقع",
+        "en": "Internet: to open websites"
+      }
+    }
+  },
+  "com.xq55.calendar": {
+    "features": [
+      {
+        "ar": "مواعيد تقويم قوقل ومهامك في شهر واحد",
+        "en": "Google Calendar events and tasks in one month"
+      },
+      {
+        "ar": "التاريخ الهجري وأوقات الصلاة وإمساكية رمضان",
+        "en": "Hijri date, prayer times and the Ramadan imsakiya"
+      },
+      {
+        "ar": "ويدجت للشهر والمهام وأوقات الصلاة",
+        "en": "Widgets for the month, tasks and prayer times"
+      }
+    ],
+    "permissions": {
+      "android.permission.READ_CALENDAR": {
+        "ar": "قراءة التقويم: لعرض مواعيدك",
+        "en": "Read calendar: to show your events"
+      },
+      "android.permission.WRITE_CALENDAR": {
+        "ar": "تعديل التقويم: لإضافة المواعيد وتعديلها",
+        "en": "Change calendar: to add and edit events"
+      },
+      "android.permission.RECEIVE_BOOT_COMPLETED": {
+        "ar": "العمل بعد تشغيل الجهاز: لتحديث الويدجت",
+        "en": "Run after a restart: to update the widgets"
+      }
+    }
+  },
+  "com.xq55.click": {
+    "features": [
+      {
+        "ar": "مراسلة رقم غير محفوظ عبر واتساب أو الرسائل",
+        "en": "Message an unsaved number by WhatsApp or SMS"
+      },
+      {
+        "ar": "يأخذ الرقم من نص تحدده في أي تطبيق",
+        "en": "Takes the number from text you select in any app"
+      },
+      {
+        "ar": "يعمل دون إنترنت ولا يحفظ الأرقام",
+        "en": "Works without internet and keeps no numbers"
+      }
+    ],
+    "permissions": {}
+  },
+  "com.xq55.docs": {
+    "features": [
+      {
+        "ar": "يعرض PDF و Word و Excel و PowerPoint",
+        "en": "Shows PDF, Word, Excel and PowerPoint"
+      },
+      {
+        "ar": "مسح المستندات ودمجها وتوقيعها",
+        "en": "Scan, merge and sign documents"
+      },
+      {
+        "ar": "ملفاتك تبقى في جهازك، فالتطبيق بلا صلاحية إنترنت",
+        "en": "Your files stay on your device: it has no internet permission"
+      }
+    ],
+    "permissions": {
+      "android.permission.MANAGE_EXTERNAL_STORAGE": {
+        "ar": "الوصول إلى كل الملفات: ليجد مستنداتك",
+        "en": "All files access: to find your documents"
+      },
+      "android.permission.READ_EXTERNAL_STORAGE": null,
+      "android.permission.USE_BIOMETRIC": {
+        "ar": "البصمة: لفتح التوقيعات المحفوظة",
+        "en": "Fingerprint: to open your saved signatures"
+      }
+    },
+    "article": "https://xq55.com/xq55-docs/"
+  },
+  "com.xq55.guard": {
+    "features": [
+      {
+        "ar": "يقفل الكاميرا والمايك والموقع بضغطة واحدة",
+        "en": "Locks the camera, mic and location in one tap"
+      },
+      {
+        "ar": "ينبهك إذا استخدمها تطبيق",
+        "en": "Alerts you when an app uses them"
+      },
+      {
+        "ar": "يكشف التطبيقات التي لها صلاحيات تجسس",
+        "en": "Finds apps with spyware-grade access"
+      }
+    ],
+    "permissions": {
+      "android.permission.BIND_ACCESSIBILITY_SERVICE": {
+        "ar": "إمكانية الوصول: ليضغط أزرار القفل في النظام نيابة عنك",
+        "en": "Accessibility: to press the system's lock buttons for you"
+      },
+      "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE": {
+        "ar": "الوصول إلى الإشعارات: لإيقاف البث إلى التلفاز",
+        "en": "Notification access: to stop casting to a TV"
+      },
+      "android.permission.QUERY_ALL_PACKAGES": {
+        "ar": "رؤية التطبيقات المثبتة: لفحص صلاحياتها",
+        "en": "See installed apps: to check their permissions"
+      },
+      "android.permission.POST_NOTIFICATIONS": {
+        "ar": "الإشعارات: لتنبيهات الحماية",
+        "en": "Notifications: for protection alerts"
+      },
+      "android.permission.MODIFY_AUDIO_SETTINGS": {
+        "ar": "إعدادات الصوت: لكتم المايك",
+        "en": "Audio settings: to mute the microphone"
+      },
+      "android.permission.SCHEDULE_EXACT_ALARM": {
+        "ar": "المنبهات: ليعيد القفل في وقته",
+        "en": "Alarms: to lock again on time"
+      },
+      "android.permission.USE_BIOMETRIC": {
+        "ar": "البصمة: لحماية فتح القفل",
+        "en": "Fingerprint: to protect unlocking"
+      },
+      "android.permission.RECEIVE_BOOT_COMPLETED": {
+        "ar": "العمل بعد تشغيل الجهاز: لتستمر الحماية",
+        "en": "Run after a restart: to keep protecting"
+      }
+    }
+  },
+  "com.xq55.launcher": {
+    "features": [
+      {
+        "ar": "كل تطبيقاتك على الشاشة، بلا درج تطبيقات",
+        "en": "All your apps on the screen, with no app drawer"
+      },
+      {
+        "ar": "عدد الإشعارات على الأيقونات والمجلدات",
+        "en": "Notification counts on icons and folders"
+      },
+      {
+        "ar": "نسخة احتياطية من شاشتك في ملف واحد",
+        "en": "Back up your home screen to one file"
+      }
+    ],
+    "permissions": {
+      "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE": {
+        "ar": "الوصول إلى الإشعارات: لعرض عددها على الأيقونات",
+        "en": "Notification access: to show counts on icons"
+      },
+      "android.permission.REQUEST_DELETE_PACKAGES": {
+        "ar": "طلب إلغاء التثبيت: لحذف تطبيق من قائمته",
+        "en": "Request uninstall: to remove an app from its menu"
+      }
+    }
+  },
+  "com.xq55.website": {
+    "features": [
+      {
+        "ar": "كل مقالات XQ55.com في تطبيق واحد",
+        "en": "Every XQ55.com article in one app"
+      },
+      {
+        "ar": "حفظ المقالات وقراءتها دون إنترنت",
+        "en": "Save articles and read them offline"
+      },
+      {
+        "ar": "إشعار عند نشر مقال جديد",
+        "en": "A notification when a new article is out"
+      }
+    ],
+    "permissions": {
+      "android.permission.INTERNET": {
+        "ar": "الإنترنت: لجلب المقالات",
+        "en": "Internet: to load the articles"
+      },
+      "android.permission.POST_NOTIFICATIONS": {
+        "ar": "الإشعارات: لتنبيهك بالمقالات الجديدة",
+        "en": "Notifications: to tell you about new articles"
+      },
+      "android.permission.RECEIVE_BOOT_COMPLETED": {
+        "ar": "العمل بعد تشغيل الجهاز: للبحث عن مقالات جديدة",
+        "en": "Run after a restart: to look for new articles"
+      }
+    }
+  },
+  "com.xq55.mybox": {
+    "features": [
+      {
+        "ar": "يثبت تطبيقات XQ55 ويحدثها من مكان واحد",
+        "en": "Installs and updates XQ55 apps in one place"
+      },
+      {
+        "ar": "يفحص كل ملف قبل تثبيته",
+        "en": "Checks every file before installing it"
+      },
+      {
+        "ar": "تحديث تلقائي يمكنك إيقافه",
+        "en": "Automatic updates that you can turn off"
+      }
+    ],
+    "permissions": {
+      "android.permission.INTERNET": {
+        "ar": "الإنترنت: لتنزيل التطبيقات",
+        "en": "Internet: to download apps"
+      },
+      "android.permission.REQUEST_INSTALL_PACKAGES": {
+        "ar": "تثبيت التطبيقات: لتثبيت ما تختاره وتحديثه",
+        "en": "Install apps: to install and update what you choose"
+      },
+      "android.permission.POST_NOTIFICATIONS": {
+        "ar": "الإشعارات: لتنبيهك بالتحديثات",
+        "en": "Notifications: to tell you about updates"
+      },
+      "android.permission.RECEIVE_BOOT_COMPLETED": {
+        "ar": "العمل بعد تشغيل الجهاز: للبحث عن التحديثات",
+        "en": "Run after a restart: to look for updates"
+      }
+    },
+    "article": "https://xq55.com/xq55-my-box/"
+  }
+}

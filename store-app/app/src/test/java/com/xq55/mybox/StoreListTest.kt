@@ -55,7 +55,7 @@ class StoreListTest {
         start { answer.await() }
         answer.complete(soon)
         waitFor("Soon")
-        rule.onNodeWithText("Soon").assertIsDisplayed().assertHasNoClickAction()
+        rule.onNodeWithText("Soon", useUnmergedTree = true).assertIsDisplayed().assertHasNoClickAction()
         rule.onAllNodesWithText("Install").assertCountEquals(1) // App 2's
     }
 

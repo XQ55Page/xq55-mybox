@@ -9,6 +9,7 @@ otherwise the icon is extracted from the APK.
 Runs inside GitHub Actions (needs GITHUB_REPOSITORY and GITHUB_TOKEN).
 """
 import glob
+import hashlib
 import json
 import os
 import re
@@ -73,6 +74,48 @@ def download(url, dest):
         shutil.copyfileobj(r, f)
 
 
+# Permissions that need no explanation: they give the app nothing of the person's.
+QUIET = {"ACCESS_NETWORK_STATE", "ACCESS_WIFI_STATE", "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_SPECIAL_USE",
+         "FOREGROUND_SERVICE_DATA_SYNC", "WAKE_LOCK", "VIBRATE", "UPDATE_PACKAGES_WITHOUT_USER_ACTION"}
+# Access the person turns on in the phone's settings: it belongs to a service, not to a permission line.
+SPECIAL = {"BIND_ACCESSIBILITY_SERVICE", "BIND_NOTIFICATION_LISTENER_SERVICE", "BIND_DEVICE_ADMIN", "BIND_VPN_SERVICE"}
+
+
+def permissions(apk):
+    """Every permission the APK asks for, without the quiet ones."""
+    asked = subprocess.run([AAPT2, "dump", "permissions", apk], capture_output=True, text=True).stdout
+    found = set(re.findall(r"uses-permission(?:-sdk-23)?: name='(android\.permission\.\w+)'", asked))
+    tree = subprocess.run([AAPT2, "dump", "xmltree", "--file", "AndroidManifest.xml", apk], capture_output=True, text=True).stdout
+    found |= {"android.permission." + p for p in SPECIAL if f'"android.permission.{p}"' in tree}
+    return sorted(p for p in found if p.rsplit(".", 1)[1] not in QUIET)
+
+
+def app_page(app, details):
+    """What the app's own page in the store shows: features, permissions with their reason, pictures, article."""
+    pkg, d = app["packageName"], details.get(app["packageName"], {})
+    out = {"features": d.get("features", [])}
+    if app.get("available", True):
+        known, access = d.get("permissions", {}), []
+        for p in app.get("permissions", []):
+            if p not in known:  # never hidden: shown by its own name until repo/details.json explains it
+                name = p.rsplit(".", 1)[1]
+                print(f"::warning::{pkg} asks for {name}, which repo/details.json does not explain")
+                access.append({"ar": f"صلاحية {name}", "en": f"Permission {name}"})
+            elif known[p]:  # null: covered by another line
+                access.append(known[p])
+        out["access"] = access
+    pictures = {}
+    for lang in ("ar", "en"):
+        files = sorted(glob.glob(os.path.join(ROOT, "repo", "pictures", f"{pkg}-{lang}-*.webp")))
+        base = icon_url(pkg).rsplit("/icons/", 1)[0] + "/pictures/"
+        pictures[lang] = [base + os.path.basename(f) + "?v=" + hashlib.sha256(open(f, "rb").read()).hexdigest()[:10] for f in files]
+    if any(pictures.values()):
+        out["pictures"] = pictures
+    if d.get("article"):
+        out["article"] = d["article"]
+    return out
+
+
 def badging(apk):
     """Read package name, versions, label, minSdk and icon path from an APK."""
     global AAPT2
@@ -87,6 +130,7 @@ def badging(apk):
     info["name"] = m.group(1) if m else info["packageName"]
     m = re.search(r"^(?:minSdkVersion|sdkVersion):'(\d+)'", out, re.M)
     info["minSdk"] = int(m.group(1)) if m else 1
+    info["permissions"] = permissions(apk)
     # Highest-density PNG icon, if the APK has one (adaptive XML icons are skipped).
     icons = re.findall(r"^application-icon-(\d+):'([^']+)'", out, re.M)
     pngs = [(int(d), p) for d, p in icons if p.endswith(".png")]
@@ -138,7 +182,7 @@ def main():
                     continue
                 cached = old.get(asset["id"])
                 apk = None
-                if cached and cached.get("size") == asset["size"]:
+                if cached and cached.get("size") == asset["size"] and "permissions" in cached:
                     entry = dict(cached)
                 else:
                     apk = os.path.join(tmp, f"{asset['id']}.apk")
@@ -206,6 +250,7 @@ def main():
     about = load("about.json", {})
     soon = set(load("coming-soon.json", []))
     beta = set(load("beta.json", []))
+    details = load("details.json", {})
     for e in best.values():
         e["name"] = names.get(e["packageName"], e["name"])
         a = about.get(e["packageName"], {})
@@ -222,9 +267,9 @@ def main():
         # A committed icon in repo/icons wins; the version in the URL refreshes phone caches.
         icon = os.path.join(ICONS, e["packageName"] + ".png")
         if os.path.exists(icon):
-            import hashlib
             v = hashlib.sha256(open(icon, "rb").read()).hexdigest()[:10]
             e["iconUrl"] = icon_url(e['packageName']) + f"?v={v}"
+        e["page"] = app_page(e, details)
         apps.append(e)
     apps.sort(key=lambda a: a["name"].lower())
 

@@ -167,19 +167,8 @@ def calendar(pkg, lang):
         print(sh(f"content insert --uri content://com.android.calendar/events --bind calendar_id:i:{row.group(1)} --bind 'title:s:{title}' "
                  f"--bind dtstart:l:{start} --bind dtend:l:{start + 3600000} --bind eventTimezone:s:UTC"))
     print(sh("content query --uri content://com.android.calendar/events --projection _id:calendar_id:title:dtstart:visible"))
-    adb("root")
-    time.sleep(3)
-    sh(f"am force-stop {pkg}")
-    prefs = f"/data/data/{pkg}/shared_prefs/{pkg}_preferences.xml"
-    kuwait = "".join(f'<string name="{k}">{v}</string>' for k, v in
-                     {"country": "KW", "city_index": "0", "lat": "29.3759", "lng": "47.9774"}.items())
-    print(sh(f"[ -f {prefs} ] || echo '<map></map>' > {prefs}; sed -i 's#</map>#{kuwait}</map>#' {prefs}; "
-             f"chown $(stat -c %u:%g /data/data/{pkg}) {prefs}; chmod 660 {prefs}; restorecon {prefs}; cat {prefs}"))
     launch(pkg)
     picture(pkg, lang, 1)
-    print(sh(f"am start -n {pkg}/.ui.PrayerTimesActivity"))
-    time.sleep(4)
-    picture(pkg, lang, 2)
 
 
 def launcher(pkg, lang):

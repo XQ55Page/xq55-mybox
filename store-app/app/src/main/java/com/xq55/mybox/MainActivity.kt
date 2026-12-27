@@ -14,6 +14,7 @@ import android.os.StrictMode
 import android.os.SystemClock
 import android.provider.Settings as SysSettings
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,11 +23,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
@@ -46,7 +48,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,6 +74,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.CancellationException
@@ -160,7 +162,7 @@ data class HeaderColors(
     val goldLight: Color, val goldMid: Color, val goldDark: Color,
 )
 
-private val LocalHeaderColors = staticCompositionLocalOf<HeaderColors> { error("XQ55Theme missing") }
+internal val LocalHeaderColors = staticCompositionLocalOf<HeaderColors> { error("XQ55Theme missing") }
 
 @Composable
 private fun xq55ColorScheme(dark: Boolean): ColorScheme {
@@ -317,6 +319,16 @@ fun StoreScreen(
     ) { value = StoreRepository.withStatusInBackground(context, apps) }
     val updates = entries.filter { it.status == AppStatus.UPDATE_AVAILABLE }
 
+    // The page of one app, over the list. It is remembered when the screen is drawn again.
+    var pageOf by rememberSaveable { mutableStateOf<String?>(null) }
+    val listState = rememberLazyListState()
+    val shown = entries.find { it.app.packageName == pageOf }
+    BackHandler(enabled = shown != null) { pageOf = null }
+    if (shown != null) {
+        AppPage(shown, tasks[shown.app.packageName], onInstall, onBack = { pageOf = null })
+        return
+    }
+
     Scaffold(
         topBar = {
             XQ55Header(title = stringResource(R.string.store_title)) {
@@ -339,7 +351,7 @@ fun StoreScreen(
         },
     ) { pad ->
         PullToRefreshBox(isRefreshing = loading, onRefresh = { reload() }, modifier = Modifier.padding(pad)) {
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp)) {
+            LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(12.dp)) {
                 // One item that is always there: the list holds on to its first item, so whatever
                 // appears here, or changes order below, stays in sight instead of above the edge.
                 item(key = "top") {
@@ -369,7 +381,7 @@ fun StoreScreen(
                     item { Text(stringResource(R.string.no_apps), modifier = Modifier.padding(16.dp)) }
                 }
                 items(entries, key = { it.app.packageName }) { entry ->
-                    AppCard(entry, tasks[entry.app.packageName], onInstall)
+                    AppCard(entry, tasks[entry.app.packageName], onInstall, onDetails = { pageOf = entry.app.packageName })
                 }
             }
         }
@@ -377,12 +389,10 @@ fun StoreScreen(
 }
 
 @Composable
-fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) {
+fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onDetails: () -> Unit) {
     val context = LocalContext.current
     val app = entry.app
     val language = Settings.language(context).collectAsState().value
-    val news = app.whatsNew(language)
-    var open by rememberSaveable(app.packageName) { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
         shape = CardShape,
@@ -391,9 +401,7 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
             contentColor = colorResource(R.color.text_on_muted),
         ),
     ) {
-        val newsLabel = stringResource(R.string.whats_new)
-        val tap = if (news.isEmpty()) Modifier else Modifier.clickable(onClickLabel = newsLabel) { open = !open }
-        Column(tap.padding(16.dp)) {
+        Column(Modifier.clickable(onClickLabel = stringResource(R.string.details), onClick = onDetails).padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppIcon(app)
                 Spacer(Modifier.width(12.dp))
@@ -406,67 +414,71 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit) 
                             Badge(stringResource(R.string.beta))
                         }
                     }
-                    val version = stringResource(R.string.version, app.versionName)
-                    val size = stringResource(R.string.size_mb, String.format(java.util.Locale.ROOT, "%.1f", app.size / 1_048_576.0))
-                    val sub = if (app.size > 0) "$version • $size" else version
                     val about = app.about[language].orEmpty()
                     if (about.isNotBlank()) {
-                        Text(about, fontSize = 13.sp, maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
+                        Text(about, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     // Version and size stay on one line: numbers never break.
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(sub, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        Text(versionAndSize(app), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false))
-                        if (news.isNotEmpty()) {
-                            Icon(if (open) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, null,
-                                Modifier.padding(start = 4.dp).size(18.dp), MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
+                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
+                            Modifier.padding(start = 4.dp).size(18.dp), MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 Spacer(Modifier.width(8.dp))
-                ActionButton(entry, task, onInstall, onOpen = {
-                    context.packageManager.getLaunchIntentForPackage(app.packageName)?.let(context::startActivity)
-                })
+                ActionButton(entry, task, onInstall)
             }
-            when (task) {
-                is TaskState.Downloading -> LinearProgressIndicator(
-                    progress = { task.progress }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
-                )
-                TaskState.Waiting, TaskState.Installing -> LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 8.dp))
-                is TaskState.Failed -> Text(task.message, color = MaterialTheme.colorScheme.error, fontSize = 12.sp,
-                    modifier = Modifier.padding(top = 8.dp))
-                null -> Unit
-            }
-            if (open && news.isNotEmpty()) {
-                HorizontalDivider(Modifier.padding(vertical = 12.dp))
-                Text(newsLabel, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(4.dp))
-                // A release without Arabic text shows the English one: each reads in its own direction.
-                Text(news, fontSize = 13.sp, modifier = Modifier.fillMaxWidth(),
-                    style = LocalTextStyle.current.copy(textDirection = TextDirection.Content))
-            }
+            TaskProgress(task)
         }
     }
 }
 
+/** "Version 6.5 • 0.3 MB" */
 @Composable
-private fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onOpen: () -> Unit) {
+internal fun versionAndSize(app: StoreApp): String {
+    val version = stringResource(R.string.version, app.versionName)
+    if (app.size <= 0) return version
+    return "$version • " + stringResource(R.string.size_mb, String.format(java.util.Locale.ROOT, "%.1f", app.size / 1_048_576.0))
+}
+
+/** How far the download or install is, or why it failed. */
+@Composable
+internal fun TaskProgress(task: TaskState?) {
+    when (task) {
+        is TaskState.Downloading -> LinearProgressIndicator(
+            progress = { task.progress }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+        )
+        TaskState.Waiting, TaskState.Installing -> LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 8.dp))
+        is TaskState.Failed -> Text(task.message, color = MaterialTheme.colorScheme.error, fontSize = 12.sp,
+            modifier = Modifier.padding(top = 8.dp))
+        null -> Unit
+    }
+}
+
+@Composable
+internal fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val onOpen = {
+        context.packageManager.getLaunchIntentForPackage(entry.app.packageName)?.let(context::startActivity)
+        Unit
+    }
     when {
         task is TaskState.Downloading || task == TaskState.Waiting ->
-            OutlinedButton(onClick = { Installer.cancel(entry.app.packageName) }, shape = ControlShape) { ButtonLabel(stringResource(R.string.cancel)) }
-        task == TaskState.Installing -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape) { ButtonLabel(stringResource(R.string.working)) }
+            OutlinedButton(onClick = { Installer.cancel(entry.app.packageName) }, shape = ControlShape, modifier = modifier) { ButtonLabel(stringResource(R.string.cancel)) }
+        task == TaskState.Installing -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape, modifier = modifier) { ButtonLabel(stringResource(R.string.working)) }
         entry.status == AppStatus.COMING_SOON -> Badge(stringResource(R.string.coming_soon)) // a word, not a button: there is nothing to tap
-        entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape) { ButtonLabel(stringResource(R.string.incompatible)) }
-        entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }, shape = ControlShape) { ButtonLabel(stringResource(R.string.install)) }
-        entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }, shape = ControlShape) { ButtonLabel(stringResource(R.string.update)) }
-        else -> OutlinedButton(onClick = onOpen, shape = ControlShape) { ButtonLabel(stringResource(R.string.open)) }
+        entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape, modifier = modifier) { ButtonLabel(stringResource(R.string.incompatible)) }
+        entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }, shape = ControlShape, modifier = modifier) { ButtonLabel(stringResource(R.string.install)) }
+        entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }, shape = ControlShape, modifier = modifier) { ButtonLabel(stringResource(R.string.update)) }
+        else -> OutlinedButton(onClick = onOpen, shape = ControlShape, modifier = modifier) { ButtonLabel(stringResource(R.string.open)) }
     }
 }
 
 /** A word about an app: "Beta" for one still being finished, "Soon" for one that cannot be installed yet. */
 @Composable
-private fun Badge(text: String) {
+internal fun Badge(text: String) {
     Text(
         text,
         color = colorResource(R.color.text_on_secondary), fontSize = 11.sp, fontWeight = FontWeight.Bold,
@@ -479,7 +491,7 @@ private fun Badge(text: String) {
 
 /** A button's label: always one line, and it shrinks to fit instead of breaking or being cut. */
 @Composable
-private fun ButtonLabel(text: String) {
+internal fun ButtonLabel(text: String) {
     val style = LocalTextStyle.current
     BasicText(
         text, style = style.copy(color = LocalContentColor.current), maxLines = 1, softWrap = false,
@@ -488,8 +500,8 @@ private fun ButtonLabel(text: String) {
 }
 
 @Composable
-private fun AppIcon(app: StoreApp) {
-    val mod = Modifier.size(52.dp).clip(CardShape)
+internal fun AppIcon(app: StoreApp, size: Dp = 52.dp) {
+    val mod = Modifier.size(size).clip(CardShape)
     var failed by remember(app.iconUrl) { mutableStateOf(false) }
     if (app.iconUrl != null && !failed) {
         AsyncImage(model = app.iconUrl, contentDescription = null, modifier = mod, onError = { failed = true })
@@ -503,10 +515,11 @@ private fun AppIcon(app: StoreApp) {
 /**
  * The site's black-and-gold header, as in XQ55 Website: near-black with a soft top glow,
  * the XQ55 logo as a faint gold watermark rising to the top edge, a gold thread underneath,
- * and the store's own icon beside the name. Reaches up behind the status bar.
+ * and the store's own icon beside the name, or the back arrow [onBack] on an app's page.
+ * Reaches up behind the status bar.
  */
 @Composable
-fun XQ55Header(title: String, actions: @Composable RowScope.() -> Unit) {
+fun XQ55Header(title: String, onBack: (() -> Unit)? = null, actions: @Composable RowScope.() -> Unit = {}) {
     val logo = ImageBitmap.imageResource(R.drawable.xq55_logo)
     val c = LocalHeaderColors.current
     Box(
@@ -548,7 +561,9 @@ fun XQ55Header(title: String, actions: @Composable RowScope.() -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             // The store's own icon, as on the home screen: both layers are 108 units with the
             // visible part in the middle 72, so they are drawn at 108/72 of the badge and cut to it.
-            Box(Modifier.size(44.dp).clip(CardShape), contentAlignment = Alignment.Center) {
+            if (onBack != null) {
+                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = c.accent) }
+            } else Box(Modifier.size(44.dp).clip(CardShape), contentAlignment = Alignment.Center) {
                 Image(painterResource(R.drawable.ic_launcher_background), null, Modifier.requiredSize(66.dp))
                 Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.requiredSize(66.dp))
             }

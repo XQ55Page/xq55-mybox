@@ -34,9 +34,10 @@ jobs:
 
       - name: Gather the files
         run: |
-          mkdir -p site/icons
+          mkdir -p site/icons site/pictures
           cp repo/apps.json site/apps.json
           cp repo/icons/*.png site/icons/ 2>/dev/null || true
+          cp repo/pictures/*.webp site/pictures/ 2>/dev/null || true
           touch site/.nojekyll
           # The newest store app under one address that never changes, for the website's download button.
           python3 - <<'PY'

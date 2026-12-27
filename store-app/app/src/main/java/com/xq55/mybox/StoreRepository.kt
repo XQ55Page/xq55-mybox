@@ -39,6 +39,8 @@ data class StoreApp(
     val sha256: String? = null,
     /** What changed, in Arabic; empty when the release came without it. */
     val changelogAr: String = "",
+    /** What the app's own page shows besides the card. */
+    val page: AppPageInfo = AppPageInfo(),
 ) {
     /**
      * What changed, in [language] ("ar" or "en"), without the "XQ55 Docs 5.3:" in front: the card
@@ -49,6 +51,15 @@ data class StoreApp(
             Regex("^(?:${Regex.escape(name)}\\s+)?v?${Regex.escape(versionName)}\\s*[:：-]\\s*"), ""
         ).replaceFirstChar { it.uppercaseChar() }
 }
+
+/** The app's own page, from repo/details.json and repo/pictures. Texts and pictures are by language: "ar" and "en". */
+data class AppPageInfo(
+    val features: List<Map<String, String>> = emptyList(),
+    /** Permissions with their reason: empty when the app asks for none, null when the index does not say. */
+    val access: List<Map<String, String>>? = null,
+    val pictures: Map<String, List<String>> = emptyMap(),
+    val article: String? = null,
+)
 
 enum class AppStatus { NOT_INSTALLED, UPDATE_AVAILABLE, UP_TO_DATE, INCOMPATIBLE, COMING_SOON }
 
@@ -203,6 +214,23 @@ object StoreRepository {
             beta = o.optBoolean("beta", false),
             sha256 = sha256,
             changelogAr = o.optString("changelogAr", ""),
+            page = parsePage(o.optJSONObject("page")),
+        )
+    }
+
+    /** The page's parts that are there and safe; anything missing or damaged only leaves its part out. */
+    private fun parsePage(o: JSONObject?): AppPageInfo {
+        if (o == null) return AppPageInfo()
+        fun texts(name: String) = o.optJSONArray(name)?.let { a ->
+            (0 until a.length()).mapNotNull(a::optJSONObject).map { mapOf("ar" to it.optString("ar"), "en" to it.optString("en")) }
+        }
+        fun pictures(language: String) = o.optJSONObject("pictures")?.optJSONArray(language)
+            ?.let { a -> (0 until a.length()).map(a::optString).filter(::isHttps) }.orEmpty()
+        return AppPageInfo(
+            features = texts("features").orEmpty(),
+            access = texts("access"),
+            pictures = mapOf("ar" to pictures("ar"), "en" to pictures("en")),
+            article = o.optString("article").takeIf(::isHttps),
         )
     }
 

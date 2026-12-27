@@ -1,0 +1,201 @@
+package com.xq55.mybox
+
+import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import coil.compose.AsyncImage
+
+private const val CONTACT_PAGE = "https://xq55.com/contact/"
+
+/** Width over height of the pictures in repo/pictures: a tall phone screen. */
+private const val PICTURE_SHAPE = 540f / 1200f
+
+/** One app: what it does, how it looks, what it asks for and why, and a way to report a problem. */
+@Composable
+fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onBack: () -> Unit) {
+    val context = LocalContext.current
+    val app = entry.app
+    val language = Settings.language(context).collectAsState().value
+    val news = app.whatsNew(language)
+    val features = app.page.features.mapNotNull { it[language]?.takeIf(String::isNotBlank) }
+    val pictures = app.page.pictures[language].orEmpty()
+    var reporting by rememberSaveable { mutableStateOf(false) }
+
+    Scaffold(topBar = { XQ55Header(title = app.name, onBack = onBack) }) { pad ->
+        Column(
+            Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                AppIcon(app, 72.dp)
+                Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(app.about[language].orEmpty(), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text(versionAndSize(app), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (app.beta) Badge(stringResource(R.string.beta))
+                }
+            }
+            Column {
+                ActionButton(entry, task, onInstall, if (entry.status == AppStatus.COMING_SOON) Modifier else Modifier.fillMaxWidth())
+                TaskProgress(task)
+            }
+            if (features.isNotEmpty()) Part(stringResource(R.string.features)) { features.forEach { Point(it) } }
+            if (pictures.isNotEmpty()) Pictures(pictures)
+            // A release without Arabic text shows the English one: each reads in its own direction.
+            if (news.isNotEmpty()) Part(stringResource(R.string.whats_new)) { Point(news) }
+            app.page.access?.let { access ->
+                Part(stringResource(R.string.access)) {
+                    if (access.isEmpty()) Point(stringResource(R.string.access_none))
+                    access.forEach { Point(it[language].orEmpty()) }
+                }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                app.page.article?.let { WideButton(stringResource(R.string.article)) { openLink(context, it) } }
+                WideButton(stringResource(R.string.report)) { reporting = true }
+            }
+        }
+    }
+    if (reporting) ReportDialog(app) { reporting = false }
+}
+
+/** A titled box of short lines. */
+@Composable
+private fun Part(title: String, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(CardShape).background(colorResource(R.color.bg_muted)).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(title, Modifier.semantics { heading() }, colorResource(R.color.text_on_muted), fontWeight = FontWeight.Bold)
+        content()
+    }
+}
+
+@Composable
+private fun Point(text: String) {
+    Text(
+        text, Modifier.fillMaxWidth(), colorResource(R.color.text_on_muted), fontSize = 14.sp,
+        style = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
+    )
+}
+
+@Composable
+private fun WideButton(label: String, onClick: () -> Unit) {
+    OutlinedButton(onClick, Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = ControlShape) { ButtonLabel(label) }
+}
+
+/** The pictures side by side; a tapped one fills the screen until it is tapped again. */
+@Composable
+private fun Pictures(addresses: List<String>) {
+    var large by rememberSaveable { mutableStateOf<String?>(null) }
+    val background = colorResource(R.color.bg_muted)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.pictures), Modifier.semantics { heading() }, fontWeight = FontWeight.Bold)
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            itemsIndexed(addresses) { i, address ->
+                AsyncImage(
+                    model = address, contentDescription = stringResource(R.string.picture_of, i + 1, addresses.size),
+                    contentScale = ContentScale.Crop,
+                    // The place is kept while a picture loads: nothing below it moves.
+                    modifier = Modifier.height(320.dp).aspectRatio(PICTURE_SHAPE).clip(CardShape).background(background)
+                        .clickable { large = address },
+                )
+            }
+        }
+    }
+    large?.let { address ->
+        Dialog(onDismissRequest = { large = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            AsyncImage(
+                model = address, contentDescription = null, contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxSize().clickable { large = null }.padding(16.dp),
+            )
+        }
+    }
+}
+
+/** Shows every word of the report before anything is copied: the store itself sends nothing. */
+@Composable
+private fun ReportDialog(app: StoreApp, onClose: () -> Unit) {
+    Dialog(onDismissRequest = onClose) {
+        // A dialog is a window of its own, which starts from the phone's language again.
+        AppLanguage {
+            val context = LocalContext.current
+            val report = remember(app) { reportText(context, app) }
+            Surface(shape = CardShape, color = colorResource(R.color.bg_elevated), contentColor = colorResource(R.color.text_on_elevated)) {
+                Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(stringResource(R.string.report), Modifier.semantics { heading() }, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                    Text(stringResource(R.string.report_how), fontSize = 14.sp)
+                    Text(
+                        report, Modifier.fillMaxWidth().clip(ControlShape).background(colorResource(R.color.bg_muted)).padding(12.dp),
+                        colorResource(R.color.text_on_muted), fontSize = 14.sp,
+                    )
+                    Button(
+                        onClick = {
+                            context.getSystemService(ClipboardManager::class.java)
+                                .setPrimaryClip(ClipData.newPlainText(context.getString(R.string.report), report))
+                            openLink(context, CONTACT_PAGE)
+                            onClose()
+                        },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = ControlShape,
+                    ) { ButtonLabel(stringResource(R.string.report_send)) }
+                    WideButton(stringResource(R.string.cancel), onClose)
+                }
+            }
+        }
+    }
+}
+
+/** The app and its version on this phone, the phone's model, and the Android and store versions. Nothing else. */
+internal fun reportText(context: Context, app: StoreApp): String {
+    val installed = try {
+        context.packageManager.getPackageInfo(app.packageName, 0).versionName
+    } catch (_: PackageManager.NameNotFoundException) {
+        null
+    }
+    val name = if (installed == null) context.getString(R.string.report_not_installed, app.name) else "${app.name} $installed"
+    return listOf(
+        context.getString(R.string.report_app, name),
+        context.getString(R.string.report_device, "${Build.MANUFACTURER} ${Build.MODEL}"),
+        context.getString(R.string.report_android, Build.VERSION.RELEASE),
+        context.getString(R.string.report_store, BuildConfig.VERSION_NAME),
+    ).joinToString("\n")
+}
+
+private fun openLink(context: Context, address: String) {
+    try {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (e: ActivityNotFoundException) {
+        XLog.w("page: no browser on this phone", e)
+        Toast.makeText(context, R.string.no_browser, Toast.LENGTH_LONG).show()
+    }
+}

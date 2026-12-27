@@ -48,4 +48,22 @@
     <string name="download_failed">فشل التنزيل. تحقق من الاتصال وأعد المحاولة.</string>
     <string name="verify_failed">لم يجتز الملف المنزل فحص الأمان، فلم يثبت.</string>
     <string name="install_error">تعذر بدء التثبيت. أعد المحاولة.</string>
+    <!-- An app's own page -->
+    <string name="details">التفاصيل</string>
+    <string name="back">رجوع</string>
+    <string name="features">المميزات</string>
+    <string name="pictures">صور من التطبيق</string>
+    <string name="picture_of">صورة %1$d من %2$d</string>
+    <string name="access">الصلاحيات</string>
+    <string name="access_none">لا يطلب أي صلاحية.</string>
+    <string name="article">الشرح الكامل في XQ55.com</string>
+    <string name="report">أبلغ عن مشكلة</string>
+    <string name="report_how">ينسخ المتجر هذه المعلومات ويفتح صفحة الاتصال في XQ55.com. الصقها في الرسالة واكتب ما حدث. لا يرسل المتجر شيئا من نفسه.</string>
+    <string name="report_send">نسخ وفتح صفحة الاتصال</string>
+    <string name="report_app">التطبيق: %s</string>
+    <string name="report_not_installed">%s غير مثبت</string>
+    <string name="report_device">الجهاز: %s</string>
+    <string name="report_android">أندرويد: %s</string>
+    <string name="report_store">XQ55 My Box: %s</string>
+    <string name="no_browser">لا يوجد متصفح لفتح الرابط.</string>
 </resources>

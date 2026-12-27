@@ -11,6 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import coil.Coil
+import coil.ImageLoader
+import kotlinx.coroutines.Dispatchers
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -33,11 +36,15 @@ class ScreensTest {
         StoreApp("com.xq55.keyboard", "XQ55 Keyboard", 7, "0.3.2", "", null, "", 34_000_000, "", 26,
             mapOf("ar" to "لوحة مفاتيح عربية وإنجليزية", "en" to "Arabic and English keyboard"), available = false),
         StoreApp("com.xq55.docs", "XQ55 Docs", 31, "4.0", "", null, "4.0: menus follow the language", 230_000, "", 26,
-            mapOf("ar" to "كل مستنداتك في مكان واحد", "en" to "All your documents in one place"), beta = true),
+            mapOf("ar" to "كل مستنداتك في مكان واحد", "en" to "All your documents in one place"), beta = true,
+            page = StoreRepository.parse(File("../../repo/apps.json").readText()).first { it.packageName == "com.xq55.docs" }.page
+                .copy(pictures = listOf("ar", "en").associateWith { l -> (1..2).map { File("../../repo/pictures/com.xq55.docs-$l-$it.webp").toURI().toString() } })),
     )
 
     private fun shot(name: String, appLanguage: String? = null, menu: Boolean = false, open: List<String> = emptyList()) {
         Settings.setLanguage(rule.activity, appLanguage ?: rule.activity.resources.configuration.locales[0].language)
+        // Pictures come from the repository's files, read at once.
+        Coil.setImageLoader(ImageLoader.Builder(rule.activity).dispatcher(Dispatchers.Main.immediate).allowHardware(false).build())
         rule.setContent {
             AppLanguage {
                 XQ55Theme {
@@ -64,9 +71,12 @@ class ScreensTest {
     @Test @Config(qualifiers = "en-w400dp-h700dp-notnight") fun arabicChosenOnEnglishPhone() = shot("app-ar-on-en-phone", "ar")
     @Test @Config(qualifiers = "ar-w400dp-h700dp-night") fun englishChosenOnArabicPhone() = shot("app-en-on-ar-phone", "en")
 
-    // A tapped card shows what's new, each text in its own direction.
-    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun newsArabic() = shot("news-ar", open = listOf("XQ55 Browser", "XQ55 Docs"))
-    @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun newsEnglish() = shot("news-en", open = listOf("XQ55 Browser", "XQ55 Docs"))
+    // A tapped card opens the app's page.
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun pageArabic() = shot("page-ar", open = listOf("XQ55 Docs"))
+    @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun pageEnglish() = shot("page-en", open = listOf("XQ55 Docs"))
+    @Test @Config(qualifiers = "ar-w320dp-h1500dp-night") fun pageArabicSmallDark() = shot("page-ar-small", open = listOf("XQ55 Docs"))
+    @Test @Config(qualifiers = "en-w400dp-h1500dp-notnight") fun pageEnglishWhole() = shot("page-en-whole", open = listOf("XQ55 Docs"))
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun pageSoon() = shot("page-soon", open = listOf("XQ55 Keyboard"))
 
     // The ⋮ menu.
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun menuArabic() = shot("menu-ar", menu = true)
