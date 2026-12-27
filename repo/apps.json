@@ -294,40 +294,6 @@
             "en": "Finds apps with spyware-grade access"
           }
         ],
-        "access": [
-          {
-            "ar": "إمكانية الوصول: ليضغط أزرار القفل في النظام نيابة عنك",
-            "en": "Accessibility: to press the system's lock buttons for you"
-          },
-          {
-            "ar": "الوصول إلى الإشعارات: لإيقاف البث إلى التلفاز",
-            "en": "Notification access: to stop casting to a TV"
-          },
-          {
-            "ar": "إعدادات الصوت: لكتم المايك",
-            "en": "Audio settings: to mute the microphone"
-          },
-          {
-            "ar": "الإشعارات: لتنبيهات الحماية",
-            "en": "Notifications: for protection alerts"
-          },
-          {
-            "ar": "رؤية التطبيقات المثبتة: لفحص صلاحياتها",
-            "en": "See installed apps: to check their permissions"
-          },
-          {
-            "ar": "العمل بعد تشغيل الجهاز: لتستمر الحماية",
-            "en": "Run after a restart: to keep protecting"
-          },
-          {
-            "ar": "المنبهات: ليعيد القفل في وقته",
-            "en": "Alarms: to lock again on time"
-          },
-          {
-            "ar": "البصمة: لحماية فتح القفل",
-            "en": "Fingerprint: to protect unlocking"
-          }
-        ],
         "pictures": {
           "ar": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.guard-ar-1.webp?v=2b8a15a2e7",
@@ -338,7 +304,8 @@
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.guard-en-2.webp?v=218ca4141b"
           ]
         }
-      }
+      },
+      "available": false
     },
     {
       "packageName": "com.xq55.keyboard",
@@ -606,5 +573,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T08:47:40Z"
+  "generatedAt": "2026-12-27T08:48:44Z"
 }
