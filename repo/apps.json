@@ -510,6 +510,37 @@
       }
     },
     {
+      "packageName": "com.xq55.systeminfo",
+      "versionCode": 8,
+      "versionName": "1.7",
+      "minSdk": 26,
+      "name": "XQ55 System Info",
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
+      "size": 0,
+      "about": {
+        "ar": "تفاصيل جهازك وقطعه وحالته الآن",
+        "en": "Your device, its parts and live state"
+      },
+      "available": false,
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.systeminfo.png?v=54e5380e3f",
+      "page": {
+        "features": [
+          {
+            "ar": "يعرض المعالج والذاكرة والشاشة والكاميرا والبطارية",
+            "en": "Shows the processor, memory, screen, cameras and battery"
+          },
+          {
+            "ar": "يذكر شركة كل قطعة يعلنها الهاتف",
+            "en": "Names the company of each part the phone reveals"
+          },
+          {
+            "ar": "يعمل دون إنترنت ولا يجمع أي معلومات",
+            "en": "Works without internet and collects nothing"
+          }
+        ]
+      }
+    },
+    {
       "packageName": "com.xq55.website",
       "versionCode": 31,
       "versionName": "2.4.0",
@@ -575,5 +606,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T08:43:00Z"
+  "generatedAt": "2026-12-27T08:43:30Z"
 }
