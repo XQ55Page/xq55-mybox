@@ -159,8 +159,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 59,
-      "versionName": "6.8",
+      "versionCode": 60,
+      "versionName": "6.9",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -168,14 +168,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 951216613,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.8-59/xq55-docs-6.8.apk",
-      "size": 347928,
-      "sha256": "39a5b3b1de267d02ac2a50ad75044eacfd9627f86e01bc65115e6b025f04c5a0",
-      "changelog": "6.8: contents, go to page, night reading, copy text, page numbers",
-      "changelogAr": "الانتقال إلى صفحة وفهرس الملف والقراءة الليلية ونسخ النص وترقيم الصفحات، وإصلاح توقف على أندرويد 12 إلى 14",
-      "updatedAt": "2026-12-27T08:42:55Z",
-      "release": "xq55-docs-v6.8-59",
+      "assetId": 952762782,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.9-60/xq55-docs-6.9.apk",
+      "size": 360427,
+      "sha256": "5c06173e93e39bb52a2e124eba638581033b99715fd7f29f9b8d3c607e29eda5",
+      "changelog": "6.9 Shortcuts for sending files by mail, to a folder or to OneDrive",
+      "changelogAr": "احفظ اختصارا لبريد أو مجلد أو تطبيق ون درايف، ثم أرسل إليه الملف بعد المسح أو عند المشاركة.",
+      "updatedAt": "2026-12-27T14:46:05Z",
+      "release": "xq55-docs-v6.9-60",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -573,5 +573,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T14:28:45Z"
+  "generatedAt": "2026-12-27T14:46:09Z"
 }
