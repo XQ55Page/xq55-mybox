@@ -26,7 +26,7 @@
   },
   "xq55-browser-v4.0-31": {
    "app": "xq55-browser",
-   "count": 104
+   "count": 107
   },
   "xq55-guard-v1.26-27": {
    "app": "xq55-guard",
@@ -34,11 +34,11 @@
   },
   "xq55-guard-v1.25-26": {
    "app": "xq55-guard",
-   "count": 49
+   "count": 52
   },
   "store-v1.0.39": {
    "app": "store",
-   "count": 73
+   "count": 76
   },
   "xq55-calendar-v2.1.0-40": {
    "app": "xq55-calendar",
@@ -46,7 +46,7 @@
   },
   "xq55-calendar-v2.0.2-39": {
    "app": "xq55-calendar",
-   "count": 71
+   "count": 74
   },
   "store-v1.0.38": {
    "app": "store",
@@ -66,11 +66,11 @@
   },
   "xq55-keyboard-v0.10.1-50": {
    "app": "xq55-keyboard",
-   "count": 131
+   "count": 134
   },
   "xq55-website-v2.3.4-29": {
    "app": "xq55-website",
-   "count": 122
+   "count": 125
   },
   "xq55-docs-v6.0-51": {
    "app": "xq55-docs",
@@ -86,11 +86,11 @@
   },
   "xq55-click-v4.2-33": {
    "app": "xq55-click",
-   "count": 20
+   "count": 23
   },
   "xq55-click-v4.3-34": {
    "app": "xq55-click",
-   "count": 52
+   "count": 55
   },
   "xq55-docs-v6.5-56": {
    "app": "xq55-docs",
@@ -98,15 +98,15 @@
   },
   "xq55-docs-v6.6-57": {
    "app": "xq55-docs",
-   "count": 71
+   "count": 74
   },
   "store-v1.0.40": {
    "app": "store",
-   "count": 136
+   "count": 146
   },
   "xq55-docs-v6.7-58": {
    "app": "xq55-docs",
-   "count": 18
+   "count": 27
   },
   "xq55-launcher-v11.6-107": {
    "app": "xq55-launcher",
@@ -115,19 +115,23 @@
   "xq55-launcher-v11.7-108": {
    "app": "xq55-launcher",
    "count": 0
+  },
+  "xq55-docs-v6.8-59": {
+   "app": "xq55-docs",
+   "count": 0
   }
  },
  "days": {
   "2026-12-27": {
-   "store": 290,
-   "xq55-browser": 232,
-   "xq55-calendar": 182,
-   "xq55-click": 212,
-   "xq55-docs": 571,
-   "xq55-guard": 161,
-   "xq55-keyboard": 154,
+   "store": 303,
+   "xq55-browser": 235,
+   "xq55-calendar": 185,
+   "xq55-click": 218,
+   "xq55-docs": 583,
+   "xq55-guard": 164,
+   "xq55-keyboard": 157,
    "xq55-launcher": 185,
-   "xq55-website": 235
+   "xq55-website": 238
   }
  }
 }
