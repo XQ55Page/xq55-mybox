@@ -1,0 +1,44 @@
+# Run by hand: takes the pictures of the apps' pages on a test phone and prints them to the log.
+# It publishes nothing (see scripts/app_pictures.py).
+name: Take app pictures
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Packages separated by commas, or empty for all
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        apps: ${{ fromJSON(inputs.only && format('["{0}"]', inputs.only) || '["com.xq55.click,com.xq55.docs","com.xq55.guard,com.xq55.calendar","com.xq55.launcher,com.xq55.website"]') }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - run: pip install --quiet pillow
+
+      - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ONLY: ${{ matrix.apps }}
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 scripts/app_pictures.py

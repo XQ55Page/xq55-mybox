@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""On a running emulator: takes the pictures shown on an app's page in the store.
+
+Installs the version the store lists, fills it with made-up samples (no real names, numbers or
+files), opens the screens below in Arabic and in English, and prints each picture to the log as
+"PICTURE <package> <language> <number> <base64 webp>". Nothing is published: a picture is looked at
+first, then saved by hand as repo/pictures/<package>-<language>-<number>.webp.
+
+ONLY=<package>[,<package>] takes only those. XQ55 Browser has none: it does not allow screenshots."""
+import base64
+import datetime
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+import zipfile
+
+from PIL import Image, ImageDraw
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TMP = tempfile.mkdtemp()
+WIDTH = 540
+
+
+def adb(*a, timeout=180):
+    r = subprocess.run(["adb", *a], capture_output=True, text=True, errors="replace", timeout=timeout)
+    return (r.stdout + r.stderr).strip()
+
+
+def sh(command):
+    return adb("shell", command)
+
+
+def screen():
+    """[(text, x, y)] of what is on the screen."""
+    ui = adb("exec-out", "uiautomator", "dump", "/dev/tty")
+    found = []
+    for node in re.findall(r"<node [^>]*>", ui):
+        b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node)
+        for key in ("text", "content-desc"):
+            t = re.search(rf' {key}="([^"]+)"', node)
+            if t and b:
+                x1, y1, x2, y2 = map(int, b.groups())
+                found.append((t.group(1), (x1 + x2) // 2, (y1 + y2) // 2))
+    return found
+
+
+def tap(*names):
+    """Taps the first thing on the screen called one of [names]; False when there is none."""
+    for text, x, y in screen():
+        if text in names:
+            sh(f"input tap {x} {y}")
+            time.sleep(3)
+            return True
+    print("  nothing called", names, flush=True)
+    return False
+
+
+def picture(pkg, lang, n):
+    png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout
+    im = Image.open(io.BytesIO(png)).convert("RGB")
+    im = im.resize((WIDTH, round(im.height * WIDTH / im.width)), Image.LANCZOS)
+    out = io.BytesIO()
+    im.save(out, "WEBP", quality=80, method=6)
+    print(f"{pkg} {lang} {n}:", [t for t, _, _ in screen()][:25], flush=True)
+    print("PICTURE", pkg, lang, n, base64.b64encode(out.getvalue()).decode(), flush=True)
+
+
+def launch(pkg):
+    sh(f"monkey -p {pkg} -c android.intent.category.LAUNCHER 1")
+    time.sleep(6)
+
+
+def click(pkg, lang):
+    text = "رقمي 50000000" if lang == "ar" else "My number is 50000000"
+    sh("input keyevent KEYCODE_HOME")
+    sh(f"am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT '{text}' -n {pkg}/.MainActivity")
+    time.sleep(5)
+    picture(pkg, lang, 1)
+    sh(f"am start -a android.intent.action.APPLICATION_PREFERENCES -p {pkg}")
+    time.sleep(4)
+    picture(pkg, lang, 2)
+
+
+def sample_pdf(path, title, pages):
+    ims = []
+    for p in range(1, pages + 1):
+        im = Image.new("RGB", (1240, 1754), "white")
+        d = ImageDraw.Draw(im)
+        d.text((110, 120), title, fill="black", font_size=64)
+        d.text((1080, 1640), str(p), fill="black", font_size=36)
+        for row in range(26):
+            d.rectangle((110, 280 + row * 50, 1130 - (row * 97) % 260, 296 + row * 50), fill=(205, 205, 205))
+        ims.append(im)
+    ims[0].save(path, "PDF", save_all=True, append_images=ims[1:], resolution=150)
+
+
+def docs(pkg, lang):
+    names = {
+        "ar": ["دليل المستخدم.pdf", "خطة الأسبوع.docx", "ميزانية تجريبية.xlsx", "عرض المشروع.pptx", "قائمة المهام.txt", "نموذج فارغ.pdf"],
+        "en": ["User guide.pdf", "Week plan.docx", "Sample budget.xlsx", "Project slides.pptx", "To do.txt", "Empty form.pdf"],
+    }[lang]
+    sh("rm -rf /sdcard/Documents/* /sdcard/Download/*")
+    for name in names:
+        path = os.path.join(TMP, name)
+        if name.endswith(".pdf"):
+            sample_pdf(path, "XQ55 sample document", 4)
+        elif name.endswith(".txt"):
+            open(path, "w").write("XQ55\n" * 200)
+        else:
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("sample.bin", os.urandom(40_000))
+        adb("push", path, f"/sdcard/Documents/{name}")
+    sh(f"appops set {pkg} MANAGE_EXTERNAL_STORAGE allow")
+    launch(pkg)
+    picture(pkg, lang, 1)
+    tap(names[0], names[0][:-4])
+    time.sleep(3)
+    picture(pkg, lang, 2)
+
+
+def guard(pkg, lang):
+    sh(f"dumpsys deviceidle whitelist +{pkg}")
+    launch(pkg)
+    picture(pkg, lang, 1)
+    sh("input swipe 540 1900 540 700 600")
+    time.sleep(3)
+    picture(pkg, lang, 2)
+
+
+def calendar(pkg, lang):
+    own = "caller_is_syncadapter=true&account_name=XQ55&account_type=LOCAL"
+    sh(f"content delete --uri 'content://com.android.calendar/calendars?{own}'")
+    sh(f"content insert --uri 'content://com.android.calendar/calendars?{own}' --bind account_name:s:XQ55 "
+       "--bind account_type:s:LOCAL --bind name:s:XQ55 --bind calendar_displayName:s:XQ55 --bind calendar_color:i:-3890880 "
+       "--bind calendar_access_level:i:700 --bind ownerAccount:s:XQ55 --bind visible:i:1 --bind sync_events:i:1")
+    row = re.search(r"_id=(\d+)", sh("content query --uri content://com.android.calendar/calendars --projection _id --where \"account_name='XQ55'\""))
+    today = datetime.datetime.now(datetime.timezone.utc).replace(hour=9, minute=0, second=0, microsecond=0)
+    events = {"ar": ["اجتماع", "موعد الأسنان", "تسليم المشروع", "رحلة", "رياضة"],
+              "en": ["Meeting", "Dentist", "Project due", "Trip", "Workout"]}[lang]
+    for i, (title, day) in enumerate(zip(events, (0, 2, 5, -4, -8))):
+        start = int((today + datetime.timedelta(days=day, hours=i)).timestamp() * 1000)
+        print(sh(f"content insert --uri content://com.android.calendar/events --bind calendar_id:i:{row.group(1)} --bind 'title:s:{title}' "
+                 f"--bind dtstart:l:{start} --bind dtend:l:{start + 3600000} --bind eventTimezone:s:UTC"))
+    launch(pkg)
+    picture(pkg, lang, 1)
+    sh(f"am start -n {pkg}/.ui.SettingsActivity")
+    time.sleep(4)
+    picture(pkg, lang, 2)
+
+
+def launcher(pkg, lang):
+    adb("root")
+    time.sleep(3)
+    launch(pkg)
+    sh(f"am force-stop {pkg}")
+    prefs = f"/data/data/{pkg}/shared_prefs/xq55home.xml"
+    print(sh(f"""grep -q 'name="lang"' {prefs} || sed -i 's#</map>#<string name="lang">{lang}</string></map>#' {prefs}; grep lang {prefs}"""))
+    sh(f"cmd notification allow_listener {pkg}/{pkg}.BadgeService")
+    sh(f"am start -a android.intent.action.MAIN -c android.intent.category.HOME -p {pkg}")
+    time.sleep(8)
+    picture(pkg, lang, 1)
+    launch(pkg)
+    picture(pkg, lang, 2)
+
+
+def website(pkg, lang):
+    launch(pkg)
+    time.sleep(12)
+    picture(pkg, lang, 1)
+    sh("input tap 540 1300")
+    time.sleep(12)
+    picture(pkg, lang, 2)
+
+
+def mybox(pkg, lang):
+    adb("root")
+    time.sleep(3)
+    launch(pkg)
+    time.sleep(6)
+    picture(pkg, lang, 1)
+    tap("XQ55 Docs")
+    picture(pkg, lang, 2)
+
+
+SCREENS = {f"com.xq55.{f.__name__}": f for f in (click, docs, guard, calendar, launcher, website, mybox)}
+
+with open(os.path.join(ROOT, "repo", "apps.json"), encoding="utf-8") as f:
+    INDEX = {a["packageName"]: a for a in json.load(f)["apps"]}
+only = [p for p in os.environ.get("ONLY", "").split(",") if p] or list(SCREENS)
+print(sh("wm size"), sh("wm density"))
+sh("settings put global sysui_demo_allowed 1")
+for extra in ("enter", "clock -e hhmm 1000", "notifications -e visible false", "battery -e level 100 -e plugged false",
+              "network -e wifi show -e level 4 -e mobile hide"):
+    sh(f"am broadcast -a com.android.systemui.demo -e command {extra}")
+failed = False
+for pkg in only:
+    apk = os.path.join(TMP, "app.apk")
+    urllib.request.urlretrieve(INDEX[pkg]["apkUrl"], apk)
+    for lang in ("ar", "en"):
+        adb("uninstall", pkg)
+        print(pkg, INDEX[pkg]["versionName"], adb("install", "-g", apk)[-40:], flush=True)
+        sh(f"cmd locale set-app-locales {pkg} --user 0 --locales {lang}")
+        try:
+            SCREENS[pkg](pkg, lang)
+        except Exception as e:
+            failed = True
+            print(f"{pkg} {lang} FAILED: {type(e).__name__}: {e}", flush=True)
+    adb("uninstall", pkg)
+sys.exit(failed)
