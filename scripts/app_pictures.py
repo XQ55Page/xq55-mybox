@@ -135,8 +135,10 @@ def docs(pkg, lang):
 
 
 def guard(pkg, lang):
-    sh("settings put secure enabled_accessibility_services ''")
-    time.sleep(2)
+    launch(pkg)
+    for state in (f"{pkg}/.system.GuardA11yService", "''"):  # it starts surely only the second time
+        sh(f"settings put secure enabled_accessibility_services {state}; settings put secure accessibility_enabled 1")
+        time.sleep(4)
     sh(f"settings put secure enabled_accessibility_services {pkg}/.system.GuardA11yService; settings put secure accessibility_enabled 1")
     time.sleep(8)
     launch(pkg)
@@ -171,7 +173,8 @@ def calendar(pkg, lang):
     prefs = f"/data/data/{pkg}/shared_prefs/{pkg}_preferences.xml"
     kuwait = "".join(f'<string name="{k}">{v}</string>' for k, v in
                      {"country": "KW", "city_index": "0", "lat": "29.3759", "lng": "47.9774"}.items())
-    print(sh(f"sed -i 's#</map>#{kuwait}</map>#' {prefs}; grep -c KW {prefs}"))
+    print(sh(f"[ -f {prefs} ] || echo '<map></map>' > {prefs}; sed -i 's#</map>#{kuwait}</map>#' {prefs}; "
+             f"chown $(stat -c %u:%g /data/data/{pkg}) {prefs}; chmod 660 {prefs}; restorecon {prefs}; cat {prefs}"))
     launch(pkg)
     picture(pkg, lang, 1)
     print(sh(f"am start -n {pkg}/.ui.PrayerTimesActivity"))
