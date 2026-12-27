@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 43,
-      "versionName": "3.0.0",
+      "versionCode": 44,
+      "versionName": "3.1.0",
       "name": "XQ55 Calendar",
       "minSdk": 26,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 954465839,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.0.0-43/xq55-calendar-3.0.0.apk",
-      "size": 5677802,
-      "sha256": "d9136cb6250b5c715497d8574c642506b691e1a0701bd795d39226a7feab3618",
-      "changelog": "3.0.0: Material 3 design with wallpaper colours",
-      "changelogAr": "تصميم جديد بألوان خلفية جهازك في التطبيق والويدجت، ومظهر مثل الجهاز أو فاتح أو داكن، وألوان XQ55 باقية في الإعدادات",
-      "updatedAt": "2026-12-27T21:12:21Z",
-      "release": "xq55-calendar-v3.0.0-43",
+      "assetId": 954674038,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.1.0-44/xq55-calendar-3.1.0.apk",
+      "size": 3286046,
+      "sha256": "a7784b2c2233a027cca6bac6a2bf5331eeee4f5df54022a386462b5dd997b26e",
+      "changelog": "3.1.0: every screen rebuilt with Jetpack Compose",
+      "changelogAr": "كل شاشات التطبيق بأحدث مكونات Material 3 مع بقاء كل الميزات والإعدادات، والموعد والمهمة يفتحان في لوحة من الأسفل، والأرقام 0-9 في نافذتي اختيار التاريخ والوقت، وحجم التطبيق أصغر بنحو 40%",
+      "updatedAt": "2026-12-27T22:01:05Z",
+      "release": "xq55-calendar-v3.1.0-44",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -331,22 +331,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 51,
-      "versionName": "0.10.2",
+      "versionCode": 52,
+      "versionName": "0.11.0",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 928263403,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.10.2-51/xq55-keyboard-0.10.2.apk",
-      "size": 34703719,
-      "sha256": "e034f9b7e98d080755ea4732183af2d3aede18816a6e40ba54ffdc3f1bd1dbf1",
-      "changelog": "0.10.2: full name XQ55 Keyboard everywhere, short name only under the launcher icon",
-      "changelogAr": "الاسم الكامل XQ55 Keyboard في كل مكان، والاسم المختصر تحت الأيقونة فقط",
-      "updatedAt": "2026-12-23T13:41:40Z",
-      "release": "xq55-keyboard-v0.10.2-51",
+      "assetId": 954673678,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.11.0-52/xq55-keyboard-0.11.0.apk",
+      "size": 41754297,
+      "sha256": "b5d761daee1e6f09ba3fb2f8a7f7164e0f1fd33f106ee825dc4c108b7d0b48c5",
+      "changelog": "0.11.0: settings in Material 3 Expressive with the phone's colours; look like the phone, light or dark; XQ55 colours option; device colours keyboard style for new installs",
+      "changelogAr": "تصميم جديد للإعدادات بألوان خلفية جهازك، والمظهر مثل الجهاز أو فاتح أو داكن، وخيار ألوان XQ55، ونمط ألوان الجهاز للوحة",
+      "updatedAt": "2026-12-27T22:00:52Z",
+      "release": "xq55-keyboard-v0.11.0-52",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T21:52:26Z"
+  "generatedAt": "2026-12-27T22:01:12Z"
 }
