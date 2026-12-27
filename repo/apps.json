@@ -123,19 +123,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 35,
-      "versionName": "4.4",
+      "versionCode": 36,
+      "versionName": "5.0",
       "name": "XQ55 Click",
       "minSdk": 23,
       "permissions": [],
-      "assetId": 953102925,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v4.4-35/xq55-click-4.4.apk",
-      "size": 71470,
-      "sha256": "7c7959d6f82c346cdc02a91c245941eaa8381ea49bdfdbb81440d74652eb9c4e",
-      "changelog": "4.4: correct numbers from WhatsApp links and local prefixes, no chat opened twice, theme buttons fit large text",
-      "changelogAr": "قراءة صحيحة لروابط واتساب والبادئات المحلية، ومنع فتح المحادثة مرتين، وأزرار تناسب الخط الكبير",
-      "updatedAt": "2026-12-27T16:01:22Z",
-      "release": "xq55-click-v4.4-35",
+      "assetId": 953740042,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.0-36/xq55-click-5.0.apk",
+      "size": 1211300,
+      "sha256": "1cfea488b3e0d938d949edb0152bfac99bf93947c92445cf9a687fdc4e3d285c",
+      "changelog": "5.0: new Material 3 design, colours from your wallpaper, light or dark as on your device, and XQ55 colours as a choice",
+      "changelogAr": "تصميم جديد بألوان خلفية جهازك، ومظهر مثل الجهاز أو فاتح أو داكن، وألوان XQ55 خيار في الإعدادات",
+      "updatedAt": "2026-12-27T18:22:27Z",
+      "release": "xq55-click-v5.0-36",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T17:55:45Z"
+  "generatedAt": "2026-12-27T18:22:30Z"
 }
