@@ -48,8 +48,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 41,
-      "versionName": "2.1.1",
+      "versionCode": 42,
+      "versionName": "2.1.2",
       "name": "XQ55 Calendar",
       "minSdk": 26,
       "permissions": [
@@ -57,14 +57,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 953103665,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v2.1.1-41/xq55-calendar-2.1.1.apk",
+      "assetId": 953293822,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v2.1.2-42/xq55-calendar-2.1.2.apk",
       "size": 5665514,
-      "sha256": "ac8a966ffc46b1a995dbd0f65c8b8c528845b1de5b383fa02e15cd1da69b1c27",
-      "changelog": "2.1.1: new calendars show by themselves, and fixes for search and tasks",
-      "changelogAr": "التقاويم الجديدة تظهر وحدها، والبحث يعرض المهام والمواعيد القادمة، والمهمة الجديدة تُضاف إلى اليوم الصحيح",
-      "updatedAt": "2026-12-27T16:01:30Z",
-      "release": "xq55-calendar-v2.1.1-41",
+      "sha256": "7091576671e5dec95ec8f7fb45d530f77f4a03a28ce048526a031542710e3552",
+      "changelog": "2.1.2: prayer times in the clock of the chosen city",
+      "changelogAr": "أوقات الصلاة والإمساكية وويدجت الصلاة تظهر بتوقيت المدينة المختارة، ولو كان جهازك على توقيت آخر",
+      "updatedAt": "2026-12-27T16:42:07Z",
+      "release": "xq55-calendar-v2.1.2-42",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -573,5 +573,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T16:25:42Z"
+  "generatedAt": "2026-12-27T16:42:12Z"
 }
