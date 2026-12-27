@@ -38,6 +38,21 @@ def crash_of(pkg):
     return anr.group(0) if anr else ""
 
 
+# Apps whose language is only their own setting: package -> its settings file and key.
+OWN_LANGUAGE = {"com.xq55.launcher": ("xq55home.xml", "lang")}
+
+
+def choose_language(pkg, lang):
+    adb("shell", "cmd", "locale", "set-app-locales", pkg, "--user", "0", "--locales", lang)
+    if pkg in OWN_LANGUAGE:
+        file, key = OWN_LANGUAGE[pkg]
+        path = f"/data/data/{pkg}/shared_prefs/{file}"
+        adb("root")
+        adb("wait-for-device")
+        adb("shell", f"""sed -i -e '/name="{key}"/d' -e 's#</map>#<string name="{key}">{lang}</string>\\n</map>#' {path}""")
+        print(f"{pkg} language set:", adb("shell", f"""grep 'name="{key}"' {path}"""), flush=True)
+
+
 def check(app):
     pkg, apk = app["package"], os.path.join(DIR, app["file"])
     adb("uninstall", pkg)
@@ -62,7 +77,7 @@ def check(app):
         return "crash", f"first start: {why}"
     for lang in ("ar", "en"):
         adb("shell", "am", "force-stop", pkg)
-        adb("shell", "cmd", "locale", "set-app-locales", pkg, "--user", "0", "--locales", lang)
+        choose_language(pkg, lang)
         adb("logcat", "-b", "all", "-c")
         if "No activities found" in adb("shell", "monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1"):
             return "ok", "installs; it has no icon to open"
