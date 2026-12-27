@@ -192,15 +192,13 @@ def calendar(pkg, lang):
     prefs = f"/data/data/{pkg}/shared_prefs/{pkg}_preferences.xml"
     chosen = "".join(f'<string name="{k}">{v}</string>' for k, v in (
         ("country", "KW"), ("city_index", "0"), ("lat", "29.3759"), ("lng", "47.9774")))
-    sh(f"""sed -i 's#</map>#{chosen}<boolean name="prayer" value="true" /></map>#' {prefs}""")
+    folder = os.path.dirname(prefs)
+    sh(f"""[ -f {prefs} ] || {{ mkdir -p {folder}; echo '<map></map>' > {prefs}; chown -R $(stat -c %u:%g /data/data/{pkg}) {folder}; restorecon -R {folder}; }}""")
+    sh(f"""sed -i -e 's#<map */>#<map></map>#' -e 's#</map>#{chosen}<boolean name="prayer" value="true" /></map>#' {prefs}""")
     print(sh(f"cat {prefs}"), flush=True)
     print(sh(f"am start -n {pkg}/.ui.PrayerTimesActivity"), flush=True)
     time.sleep(6)
     picture(pkg, lang, 2)
-    sh(f"am force-stop {pkg}")
-    print(sh(f"am start -n {pkg}/.ui.EventEditActivity"), flush=True)
-    time.sleep(6)
-    picture(pkg, lang, 3)
 
 
 def keyboard(pkg, lang):
@@ -216,6 +214,8 @@ def keyboard(pkg, lang):
         time.sleep(5)
         if sh("settings get secure default_input_method") == ime and sh("dumpsys input_method | grep mCurId=").find(ime) >= 0:
             break
+    sh("input keyevent KEYCODE_HOME")
+    time.sleep(2)
     launch(pkg)
     picture(pkg, lang, 2)
     fields = re.findall(r'<node [^>]*class="android.widget.EditText"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',
@@ -232,9 +232,8 @@ def browser(pkg, lang):
     picture(pkg, lang, 1, outside)
     sh(f"am start -a android.intent.action.VIEW -d https://xq55.com/ -p {pkg}")
     time.sleep(20)
+    tap("القائمة", "Menu")  # the first one is the browser's own, above the page
     picture(pkg, lang, 2, outside)
-    tap("القائمة", "Menu")
-    picture(pkg, lang, 3, outside)
 
 
 def launcher(pkg, lang):
