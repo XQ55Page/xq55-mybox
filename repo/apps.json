@@ -63,18 +63,18 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 54,
-      "versionName": "6.3",
+      "versionCode": 55,
+      "versionName": "6.4",
       "name": "XQ55 Docs",
       "minSdk": 30,
-      "assetId": 949204740,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.3-54/xq55-docs-6.3.apk",
-      "size": 323427,
-      "sha256": "ce46fd72b81602bbcad180a42aa7e16c25ac4ef00cb7a7ed83ad93abbad90a75",
-      "changelog": "6.3: new home screen with a bottom bar and one add button, showing more files",
-      "changelogAr": "شاشة رئيسية جديدة بشريط سفلي وزر إضافة واحد، وتعرض ملفات أكثر",
-      "updatedAt": "2026-12-26T23:31:49Z",
-      "release": "xq55-docs-v6.3-54",
+      "assetId": 950114061,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.4-55/xq55-docs-6.4.apk",
+      "size": 331689,
+      "sha256": "1228191e0c93333cc761e94c33e8f2491651a6213fa4010d453e13c1cf75104e",
+      "changelog": "6.4: open links inside PDF files",
+      "changelogAr": "فتح الروابط داخل ملفات PDF مثل المواقع والخرائط، مع عرض العنوان كاملا قبل فتحه",
+      "updatedAt": "2026-12-27T03:38:31Z",
+      "release": "xq55-docs-v6.4-55",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -183,5 +183,5 @@
       "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة"
     }
   ],
-  "generatedAt": "2026-12-26T23:31:53Z"
+  "generatedAt": "2026-12-27T03:38:36Z"
 }
