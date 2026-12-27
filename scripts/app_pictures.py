@@ -6,7 +6,10 @@ files), opens the screens below in Arabic and in English, and prints each pictur
 "PICTURE <package> <language> <number> <base64 webp>". Nothing is published: a picture is looked at
 first, then saved by hand as repo/pictures/<package>-<language>-<number>.webp.
 
-ONLY=<package>[,<package>] takes only those. XQ55 Browser has none: it does not allow screenshots."""
+ONLY=<package>[,<package>] takes only those. Every app has two pictures in each language.
+XQ55 Browser does not allow screenshots on a phone, and that stays so: its pictures are of the
+emulator's own window, taken from outside Android. XQ55 File Manager and XQ55 System Info have no
+published file yet; their pictures come from the screen tests in their own repositories."""
 import base64
 import datetime
 import io
@@ -70,9 +73,22 @@ def tidy_bar():
     time.sleep(1)
 
 
-def picture(pkg, lang, n):
+def outside():
+    """A picture of the emulator's window, taken by the emulator and not by Android."""
+    folder = tempfile.mkdtemp()
+    print(adb("emu", "screenrecord", "screenshot", folder), flush=True)
+    for _ in range(20):
+        for name in os.listdir(folder):
+            data = open(os.path.join(folder, name), "rb").read()
+            if data.endswith(b"IEND\xaeB`\x82"):
+                return data
+        time.sleep(1)
+    raise RuntimeError("the emulator took no picture")
+
+
+def picture(pkg, lang, n, take=None):
     tidy_bar()
-    png = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout
+    png = take() if take else subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout
     im = Image.open(io.BytesIO(png)).convert("RGB")
     im = im.resize((WIDTH, round(im.height * WIDTH / im.width)), Image.LANCZOS)
     out = io.BytesIO()
@@ -169,6 +185,46 @@ def calendar(pkg, lang):
     print(sh("content query --uri content://com.android.calendar/events --projection _id:calendar_id:title:dtstart:visible"))
     launch(pkg)
     picture(pkg, lang, 1)
+    # Prayer times of a chosen city, here Kuwait: the choice is written straight into the settings.
+    adb("root")
+    time.sleep(3)
+    sh(f"am force-stop {pkg}")
+    prefs = f"/data/data/{pkg}/shared_prefs/{pkg}_preferences.xml"
+    chosen = "".join(f'<string name="{k}">{v}</string>' for k, v in (
+        ("country", "KW"), ("city_index", "0"), ("lat", "29.3759"), ("lng", "47.9774")))
+    sh(f"""sed -i 's#</map>#{chosen}<boolean name="prayer" value="true" /></map>#' {prefs}""")
+    print(sh(f"cat {prefs}"), flush=True)
+    print(sh(f"am start -n {pkg}/.ui.PrayerTimesActivity"), flush=True)
+    time.sleep(6)
+    picture(pkg, lang, 2)
+    sh(f"am force-stop {pkg}")
+    print(sh(f"am start -n {pkg}/.ui.EventEditActivity"), flush=True)
+    time.sleep(6)
+    picture(pkg, lang, 3)
+
+
+def keyboard(pkg, lang):
+    ime = f"{pkg}/.XQ55ImeService"
+    print(sh(f"ime enable {ime}"), sh(f"ime set {ime}"), flush=True)
+    launch(pkg)
+    picture(pkg, lang, 2)
+    fields = re.findall(r'<node [^>]*class="android.widget.EditText"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',
+                        adb("exec-out", "uiautomator", "dump", "/dev/tty"))
+    print("fields", fields, flush=True)
+    x1, y1, x2, y2 = map(int, fields[0])
+    sh(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
+    time.sleep(5)
+    picture(pkg, lang, 1)
+
+
+def browser(pkg, lang):
+    launch(pkg)
+    picture(pkg, lang, 1, outside)
+    sh(f"am start -a android.intent.action.VIEW -d https://xq55.com/ -p {pkg}")
+    time.sleep(20)
+    picture(pkg, lang, 2, outside)
+    tap("القائمة", "Menu")
+    picture(pkg, lang, 3, outside)
 
 
 def launcher(pkg, lang):
@@ -206,7 +262,7 @@ def mybox(pkg, lang):
     picture(pkg, lang, 2)
 
 
-SCREENS = {f"com.xq55.{f.__name__}": f for f in (click, docs, guard, calendar, launcher, website, mybox)}
+SCREENS = {f"com.xq55.{f.__name__}": f for f in (click, docs, guard, calendar, launcher, website, mybox, keyboard, browser)}
 
 with open(os.path.join(ROOT, "repo", "apps.json"), encoding="utf-8") as f:
     INDEX = {a["packageName"]: a for a in json.load(f)["apps"]}
