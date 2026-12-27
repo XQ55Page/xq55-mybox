@@ -171,8 +171,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 63,
-      "versionName": "8.0",
+      "versionCode": 64,
+      "versionName": "8.1",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -180,14 +180,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 954054509,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.0-63/xq55-docs-8.0.apk",
-      "size": 368831,
-      "sha256": "0147380ba4f5310f05bbf66cb767d003be86a0801f82ce5f063acd816df53d8c",
-      "changelog": "8.0 Material 3 colors and shapes",
-      "changelogAr": "تصميم حديث بألوان جهازك، ومظهر مثل الجهاز فاتحا أو داكنا، وألوان XQ55 خيار في المظهر",
-      "updatedAt": "2026-12-27T19:34:59Z",
-      "release": "xq55-docs-v8.0-63",
+      "assetId": 954780098,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.1-64/xq55-docs-8.1.apk",
+      "size": 1470607,
+      "sha256": "0b50be0950709f14cba19748aac91bad543e194e9272f3b7b6c99800efeadc55",
+      "changelog": "8.1 First Compose screens and Gradle build",
+      "changelogAr": "تصميم جديد لسلة المحذوفات والاختصارات، والخطأ في نموذج الاختصار يظهر تحت الحقل نفسه",
+      "updatedAt": "2026-12-27T22:26:58Z",
+      "release": "xq55-docs-v8.1-64",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T22:21:49Z"
+  "generatedAt": "2026-12-27T22:27:02Z"
 }
