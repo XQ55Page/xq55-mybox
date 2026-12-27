@@ -399,8 +399,8 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 39,
-      "versionName": "1.0.39",
+      "versionCode": 40,
+      "versionName": "1.0.40",
       "name": "XQ55 My Box",
       "minSdk": 26,
       "permissions": [
@@ -409,14 +409,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 936076025,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.39/xq55-mybox.apk",
-      "size": 1571792,
-      "sha256": "c390b9641b764b9d06cbb8db35fb94c5e0aed28780a8693ea4b129011fb5733a",
-      "changelog": "What's new is shown in Arabic or English, following the app language",
-      "changelogAr": "«ما الجديد» لكل تطبيق يظهر بالعربية أو الإنجليزية حسب لغة المتجر",
-      "updatedAt": "2026-12-24T18:22:14Z",
-      "release": "store-v1.0.39",
+      "assetId": 950462676,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.40/xq55-mybox.apk",
+      "size": 1596172,
+      "sha256": "1a4fbc66cc8199dda28af0070bfa3dfb4b8024e0f3ec1e4c6baec492a939dec1",
+      "changelog": "A page for every app: features, pictures, permissions and a way to report a problem",
+      "changelogAr": "صفحة لكل تطبيق فيها المميزات والصور والصلاحيات وزر للإبلاغ عن مشكلة",
+      "updatedAt": "2026-12-27T05:16:30Z",
+      "release": "store-v1.0.40",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -524,5 +524,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T05:10:17Z"
+  "generatedAt": "2026-12-27T05:16:50Z"
 }
