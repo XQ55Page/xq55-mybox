@@ -382,8 +382,8 @@
             "en": "Notification access: to show counts on icons"
           },
           {
-            "ar": "صلاحية EXPAND_STATUS_BAR",
-            "en": "Permission EXPAND_STATUS_BAR"
+            "ar": "فتح لوحة الإشعارات: لإيماءات السحب والنقر التي تختارها",
+            "en": "Open the notification panel: for the swipe and tap gestures you choose"
           },
           {
             "ar": "طلب إلغاء التثبيت: لحذف تطبيق من قائمته",
@@ -539,5 +539,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T08:24:57Z"
+  "generatedAt": "2026-12-27T08:26:06Z"
 }
