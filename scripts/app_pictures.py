@@ -268,6 +268,11 @@ with open(os.path.join(ROOT, "repo", "apps.json"), encoding="utf-8") as f:
     INDEX = {a["packageName"]: a for a in json.load(f)["apps"]}
 only = [p for p in os.environ.get("ONLY", "").split(",") if p] or list(SCREENS)
 print(sh("wm size"), sh("wm density"))
+# A slow start makes Android say that its own launcher does not respond, over every picture.
+sh("settings put global hide_error_dialogs 1")
+time.sleep(30)
+if any("isn't responding" in t for t, _, _ in screen()):
+    tap("Wait")
 failed = False
 for pkg in only:
     apk = os.path.join(TMP, "app.apk")
