@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 42,
-      "versionName": "2.1.2",
+      "versionCode": 43,
+      "versionName": "3.0.0",
       "name": "XQ55 Calendar",
       "minSdk": 26,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 953293822,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v2.1.2-42/xq55-calendar-2.1.2.apk",
-      "size": 5665514,
-      "sha256": "7091576671e5dec95ec8f7fb45d530f77f4a03a28ce048526a031542710e3552",
-      "changelog": "2.1.2: prayer times in the clock of the chosen city",
-      "changelogAr": "أوقات الصلاة والإمساكية وويدجت الصلاة تظهر بتوقيت المدينة المختارة، ولو كان جهازك على توقيت آخر",
-      "updatedAt": "2026-12-27T16:42:07Z",
-      "release": "xq55-calendar-v2.1.2-42",
+      "assetId": 954465839,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.0.0-43/xq55-calendar-3.0.0.apk",
+      "size": 5677802,
+      "sha256": "d9136cb6250b5c715497d8574c642506b691e1a0701bd795d39226a7feab3618",
+      "changelog": "3.0.0: Material 3 design with wallpaper colours",
+      "changelogAr": "تصميم جديد بألوان خلفية جهازك في التطبيق والويدجت، ومظهر مثل الجهاز أو فاتح أو داكن، وألوان XQ55 باقية في الإعدادات",
+      "updatedAt": "2026-12-27T21:12:21Z",
+      "release": "xq55-calendar-v3.0.0-43",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T20:49:13Z"
+  "generatedAt": "2026-12-27T21:12:25Z"
 }
