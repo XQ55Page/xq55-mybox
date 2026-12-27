@@ -159,8 +159,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 61,
-      "versionName": "7.0",
+      "versionCode": 62,
+      "versionName": "7.1",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -168,14 +168,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 952917099,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v7.0-61/xq55-docs-7.0.apk",
+      "assetId": 953065099,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v7.1-62/xq55-docs-7.1.apk",
       "size": 364735,
-      "sha256": "1bd5d24fa74784b213b9f421c51a39e9a812d6e7d6ed5eaef919e73d9e854d97",
-      "changelog": "7.0 Shorter file menu with groups",
-      "changelogAr": "قائمة الملف أصبحت أقصر، ستة أسطر والخيارات المتقاربة في مجموعات.",
-      "updatedAt": "2026-12-27T15:20:22Z",
-      "release": "xq55-docs-v7.0-61",
+      "sha256": "a92b1564e7bcae867dd8c84a2d818223fa7bb94e7d0aace5acd14f3ddaefc2e9",
+      "changelog": "7.1 Fixes for shortcuts and search",
+      "changelogAr": "إصلاحات في الاختصارات والبحث داخل الملف، والحفظ في مجلد بطيء لا يؤخر المشاركة.",
+      "updatedAt": "2026-12-27T15:53:21Z",
+      "release": "xq55-docs-v7.1-62",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -573,5 +573,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T15:20:26Z"
+  "generatedAt": "2026-12-27T15:53:26Z"
 }
