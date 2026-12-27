@@ -52,6 +52,14 @@ def check(app):
         if not phone_is_up() or not re.search(r"INSTALL_|Failure", out):
             raise RuntimeError(f"emulator: {out[-300:]}")
         return "crash", f"does not install: {out[-300:]}"
+    # Apps that keep their own language write it on the first start, over one chosen before it.
+    adb("logcat", "-b", "all", "-c")
+    adb("shell", "monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1")
+    time.sleep(WAIT)
+    if why := crash_of(pkg):
+        if not phone_is_up():
+            raise RuntimeError("emulator went away")
+        return "crash", f"first start: {why}"
     for lang in ("ar", "en"):
         adb("shell", "am", "force-stop", pkg)
         adb("shell", "cmd", "locale", "set-app-locales", pkg, "--user", "0", "--locales", lang)

@@ -63,6 +63,7 @@ def tap(*names):
 
 def tidy_bar():
     """A quiet status bar: ten o'clock, full battery, no notifications."""
+    sh("settings put global sysui_demo_allowed 1")
     for extra in ("enter", "clock -e hhmm 1000", "notifications -e visible false", "battery -e level 100 -e plugged false",
                   "network -e wifi show -e level 4 -e fully true", "network -e mobile hide"):
         sh(f"am broadcast -a com.android.systemui.demo -e command {extra}")
@@ -134,8 +135,10 @@ def docs(pkg, lang):
 
 
 def guard(pkg, lang):
+    sh("settings put secure enabled_accessibility_services ''")
+    time.sleep(2)
     sh(f"settings put secure enabled_accessibility_services {pkg}/.system.GuardA11yService; settings put secure accessibility_enabled 1")
-    time.sleep(3)
+    time.sleep(8)
     launch(pkg)
     picture(pkg, lang, 1)
     # Reading the screen for the log stops the accessibility service: start it again.
@@ -148,10 +151,10 @@ def guard(pkg, lang):
 
 
 def calendar(pkg, lang):
-    own = "caller_is_syncadapter=true&account_name=XQ55&account_type=LOCAL"
+    own = "caller_is_syncadapter=true&account_name=XQ55&account_type=com.google"
     sh(f"content delete --uri 'content://com.android.calendar/calendars?{own}'")
     sh(f"content insert --uri 'content://com.android.calendar/calendars?{own}' --bind account_name:s:XQ55 "
-       "--bind account_type:s:LOCAL --bind name:s:XQ55 --bind calendar_displayName:s:XQ55 --bind calendar_color:i:-3890880 "
+       "--bind account_type:s:com.google --bind name:s:XQ55 --bind calendar_displayName:s:XQ55 --bind calendar_color:i:-3890880 "
        "--bind calendar_access_level:i:700 --bind ownerAccount:s:XQ55 --bind visible:i:1 --bind sync_events:i:1")
     row = re.search(r"_id=(\d+)", sh("content query --uri content://com.android.calendar/calendars --projection _id --where \"account_name='XQ55'\""))
     today = datetime.datetime.now(datetime.timezone.utc).replace(hour=9, minute=0, second=0, microsecond=0)
@@ -165,6 +168,10 @@ def calendar(pkg, lang):
     adb("root")
     time.sleep(3)
     sh(f"am force-stop {pkg}")
+    prefs = f"/data/data/{pkg}/shared_prefs/{pkg}_preferences.xml"
+    kuwait = "".join(f'<string name="{k}">{v}</string>' for k, v in
+                     {"country": "KW", "city_index": "0", "lat": "29.3759", "lng": "47.9774"}.items())
+    print(sh(f"sed -i 's#</map>#{kuwait}</map>#' {prefs}; grep -c KW {prefs}"))
     launch(pkg)
     picture(pkg, lang, 1)
     print(sh(f"am start -n {pkg}/.ui.PrayerTimesActivity"))
@@ -213,7 +220,6 @@ with open(os.path.join(ROOT, "repo", "apps.json"), encoding="utf-8") as f:
     INDEX = {a["packageName"]: a for a in json.load(f)["apps"]}
 only = [p for p in os.environ.get("ONLY", "").split(",") if p] or list(SCREENS)
 print(sh("wm size"), sh("wm density"))
-sh("settings put global sysui_demo_allowed 1")
 failed = False
 for pkg in only:
     apk = os.path.join(TMP, "app.apk")
