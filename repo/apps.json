@@ -171,8 +171,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 62,
-      "versionName": "7.1",
+      "versionCode": 63,
+      "versionName": "8.0",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -180,14 +180,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 953065099,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v7.1-62/xq55-docs-7.1.apk",
-      "size": 364735,
-      "sha256": "a92b1564e7bcae867dd8c84a2d818223fa7bb94e7d0aace5acd14f3ddaefc2e9",
-      "changelog": "7.1 Fixes for shortcuts and search",
-      "changelogAr": "إصلاحات في الاختصارات والبحث داخل الملف، والحفظ في مجلد بطيء لا يؤخر المشاركة.",
-      "updatedAt": "2026-12-27T15:53:21Z",
-      "release": "xq55-docs-v7.1-62",
+      "assetId": 954054509,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.0-63/xq55-docs-8.0.apk",
+      "size": 368831,
+      "sha256": "0147380ba4f5310f05bbf66cb767d003be86a0801f82ce5f063acd816df53d8c",
+      "changelog": "8.0 Material 3 colors and shapes",
+      "changelogAr": "تصميم حديث بألوان جهازك، ومظهر مثل الجهاز فاتحا أو داكنا، وألوان XQ55 خيار في المظهر",
+      "updatedAt": "2026-12-27T19:34:59Z",
+      "release": "xq55-docs-v8.0-63",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T18:27:59Z"
+  "generatedAt": "2026-12-27T19:35:03Z"
 }
