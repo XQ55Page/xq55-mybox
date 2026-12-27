@@ -41,7 +41,7 @@ class AppPageTest {
 
     private fun open(page: JSONObject?, language: String = "en") {
         Settings.setLanguage(rule.activity, language)
-        rule.setContent { AppLanguage { XQ55Theme { StoreScreen(onInstall = {}, preview = listOf(app(page))) } } }
+        rule.setContent { AppLanguage { StoreTheme { StoreScreen(onInstall = {}, preview = listOf(app(page))) } } }
         rule.onNodeWithText("XQ55 Docs").performClick()
     }
 

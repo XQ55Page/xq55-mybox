@@ -33,7 +33,7 @@ class StoreListTest {
     private fun start(fetch: suspend () -> List<StoreApp>) {
         Settings.setLanguage(rule.activity, "en")
         StoreRepository.saveIndex(rule.activity, index(3..12))
-        rule.setContent { AppLanguage { XQ55Theme { StoreScreen(onInstall = {}, fetch = { fetch() }) } } }
+        rule.setContent { AppLanguage { StoreTheme { StoreScreen(onInstall = {}, fetch = { fetch() }) } } }
         waitFor("App 3")
     }
 

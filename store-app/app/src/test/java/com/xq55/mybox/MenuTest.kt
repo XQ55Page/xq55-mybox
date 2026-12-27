@@ -29,7 +29,7 @@ class MenuTest {
 
     private fun open(lang: String, button: String) {
         Settings.setLanguage(rule.activity, lang)
-        rule.setContent { AppLanguage { XQ55Theme { StoreScreen(onInstall = {}, preview = emptyList()) } } }
+        rule.setContent { AppLanguage { StoreTheme { StoreScreen(onInstall = {}, preview = emptyList()) } } }
         rule.onNodeWithContentDescription(button).performClick()
         rule.waitForIdle()
     }
@@ -52,14 +52,14 @@ class MenuTest {
     private fun arabic(name: String) {
         open("ar", "خيارات أخرى")
         shot(name)
-        val rows = listOf("التحديث التلقائي", "المظهر", "فاتح", "داكن", "اللغة", "العربية", "English")
+        val rows = listOf("التحديث التلقائي", "المظهر", "مثل الجهاز", "فاتح", "داكن", "ألوان XQ55", "اللغة", "العربية", "English")
         assertEquals(rows.associateWith { bounds(rows[0]).right.value.toInt() }, rows.associateWith { bounds(it).right.value.toInt() })
     }
 
     private fun english(name: String) {
         open("en", "More options")
         shot(name)
-        val rows = listOf("Auto-update", "Appearance", "Light", "Dark", "Language", "العربية", "English")
+        val rows = listOf("Auto-update", "Appearance", "Same as device", "Light", "Dark", "XQ55 colours", "Language", "العربية", "English")
         assertEquals(rows.associateWith { bounds(rows[0]).left.value.toInt() }, rows.associateWith { bounds(it).left.value.toInt() })
     }
 

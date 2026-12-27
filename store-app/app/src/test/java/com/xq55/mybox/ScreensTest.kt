@@ -41,13 +41,14 @@ class ScreensTest {
                 .copy(pictures = listOf("ar", "en").associateWith { l -> (1..2).map { File("../../repo/pictures/com.xq55.docs-$l-$it.webp").toURI().toString() } })),
     )
 
-    private fun shot(name: String, appLanguage: String? = null, menu: Boolean = false, open: List<String> = emptyList()) {
+    private fun shot(name: String, appLanguage: String? = null, menu: Boolean = false, open: List<String> = emptyList(), xq55: Boolean = false) {
+        Settings.setXq55Colors(rule.activity, xq55)
         Settings.setLanguage(rule.activity, appLanguage ?: rule.activity.resources.configuration.locales[0].language)
         // Pictures come from the repository's files, read at once.
         Coil.setImageLoader(ImageLoader.Builder(rule.activity).dispatcher(Dispatchers.Main.immediate).allowHardware(false).build())
         rule.setContent {
             AppLanguage {
-                XQ55Theme {
+                StoreTheme {
                     if (menu) Surface(Modifier.width(240.dp)) { Column { SettingsMenuItems() } }
                     else StoreScreen(onInstall = {}, preview = apps)
                 }
@@ -55,6 +56,10 @@ class ScreensTest {
         }
         open.forEach { rule.onNodeWithText(it, substring = true).performClick() }
         rule.waitForIdle()
+        save(name)
+    }
+
+    private fun save(name: String) {
         val dir = File(System.getProperty("shots.dir") ?: "build/shots").apply { mkdirs() }
         val view = rule.activity.window.decorView
         val bmp = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
@@ -67,6 +72,14 @@ class ScreensTest {
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun arabicLight() = shot("ar-light")
     @Test @Config(qualifiers = "ar-w400dp-h700dp-night") fun arabicDark() = shot("ar-dark")
 
+    // XQ55's own colours, chosen in the menu, and always before Android 12.
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun xq55Light() = shot("xq55-ar-light", xq55 = true)
+    @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun xq55Dark() = shot("xq55-en-dark", xq55 = true)
+    @Test @Config(sdk = [28], qualifiers = "ar-w400dp-h700dp-notnight") fun xq55BeforeAndroid12() = shot("xq55-android9")
+
+    // Large text.
+    @Test @Config(fontScale = 2f, qualifiers = "ar-w400dp-h700dp-notnight") fun arabicLargeText() = shot("ar-font200")
+
     // Language chosen in the app, against the phone's language.
     @Test @Config(qualifiers = "en-w400dp-h700dp-notnight") fun arabicChosenOnEnglishPhone() = shot("app-ar-on-en-phone", "ar")
     @Test @Config(qualifiers = "ar-w400dp-h700dp-night") fun englishChosenOnArabicPhone() = shot("app-en-on-ar-phone", "en")
@@ -77,6 +90,22 @@ class ScreensTest {
     @Test @Config(qualifiers = "ar-w320dp-h1500dp-night") fun pageArabicSmallDark() = shot("page-ar-small", open = listOf("XQ55 Docs"))
     @Test @Config(qualifiers = "en-w400dp-h1500dp-notnight") fun pageEnglishWhole() = shot("page-en-whole", open = listOf("XQ55 Docs"))
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun pageSoon() = shot("page-soon", open = listOf("XQ55 Keyboard"))
+
+    // A download under way, one being installed and one that failed.
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun tasks() {
+        rule.mainClock.autoAdvance = false // the waves never stop moving
+        Settings.setLanguage(rule.activity, "ar")
+        val states = listOf(TaskState.Downloading(0.6f), TaskState.Installing, TaskState.Failed("تعذر التنزيل"))
+        rule.setContent {
+            AppLanguage {
+                StoreTheme {
+                    Column { apps.zip(states).forEach { (app, task) -> AppCard(StoreEntry(app, null, AppStatus.NOT_INSTALLED), task, {}, {}) } }
+                }
+            }
+        }
+        rule.mainClock.advanceTimeBy(900)
+        save("tasks-ar")
+    }
 
     // The ⋮ menu.
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun menuArabic() = shot("menu-ar", menu = true)

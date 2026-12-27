@@ -24,14 +24,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
@@ -61,8 +58,8 @@ fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
                 AppIcon(app, 72.dp)
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f)) {
-                    Text(app.about[language].orEmpty(), fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    Text(versionAndSize(app), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(app.about[language].orEmpty(), style = MaterialTheme.typography.titleMediumEmphasized)
+                    Text(versionAndSize(app), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (app.beta) Badge(stringResource(R.string.beta))
                 }
             }
@@ -93,10 +90,10 @@ fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
 @Composable
 private fun Part(title: String, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        Modifier.fillMaxWidth().clip(CardShape).background(colorResource(R.color.bg_muted)).padding(16.dp),
+        Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(MaterialTheme.colorScheme.surfaceContainerHighest).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(title, Modifier.semantics { heading() }, colorResource(R.color.text_on_muted), fontWeight = FontWeight.Bold)
+        Text(title, Modifier.semantics { heading() }, MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.titleMediumEmphasized)
         content()
     }
 }
@@ -104,30 +101,30 @@ private fun Part(title: String, content: @Composable ColumnScope.() -> Unit) {
 @Composable
 private fun Point(text: String) {
     Text(
-        text, Modifier.fillMaxWidth(), colorResource(R.color.text_on_muted), fontSize = 14.sp,
-        style = LocalTextStyle.current.copy(textDirection = TextDirection.Content),
+        text, Modifier.fillMaxWidth(), MaterialTheme.colorScheme.onSurface,
+        style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
     )
 }
 
 @Composable
 private fun WideButton(label: String, onClick: () -> Unit) {
-    OutlinedButton(onClick, Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = ControlShape) { ButtonLabel(label) }
+    OutlinedButton(onClick, ButtonDefaults.shapes(), Modifier.fillMaxWidth().heightIn(min = 48.dp)) { ButtonLabel(label) }
 }
 
 /** The pictures side by side; a tapped one fills the screen until it is tapped again. */
 @Composable
 private fun Pictures(addresses: List<String>) {
     var large by rememberSaveable { mutableStateOf<String?>(null) }
-    val background = colorResource(R.color.bg_muted)
+    val background = MaterialTheme.colorScheme.surfaceContainerHighest
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.pictures), Modifier.semantics { heading() }, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.pictures), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMediumEmphasized)
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             itemsIndexed(addresses) { i, address ->
                 AsyncImage(
                     model = address, contentDescription = stringResource(R.string.picture_of, i + 1, addresses.size),
                     contentScale = ContentScale.Crop,
                     // The place is kept while a picture loads: nothing below it moves.
-                    modifier = Modifier.height(320.dp).aspectRatio(PICTURE_SHAPE).clip(CardShape).background(background)
+                    modifier = Modifier.height(320.dp).aspectRatio(PICTURE_SHAPE).clip(MaterialTheme.shapes.large).background(background)
                         .clickable { large = address },
                 )
             }
@@ -151,13 +148,13 @@ private fun ReportDialog(app: StoreApp, onClose: () -> Unit) {
         AppLanguage {
             val context = LocalContext.current
             val report = remember(app) { reportText(context, app) }
-            Surface(shape = CardShape, color = colorResource(R.color.bg_elevated), contentColor = colorResource(R.color.text_on_elevated)) {
-                Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(stringResource(R.string.report), Modifier.semantics { heading() }, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                    Text(stringResource(R.string.report_how), fontSize = 14.sp)
+            Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh, contentColor = MaterialTheme.colorScheme.onSurface) {
+                Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(stringResource(R.string.report), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLargeEmphasized)
+                    Text(stringResource(R.string.report_how), style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        report, Modifier.fillMaxWidth().clip(ControlShape).background(colorResource(R.color.bg_muted)).padding(12.dp),
-                        colorResource(R.color.text_on_muted), fontSize = 14.sp,
+                        report, Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerHighest).padding(12.dp),
+                        MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.bodyMedium,
                     )
                     Button(
                         onClick = {
@@ -166,7 +163,8 @@ private fun ReportDialog(app: StoreApp, onClose: () -> Unit) {
                             openLink(context, CONTACT_PAGE)
                             onClose()
                         },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shape = ControlShape,
+                        shapes = ButtonDefaults.shapes(),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) { ButtonLabel(stringResource(R.string.report_send)) }
                     WideButton(stringResource(R.string.cancel), onClose)
                 }

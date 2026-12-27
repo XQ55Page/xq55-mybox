@@ -304,7 +304,13 @@ if installed_code(store) is not None:
     adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
     wait_for(lambda x: "XQ55 Browser" in x); looks["dark after restart"] = background()
     choose("Light"); looks["light"] = background()
-    ok = looks["start"] > 200 and looks["dark"] < 60 and looks["dark after restart"] < 60 and looks["light"] > 200
+    adb("shell", "cmd", "uimode", "night", "yes", check=False)
+    time.sleep(3); looks["light on a dark phone"] = background()
+    choose("Same as device"); looks["dark as the phone"] = background()
+    adb("shell", "cmd", "uimode", "night", "no", check=False)
+    time.sleep(3); looks["light as the phone"] = background()
+    ok = looks["light on a dark phone"] > 200 and looks["dark as the phone"] < 60 and looks["light as the phone"] > 200 \
+        and looks["start"] > 200 and looks["dark"] < 60 and looks["dark after restart"] < 60 and looks["light"] > 200
     bad += not ok
     rows.append(("Light and dark", "", "OK" if ok else "FAIL", ", ".join(f"{k}: {v}" for k, v in looks.items())))
 

@@ -134,9 +134,35 @@ object Settings {
         return if (known == null) emptyList() else ready.filter { it.packageName !in known }
     }
 
-    /** The look chosen in the app. Light unless the person picks dark, whatever the phone uses. */
-    fun darkTheme(ctx: Context) = prefs(ctx).getBoolean("dark_theme", false)
-    fun setDarkTheme(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("dark_theme", v).apply()
+    /** Light, dark or the phone's own. Whoever chose light or dark before 1.0.41 keeps it. */
+    private var look: MutableStateFlow<Look>? = null
+
+    @Synchronized
+    fun look(ctx: Context): StateFlow<Look> = look ?: MutableStateFlow(savedLook(ctx)).also { look = it }
+
+    internal fun savedLook(ctx: Context): Look {
+        val p = prefs(ctx)
+        val saved = p.getString("look", null)
+        return Look.entries.find { it.name == saved }
+            ?: if (!p.contains("dark_theme")) Look.PHONE else if (p.getBoolean("dark_theme", false)) Look.DARK else Look.LIGHT
+    }
+
+    fun setLook(ctx: Context, v: Look) {
+        prefs(ctx).edit().putString("look", v.name).apply()
+        (look(ctx) as MutableStateFlow).value = v
+    }
+
+    /** XQ55's black and gold instead of the phone's colours. Off until chosen. */
+    private var xq55Colors: MutableStateFlow<Boolean>? = null
+
+    @Synchronized
+    fun xq55Colors(ctx: Context): StateFlow<Boolean> =
+        xq55Colors ?: MutableStateFlow(prefs(ctx).getBoolean("xq55_colors", false)).also { xq55Colors = it }
+
+    fun setXq55Colors(ctx: Context, v: Boolean) {
+        prefs(ctx).edit().putBoolean("xq55_colors", v).apply()
+        (xq55Colors(ctx) as MutableStateFlow).value = v
+    }
 
     /** App language: "ar" or "en". Starts as the phone's language when it is Arabic, else English. */
     private var language: MutableStateFlow<String>? = null

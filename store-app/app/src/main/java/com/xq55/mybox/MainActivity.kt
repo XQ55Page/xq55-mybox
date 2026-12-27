@@ -5,7 +5,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.app.Activity
-import android.app.UiModeManager
 import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
@@ -24,7 +23,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -33,13 +31,14 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.isSystemInDarkTheme
 import android.view.View
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -88,10 +87,14 @@ class MainActivity : ComponentActivity() {
     private val notifPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
-    /** The chosen look, light or dark, picks the colours and the system bars from the first frame. */
+    /** Light or dark chosen in the store wins over the phone's from the first frame. */
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
-        val night = if (Settings.darkTheme(base)) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+        val night = when (Settings.look(base).value) {
+            Look.LIGHT -> Configuration.UI_MODE_NIGHT_NO
+            Look.DARK -> Configuration.UI_MODE_NIGHT_YES
+            Look.PHONE -> return
+        }
         val type = base.resources.configuration.uiMode and Configuration.UI_MODE_TYPE_MASK
         applyOverrideConfiguration(Configuration().apply { uiMode = type or night })
     }
@@ -102,7 +105,7 @@ class MainActivity : ComponentActivity() {
         setTitle(R.string.app_name)
         @Suppress("DEPRECATION")
         setTaskDescription(android.app.ActivityManager.TaskDescription(getString(R.string.app_name)))
-        tellSystemTheTheme(this)
+        tellSystemTheLook(this)
         if (BuildConfig.DEBUG) {
             // Debug builds only: report disk and network work on the main thread in logcat.
             StrictMode.setThreadPolicy(
@@ -116,7 +119,7 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= 33) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         setContent {
             // Arabic or English with its reading direction, light or dark, as chosen in the ⋮ menu.
-            AppLanguage { XQ55Theme { StoreScreen(onInstall = { install(listOf(it)) }, onInstallAll = ::install) } }
+            AppLanguage { StoreTheme { StoreScreen(onInstall = { install(listOf(it)) }, onInstallAll = ::install) } }
         }
     }
 
@@ -137,71 +140,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** Android 12+: the opening screen, drawn before the app starts, uses the chosen look too. */
-private fun tellSystemTheTheme(context: Context) {
-    if (Build.VERSION.SDK_INT < 31) return
-    context.getSystemService(UiModeManager::class.java).setApplicationNightMode(
-        if (Settings.darkTheme(context)) UiModeManager.MODE_NIGHT_YES else UiModeManager.MODE_NIGHT_NO
-    )
-}
-
-/** Saves the look and redraws the store in it. Installs under way are not touched. */
-private fun chooseTheme(activity: Activity?, context: Context, dark: Boolean) {
-    if (Settings.darkTheme(context) == dark) return
-    Settings.setDarkTheme(context, dark)
-    // On Android 12+ the system redraws the screen when told; before it, ask for that here.
-    if (Build.VERSION.SDK_INT >= 31) tellSystemTheTheme(context) else activity?.recreate()
-}
-
-// XQ55 colours come from res/values/colors.xml (light) and res/values-night/colors.xml (dark),
-// where each background has its own text colour.
-
-/** The header's colours, the same in both themes. */
-data class HeaderColors(
-    val background: Color, val text: Color, val accent: Color, val glow: Color,
-    val goldLight: Color, val goldMid: Color, val goldDark: Color,
-)
-
-internal val LocalHeaderColors = staticCompositionLocalOf<HeaderColors> { error("XQ55Theme missing") }
-
-@Composable
-private fun xq55ColorScheme(dark: Boolean): ColorScheme {
-    val surface = colorResource(R.color.bg_surface)
-    val onSurface = colorResource(R.color.text_on_surface)
-    val onSurfaceVariant = colorResource(R.color.text_on_surface_variant)
-    val muted = colorResource(R.color.bg_muted)
-    val elevated = colorResource(R.color.bg_elevated)
-    val primary = colorResource(R.color.bg_primary)
-    val onPrimary = colorResource(R.color.text_on_primary)
-    val secondary = colorResource(R.color.bg_secondary)
-    val onSecondary = colorResource(R.color.text_on_secondary)
-    val danger = colorResource(R.color.bg_danger)
-    val onDanger = colorResource(R.color.text_on_danger)
-    val outline = colorResource(R.color.outline)
-    val outlineVariant = colorResource(R.color.outline_variant)
-    val base = if (dark) darkColorScheme() else lightColorScheme()
-    return base.copy(
-        primary = primary, onPrimary = onPrimary,
-        primaryContainer = secondary, onPrimaryContainer = onSecondary,
-        secondary = primary, onSecondary = onPrimary,
-        secondaryContainer = secondary, onSecondaryContainer = onSecondary,
-        tertiary = primary, onTertiary = onPrimary,
-        tertiaryContainer = secondary, onTertiaryContainer = onSecondary,
-        background = surface, onBackground = onSurface,
-        surface = surface, onSurface = onSurface,
-        surfaceVariant = muted, onSurfaceVariant = onSurfaceVariant,
-        surfaceTint = primary, inverseSurface = onSurface, inverseOnSurface = surface,
-        inversePrimary = secondary,
-        error = danger, onError = onDanger, errorContainer = danger, onErrorContainer = onDanger,
-        outline = outline, outlineVariant = outlineVariant,
-        surfaceBright = elevated, surfaceDim = surface,
-        surfaceContainerLowest = surface, surfaceContainerLow = elevated,
-        surfaceContainer = elevated, surfaceContainerHigh = elevated,
-        surfaceContainerHighest = muted,
-        scrim = colorResource(R.color.bg_header),
-    )
-}
-
 /** Shows [content] in the language chosen in the app (or the phone's), with its reading direction. */
 @Composable
 fun AppLanguage(content: @Composable () -> Unit) {
@@ -218,34 +156,10 @@ fun AppLanguage(content: @Composable () -> Unit) {
     )
 }
 
-/** XQ55 corner rule: lightly rounded, 12dp for cards, boxes and dialogs, 8dp for buttons, fields and menus. */
-val CardShape = RoundedCornerShape(12.dp)
-val ControlShape = RoundedCornerShape(8.dp)
-val XQ55Shapes = Shapes(
-    extraSmall = ControlShape, small = ControlShape,
-    medium = CardShape, large = CardShape, extraLarge = CardShape,
-)
-
-@Composable
-fun XQ55Theme(content: @Composable () -> Unit) {
-    val header = HeaderColors(
-        background = colorResource(R.color.bg_header),
-        text = colorResource(R.color.text_on_header),
-        accent = colorResource(R.color.accent_on_header),
-        glow = colorResource(R.color.header_glow),
-        goldLight = colorResource(R.color.brand_gold_light),
-        goldMid = colorResource(R.color.brand_gold_mid),
-        goldDark = colorResource(R.color.brand_gold_dark),
-    )
-    CompositionLocalProvider(LocalHeaderColors provides header) {
-        MaterialTheme(colorScheme = xq55ColorScheme(isSystemInDarkTheme()), shapes = XQ55Shapes, content = content)
-    }
-}
-
 /** Coming back to the store reads the list again when the one shown is older than this. */
 private const val STALE_AFTER_MS = 2 * 60_000L
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun StoreScreen(
     onInstall: (StoreApp) -> Unit,
@@ -341,7 +255,6 @@ fun StoreScreen(
                     }
                     DropdownMenu(
                         expanded = menu, onDismissRequest = { menu = false },
-                        containerColor = colorResource(R.color.bg_elevated),
                     ) {
                         // A menu is a window of its own, which starts from the phone's language again.
                         AppLanguage { SettingsMenuItems() }
@@ -350,15 +263,18 @@ fun StoreScreen(
             }
         },
     ) { pad ->
-        PullToRefreshBox(isRefreshing = loading, onRefresh = { reload() }, modifier = Modifier.padding(pad)) {
+        val pull = rememberPullToRefreshState()
+        PullToRefreshBox(
+            isRefreshing = loading, onRefresh = { reload() }, modifier = Modifier.padding(pad), state = pull,
+            indicator = { PullToRefreshDefaults.LoadingIndicator(pull, loading, Modifier.align(Alignment.TopCenter)) },
+        ) {
             LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(12.dp)) {
                 // One item that is always there: the list holds on to its first item, so whatever
                 // appears here, or changes order below, stays in sight instead of above the edge.
                 item(key = "top") {
                     Column(Modifier.fillMaxWidth().heightIn(min = 1.dp)) {
                         if (updates.size > 1) {
-                            Button(
-                                onClick = { onInstallAll(updates.map { it.app }) }, shape = ControlShape,
+                            Button(onClick = { onInstallAll(updates.map { it.app }) }, shapes = ButtonDefaults.shapes(),
                                 modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
                             ) { ButtonLabel(stringResource(R.string.update_all, updates.size)) }
                         }
@@ -370,7 +286,7 @@ fun StoreScreen(
                                     color = if (apps.isEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
                                 )
                                 Spacer(Modifier.height(8.dp))
-                                Button(onClick = { reload() }, shape = ControlShape, modifier = Modifier.heightIn(min = 48.dp)) {
+                                Button(onClick = { reload() }, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = 48.dp)) {
                                     ButtonLabel(stringResource(R.string.retry))
                                 }
                             }
@@ -395,11 +311,8 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
     val language = Settings.language(context).collectAsState().value
     Card(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        shape = CardShape,
-        colors = CardDefaults.cardColors(
-            containerColor = colorResource(R.color.bg_muted),
-            contentColor = colorResource(R.color.text_on_muted),
-        ),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(contentColor = MaterialTheme.colorScheme.onSurface),
     ) {
         Column(Modifier.clickable(onClickLabel = stringResource(R.string.details), onClick = onDetails).padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -407,7 +320,7 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(app.name, fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1,
+                        Text(app.name, style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 1,
                             overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                         if (app.beta) {
                             Spacer(Modifier.width(8.dp))
@@ -416,11 +329,11 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
                     }
                     val about = app.about[language].orEmpty()
                     if (about.isNotBlank()) {
-                        Text(about, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(about, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     // Version and size stay on one line: numbers never break.
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(versionAndSize(app), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        Text(versionAndSize(app), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false))
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
@@ -447,11 +360,11 @@ internal fun versionAndSize(app: StoreApp): String {
 @Composable
 internal fun TaskProgress(task: TaskState?) {
     when (task) {
-        is TaskState.Downloading -> LinearProgressIndicator(
+        is TaskState.Downloading -> LinearWavyProgressIndicator(
             progress = { task.progress }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
         )
-        TaskState.Waiting, TaskState.Installing -> LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 8.dp))
-        is TaskState.Failed -> Text(task.message, color = MaterialTheme.colorScheme.error, fontSize = 12.sp,
+        TaskState.Waiting, TaskState.Installing -> LinearWavyProgressIndicator(Modifier.fillMaxWidth().padding(top = 8.dp))
+        is TaskState.Failed -> Text(task.message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 8.dp))
         null -> Unit
     }
@@ -466,13 +379,13 @@ internal fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (Store
     }
     when {
         task is TaskState.Downloading || task == TaskState.Waiting ->
-            OutlinedButton(onClick = { Installer.cancel(entry.app.packageName) }, shape = ControlShape, modifier = modifier) { ButtonLabel(stringResource(R.string.cancel)) }
-        task == TaskState.Installing -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape, modifier = modifier) { ButtonLabel(stringResource(R.string.working)) }
+            OutlinedButton(onClick = { Installer.cancel(entry.app.packageName) }, shapes = ButtonDefaults.shapes(), modifier = modifier) { ButtonLabel(stringResource(R.string.cancel)) }
+        task == TaskState.Installing -> OutlinedButton(onClick = {}, shapes = ButtonDefaults.shapes(), enabled = false, modifier = modifier) { ButtonLabel(stringResource(R.string.working)) }
         entry.status == AppStatus.COMING_SOON -> Badge(stringResource(R.string.coming_soon)) // a word, not a button: there is nothing to tap
-        entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, enabled = false, shape = ControlShape, modifier = modifier) { ButtonLabel(stringResource(R.string.incompatible)) }
-        entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }, shape = ControlShape, modifier = modifier) { ButtonLabel(stringResource(R.string.install)) }
-        entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }, shape = ControlShape, modifier = modifier) { ButtonLabel(stringResource(R.string.update)) }
-        else -> OutlinedButton(onClick = onOpen, shape = ControlShape, modifier = modifier) { ButtonLabel(stringResource(R.string.open)) }
+        entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, shapes = ButtonDefaults.shapes(), enabled = false, modifier = modifier) { ButtonLabel(stringResource(R.string.incompatible)) }
+        entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }, shapes = ButtonDefaults.shapes(), modifier = modifier) { ButtonLabel(stringResource(R.string.install)) }
+        entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }, shapes = ButtonDefaults.shapes(), modifier = modifier) { ButtonLabel(stringResource(R.string.update)) }
+        else -> OutlinedButton(onClick = onOpen, shapes = ButtonDefaults.shapes(), modifier = modifier) { ButtonLabel(stringResource(R.string.open)) }
     }
 }
 
@@ -481,10 +394,10 @@ internal fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (Store
 internal fun Badge(text: String) {
     Text(
         text,
-        color = colorResource(R.color.text_on_secondary), fontSize = 11.sp, fontWeight = FontWeight.Bold,
+        color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.labelMediumEmphasized,
         maxLines = 1, softWrap = false,
         modifier = Modifier
-            .background(colorResource(R.color.bg_secondary), ControlShape)
+            .background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.small)
             .padding(horizontal = 8.dp, vertical = 2.dp),
     )
 }
@@ -501,19 +414,20 @@ internal fun ButtonLabel(text: String) {
 
 @Composable
 internal fun AppIcon(app: StoreApp, size: Dp = 52.dp) {
-    val mod = Modifier.size(size).clip(CardShape)
+    val mod = Modifier.size(size).clip(MaterialTheme.shapes.medium)
     var failed by remember(app.iconUrl) { mutableStateOf(false) }
     if (app.iconUrl != null && !failed) {
         AsyncImage(model = app.iconUrl, contentDescription = null, modifier = mod, onError = { failed = true })
     } else {
-        Box(mod.background(colorResource(R.color.bg_secondary)), contentAlignment = Alignment.Center) {
-            Text(app.name.take(1), color = colorResource(R.color.text_on_secondary), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Box(mod.background(MaterialTheme.colorScheme.secondaryContainer), contentAlignment = Alignment.Center) {
+            Text(app.name.take(1), color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.titleLargeEmphasized)
         }
     }
 }
 
 /**
- * The site's black-and-gold header, as in XQ55 Website: near-black with a soft top glow,
+ * The header: plain, in the screen's colours. With the XQ55 colours chosen it is the site's
+ * black-and-gold one, as in XQ55 Website: near-black with a soft top glow,
  * the XQ55 logo as a faint gold watermark rising to the top edge, a gold thread underneath,
  * and the store's own icon beside the name, or the back arrow [onBack] on an app's page.
  * Reaches up behind the status bar.
@@ -527,6 +441,7 @@ fun XQ55Header(title: String, onBack: (() -> Unit)? = null, actions: @Composable
             .fillMaxWidth()
             .drawBehind {
                 drawRect(c.background)
+                if (!c.brand) return@drawBehind
                 drawRect(
                     Brush.radialGradient(
                         0f to c.glow, 0.65f to c.background,
@@ -563,7 +478,7 @@ fun XQ55Header(title: String, onBack: (() -> Unit)? = null, actions: @Composable
             // visible part in the middle 72, so they are drawn at 108/72 of the badge and cut to it.
             if (onBack != null) {
                 IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = c.accent) }
-            } else Box(Modifier.size(44.dp).clip(CardShape), contentAlignment = Alignment.Center) {
+            } else Box(Modifier.size(44.dp).clip(MaterialTheme.shapes.medium), contentAlignment = Alignment.Center) {
                 Image(painterResource(R.drawable.ic_launcher_background), null, Modifier.requiredSize(66.dp))
                 Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.requiredSize(66.dp))
             }
@@ -574,11 +489,11 @@ fun XQ55Header(title: String, onBack: (() -> Unit)? = null, actions: @Composable
                     val i = title.indexOf("55")
                     if (i < 0) append(title) else {
                         append(title.substring(0, i))
-                        withStyle(SpanStyle(color = c.goldMid)) { append("55") }
+                        withStyle(SpanStyle(color = if (c.brand) c.goldMid else c.accent)) { append("55") }
                         append(title.substring(i + 2))
                     }
                 },
-                color = c.text, fontWeight = FontWeight.Bold, fontSize = 21.sp, maxLines = 1,
+                color = c.text, style = MaterialTheme.typography.titleLargeEmphasized, maxLines = 1,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
             )
             actions()
@@ -586,14 +501,15 @@ fun XQ55Header(title: String, onBack: (() -> Unit)? = null, actions: @Composable
     }
 }
 
-/** The ⋮ menu: auto-update on/off, light or dark, and the app language. */
+/** The ⋮ menu: auto-update on/off, the look and colours, and the app language. */
 @Composable
 fun SettingsMenuItems() {
     val context = LocalContext.current
     var autoUpdate by remember { mutableStateOf(Settings.autoUpdate(context)) }
     val lang by Settings.language(context).collectAsState()
     val activity = LocalActivity.current
-    val dark = isSystemInDarkTheme() // the store's own look: MainActivity sets it from the choice
+    val look by Settings.look(context).collectAsState()
+    val brand by Settings.xq55Colors(context).collectAsState()
     DropdownMenuItem(
         text = { Text(stringResource(R.string.auto_update)) },
         onClick = { autoUpdate = !autoUpdate; Settings.setAutoUpdate(context, autoUpdate) },
@@ -603,8 +519,17 @@ fun SettingsMenuItems() {
     )
     HorizontalDivider()
     MenuTitle(stringResource(R.string.appearance))
-    ChoiceItem(stringResource(R.string.theme_light), chosen = !dark) { chooseTheme(activity, context, false) }
-    ChoiceItem(stringResource(R.string.theme_dark), chosen = dark) { chooseTheme(activity, context, true) }
+    ChoiceItem(stringResource(R.string.theme_phone), chosen = look == Look.PHONE) { chooseLook(activity, context, Look.PHONE) }
+    ChoiceItem(stringResource(R.string.theme_light), chosen = look == Look.LIGHT) { chooseLook(activity, context, Look.LIGHT) }
+    ChoiceItem(stringResource(R.string.theme_dark), chosen = look == Look.DARK) { chooseLook(activity, context, Look.DARK) }
+    // Before Android 12 the phone has no colours of its own to offer: the store is always in XQ55's.
+    if (hasPhoneColors) {
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.xq55_colors)) },
+            onClick = { Settings.setXq55Colors(context, !brand) },
+            trailingIcon = { Checkbox(checked = brand, onCheckedChange = { Settings.setXq55Colors(context, it) }) },
+        )
+    }
     HorizontalDivider()
     MenuTitle(stringResource(R.string.language))
     // Language names are written in their own language, so each is readable whatever is chosen.
