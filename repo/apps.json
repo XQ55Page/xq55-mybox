@@ -159,8 +159,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 57,
-      "versionName": "6.6",
+      "versionCode": 58,
+      "versionName": "6.7",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -168,14 +168,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 950815548,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.6-57/xq55-docs-6.6.apk",
-      "size": 335785,
-      "sha256": "031c1b84b06cc24c3223504fc5094ef69c06ff23267861d1bf79d1639e9b9c8f",
-      "changelog": "6.6: turn the date, signature or stamp",
-      "changelogAr": "زر تدوير للتاريخ والتوقيع والختم والنص لتناسب الأوراق العرضية",
-      "updatedAt": "2026-12-27T06:54:41Z",
-      "release": "xq55-docs-v6.6-57",
+      "assetId": 951095351,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v6.7-58/xq55-docs-6.7.apk",
+      "size": 331330,
+      "sha256": "00838b573f2eb16edd654361c8f53c7bd2e63a6ca2f137cefc842da53ac6522f",
+      "changelog": "6.7: fixes for links and zoom",
+      "changelogAr": "إصلاحات في فتح الروابط ووضوح الصفحة عند التكبير، واستهلاك أقل للذاكرة",
+      "updatedAt": "2026-12-27T08:11:43Z",
+      "release": "xq55-docs-v6.7-58",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -534,5 +534,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T06:54:45Z"
+  "generatedAt": "2026-12-27T08:11:48Z"
 }
