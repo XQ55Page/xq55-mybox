@@ -339,22 +339,23 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 106,
-      "versionName": "11.5",
+      "versionCode": 107,
+      "versionName": "11.6",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
         "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+        "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 948127187,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.5-106/xq55-launcher-11.5.apk",
-      "size": 244937,
-      "sha256": "5864672fb02cada8c06ca0ed1adac608bf3a159ef391a0d3edee67c4933b4d89",
-      "changelog": "11.5: a new install starts without ready-made folders",
-      "changelogAr": "التثبيت الجديد يبدأ بلا مجلدات جاهزة، ومجلداتك الحالية تبقى كما هي",
-      "updatedAt": "2026-12-26T19:05:03Z",
-      "release": "xq55-launcher-v11.5-106",
+      "assetId": 951148606,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.6-107/xq55-launcher-11.6.apk",
+      "size": 257673,
+      "sha256": "b67680c5cf7c93da2a7caf5445cc1c58f894809d3e716b42be029ada12d00c9f",
+      "changelog": "11.6: choose what swiping up or down and double tapping do; all gestures are off until you turn them on in Settings, search by swiping down included",
+      "changelogAr": "اختر من الإعدادات ما يفعله السحب إلى أسفل وإلى أعلى بإصبع أو بإصبعين والنقر مرتين، وكلها متوقفة حتى تفعّلها ومنها البحث بالسحب إلى أسفل",
+      "updatedAt": "2026-12-27T08:24:54Z",
+      "release": "xq55-launcher-v11.6-107",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -379,6 +380,10 @@
           {
             "ar": "الوصول إلى الإشعارات: لعرض عددها على الأيقونات",
             "en": "Notification access: to show counts on icons"
+          },
+          {
+            "ar": "صلاحية EXPAND_STATUS_BAR",
+            "en": "Permission EXPAND_STATUS_BAR"
           },
           {
             "ar": "طلب إلغاء التثبيت: لحذف تطبيق من قائمته",
@@ -534,5 +539,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T08:11:48Z"
+  "generatedAt": "2026-12-27T08:24:57Z"
 }
