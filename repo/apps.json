@@ -48,8 +48,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 40,
-      "versionName": "2.1.0",
+      "versionCode": 41,
+      "versionName": "2.1.1",
       "name": "XQ55 Calendar",
       "minSdk": 26,
       "permissions": [
@@ -57,14 +57,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 934449856,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v2.1.0-40/xq55-calendar-2.1.0.apk",
-      "size": 5661418,
-      "sha256": "71dfdc6fdca118bc3d51d67fe9cab3622eccdc34639625d88a8d14ce9f938313",
-      "changelog": "2.1.0: tasks kept in a Google Calendar of their own, with a tasks widget",
-      "changelogAr": "المهام محفوظة في تقويم خاص بها داخل تقويم قوقل، مع أداة للمهام على الشاشة الرئيسية",
-      "updatedAt": "2026-12-24T12:40:44Z",
-      "release": "xq55-calendar-v2.1.0-40",
+      "assetId": 953103665,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v2.1.1-41/xq55-calendar-2.1.1.apk",
+      "size": 5665514,
+      "sha256": "ac8a966ffc46b1a995dbd0f65c8b8c528845b1de5b383fa02e15cd1da69b1c27",
+      "changelog": "2.1.1: new calendars show by themselves, and fixes for search and tasks",
+      "changelogAr": "التقاويم الجديدة تظهر وحدها، والبحث يعرض المهام والمواعيد القادمة، والمهمة الجديدة تُضاف إلى اليوم الصحيح",
+      "updatedAt": "2026-12-27T16:01:30Z",
+      "release": "xq55-calendar-v2.1.1-41",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -111,19 +111,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 34,
-      "versionName": "4.3",
+      "versionCode": 35,
+      "versionName": "4.4",
       "name": "XQ55 Click",
       "minSdk": 23,
       "permissions": [],
-      "assetId": 950266226,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v4.3-34/xq55-click-4.3.apk",
-      "size": 67374,
-      "sha256": "d092018abd4a2ea7f3ea8ed4f8a5c197f4b3a0578157303203b7608c31ae3849",
-      "changelog": "4.3: shorter English label for remembering the last country code",
-      "changelogAr": "اختصار النص الإنجليزي لخيار تذكر آخر رمز دولة",
-      "updatedAt": "2026-12-27T04:21:21Z",
-      "release": "xq55-click-v4.3-34",
+      "assetId": 953102925,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v4.4-35/xq55-click-4.4.apk",
+      "size": 71470,
+      "sha256": "7c7959d6f82c346cdc02a91c245941eaa8381ea49bdfdbb81440d74652eb9c4e",
+      "changelog": "4.4: correct numbers from WhatsApp links and local prefixes, no chat opened twice, theme buttons fit large text",
+      "changelogAr": "قراءة صحيحة لروابط واتساب والبادئات المحلية، ومنع فتح المحادثة مرتين، وأزرار تناسب الخط الكبير",
+      "updatedAt": "2026-12-27T16:01:22Z",
+      "release": "xq55-click-v4.4-35",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -337,8 +337,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 109,
-      "versionName": "11.8",
+      "versionCode": 110,
+      "versionName": "11.9",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -347,14 +347,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 951233862,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.8-109/xq55-launcher-11.8.apk",
+      "assetId": 953103434,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v11.9-110/xq55-launcher-11.9.apk",
       "size": 261825,
-      "sha256": "1f88fd2bc5456ea1cbd5a6354912dd876d302b29b5b1bdaa33f8654c26032015",
-      "changelog": "11.8: the assistant gesture is removed; choose Open an app to open Gemini, ChatGPT, Claude or any other app by a gesture",
-      "changelogAr": "حُذف المساعد من الإيماءات، ولفتح Gemini أو ChatGPT أو Claude أو أي تطبيق آخر بإيماءة اختر فتح تطبيق",
-      "updatedAt": "2026-12-27T08:47:37Z",
-      "release": "xq55-launcher-v11.8-109",
+      "sha256": "f60140c86b4ee068ebaf1ca48ccc61acdadbba2b25bb3450a9f9217c9b304291",
+      "changelog": "11.9: hidden apps stay hidden and app gestures keep working after an app update renames its launcher entry; automatic backup can be turned off when its folder is gone",
+      "changelogAr": "إصلاحات، منها بقاء التطبيق المخفي مخفيا وعمل إيماءة فتح التطبيق بعد تحديث ذلك التطبيق، وإيقاف النسخ التلقائي حتى لو حُذف مجلده",
+      "updatedAt": "2026-12-27T16:01:27Z",
+      "release": "xq55-launcher-v11.9-110",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -509,8 +509,8 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 31,
-      "versionName": "2.4.0",
+      "versionCode": 32,
+      "versionName": "2.4.1",
       "name": "XQ55 Website",
       "minSdk": 24,
       "permissions": [
@@ -518,14 +518,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 928253774,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.4.0-31/xq55-website-2.4.0.apk",
-      "size": 427403,
-      "sha256": "71e2fcf44af8ccbdfe46adb63e690e0a2681aacbf1da0b57a08adce2085f24ca",
-      "changelog": "2.4.0: saved articles update themselves, alerts list every new article, resume reading, search inside the article, keep screen on",
-      "changelogAr": "المقالات المحفوظة تتحدث وحدها، والتنبيه يعرض كل المقالات الجديدة، ومتابعة القراءة من حيث توقفت، والبحث داخل المقال، وإبقاء الشاشة مضاءة",
-      "updatedAt": "2026-12-23T13:39:48Z",
-      "release": "xq55-website-v2.4.0-31",
+      "assetId": 953103180,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.4.1-32/xq55-website-2.4.1.apk",
+      "size": 431499,
+      "sha256": "69f6c97bc1a46027ed61a07784084bee17461d99d8f6ee0619bc2e80fedb9457",
+      "changelog": "2.4.1: no jump back to the saved place after a tap on the title or a search, waiting alerts are merged, saved articles open from links offline, shared links open in the reader, long menus scroll, rotation keeps section lists",
+      "changelogAr": "",
+      "updatedAt": "2026-12-27T16:01:24Z",
+      "release": "xq55-website-v2.4.1-32",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
@@ -573,5 +573,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T15:53:26Z"
+  "generatedAt": "2026-12-27T16:01:35Z"
 }
