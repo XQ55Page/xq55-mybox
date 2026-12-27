@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 44,
-      "versionName": "3.1.0",
+      "versionCode": 45,
+      "versionName": "3.1.1",
       "name": "XQ55 Calendar",
       "minSdk": 26,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 954674038,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.1.0-44/xq55-calendar-3.1.0.apk",
+      "assetId": 954907072,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.1.1-45/xq55-calendar-3.1.1.apk",
       "size": 3286046,
-      "sha256": "a7784b2c2233a027cca6bac6a2bf5331eeee4f5df54022a386462b5dd997b26e",
-      "changelog": "3.1.0: every screen rebuilt with Jetpack Compose",
-      "changelogAr": "كل شاشات التطبيق بأحدث مكونات Material 3 مع بقاء كل الميزات والإعدادات، والموعد والمهمة يفتحان في لوحة من الأسفل، والأرقام 0-9 في نافذتي اختيار التاريخ والوقت، وحجم التطبيق أصغر بنحو 40%",
-      "updatedAt": "2026-12-27T22:01:05Z",
-      "release": "xq55-calendar-v3.1.0-44",
+      "sha256": "f63fb8dd20c247fd297aa6a5173c5519bffda32af936145c8ba5ea4d15028ba7",
+      "changelog": "3.1.1: icons are clear with every wallpaper",
+      "changelogAr": "أيقونات الإعدادات والقائمة واضحة مع كل خلفية للجهاز، ومنها الخلفية الرمادية، ورقم اليوم والصلاة القادمة واضحان على لونهما",
+      "updatedAt": "2026-12-27T22:59:58Z",
+      "release": "xq55-calendar-v3.1.1-45",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T22:53:29Z"
+  "generatedAt": "2026-12-27T23:00:03Z"
 }
