@@ -10,15 +10,15 @@
   },
   "xq55-launcher-v11.5-106": {
    "app": "xq55-launcher",
-   "count": 73
+   "count": 87
   },
   "xq55-browser-v4.1-32": {
    "app": "xq55-browser",
-   "count": 95
+   "count": 113
   },
   "xq55-launcher-v11.4-105": {
    "app": "xq55-launcher",
-   "count": 74
+   "count": 83
   },
   "xq55-click-v4.1-32": {
    "app": "xq55-click",
@@ -26,39 +26,39 @@
   },
   "xq55-browser-v4.0-31": {
    "app": "xq55-browser",
-   "count": 89
+   "count": 98
   },
   "xq55-guard-v1.26-27": {
    "app": "xq55-guard",
-   "count": 90
+   "count": 106
   },
   "xq55-guard-v1.25-26": {
    "app": "xq55-guard",
-   "count": 34
+   "count": 43
   },
   "store-v1.0.39": {
    "app": "store",
-   "count": 59
+   "count": 67
   },
   "xq55-calendar-v2.1.0-40": {
    "app": "xq55-calendar",
-   "count": 90
+   "count": 107
   },
   "xq55-calendar-v2.0.2-39": {
    "app": "xq55-calendar",
-   "count": 56
+   "count": 65
   },
   "store-v1.0.38": {
    "app": "store",
-   "count": 74
+   "count": 81
   },
   "xq55-website-v2.4.0-31": {
    "app": "xq55-website",
-   "count": 96
+   "count": 108
   },
   "xq55-keyboard-v0.10.2-51": {
    "app": "xq55-keyboard",
-   "count": 18
+   "count": 23
   },
   "xq55-click-v4.0-31": {
    "app": "xq55-click",
@@ -66,11 +66,11 @@
   },
   "xq55-keyboard-v0.10.1-50": {
    "app": "xq55-keyboard",
-   "count": 116
+   "count": 125
   },
   "xq55-website-v2.3.4-29": {
    "app": "xq55-website",
-   "count": 107
+   "count": 116
   },
   "xq55-docs-v6.0-51": {
    "app": "xq55-docs",
@@ -82,32 +82,40 @@
   },
   "xq55-docs-v6.4-55": {
    "app": "xq55-docs",
-   "count": 62
+   "count": 80
   },
   "xq55-click-v4.2-33": {
    "app": "xq55-click",
-   "count": 5
+   "count": 14
   },
   "xq55-click-v4.3-34": {
    "app": "xq55-click",
-   "count": 7
+   "count": 30
   },
   "xq55-docs-v6.5-56": {
    "app": "xq55-docs",
+   "count": 114
+  },
+  "xq55-docs-v6.6-57": {
+   "app": "xq55-docs",
    "count": 0
+  },
+  "store-v1.0.40": {
+   "app": "store",
+   "count": 63
   }
  },
  "days": {
   "2026-12-27": {
-   "store": 133,
-   "xq55-browser": 184,
-   "xq55-calendar": 146,
-   "xq55-click": 152,
-   "xq55-docs": 346,
-   "xq55-guard": 124,
-   "xq55-keyboard": 134,
-   "xq55-launcher": 147,
-   "xq55-website": 203
+   "store": 211,
+   "xq55-browser": 211,
+   "xq55-calendar": 172,
+   "xq55-click": 184,
+   "xq55-docs": 478,
+   "xq55-guard": 149,
+   "xq55-keyboard": 148,
+   "xq55-launcher": 170,
+   "xq55-website": 224
   }
  }
 }
