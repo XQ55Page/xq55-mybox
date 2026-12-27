@@ -252,8 +252,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 27,
-      "versionName": "1.26",
+      "versionCode": 28,
+      "versionName": "1.27",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -266,18 +266,19 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 939851501,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.26-27/xq55-guard-1.26.apk",
-      "size": 2583190,
-      "sha256": "140fad0a9f0779803101a672f7258461f3c2b07880420a3d5a4ef39e694dffa8",
-      "changelog": "Arabic card titles stay on the right after automatic order, version 1.26",
-      "changelogAr": "عناوين بطاقات الاتصالات تبقى في اليمين في العربية بعد الترتيب التلقائي",
-      "updatedAt": "2026-12-25T09:54:59Z",
-      "release": "xq55-guard-v1.26-27",
+      "assetId": 953152632,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.27-28/xq55-guard-1.27.apk",
+      "size": 2603670,
+      "sha256": "a29eb8d547f28bba3978b621b17ae039e92d9cad5dba60eb24369788ffe661e9",
+      "changelog": "1.27: fixes for stuck buttons and the notification shade, and the mic is muted when the screen turns off",
+      "changelogAr": "إصلاح تعطل الأزرار بعد الإجراء، وإغلاق لوحة الإشعارات عند منع الميرور، وكتم المايك عند إطفاء الشاشة ولو كان التطبيق المسموح مفتوحا، وفتح المايك من شاشة القفل يحتاج فتح قفل الجهاز",
+      "updatedAt": "2026-12-27T16:12:26Z",
+      "release": "xq55-guard-v1.27-28",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
       },
+      "available": false,
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.guard.png?v=94ec9d2c11",
       "page": {
         "features": [
@@ -304,8 +305,7 @@
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.guard-en-2.webp?v=218ca4141b"
           ]
         }
-      },
-      "available": false
+      }
     },
     {
       "packageName": "com.xq55.keyboard",
@@ -573,5 +573,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T16:03:38Z"
+  "generatedAt": "2026-12-27T16:12:30Z"
 }
