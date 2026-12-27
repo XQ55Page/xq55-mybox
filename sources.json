@@ -2,7 +2,7 @@
   {"repo": "XQ55Page/xq55-click", "build": "gradle"},
   {"repo": "XQ55Page/xq55-browser", "build": "plain"},
   {"repo": "XQ55Page/xq55-docs", "build": "plain"},
-  {"repo": "XQ55Page/xq55-website", "build": "plain"},
+  {"repo": "XQ55Page/xq55-website", "build": "gradle"},
   {"repo": "XQ55Page/xq55-launcher", "build": "gradle"},
   {"repo": "XQ55Page/xq55-keyboard", "build": "gradle", "prep": "builders/xq55-keyboard-prep.sh"},
   {"repo": "XQ55Page/xq55-calendar", "build": "gradle"},
