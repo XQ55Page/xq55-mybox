@@ -551,8 +551,8 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 32,
-      "versionName": "2.4.1",
+      "versionCode": 33,
+      "versionName": "3.0.0",
       "name": "XQ55 Website",
       "minSdk": 24,
       "permissions": [
@@ -560,14 +560,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 953103180,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v2.4.1-32/xq55-website-2.4.1.apk",
-      "size": 431499,
-      "sha256": "69f6c97bc1a46027ed61a07784084bee17461d99d8f6ee0619bc2e80fedb9457",
-      "changelog": "2.4.1: no jump back to the saved place after a tap on the title or a search, waiting alerts are merged, saved articles open from links offline, shared links open in the reader, long menus scroll, rotation keeps section lists",
-      "changelogAr": "لا قفز إلى الموضع القديم بعد البحث أو الضغط على العنوان، والمقالات المحفوظة تفتح من الروابط دون إنترنت، والتنبيهات المنتظرة تُدمج في تنبيه واحد",
-      "updatedAt": "2026-12-27T16:01:24Z",
-      "release": "xq55-website-v2.4.1-32",
+      "assetId": 954737376,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.0.0-33/xq55-website-3.0.0.apk",
+      "size": 1615055,
+      "sha256": "63007a87658e615ef90363b9f9114bb45057f3bddf53f1980a5fc2fc235aa930",
+      "changelog": "3.0.0: new Material 3 design, colors from your wallpaper, XQ55 colors as an option",
+      "changelogAr": "تصميم جديد لكل الشاشات، وألوان من خلفية الجهاز مع خيار ألوان XQ55، والتطبيق لا يغلق إذا توقف عرض المقالة",
+      "updatedAt": "2026-12-27T22:16:45Z",
+      "release": "xq55-website-v3.0.0-33",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T22:11:24Z"
+  "generatedAt": "2026-12-27T22:16:49Z"
 }
