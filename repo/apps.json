@@ -111,12 +111,12 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-ar-1.webp?v=ef82b397b6",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-ar-2.webp?v=52e58c5e1e"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-ar-1.webp?v=ba712da94d",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-ar-2.webp?v=30c1fbb344"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-en-1.webp?v=6092c17550",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-en-2.webp?v=0fd27e407e"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-en-1.webp?v=0b53a87f1c",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-en-2.webp?v=bef60b9eb1"
           ]
         }
       }
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T21:12:25Z"
+  "generatedAt": "2026-12-27T21:17:30Z"
 }
