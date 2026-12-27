@@ -260,5 +260,21 @@
       }
     },
     "article": "https://xq55.com/xq55-my-box/"
+  },
+  "com.xq55.systeminfo": {
+    "features": [
+      {
+        "ar": "يعرض المعالج والذاكرة والشاشة والكاميرا والبطارية",
+        "en": "Shows the processor, memory, screen, cameras and battery"
+      },
+      {
+        "ar": "يذكر شركة كل قطعة يعلنها الهاتف",
+        "en": "Names the company of each part the phone reveals"
+      },
+      {
+        "ar": "يعمل دون إنترنت ولا يجمع أي معلومات",
+        "en": "Works without internet and collects nothing"
+      }
+    ]
   }
 }

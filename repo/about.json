@@ -8,5 +8,6 @@
   "com.xq55.guard": {"ar": "يقفل الكاميرا والمايك والموقع تلقائيا", "en": "Locks the camera, mic and location automatically"},
   "com.xq55.keyboard": {"ar": "لوحة مفاتيح عربية وإنجليزية", "en": "Arabic and English keyboard"},
   "com.xq55.mybox": {"ar": "متجر تطبيقات XQ55 وتحديثاتها", "en": "Get and update XQ55 apps"},
+  "com.xq55.systeminfo": {"ar": "تفاصيل جهازك وقطعه وحالته الآن", "en": "Your device, its parts and live state"},
   "com.xq55.website": {"ar": "تطبيق موقع XQ55.com", "en": "The XQ55.com website app"}
 }
