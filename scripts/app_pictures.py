@@ -205,7 +205,17 @@ def calendar(pkg, lang):
 
 def keyboard(pkg, lang):
     ime = f"{pkg}/.XQ55ImeService"
-    print(sh(f"ime enable {ime}"), sh(f"ime set {ime}"), flush=True)
+    adb("root")
+    time.sleep(3)
+    prefs = f"/data/data/{pkg}/shared_prefs/{pkg}_preferences.xml"
+    sh(f"am force-stop {pkg}")
+    sh(f"""sed -i 's#</map>#<boolean name="last_arabic" value="{str(lang == 'ar').lower()}" /></map>#' {prefs}""")
+    launch(pkg)
+    for _ in range(12):  # right after an install Android does not know the keyboard yet, or forgets it
+        print(sh(f"ime enable {ime}"), sh(f"ime set {ime}"), flush=True)
+        time.sleep(5)
+        if sh("settings get secure default_input_method") == ime and sh("dumpsys input_method | grep mCurId=").find(ime) >= 0:
+            break
     launch(pkg)
     picture(pkg, lang, 2)
     fields = re.findall(r'<node [^>]*class="android.widget.EditText"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',
