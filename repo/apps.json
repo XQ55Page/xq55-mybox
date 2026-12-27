@@ -523,7 +523,7 @@
       "size": 431499,
       "sha256": "69f6c97bc1a46027ed61a07784084bee17461d99d8f6ee0619bc2e80fedb9457",
       "changelog": "2.4.1: no jump back to the saved place after a tap on the title or a search, waiting alerts are merged, saved articles open from links offline, shared links open in the reader, long menus scroll, rotation keeps section lists",
-      "changelogAr": "",
+      "changelogAr": "لا قفز إلى الموضع القديم بعد البحث أو الضغط على العنوان، والمقالات المحفوظة تفتح من الروابط دون إنترنت، والتنبيهات المنتظرة تُدمج في تنبيه واحد",
       "updatedAt": "2026-12-27T16:01:24Z",
       "release": "xq55-website-v2.4.1-32",
       "about": {
@@ -573,5 +573,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T16:02:15Z"
+  "generatedAt": "2026-12-27T16:03:38Z"
 }
