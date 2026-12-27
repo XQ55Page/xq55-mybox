@@ -111,12 +111,12 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-ar-1.webp?v=ba712da94d",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-ar-2.webp?v=30c1fbb344"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-ar-1.webp?v=3756462dd8",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-ar-2.webp?v=ed8403b221"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-en-1.webp?v=0b53a87f1c",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-en-2.webp?v=bef60b9eb1"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-en-1.webp?v=b3059e453b",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.calendar-en-2.webp?v=9d959fec35"
           ]
         }
       }
@@ -357,12 +357,12 @@
         "features": [],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-ar-1.webp?v=82c278f4e9",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-ar-2.webp?v=8801629f21"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-ar-1.webp?v=1593cdcfcc",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-ar-2.webp?v=899920060d"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-en-1.webp?v=1000c0526b",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-en-2.webp?v=2d5f6250a2"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-en-1.webp?v=fdf27568c7",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-en-2.webp?v=71dec14c8d"
           ]
         }
       }
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-27T22:01:12Z"
+  "generatedAt": "2026-12-27T22:11:24Z"
 }
