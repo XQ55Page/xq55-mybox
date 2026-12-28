@@ -171,8 +171,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 67,
-      "versionName": "8.4",
+      "versionCode": 68,
+      "versionName": "8.5",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -180,14 +180,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 956502633,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.4-67/xq55-docs-8.4.apk",
+      "assetId": 957016739,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.5-68/xq55-docs-8.5.apk",
       "size": 1634447,
-      "sha256": "a20381d25dd56faa0333cd6dee79c7b3af182ecc8a153b11192e52a4504a1a62",
-      "changelog": "8.4 Home screen in Material 3 Compose",
-      "changelogAr": "تصميم جديد للشاشة الرئيسية، وملفات أكثر على الشاشة عندما يكون الهاتف بالعرض.",
-      "updatedAt": "2026-12-28T05:47:18Z",
-      "release": "xq55-docs-v8.4-67",
+      "sha256": "996d50b55d87b08052eb55ac1e5f53ed5715366e1a097bdad9ec7d0386a5b39d",
+      "changelog": "8.5 File screen in Material 3 Compose",
+      "changelogAr": "تصميم جديد لشاشة عرض الملف، واكتمل التصميم الجديد في كل شاشات التطبيق.",
+      "updatedAt": "2026-12-28T07:48:56Z",
+      "release": "xq55-docs-v8.5-68",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T07:22:18Z"
+  "generatedAt": "2026-12-28T07:49:00Z"
 }
