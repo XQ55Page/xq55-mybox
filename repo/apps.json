@@ -369,8 +369,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 115,
-      "versionName": "12.4",
+      "versionCode": 116,
+      "versionName": "12.5",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -379,14 +379,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 957376426,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.4-115/xq55-launcher-12.4.apk",
+      "assetId": 958295927,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.5-116/xq55-launcher-12.5.apk",
       "size": 1407836,
-      "sha256": "f3a122a0da88f4b2c2368132b63e7d2b3d1948d3c9503008a3f984eec98e67f4",
-      "changelog": "12.4 The widget list has a search field, and widgets are grouped under the name of their app. Widgets that an app asks to hide no longer appear as repeats, and widgets of apps without an icon of their own are now listed.",
-      "changelogAr": "قائمة الودجت فيها الآن حقل بحث، والودجت مجموعة تحت اسم تطبيقها. الودجت التي يطلب التطبيق إخفاءها لم تعد تظهر مكررة، وظهرت ودجت التطبيقات التي ليست لها أيقونة.",
-      "updatedAt": "2026-12-28T09:08:28Z",
-      "release": "xq55-launcher-v12.4-115",
+      "sha256": "6784aff36ac856edd9d60bb1730ee454b2ffb739e1c6333fef335dc3145c7073",
+      "changelog": "12.5 Import backup now reads a Nova Launcher file too. It brings the places of your apps, the folders with their names, the dock and the grid, and shows what it found before anything changes. Widgets are added again by you, and their place stays free.",
+      "changelogAr": "استيراد النسخة الاحتياطية يقرأ الآن ملف Nova Launcher أيضا. ينقل أماكن التطبيقات والمجلدات بأسمائها والشريط السفلي وعدد الأعمدة والصفوف، ويعرض ما وجده قبل أي تغيير. الودجت تضيفها أنت من جديد، ومكانها يبقى فارغا.",
+      "updatedAt": "2026-12-28T12:17:44Z",
+      "release": "xq55-launcher-v12.5-116",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T12:07:18Z"
+  "generatedAt": "2026-12-28T12:17:47Z"
 }
