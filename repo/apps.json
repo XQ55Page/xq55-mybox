@@ -274,8 +274,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 31,
-      "versionName": "1.30",
+      "versionCode": 32,
+      "versionName": "1.31",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -288,14 +288,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 955847006,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.30-31/xq55-guard-1.30.apk",
+      "assetId": 958477877,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.31-32/xq55-guard-1.31.apk",
       "size": 3322258,
-      "sha256": "3d6cc0b42592b464515a09a9c1379b3fe677f0ec64d7f7939b7752dfad98dac8",
-      "changelog": "1.30: the arrange and widget windows use connected rows, and the menu marks the choice in the app's own color",
-      "changelogAr": "صفوف ترتيب القائمة وتخصيص الويدجت في مجموعات متصلة والمختار مميز بلونه، والمختار في قائمة النقاط الثلاث بلون التطبيق وعلامته ظاهرة مع الخط الكبير",
-      "updatedAt": "2026-12-28T02:59:23Z",
-      "release": "xq55-guard-v1.30-31",
+      "sha256": "8acdb215990b8c7d1e2288aa869d048ff96a5ca24646a8ad418775596b4a4cad",
+      "changelog": "1.31: ready for Android 17, with the same settings and permissions",
+      "changelogAr": "التطبيق مهيأ لأندرويد 17، والإعدادات والأذونات كما هي",
+      "updatedAt": "2026-12-28T12:53:56Z",
+      "release": "xq55-guard-v1.31-32",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T12:20:54Z"
+  "generatedAt": "2026-12-28T12:54:01Z"
 }
