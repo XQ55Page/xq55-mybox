@@ -220,11 +220,11 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-ar-1.webp?v=ba61c8f3ea",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-ar-1.webp?v=5b7581e3de",
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-ar-2.webp?v=794cbeef0c"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-en-1.webp?v=05f6f34265",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-en-1.webp?v=6545341a36",
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-en-2.webp?v=e12b092f12"
           ]
         },
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T05:47:27Z"
+  "generatedAt": "2026-12-28T05:53:02Z"
 }
