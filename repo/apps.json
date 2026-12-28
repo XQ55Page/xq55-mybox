@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 45,
-      "versionName": "3.1.1",
+      "versionCode": 46,
+      "versionName": "3.2.0",
       "name": "XQ55 Calendar",
       "minSdk": 26,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 954907072,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.1.1-45/xq55-calendar-3.1.1.apk",
-      "size": 3286046,
-      "sha256": "f63fb8dd20c247fd297aa6a5173c5519bffda32af936145c8ba5ea4d15028ba7",
-      "changelog": "3.1.1: icons are clear with every wallpaper",
-      "changelogAr": "أيقونات الإعدادات والقائمة واضحة مع كل خلفية للجهاز، ومنها الخلفية الرمادية، ورقم اليوم والصلاة القادمة واضحان على لونهما",
-      "updatedAt": "2026-12-27T22:59:58Z",
-      "release": "xq55-calendar-v3.1.1-45",
+      "assetId": 955730325,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.2.0-46/xq55-calendar-3.2.0.apk",
+      "size": 3306526,
+      "sha256": "711adc2e57ce01f4a3339574880f3e3abc50c6e1842a07e7395a0965fda23dcd",
+      "changelog": "3.2.0: Material 3 Expressive lists and menus",
+      "changelogAr": "الإعدادات والمهام ونتائج البحث في بطاقات مستديرة بأحدث تصميم Material 3 Expressive، والقائمة العلوية في ثلاث مجموعات، والخيار المحدد في القوائم بلون التطبيق",
+      "updatedAt": "2026-12-28T02:29:32Z",
+      "release": "xq55-calendar-v3.2.0-46",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -123,19 +123,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 36,
-      "versionName": "5.0",
+      "versionCode": 37,
+      "versionName": "5.1",
       "name": "XQ55 Click",
       "minSdk": 23,
       "permissions": [],
-      "assetId": 953740042,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.0-36/xq55-click-5.0.apk",
-      "size": 1211300,
-      "sha256": "1cfea488b3e0d938d949edb0152bfac99bf93947c92445cf9a687fdc4e3d285c",
-      "changelog": "5.0: new Material 3 design, colours from your wallpaper, light or dark as on your device, and XQ55 colours as a choice",
-      "changelogAr": "تصميم جديد بألوان خلفية جهازك، ومظهر مثل الجهاز أو فاتح أو داكن، وألوان XQ55 خيار في الإعدادات",
-      "updatedAt": "2026-12-27T18:22:27Z",
-      "release": "xq55-click-v5.0-36",
+      "assetId": 955730188,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.1-37/xq55-click-5.1.apk",
+      "size": 1227684,
+      "sha256": "96fbd84d58bfbb8c26a517284afe4cc761b825c4dcf16109964c7c6aa9a262a5",
+      "changelog": "5.1: buttons move as one group, the chosen look is bold, colours checked with a grey wallpaper",
+      "changelogAr": "الأزرار مجموعة واحدة تتحرك معا عند الضغط، والمظهر المحدد في الإعدادات بالخط العريض.",
+      "updatedAt": "2026-12-28T02:29:30Z",
+      "release": "xq55-click-v5.1-37",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T02:20:51Z"
+  "generatedAt": "2026-12-28T02:29:35Z"
 }

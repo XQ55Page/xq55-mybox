@@ -1,8 +1,8 @@
 {
   "XQ55Page/xq55-click": {
-    "sha": "881b6eaa85c2e86e75dbd1e1e5cde65876abd196",
+    "sha": "5e2e34b4af37e2d9cab69576e8a8798b94c5cb2d",
     "package": "com.xq55.click",
-    "versionCode": 36
+    "versionCode": 37
   },
   "XQ55Page/xq55-browser": {
     "sha": "0bf0b5d2179c4a6f1afed257a436330396177f20",
@@ -30,9 +30,9 @@
     "versionCode": 54
   },
   "XQ55Page/xq55-calendar": {
-    "sha": "252cbc173c1c4f5e770891363643d2325c87834f",
+    "sha": "20b076f4d13c1805fe1f75fe09c84baa3c9680de",
     "package": "com.xq55.calendar",
-    "versionCode": 45
+    "versionCode": 46
   },
   "XQ55Page/xq55-guard": {
     "sha": "248a3b83ca5a802827977b2fb831fb186746faac",
