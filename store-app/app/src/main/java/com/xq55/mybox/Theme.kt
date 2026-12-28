@@ -104,16 +104,17 @@ private val StoreTypography = Typography().run {
 
 /**
  * Material 3 Expressive with its standard shapes and springy motion, in the phone's colours,
- * or in XQ55's when chosen in the menu and before Android 12.
+ * or in XQ55's when chosen in the menu and before Android 12. [phone]: other phone colours, for tests.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun StoreTheme(content: @Composable () -> Unit) {
+fun StoreTheme(phone: ColorScheme? = null, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val dark = isSystemInDarkTheme()
     val brand = !hasPhoneColors || Settings.xq55Colors(context).collectAsState().value
     val scheme = when {
         brand -> xq55ColorScheme(dark)
+        phone != null -> phone
         dark -> dynamicDarkColorScheme(context)
         else -> dynamicLightColorScheme(context)
     }

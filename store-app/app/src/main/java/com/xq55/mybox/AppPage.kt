@@ -12,11 +12,11 @@ import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
+import androidx.compose.material3.carousel.HorizontalUncontainedCarousel
+import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -37,8 +37,10 @@ private const val CONTACT_PAGE = "https://xq55.com/contact/"
 
 /** Width over height of the pictures in repo/pictures: a tall phone screen. */
 private const val PICTURE_SHAPE = 540f / 1200f
+private val PICTURE_HEIGHT = 320.dp
 
 /** One app: what it does, how it looks, what it asks for and why, and a way to report a problem. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -64,7 +66,8 @@ fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
                 }
             }
             Column {
-                ActionButton(entry, task, onInstall, if (entry.status == AppStatus.COMING_SOON) Modifier else Modifier.fillMaxWidth())
+                ActionButton(entry, task, onInstall, if (entry.status == AppStatus.COMING_SOON) Modifier else Modifier.fillMaxWidth(),
+                    ButtonDefaults.MediumContainerHeight)
                 TaskProgress(task)
             }
             if (features.isNotEmpty()) Part(stringResource(R.string.features)) { features.forEach { Point(it) } }
@@ -112,22 +115,23 @@ private fun WideButton(label: String, onClick: () -> Unit) {
 }
 
 /** The pictures side by side; a tapped one fills the screen until it is tapped again. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun Pictures(addresses: List<String>) {
     var large by rememberSaveable { mutableStateOf<String?>(null) }
     val background = MaterialTheme.colorScheme.surfaceContainerHighest
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.pictures), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMediumEmphasized)
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            itemsIndexed(addresses) { i, address ->
-                AsyncImage(
-                    model = address, contentDescription = stringResource(R.string.picture_of, i + 1, addresses.size),
-                    contentScale = ContentScale.Crop,
-                    // The place is kept while a picture loads: nothing below it moves.
-                    modifier = Modifier.height(320.dp).aspectRatio(PICTURE_SHAPE).clip(MaterialTheme.shapes.large).background(background)
-                        .clickable { large = address },
-                )
-            }
+        // The place is kept while a picture loads: nothing below it moves.
+        HorizontalUncontainedCarousel(
+            rememberCarouselState { addresses.size }, itemWidth = PICTURE_HEIGHT * PICTURE_SHAPE,
+            modifier = Modifier.fillMaxWidth().height(PICTURE_HEIGHT), itemSpacing = 12.dp,
+        ) { i ->
+            AsyncImage(
+                model = addresses[i], contentDescription = stringResource(R.string.picture_of, i + 1, addresses.size),
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().maskClip(MaterialTheme.shapes.large).background(background).clickable { large = addresses[i] },
+            )
         }
     }
     large?.let { address ->
@@ -148,6 +152,7 @@ private fun ReportDialog(app: StoreApp, onClose: () -> Unit) {
         AppLanguage {
             val context = LocalContext.current
             val report = remember(app) { reportText(context, app) }
+            val title = stringResource(R.string.report)
             Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh, contentColor = MaterialTheme.colorScheme.onSurface) {
                 Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(stringResource(R.string.report), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLargeEmphasized)
@@ -159,7 +164,7 @@ private fun ReportDialog(app: StoreApp, onClose: () -> Unit) {
                     Button(
                         onClick = {
                             context.getSystemService(ClipboardManager::class.java)
-                                .setPrimaryClip(ClipData.newPlainText(context.getString(R.string.report), report))
+                                .setPrimaryClip(ClipData.newPlainText(title, report))
                             openLink(context, CONTACT_PAGE)
                             onClose()
                         },

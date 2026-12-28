@@ -17,12 +17,20 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -42,7 +50,9 @@ import androidx.compose.ui.graphics.Color
 import android.view.View
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
@@ -68,8 +78,10 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
@@ -168,6 +180,7 @@ fun StoreScreen(
     fetch: suspend (Context) -> List<StoreApp> = StoreRepository::fetchIndex,
 ) {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val scope = rememberCoroutineScope()
     var apps by remember { mutableStateOf(preview ?: emptyList()) }
     var loading by remember { mutableStateOf(preview == null) }
@@ -192,20 +205,20 @@ fun StoreScreen(
             try {
                 if (apps.isEmpty()) StoreRepository.savedIndex(context).let { if (it.isNotEmpty()) show(it) }
                 val fetched = fetch(context)
-            Settings.newApps(context, fetched) // seen in the list: no need to tell about them later
-            show(fetched)
+                Settings.newApps(context, fetched) // seen in the list: no need to tell about them later
+                show(fetched)
                 lastLoad = SystemClock.elapsedRealtime()
             } catch (e: IOException) {
                 XLog.w("store: index not loaded, network", e)
-                error = context.getString(R.string.load_error, context.getString(R.string.load_reason_network))
+                error = texts.getString(R.string.load_error, texts.getString(R.string.load_reason_network))
             } catch (e: JSONException) {
                 XLog.w("store: index not loaded, damaged", e)
-                error = context.getString(R.string.load_error, context.getString(R.string.load_reason_data))
+                error = texts.getString(R.string.load_error, texts.getString(R.string.load_reason_data))
             } catch (e: CancellationException) {
                 throw e // the screen is gone: not an error
             } catch (e: RuntimeException) {
                 XLog.w("store: index not loaded, unexpected ${e.javaClass.simpleName}", e)
-                error = context.getString(R.string.load_error, context.getString(R.string.load_reason_data))
+                error = texts.getString(R.string.load_error, texts.getString(R.string.load_reason_data))
             } finally {
                 loading = false
             }
@@ -231,18 +244,42 @@ fun StoreScreen(
         initialValue = if (preview != null) StoreRepository.withStatus(context, preview) else emptyList(),
         apps, refreshTick, installEvents,
     ) { value = StoreRepository.withStatusInBackground(context, apps) }
-    val updates = entries.filter { it.status == AppStatus.UPDATE_AVAILABLE }
 
     // The page of one app, over the list. It is remembered when the screen is drawn again.
     var pageOf by rememberSaveable { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
-    val shown = entries.find { it.app.packageName == pageOf }
-    BackHandler(enabled = shown != null) { pageOf = null }
-    if (shown != null) {
-        AppPage(shown, tasks[shown.app.packageName], onInstall, onBack = { pageOf = null })
-        return
+    val page = pageOf.takeIf { name -> entries.isEmpty() && loading || entries.any { it.app.packageName == name } }
+    BackHandler(enabled = page != null) { pageOf = null }
+    // A page comes in from the end side and leaves the same way; no motion when the phone has it off.
+    val move = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+    val fade = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val end = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
+    AnimatedContent(
+        page, Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), label = "page",
+        transitionSpec = {
+            val side = if (targetState != null) end else -end
+            (slideInHorizontally(move) { side * it / PAGE_SLIDE } + fadeIn(fade)) togetherWith
+                (slideOutHorizontally(move) { -side * it / PAGE_SLIDE } + fadeOut(fade))
+        },
+    ) { name ->
+        if (name != null) {
+            entries.find { it.app.packageName == name }?.let { AppPage(it, tasks[name], onInstall, onBack = { pageOf = null }) }
+        } else StoreList(entries, tasks, apps.isEmpty(), loading, error, listState, ::reload, onInstall, onInstallAll) { pageOf = it }
     }
+}
 
+/** How far a page slides while it fades in: this part of the screen's width. */
+private const val PAGE_SLIDE = 6
+
+/** The list of apps, under the header with the ⋮ menu. [nothing]: no list was ever read. */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun StoreList(
+    entries: List<StoreEntry>, tasks: Map<String, TaskState>, nothing: Boolean, loading: Boolean, error: String?,
+    listState: LazyListState, reload: () -> Unit, onInstall: (StoreApp) -> Unit, onInstallAll: (List<StoreApp>) -> Unit,
+    onDetails: (String) -> Unit,
+) {
+    val updates = entries.filter { it.status == AppStatus.UPDATE_AVAILABLE }
     Scaffold(
         topBar = {
             XQ55Header(title = stringResource(R.string.store_title)) {
@@ -253,8 +290,8 @@ fun StoreScreen(
                     IconButton(onClick = { menu = true }) {
                         Icon(Icons.Default.MoreVert, stringResource(R.string.more_options), tint = LocalHeaderColors.current.accent)
                     }
-                    DropdownMenu(
-                        expanded = menu, onDismissRequest = { menu = false },
+                    DropdownMenuPopup(
+                        expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.verticalScroll(rememberScrollState()),
                     ) {
                         // A menu is a window of its own, which starts from the phone's language again.
                         AppLanguage { SettingsMenuItems() }
@@ -268,7 +305,10 @@ fun StoreScreen(
             isRefreshing = loading, onRefresh = { reload() }, modifier = Modifier.padding(pad), state = pull,
             indicator = { PullToRefreshDefaults.LoadingIndicator(pull, loading, Modifier.align(Alignment.TopCenter)) },
         ) {
-            LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(12.dp)) {
+            LazyColumn(
+                Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(12.dp),
+                verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+            ) {
                 // One item that is always there: the list holds on to its first item, so whatever
                 // appears here, or changes order below, stays in sight instead of above the edge.
                 item(key = "top") {
@@ -282,8 +322,8 @@ fun StoreScreen(
                             Column(Modifier.fillMaxWidth().padding(16.dp)) {
                                 // With a saved list on screen, say so instead of a bare error.
                                 Text(
-                                    if (apps.isEmpty()) msg else stringResource(R.string.saved_list),
-                                    color = if (apps.isEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+                                    if (nothing) msg else stringResource(R.string.saved_list),
+                                    color = if (nothing) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
                                 )
                                 Spacer(Modifier.height(8.dp))
                                 Button(onClick = { reload() }, shapes = ButtonDefaults.shapes(), modifier = Modifier.heightIn(min = 48.dp)) {
@@ -293,28 +333,37 @@ fun StoreScreen(
                         }
                     }
                 }
-                if (!loading && error == null && apps.isEmpty()) {
+                if (!loading && error == null && nothing) {
                     item { Text(stringResource(R.string.no_apps), modifier = Modifier.padding(16.dp)) }
                 }
-                items(entries, key = { it.app.packageName }) { entry ->
-                    AppCard(entry, tasks[entry.app.packageName], onInstall, onDetails = { pageOf = entry.app.packageName })
+                itemsIndexed(entries, key = { _, it -> it.app.packageName }) { i, entry ->
+                    AppCard(entry, tasks[entry.app.packageName], onInstall, onDetails = { onDetails(entry.app.packageName) }, i, entries.size)
                 }
             }
         }
     }
 }
 
+/** One app, number [index] of [count]: the list is one block, rounder at its first and last app. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onDetails: () -> Unit) {
+fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onDetails: () -> Unit, index: Int, count: Int) {
     val context = LocalContext.current
     val app = entry.app
     val language = Settings.language(context).collectAsState().value
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(contentColor = MaterialTheme.colorScheme.onSurface),
+    // With large text the button goes under the words, which then have the whole width.
+    val large = LocalDensity.current.fontScale >= LARGE_TEXT
+    val details = stringResource(R.string.details)
+    SegmentedListItem(
+        onClick = onDetails,
+        shapes = ListItemDefaults.segmentedShapes(index, count),
+        modifier = Modifier.fillMaxWidth().semantics { onClick(details, null) },
+        colors = ListItemDefaults.segmentedColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest, contentColor = MaterialTheme.colorScheme.onSurface,
+        ),
+        contentPadding = PaddingValues(16.dp),
     ) {
-        Column(Modifier.clickable(onClickLabel = stringResource(R.string.details), onClick = onDetails).padding(16.dp)) {
+        Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppIcon(app)
                 Spacer(Modifier.width(12.dp))
@@ -329,31 +378,42 @@ fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
                     }
                     val about = app.about[language].orEmpty()
                     if (about.isNotBlank()) {
-                        Text(about, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(about, style = MaterialTheme.typography.bodyMedium, maxLines = if (large) 2 else 1, overflow = TextOverflow.Ellipsis)
                     }
                     // Version and size stay on one line: numbers never break.
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(versionAndSize(app), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+                            maxLines = if (large) 2 else 1, softWrap = large, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false))
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null,
                             Modifier.padding(start = 4.dp).size(18.dp), MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-                Spacer(Modifier.width(8.dp))
-                ActionButton(entry, task, onInstall)
+                if (!large) {
+                    Spacer(Modifier.width(8.dp))
+                    ActionButton(entry, task, onInstall)
+                }
+            }
+            if (large) {
+                Spacer(Modifier.height(8.dp))
+                ActionButton(entry, task, onInstall, if (entry.status == AppStatus.COMING_SOON) Modifier else Modifier.fillMaxWidth())
             }
             TaskProgress(task)
         }
     }
 }
 
-/** "Version 6.5 • 0.3 MB" */
+/** From this text size on, a phone is too narrow for words and a button side by side. */
+private const val LARGE_TEXT = 1.5f
+
+/** "Version 6.5 • 0.3 MB". Where it needs two lines it breaks after the dot, never inside a part. */
 @Composable
 internal fun versionAndSize(app: StoreApp): String {
     val version = stringResource(R.string.version, app.versionName)
+        .replace(' ', '\u00A0')
     if (app.size <= 0) return version
-    return "$version • " + stringResource(R.string.size_mb, String.format(java.util.Locale.ROOT, "%.1f", app.size / 1_048_576.0))
+    val size = stringResource(R.string.size_mb, String.format(java.util.Locale.ROOT, "%.1f", app.size / 1_048_576.0)).replace(' ', '\u00A0')
+    return "$version\u00A0• $size"
 }
 
 /** How far the download or install is, or why it failed. */
@@ -370,22 +430,32 @@ internal fun TaskProgress(task: TaskState?) {
     }
 }
 
+/** What can be done with an app now. [height]: one of Material's button sizes, which brings its own text, space and shapes. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-internal fun ActionButton(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, modifier: Modifier = Modifier) {
+internal fun ActionButton(
+    entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, modifier: Modifier = Modifier, height: Dp = ButtonDefaults.MinHeight,
+) {
     val context = LocalContext.current
-    val onOpen = {
-        context.packageManager.getLaunchIntentForPackage(entry.app.packageName)?.let(context::startActivity)
-        Unit
+    val shapes = ButtonDefaults.shapesFor(height)
+    val space = ButtonDefaults.contentPaddingFor(height)
+    val sized = modifier.heightIn(min = height)
+    val label: @Composable (Int) -> Unit = { text ->
+        ProvideTextStyle(ButtonDefaults.textStyleFor(height)) { ButtonLabel(stringResource(text)) }
     }
+    @Composable fun Main(text: Int, onClick: () -> Unit) = Button(onClick, shapes, sized, contentPadding = space) { label(text) }
+    @Composable fun Second(text: Int, enabled: Boolean = true, onClick: () -> Unit = {}) =
+        OutlinedButton(onClick, shapes, sized, enabled, contentPadding = space) { label(text) }
     when {
-        task is TaskState.Downloading || task == TaskState.Waiting ->
-            OutlinedButton(onClick = { Installer.cancel(entry.app.packageName) }, shapes = ButtonDefaults.shapes(), modifier = modifier) { ButtonLabel(stringResource(R.string.cancel)) }
-        task == TaskState.Installing -> OutlinedButton(onClick = {}, shapes = ButtonDefaults.shapes(), enabled = false, modifier = modifier) { ButtonLabel(stringResource(R.string.working)) }
+        task is TaskState.Downloading || task == TaskState.Waiting -> Second(R.string.cancel) { Installer.cancel(entry.app.packageName) }
+        task == TaskState.Installing -> Second(R.string.working, enabled = false)
         entry.status == AppStatus.COMING_SOON -> Badge(stringResource(R.string.coming_soon)) // a word, not a button: there is nothing to tap
-        entry.status == AppStatus.INCOMPATIBLE -> OutlinedButton(onClick = {}, shapes = ButtonDefaults.shapes(), enabled = false, modifier = modifier) { ButtonLabel(stringResource(R.string.incompatible)) }
-        entry.status == AppStatus.NOT_INSTALLED -> Button(onClick = { onInstall(entry.app) }, shapes = ButtonDefaults.shapes(), modifier = modifier) { ButtonLabel(stringResource(R.string.install)) }
-        entry.status == AppStatus.UPDATE_AVAILABLE -> Button(onClick = { onInstall(entry.app) }, shapes = ButtonDefaults.shapes(), modifier = modifier) { ButtonLabel(stringResource(R.string.update)) }
-        else -> OutlinedButton(onClick = onOpen, shapes = ButtonDefaults.shapes(), modifier = modifier) { ButtonLabel(stringResource(R.string.open)) }
+        entry.status == AppStatus.INCOMPATIBLE -> Second(R.string.incompatible, enabled = false)
+        entry.status == AppStatus.NOT_INSTALLED -> Main(R.string.install) { onInstall(entry.app) }
+        entry.status == AppStatus.UPDATE_AVAILABLE -> Main(R.string.update) { onInstall(entry.app) }
+        else -> Second(R.string.open) {
+            context.packageManager.getLaunchIntentForPackage(entry.app.packageName)?.let(context::startActivity)
+        }
     }
 }
 
@@ -501,7 +571,8 @@ fun XQ55Header(title: String, onBack: (() -> Unit)? = null, actions: @Composable
     }
 }
 
-/** The ⋮ menu: auto-update on/off, the look and colours, and the app language. */
+/** The ⋮ menu in three groups: auto-update on/off, the look and colours, and the app language. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SettingsMenuItems() {
     val context = LocalContext.current
@@ -510,55 +581,67 @@ fun SettingsMenuItems() {
     val activity = LocalActivity.current
     val look by Settings.look(context).collectAsState()
     val brand by Settings.xq55Colors(context).collectAsState()
-    DropdownMenuItem(
-        text = { Text(stringResource(R.string.auto_update)) },
-        onClick = { autoUpdate = !autoUpdate; Settings.setAutoUpdate(context, autoUpdate) },
-        trailingIcon = {
-            Checkbox(checked = autoUpdate, onCheckedChange = { autoUpdate = it; Settings.setAutoUpdate(context, it) })
-        },
-    )
-    HorizontalDivider()
-    MenuTitle(stringResource(R.string.appearance))
-    ChoiceItem(stringResource(R.string.theme_phone), chosen = look == Look.PHONE) { chooseLook(activity, context, Look.PHONE) }
-    ChoiceItem(stringResource(R.string.theme_light), chosen = look == Look.LIGHT) { chooseLook(activity, context, Look.LIGHT) }
-    ChoiceItem(stringResource(R.string.theme_dark), chosen = look == Look.DARK) { chooseLook(activity, context, Look.DARK) }
-    // Before Android 12 the phone has no colours of its own to offer: the store is always in XQ55's.
-    if (hasPhoneColors) {
-        DropdownMenuItem(
-            text = { Text(stringResource(R.string.xq55_colors)) },
-            onClick = { Settings.setXq55Colors(context, !brand) },
-            trailingIcon = { Checkbox(checked = brand, onCheckedChange = { Settings.setXq55Colors(context, it) }) },
-        )
+    MenuGroup(0) {
+        SwitchItem(stringResource(R.string.auto_update), autoUpdate, 0, 1) { autoUpdate = it; Settings.setAutoUpdate(context, it) }
     }
-    HorizontalDivider()
-    MenuTitle(stringResource(R.string.language))
-    // Language names are written in their own language, so each is readable whatever is chosen.
-    listOf("ar" to "العربية", "en" to "English").forEach { (code, label) ->
-        ChoiceItem(label, chosen = lang == code) { Settings.setLanguage(context, code) }
+    MenuGroup(1) {
+        MenuTitle(stringResource(R.string.appearance))
+        // Before Android 12 the phone has no colours of its own to offer: the store is always in XQ55's.
+        val looks = listOf(Look.PHONE to R.string.theme_phone, Look.LIGHT to R.string.theme_light, Look.DARK to R.string.theme_dark)
+        val rows = looks.size + if (hasPhoneColors) 1 else 0
+        looks.forEachIndexed { i, (value, name) ->
+            ChoiceItem(stringResource(name), chosen = look == value, i, rows) { chooseLook(activity, context, value) }
+        }
+        if (hasPhoneColors) SwitchItem(stringResource(R.string.xq55_colors), brand, rows - 1, rows) { Settings.setXq55Colors(context, it) }
+    }
+    MenuGroup(2) {
+        MenuTitle(stringResource(R.string.language))
+        // Language names are written in their own language, so each is readable whatever is chosen.
+        listOf("ar" to "العربية", "en" to "English").forEachIndexed { i, (code, label) ->
+            ChoiceItem(label, chosen = lang == code, i, 2) { Settings.setLanguage(context, code) }
+        }
     }
 }
 
+/** Group [index] of the menu's three. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun MenuGroup(index: Int, content: @Composable ColumnScope.() -> Unit) {
+    if (index > 0) Spacer(Modifier.height(MenuDefaults.GroupSpacing))
+    DropdownMenuGroup(shapes = MenuDefaults.groupShape(index, 3), content = content)
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun MenuTitle(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+    // The same edge as the rows under it.
+    MenuDefaults.DropdownMenuGroupLabel(padding = PaddingValues(horizontal = 16.dp)) { Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+}
+
+/** Something that is on or off, row [index] of [count] in its group. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun SwitchItem(label: String, on: Boolean, index: Int, count: Int, onChange: (Boolean) -> Unit) {
+    DropdownMenuItem(
+        onClick = { onChange(!on) },
+        text = { Text(label) },
+        shape = MenuDefaults.itemShape(index, count).shape,
+        modifier = Modifier.semantics { toggleableState = ToggleableState(on) },
+        trailingContent = { Checkbox(checked = on, onCheckedChange = null) }, // the whole row is tapped
     )
 }
 
 /** One of several choices. The check mark is at the end, under the checkbox, so all rows start at one edge. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun ChoiceItem(label: String, chosen: Boolean, onClick: () -> Unit) {
-    DropdownMenuItem(
-        text = { Text(label) },
+private fun ChoiceItem(label: String, chosen: Boolean, index: Int, count: Int, onClick: () -> Unit) {
+    SelectableDropdownMenuItem(
+        selected = chosen,
         onClick = onClick,
-        modifier = Modifier.semantics { selected = chosen },
-        trailingIcon = {
-            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                if (chosen) Icon(Icons.Default.Check, null, tint = MaterialTheme.colorScheme.primary)
-            }
+        text = { Text(label) },
+        shapes = MenuDefaults.itemShape(index, count),
+        trailingContent = {
+            Box(Modifier.size(24.dp)) { if (chosen) Icon(Icons.Default.Check, null) }
         },
     )
 }
