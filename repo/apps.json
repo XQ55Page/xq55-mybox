@@ -171,8 +171,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 64,
-      "versionName": "8.1",
+      "versionCode": 65,
+      "versionName": "8.2",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -180,14 +180,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 954780098,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.1-64/xq55-docs-8.1.apk",
-      "size": 1470607,
-      "sha256": "0b50be0950709f14cba19748aac91bad543e194e9272f3b7b6c99800efeadc55",
-      "changelog": "8.1 First Compose screens and Gradle build",
-      "changelogAr": "تصميم جديد لسلة المحذوفات والاختصارات، والخطأ في نموذج الاختصار يظهر تحت الحقل نفسه",
-      "updatedAt": "2026-12-27T22:26:58Z",
-      "release": "xq55-docs-v8.1-64",
+      "assetId": 955954556,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.2-65/xq55-docs-8.2.apk",
+      "size": 1536143,
+      "sha256": "85d3df9acd376f7548dc09aba07e5f69b4225dcfb0f98f762bc222a82f10dc54",
+      "changelog": "8.2 Merge, page tools and all dialogs in Material 3 Compose",
+      "changelogAr": "شاشتا الدمج وتعديل الصفحات وكل النوافذ بتصميم أحدث، والخطأ يظهر تحت الحقل نفسه دون أن يضيع ما كتبته.",
+      "updatedAt": "2026-12-28T03:27:26Z",
+      "release": "xq55-docs-v8.2-65",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T03:07:34Z"
+  "generatedAt": "2026-12-28T03:27:30Z"
 }
