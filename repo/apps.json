@@ -439,8 +439,8 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 44,
-      "versionName": "1.0.44",
+      "versionCode": 45,
+      "versionName": "1.0.45",
       "name": "XQ55 My Box",
       "minSdk": 26,
       "permissions": [
@@ -449,14 +449,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 955741405,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.44/xq55-mybox.apk",
-      "size": 1682822,
-      "sha256": "0e305c99e9bd43351a3952760c3f7dbbb08076e939a15015dc64c8ec4fb3bd18",
-      "changelog": "Newer look: a joined list, a grouped menu with the chosen item in your device's colour, a larger install button, smooth opening of app pages, and app sizes in full with large text",
-      "changelogAr": "مظهر أحدث: قائمة مترابطة، وقائمة خيارات مقسمة يظهر فيها الاختيار بلون جهازك، وزر تثبيت أكبر، وانتقال سلس إلى صفحة التطبيق، وظهور الحجم كاملا مع الخط الكبير",
-      "updatedAt": "2026-12-28T02:32:12Z",
-      "release": "store-v1.0.44",
+      "assetId": 961592334,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.45/xq55-mybox.apk",
+      "size": 1683278,
+      "sha256": "fe1eccf5fbd66f6d36ec760ff124a6fb5b95ce0a12d2a69f2a532918fb6072d9",
+      "changelog": "Update silently: a new choice in the menu hides the notification after apps update",
+      "changelogAr": "خيار «التحديث بصمت» في القائمة، فتُحدّث التطبيقات دون إشعار، وعرض أفضل على الشاشات الكبيرة",
+      "updatedAt": "2026-12-28T23:49:22Z",
+      "release": "store-v1.0.45",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T23:34:47Z"
+  "generatedAt": "2026-12-28T23:49:50Z"
 }
