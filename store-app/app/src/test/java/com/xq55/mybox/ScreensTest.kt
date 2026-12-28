@@ -106,7 +106,7 @@ class ScreensTest {
             }
             val card = s.surfaceContainerHighest
             val text = listOf(s.onSurface to card, s.onSurfaceVariant to card, s.error to card, s.onSurface to s.surface, s.onSurfaceVariant to s.surface,
-                s.onPrimary to s.primary, s.onSecondaryContainer to s.secondaryContainer, s.onTertiaryContainer to s.tertiaryContainer,
+                s.onPrimary to s.primary, s.onSecondaryContainer to s.secondaryContainer, s.onPrimaryContainer to s.primaryContainer,
                 s.onSurface to s.surfaceContainerLow, s.onSurfaceVariant to s.surfaceContainerLow, s.onSurface to s.surfaceContainerHigh)
             text.mapIndexedNotNull { i, (a, b) -> "$name text $i ${ratio(a, b)}".takeIf { ratio(a, b) < 4.5f } } +
                 listOf(s.primary to card, s.primary to s.surface).mapIndexedNotNull { i, (a, b) -> "$name mark $i ${ratio(a, b)}".takeIf { ratio(a, b) < 3f } }
@@ -170,4 +170,5 @@ class ScreensTest {
     // The ⋮ menu.
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun menuArabic() = shot("menu-ar", menu = true)
     @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun menuEnglish() = shot("menu-en", menu = true)
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun menuXq55() = shot("menu-xq55", menu = true, xq55 = true)
 }

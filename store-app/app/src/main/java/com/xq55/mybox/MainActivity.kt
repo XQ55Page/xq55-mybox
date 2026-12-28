@@ -283,11 +283,11 @@ private fun StoreList(
     Scaffold(
         topBar = {
             XQ55Header(title = stringResource(R.string.store_title)) {
-                IconButton(onClick = { reload() }) { Icon(Icons.Default.Refresh, stringResource(R.string.refresh), tint = LocalHeaderColors.current.accent) }
+                IconButton(onClick = { reload() }, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Refresh, stringResource(R.string.refresh), tint = LocalHeaderColors.current.accent) }
                 Spacer(Modifier.width(8.dp))
                 var menu by remember { mutableStateOf(false) }
                 Box {
-                    IconButton(onClick = { menu = true }) {
+                    IconButton(onClick = { menu = true }, shapes = IconButtonDefaults.shapes()) {
                         Icon(Icons.Default.MoreVert, stringResource(R.string.more_options), tint = LocalHeaderColors.current.accent)
                     }
                     DropdownMenuPopup(
@@ -502,6 +502,7 @@ internal fun AppIcon(app: StoreApp, size: Dp = 52.dp) {
  * and the store's own icon beside the name, or the back arrow [onBack] on an app's page.
  * Reaches up behind the status bar.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun XQ55Header(title: String, onBack: (() -> Unit)? = null, actions: @Composable RowScope.() -> Unit = {}) {
     val logo = ImageBitmap.imageResource(R.drawable.xq55_logo)
@@ -547,7 +548,7 @@ fun XQ55Header(title: String, onBack: (() -> Unit)? = null, actions: @Composable
             // The store's own icon, as on the home screen: both layers are 108 units with the
             // visible part in the middle 72, so they are drawn at 108/72 of the badge and cut to it.
             if (onBack != null) {
-                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = c.accent) }
+                IconButton(onClick = onBack, shapes = IconButtonDefaults.shapes()) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = c.accent) }
             } else Box(Modifier.size(44.dp).clip(MaterialTheme.shapes.medium), contentAlignment = Alignment.Center) {
                 Image(painterResource(R.drawable.ic_launcher_background), null, Modifier.requiredSize(66.dp))
                 Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.requiredSize(66.dp))
@@ -640,6 +641,11 @@ private fun ChoiceItem(label: String, chosen: Boolean, index: Int, count: Int, o
         onClick = onClick,
         text = { Text(label) },
         shapes = MenuDefaults.itemShape(index, count),
+        colors = MenuDefaults.selectableItemColors(
+            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            selectedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            selectedTrailingContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ),
         trailingContent = {
             Box(Modifier.size(24.dp)) { if (chosen) Icon(Icons.Default.Check, null) }
         },
