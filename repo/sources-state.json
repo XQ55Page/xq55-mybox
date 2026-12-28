@@ -1,13 +1,13 @@
 {
   "XQ55Page/xq55-click": {
-    "sha": "4671a82fabc766568c707f0771028c95131891de",
+    "sha": "9da1d063090f916788ebdf6801bd29c0b817490a",
     "package": "com.xq55.click",
-    "versionCode": 39
+    "versionCode": 40
   },
   "XQ55Page/xq55-browser": {
-    "sha": "12589a32d69e808975a23b6b6e23ff036c6d6d71",
+    "sha": "6ed154cccf20b02c70fd8b96d1ed201af3b181d9",
     "package": "com.xq55.browser",
-    "versionCode": 36
+    "versionCode": 37
   },
   "XQ55Page/xq55-docs": {
     "sha": "6a4b12d827618a2128eb5edc8cd9877f4fd988a8",

@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 36,
-      "versionName": "5.3",
+      "versionCode": 37,
+      "versionName": "5.4",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 957326612,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.3-36/xq55-browser-5.3.apk",
+      "assetId": 957445910,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.4-37/xq55-browser-5.4.apk",
       "size": 1724151,
-      "sha256": "348394c5769a55858ec0cd7647793040c3e0de0c76cbacf12bc597af38d792ff",
-      "changelog": "5.3: on Android 17 a home network address such as a router says at once why it cannot open, with no new permission",
-      "changelogAr": "رسالة واضحة على أندرويد 17 عند فتح عنوان جهاز على الشبكة المنزلية مثل الراوتر، دون أي إذن جديد",
-      "updatedAt": "2026-12-28T08:57:37Z",
-      "release": "xq55-browser-v5.3-36",
+      "sha256": "50b81ce079a2d0c5eaaced6a3cdd4ae99a579a4a2e64eac00a4d722f2fc00065",
+      "changelog": "5.4: an old link no longer comes back after clearing, ads asked for in the background are blocked, and error pages show, copy and go back correctly",
+      "changelogAr": "الرابط القديم لا يعود بعد المسح، وحجب إعلانات تطلبها المواقع في الخلفية، وإصلاح العنوان والنسخ والرجوع عند تعذر فتح صفحة",
+      "updatedAt": "2026-12-28T09:23:05Z",
+      "release": "xq55-browser-v5.4-37",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -123,19 +123,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 39,
-      "versionName": "5.3",
+      "versionCode": 40,
+      "versionName": "5.4",
       "name": "XQ55 Click",
       "minSdk": 23,
       "permissions": [],
-      "assetId": 957275970,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.3-39/xq55-click-5.3.apk",
-      "size": 1227684,
-      "sha256": "7b9151ad840e42370d40d30bc7cd0d171a79e4e07a5fdcce67067bd3649cdf81",
-      "changelog": "5.3: targets Android 17",
-      "changelogAr": "التطبيق يستهدف أندرويد 17، دون تغيير في الشكل أو الصلاحيات.",
-      "updatedAt": "2026-12-28T08:46:23Z",
-      "release": "xq55-click-v5.3-39",
+      "assetId": 957445699,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.4-40/xq55-click-5.4.apk",
+      "size": 1227740,
+      "sha256": "0f5589ba474211977d188704be3ce97cb9e37b870b9969957e3143b373f53d26",
+      "changelog": "5.4: privacy policy in Settings",
+      "changelogAr": "سطر سياسة الخصوصية في آخر الإعدادات، يفتح صفحتها في المتصفح.",
+      "updatedAt": "2026-12-28T09:23:02Z",
+      "release": "xq55-click-v5.4-40",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T09:08:31Z"
+  "generatedAt": "2026-12-28T09:23:11Z"
 }
