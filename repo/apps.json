@@ -551,8 +551,8 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 33,
-      "versionName": "3.0.0",
+      "versionCode": 34,
+      "versionName": "3.0.1",
       "name": "XQ55 Website",
       "minSdk": 24,
       "permissions": [
@@ -560,14 +560,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 954737376,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.0.0-33/xq55-website-3.0.0.apk",
+      "assetId": 956907107,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.0.1-34/xq55-website-3.0.1.apk",
       "size": 1615055,
-      "sha256": "63007a87658e615ef90363b9f9114bb45057f3bddf53f1980a5fc2fc235aa930",
-      "changelog": "3.0.0: new Material 3 design, colors from your wallpaper, XQ55 colors as an option",
-      "changelogAr": "تصميم جديد لكل الشاشات، وألوان من خلفية الجهاز مع خيار ألوان XQ55، والتطبيق لا يغلق إذا توقف عرض المقالة",
-      "updatedAt": "2026-12-27T22:16:45Z",
-      "release": "xq55-website-v3.0.0-33",
+      "sha256": "a445059f3248ef7dfef14c9395742e00b6a4c6a423416b0c503148081cd06efe",
+      "changelog": "3.0.1: contact opens in your browser, no visit counting inside the app, switches read out as switches",
+      "changelogAr": "صفحة «اتصل» تفتح في متصفحك، والتطبيق لا يجمع أي بيانات ولا يسجل زيارة في عداد الموقع، وقارئ الشاشة يعلن مفاتيح التشغيل بشكل صحيح",
+      "updatedAt": "2026-12-28T07:22:14Z",
+      "release": "xq55-website-v3.0.1-34",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T06:36:02Z"
+  "generatedAt": "2026-12-28T07:22:18Z"
 }
