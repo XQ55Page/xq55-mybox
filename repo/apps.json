@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 33,
-      "versionName": "5.0",
+      "versionCode": 34,
+      "versionName": "5.1",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 954846831,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.0-33/xq55-browser-5.0.apk",
+      "assetId": 955791193,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.1-34/xq55-browser-5.1.apk",
       "size": 1724151,
-      "sha256": "a7c1037471bbf82e422a59155a486a61e45c2335911245ffb77e99be2a7d157f",
-      "changelog": "5.0: new Material 3 design in the colours of your wallpaper, the look follows your device, and sites without a background stay readable in the dark look",
-      "changelogAr": "تصميم جديد بألوان خلفية جهازك مع بقاء ألوان XQ55 خيارا، ومظهر يتبع جهازك، وصفحات مقروءة في المظهر الداكن للمواقع التي لا تحدد خلفية",
-      "updatedAt": "2026-12-27T22:43:29Z",
-      "release": "xq55-browser-v5.0-33",
+      "sha256": "ac57cce7830cf917fa6fc0047dd41bc8cbb3632117b2f4cd0fffbf996d065141",
+      "changelog": "5.1: full Material 3 Expressive design with grouped rounded menus, a clearly marked choice, buttons that change shape when pressed and a wavy loading bar",
+      "changelogAr": "اكتمال تصميم Material 3 Expressive، قوائم مقسمة بزوايا كبيرة، وخيار محدد بلون بارز، وأزرار يتغير شكلها عند الضغط، وشريط تحميل متموج",
+      "updatedAt": "2026-12-28T02:44:45Z",
+      "release": "xq55-browser-v5.1-34",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 46,
-      "versionName": "3.2.0",
+      "versionCode": 47,
+      "versionName": "3.2.1",
       "name": "XQ55 Calendar",
       "minSdk": 26,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 955730325,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.2.0-46/xq55-calendar-3.2.0.apk",
-      "size": 3306526,
-      "sha256": "711adc2e57ce01f4a3339574880f3e3abc50c6e1842a07e7395a0965fda23dcd",
-      "changelog": "3.2.0: Material 3 Expressive lists and menus",
-      "changelogAr": "الإعدادات والمهام ونتائج البحث في بطاقات مستديرة بأحدث تصميم Material 3 Expressive، والقائمة العلوية في ثلاث مجموعات، والخيار المحدد في القوائم بلون التطبيق",
-      "updatedAt": "2026-12-28T02:29:32Z",
-      "release": "xq55-calendar-v3.2.0-46",
+      "assetId": 955791353,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.2.1-47/xq55-calendar-3.2.1.apk",
+      "size": 3322910,
+      "sha256": "7d436776880e14da3686fd33f2e0bb641de248ff8548b927c7991e068145cd09",
+      "changelog": "3.2.1: Widget settings in Material 3 Expressive",
+      "changelogAr": "إعدادات الويدجت في بطاقات مستديرة بالتصميم الجديد، ومظهر الويدجت وحجم الخط بأزرار متصلة، وصفوف التشغيل والإيقاف بالشكل نفسه في كل التطبيق",
+      "updatedAt": "2026-12-28T02:44:52Z",
+      "release": "xq55-calendar-v3.2.1-47",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T02:35:29Z"
+  "generatedAt": "2026-12-28T02:44:58Z"
 }
