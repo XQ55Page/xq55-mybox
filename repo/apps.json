@@ -171,8 +171,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 69,
-      "versionName": "8.6",
+      "versionCode": 70,
+      "versionName": "8.7",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -180,14 +180,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 957582238,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.6-69/xq55-docs-8.6.apk",
+      "assetId": 958189454,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.7-70/xq55-docs-8.7.apk",
       "size": 1634447,
-      "sha256": "5dc0c34ee00896cd37a3df5bcba49b2a6215ad1855755de2fff9f485b076ae17",
-      "changelog": "8.6 Digits 0-9 in Arabic, connected option cards",
-      "changelogAr": "الأرقام بالشكل 1 2 3 في كل الواجهة العربية، وشكل جديد لنوافذ الخيارات مثل المظهر والترتيب.",
-      "updatedAt": "2026-12-28T09:51:45Z",
-      "release": "xq55-docs-v8.6-69",
+      "sha256": "197982906144adb38791badcce6085af33096f63d2edf88f9317f1584480620e",
+      "changelog": "8.7 Android 17, copying text from PDF fixed",
+      "changelogAr": "التطبيق مهيأ لأندرويد 17، وإصلاح تحديد النص ونسخه من ملفات بي دي إف باللمس الطويل.",
+      "updatedAt": "2026-12-28T11:56:17Z",
+      "release": "xq55-docs-v8.7-70",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T11:26:39Z"
+  "generatedAt": "2026-12-28T11:56:22Z"
 }

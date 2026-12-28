@@ -194,7 +194,7 @@
   },
   "xq55-website-v3.0.0-33": {
    "app": "xq55-website",
-   "count": 73
+   "count": 77
   },
   "xq55-docs-v8.1-64": {
    "app": "xq55-docs",
@@ -226,15 +226,15 @@
   },
   "xq55-guard-v1.29-30": {
    "app": "xq55-guard",
-   "count": 29
+   "count": 32
   },
   "store-v1.0.44": {
    "app": "store",
-   "count": 354
+   "count": 405
   },
   "store-v1.0.43": {
    "app": "store",
-   "count": 29
+   "count": 32
   },
   "xq55-calendar-v3.2.1-47": {
    "app": "xq55-calendar",
@@ -258,7 +258,7 @@
   },
   "xq55-keyboard-v0.12.0-55": {
    "app": "xq55-keyboard",
-   "count": 17
+   "count": 20
   },
   "xq55-docs-v8.3-66": {
    "app": "xq55-docs",
@@ -278,7 +278,7 @@
   },
   "xq55-calendar-v3.2.2-48": {
    "app": "xq55-calendar",
-   "count": 37
+   "count": 43
   },
   "xq55-click-v5.2-38": {
    "app": "xq55-click",
@@ -286,42 +286,46 @@
   },
   "xq55-website-v3.0.1-34": {
    "app": "xq55-website",
-   "count": 24
+   "count": 44
   },
   "xq55-docs-v8.5-68": {
    "app": "xq55-docs",
-   "count": 120
+   "count": 123
   },
   "xq55-click-v5.3-39": {
    "app": "xq55-click",
-   "count": 18
+   "count": 21
   },
   "xq55-launcher-v12.3-114": {
    "app": "xq55-launcher",
-   "count": 13
+   "count": 18
   },
   "xq55-browser-v5.3-36": {
    "app": "xq55-browser",
-   "count": 20
+   "count": 23
   },
   "xq55-launcher-v12.4-115": {
    "app": "xq55-launcher",
-   "count": 15
+   "count": 27
   },
   "xq55-click-v5.4-40": {
    "app": "xq55-click",
-   "count": 11
+   "count": 39
   },
   "xq55-browser-v5.4-37": {
    "app": "xq55-browser",
-   "count": 20
+   "count": 59
   },
   "xq55-docs-v8.6-69": {
    "app": "xq55-docs",
-   "count": 14
+   "count": 122
   },
   "xq55-calendar-v3.2.3-49": {
    "app": "xq55-calendar",
+   "count": 18
+  },
+  "xq55-docs-v8.7-70": {
+   "app": "xq55-docs",
    "count": 0
   }
  },
@@ -338,15 +342,15 @@
    "xq55-website": 363
   },
   "2026-12-28": {
-   "store": 1393,
-   "xq55-browser": 589,
-   "xq55-calendar": 502,
-   "xq55-click": 582,
-   "xq55-docs": 1964,
-   "xq55-guard": 270,
-   "xq55-keyboard": 265,
-   "xq55-launcher": 470,
-   "xq55-website": 474
+   "store": 1447,
+   "xq55-browser": 631,
+   "xq55-calendar": 526,
+   "xq55-click": 613,
+   "xq55-docs": 2075,
+   "xq55-guard": 273,
+   "xq55-keyboard": 268,
+   "xq55-launcher": 487,
+   "xq55-website": 498
   }
  }
 }
