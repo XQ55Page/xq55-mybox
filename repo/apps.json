@@ -123,19 +123,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 37,
-      "versionName": "5.1",
+      "versionCode": 38,
+      "versionName": "5.2",
       "name": "XQ55 Click",
       "minSdk": 23,
       "permissions": [],
-      "assetId": 955730188,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.1-37/xq55-click-5.1.apk",
+      "assetId": 956672694,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.2-38/xq55-click-5.2.apk",
       "size": 1227684,
-      "sha256": "96fbd84d58bfbb8c26a517284afe4cc761b825c4dcf16109964c7c6aa9a262a5",
-      "changelog": "5.1: buttons move as one group, the chosen look is bold, colours checked with a grey wallpaper",
-      "changelogAr": "الأزرار مجموعة واحدة تتحرك معا عند الضغط، والمظهر المحدد في الإعدادات بالخط العريض.",
-      "updatedAt": "2026-12-28T02:29:30Z",
-      "release": "xq55-click-v5.1-37",
+      "sha256": "28cb48f1a1737a1249f9ce1f2e9d90e26a1e485dfca35e879ed3257eed4274f0",
+      "changelog": "5.2: a screen reader calls both settings switches, not check boxes",
+      "changelogAr": "قارئ الشاشة يعلن خياري ألوان XQ55 وتذكر آخر رمز دولة مفتاحي تشغيل مع حالتيهما.",
+      "updatedAt": "2026-12-28T06:28:50Z",
+      "release": "xq55-click-v5.2-38",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T06:19:06Z"
+  "generatedAt": "2026-12-28T06:28:55Z"
 }
