@@ -196,6 +196,8 @@ elif installed_code(store) is not None:
         elif store in xml:
             if "Working" in xml or 'text="Cancel"' in xml:
                 pass  # an install is under way: leave the screen alone, as a person would
+            elif 'content-desc="Back"' in xml:
+                adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)  # a tap opened an app's page: back to the list
             elif tap_texts(xml, {"Install"}):
                 retaps += 1
             else:
@@ -385,7 +387,7 @@ if installed_code(store) is not None:
         if "packageinstaller" in xml:
             tap_texts(xml, {"Install", "INSTALL"})
         time.sleep(2)
-    steps["installed"] = installed_code(big["packageName"]) == big["versionCode"]
+    steps["installed"] = (installed_code(big["packageName"]) or 0) >= big["versionCode"]  # newer when it came out meanwhile
     log = adb("logcat", "-d", "-v", "brief", check=False)
     cont = re.findall(r"download continues from (\d+) of (\d+)", log)
     steps["continued"] = bool(cont)
