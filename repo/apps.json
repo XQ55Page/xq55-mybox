@@ -171,8 +171,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 66,
-      "versionName": "8.3",
+      "versionCode": 67,
+      "versionName": "8.4",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -180,14 +180,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 956296001,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.3-66/xq55-docs-8.3.apk",
-      "size": 1568911,
-      "sha256": "faf5ae35ffbc47d0c4f9bc3094de3cdf23e719dcb35060e4900086b09a2c5ad9",
-      "changelog": "8.3 Scan and sign in Material 3 Compose, and pictures on a page",
-      "changelogAr": "إضافة صورة أو نص إلى صفحات المستند، وتصميم جديد لشاشتي المسح والتوقيع.",
-      "updatedAt": "2026-12-28T04:55:40Z",
-      "release": "xq55-docs-v8.3-66",
+      "assetId": 956502633,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.4-67/xq55-docs-8.4.apk",
+      "size": 1634447,
+      "sha256": "a20381d25dd56faa0333cd6dee79c7b3af182ecc8a153b11192e52a4504a1a62",
+      "changelog": "8.4 Home screen in Material 3 Compose",
+      "changelogAr": "تصميم جديد للشاشة الرئيسية، وملفات أكثر على الشاشة عندما يكون الهاتف بالعرض.",
+      "updatedAt": "2026-12-28T05:47:18Z",
+      "release": "xq55-docs-v8.4-67",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -369,8 +369,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 112,
-      "versionName": "12.1",
+      "versionCode": 113,
+      "versionName": "12.2",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -379,14 +379,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 955692816,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.1-112/xq55-launcher-12.1.apk",
-      "size": 1391452,
-      "sha256": "6b117e1745a095441a71e2de0ea2d3d6b5a2ac5466b8120ed2e1f887657ae959",
-      "changelog": "12.1: Settings and its windows rebuilt with Material 3 Expressive, with a clear background for the chosen item in every list and a better fit in landscape",
-      "changelogAr": "الإعدادات ونوافذها بنيت من جديد بتصميم Material 3 Expressive، مع خلفية واضحة للاختيار الحالي في كل قائمة، وعرض مناسب في الوضع الأفقي. كل خيار بقي في مكانه، والشاشة الرئيسية وترتيبك وإعداداتك كما هي.",
-      "updatedAt": "2026-12-28T02:20:39Z",
-      "release": "xq55-launcher-v12.1-112",
+      "assetId": 956502775,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.2-113/xq55-launcher-12.2.apk",
+      "size": 1407836,
+      "sha256": "154cabfc83e7c0f65f46623628a49eeccc42be35b36cb1e612eee77ff09cc549",
+      "changelog": "12.2: Settings and its lists use the newest Material 3 list rows, the same in every XQ55 app, with corners that move softly when touched",
+      "changelogAr": "أسطر الإعدادات وقوائمها على أحدث شكل للقوائم في Material 3، وهو الشكل نفسه في كل تطبيقات XQ55، وتتحرك زواياها بنعومة عند اللمس. كل إعداد بقي في مكانه وبقيمته.",
+      "updatedAt": "2026-12-28T05:47:21Z",
+      "release": "xq55-launcher-v12.2-113",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T04:55:49Z"
+  "generatedAt": "2026-12-28T05:47:27Z"
 }
