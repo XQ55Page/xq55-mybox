@@ -1,7 +1,7 @@
 {
   "com.xq55.filemanager": {
-    "versionCode": 15,
-    "versionName": "1.7.0",
+    "versionCode": 17,
+    "versionName": "1.8.1",
     "minSdk": 30
   },
   "com.xq55.systeminfo": {
