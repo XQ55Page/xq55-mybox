@@ -5,8 +5,8 @@
     "minSdk": 30
   },
   "com.xq55.systeminfo": {
-    "versionCode": 23,
-    "versionName": "3.0",
+    "versionCode": 24,
+    "versionName": "3.1",
     "minSdk": 26
   }
 }
