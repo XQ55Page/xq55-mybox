@@ -331,22 +331,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 52,
-      "versionName": "0.11.0",
+      "versionCode": 54,
+      "versionName": "0.11.2",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 954673678,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.11.0-52/xq55-keyboard-0.11.0.apk",
-      "size": 41754297,
-      "sha256": "b5d761daee1e6f09ba3fb2f8a7f7164e0f1fd33f106ee825dc4c108b7d0b48c5",
-      "changelog": "0.11.0: settings in Material 3 Expressive with the phone's colours; look like the phone, light or dark; XQ55 colours option; device colours keyboard style for new installs",
-      "changelogAr": "تصميم جديد للإعدادات بألوان خلفية جهازك، والمظهر مثل الجهاز أو فاتح أو داكن، وخيار ألوان XQ55، ونمط ألوان الجهاز للوحة",
-      "updatedAt": "2026-12-27T22:00:52Z",
-      "release": "xq55-keyboard-v0.11.0-52",
+      "assetId": 955693074,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.11.2-54/xq55-keyboard-0.11.2.apk",
+      "size": 33181092,
+      "sha256": "26140b6d010463dcce3abc357e72bea44cc4ffcb6a119cac1553cf5544c2b3a1",
+      "changelog": "0.11.2: settings rows as Material 3 Expressive segmented list items, look choice as a connected button group, Expressive shapes on text and icon buttons",
+      "changelogAr": "الإعدادات بأحدث عناصر Material 3 Expressive: كل قسم مجموعة أسطر بزوايا مستديرة، والمظهر أزرار متصلة، والأزرار يتغير شكلها عند اللمس",
+      "updatedAt": "2026-12-28T02:20:43Z",
+      "release": "xq55-keyboard-v0.11.2-54",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -369,8 +369,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 111,
-      "versionName": "12.0",
+      "versionCode": 112,
+      "versionName": "12.1",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -379,14 +379,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 954616847,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.0-111/xq55-launcher-12.0.apk",
-      "size": 270607,
-      "sha256": "e50410e904738eb3ff6ef5883e5706c3ee952187343f2241d91f164423dade56",
-      "changelog": "12.0: a new Material 3 look for Settings, windows and menus, with colors from your wallpaper, a theme that can follow your device, and XQ55 black and gold as an option",
-      "changelogAr": "تصميم جديد للإعدادات والنوافذ والقوائم بألوان من خلفية جهازك، ومظهر مثل الجهاز أو فاتح أو داكن، وألوان XQ55 بالأسود والذهبي خيار في الإعدادات",
-      "updatedAt": "2026-12-27T21:46:52Z",
-      "release": "xq55-launcher-v12.0-111",
+      "assetId": 955692816,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.1-112/xq55-launcher-12.1.apk",
+      "size": 1391452,
+      "sha256": "6b117e1745a095441a71e2de0ea2d3d6b5a2ac5466b8120ed2e1f887657ae959",
+      "changelog": "12.1: Settings and its windows rebuilt with Material 3 Expressive, with a clear background for the chosen item in every list and a better fit in landscape",
+      "changelogAr": "الإعدادات ونوافذها بنيت من جديد بتصميم Material 3 Expressive، مع خلفية واضحة للاختيار الحالي في كل قائمة، وعرض مناسب في الوضع الأفقي. كل خيار بقي في مكانه، والشاشة الرئيسية وترتيبك وإعداداتك كما هي.",
+      "updatedAt": "2026-12-28T02:20:39Z",
+      "release": "xq55-launcher-v12.1-112",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T00:32:40Z"
+  "generatedAt": "2026-12-28T02:20:51Z"
 }
