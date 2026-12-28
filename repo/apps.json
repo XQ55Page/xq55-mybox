@@ -274,8 +274,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 29,
-      "versionName": "1.28",
+      "versionCode": 30,
+      "versionName": "1.29",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -288,14 +288,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 954540004,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.28-29/xq55-guard-1.28.apk",
-      "size": 3223898,
-      "sha256": "12360f5fb7975bd0682a46242d334054e22c52d5496f46a74ebdf5a6ee94d2f5",
-      "changelog": "1.28: new Material 3 design with colors from the device wallpaper, or XQ55 colors, and a look that follows the device",
-      "changelogAr": "تصميم جديد لكل الشاشات بألوان خلفية جهازك أو ألوان XQ55 من قائمة النقاط الثلاث، ومظهر مثل الجهاز أو فاتح أو داكن، والويدجت تتبع الألوان نفسها، وإعداداتك وصلاحياتك تبقى كما هي",
-      "updatedAt": "2026-12-27T21:28:08Z",
-      "release": "xq55-guard-v1.28-29",
+      "assetId": 955753582,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.29-30/xq55-guard-1.29.apk",
+      "size": 3305874,
+      "sha256": "537d84bf5622a8b0c1c13e10a87926b4815727dfb17c5d3ca9aa10445946aecf",
+      "changelog": "1.29: Material 3 Expressive components on every screen, with connected card groups, shape-changing buttons and a grouped menu",
+      "changelogAr": "مكونات Material 3 Expressive في كل الشاشات، فبطاقات كل قسم مجموعة متصلة، والأزرار يتغير شكلها عند اللمس، والقائمة في مجموعات، وعلامة صح داخل المفتاح المفعل، وألوان واضحة مع خلفية جهاز رمادية",
+      "updatedAt": "2026-12-28T02:35:22Z",
+      "release": "xq55-guard-v1.29-30",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -439,8 +439,8 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 42,
-      "versionName": "1.0.42",
+      "versionCode": 44,
+      "versionName": "1.0.44",
       "name": "XQ55 My Box",
       "minSdk": 26,
       "permissions": [
@@ -449,14 +449,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 953504157,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.42/xq55-mybox.apk",
-      "size": 1600902,
-      "sha256": "648fba3286276791316ab5cde29c9c372850542264a8709868b17459ef1f2ad5",
-      "changelog": "New look: colours from your wallpaper, light or dark as on your device, and XQ55 colours as a choice in the menu",
-      "changelogAr": "شكل جديد بألوان خلفية جهازك، والمظهر الفاتح أو الداكن يتبع الجهاز، وألوان XQ55 خيار في القائمة",
-      "updatedAt": "2026-12-27T17:28:18Z",
-      "release": "store-v1.0.42",
+      "assetId": 955741405,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.44/xq55-mybox.apk",
+      "size": 1682822,
+      "sha256": "0e305c99e9bd43351a3952760c3f7dbbb08076e939a15015dc64c8ec4fb3bd18",
+      "changelog": "Newer look: a joined list, a grouped menu with the chosen item in your device's colour, a larger install button, smooth opening of app pages, and app sizes in full with large text",
+      "changelogAr": "مظهر أحدث: قائمة مترابطة، وقائمة خيارات مقسمة يظهر فيها الاختيار بلون جهازك، وزر تثبيت أكبر، وانتقال سلس إلى صفحة التطبيق، وظهور الحجم كاملا مع الخط الكبير",
+      "updatedAt": "2026-12-28T02:32:12Z",
+      "release": "store-v1.0.44",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -510,8 +510,8 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 17,
-      "versionName": "2.4",
+      "versionCode": 18,
+      "versionName": "2.5",
       "minSdk": 26,
       "name": "XQ55 System Info",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T02:29:35Z"
+  "generatedAt": "2026-12-28T02:35:29Z"
 }
