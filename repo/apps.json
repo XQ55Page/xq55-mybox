@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 49,
-      "versionName": "3.2.3",
+      "versionCode": 50,
+      "versionName": "3.2.4",
       "name": "XQ55 Calendar",
       "minSdk": 26,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 957635051,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.2.3-49/xq55-calendar-3.2.3.apk",
+      "assetId": 958243502,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.2.4-50/xq55-calendar-3.2.4.apk",
       "size": 2884638,
-      "sha256": "b7f764a33ff7edb44f14bd33d9d600108d6775707662e8f19db99bd248a65257",
-      "changelog": "3.2.3 Target Android 17 and fix the tasks widget that stayed on the old list",
-      "changelogAr": "ودجت المهام يعرض المهام الجديدة والمكتملة على أندرويد 15 وما بعده، والتطبيق متوافق مع أندرويد 17.",
-      "updatedAt": "2026-12-28T10:02:35Z",
-      "release": "xq55-calendar-v3.2.3-49",
+      "sha256": "ca3bf12106e5d0e7360cbb2fded64f13b131e7638dfbfc0a1b6c620605a0161e",
+      "changelog": "3.2.4 Say why the month is empty when the device has no Google calendar",
+      "changelogAr": "إذا لم يوجد تقويم قوقل في الجهاز يذكر التطبيق السبب ويفتح إعدادات المزامنة، وخيار التقاويم الظاهرة يعمل دائما ويبقى صحيحا عند الانتقال إلى جهاز آخر.",
+      "updatedAt": "2026-12-28T12:07:14Z",
+      "release": "xq55-calendar-v3.2.4-50",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T11:57:03Z"
+  "generatedAt": "2026-12-28T12:07:18Z"
 }
