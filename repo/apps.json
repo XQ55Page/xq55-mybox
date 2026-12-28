@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 35,
-      "versionName": "5.2",
+      "versionCode": 36,
+      "versionName": "5.3",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 955827601,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.2-35/xq55-browser-5.2.apk",
+      "assetId": 957326612,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.3-36/xq55-browser-5.3.apk",
       "size": 1724151,
-      "sha256": "f5913d982436034f21e0b59e64fcec2b0a6076ad4531a6aa5de11e7b3dc70dd3",
-      "changelog": "5.2: the chosen item in menus uses the main colour of the device",
-      "changelogAr": "الخيار المحدد في القوائم بلون جهازك الأساسي بدل الوردي",
-      "updatedAt": "2026-12-28T02:54:23Z",
-      "release": "xq55-browser-v5.2-35",
+      "sha256": "348394c5769a55858ec0cd7647793040c3e0de0c76cbacf12bc597af38d792ff",
+      "changelog": "5.3: on Android 17 a home network address such as a router says at once why it cannot open, with no new permission",
+      "changelogAr": "رسالة واضحة على أندرويد 17 عند فتح عنوان جهاز على الشبكة المنزلية مثل الراوتر، دون أي إذن جديد",
+      "updatedAt": "2026-12-28T08:57:37Z",
+      "release": "xq55-browser-v5.3-36",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -369,8 +369,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 113,
-      "versionName": "12.2",
+      "versionCode": 114,
+      "versionName": "12.3",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -379,14 +379,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 956502775,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.2-113/xq55-launcher-12.2.apk",
+      "assetId": 957326953,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.3-114/xq55-launcher-12.3.apk",
       "size": 1407836,
-      "sha256": "154cabfc83e7c0f65f46623628a49eeccc42be35b36cb1e612eee77ff09cc549",
-      "changelog": "12.2: Settings and its lists use the newest Material 3 list rows, the same in every XQ55 app, with corners that move softly when touched",
-      "changelogAr": "أسطر الإعدادات وقوائمها على أحدث شكل للقوائم في Material 3، وهو الشكل نفسه في كل تطبيقات XQ55، وتتحرك زواياها بنعومة عند اللمس. كل إعداد بقي في مكانه وبقيمته.",
-      "updatedAt": "2026-12-28T05:47:21Z",
-      "release": "xq55-launcher-v12.2-113",
+      "sha256": "4616f31407d0f42e5f0fe89ed0f32d953dcd3ea90c430d1e2d01afb14d5645b2",
+      "changelog": "12.3 Ready for Android 17. Opening a notification from an app's menu uses the way newer Android versions ask for. The look, your layout and your settings stay as they are.",
+      "changelogAr": "جاهز لأندرويد 17. فتح الإشعار من قائمة التطبيق يعمل بالطريقة التي تطلبها إصدارات أندرويد الأحدث. الشكل وترتيبك وإعداداتك تبقى كما هي.",
+      "updatedAt": "2026-12-28T08:57:40Z",
+      "release": "xq55-launcher-v12.3-114",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T08:46:28Z"
+  "generatedAt": "2026-12-28T08:57:45Z"
 }
