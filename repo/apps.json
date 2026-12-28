@@ -369,8 +369,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 114,
-      "versionName": "12.3",
+      "versionCode": 115,
+      "versionName": "12.4",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -379,14 +379,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 957326953,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.3-114/xq55-launcher-12.3.apk",
+      "assetId": 957376426,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.4-115/xq55-launcher-12.4.apk",
       "size": 1407836,
-      "sha256": "4616f31407d0f42e5f0fe89ed0f32d953dcd3ea90c430d1e2d01afb14d5645b2",
-      "changelog": "12.3 Ready for Android 17. Opening a notification from an app's menu uses the way newer Android versions ask for. The look, your layout and your settings stay as they are.",
-      "changelogAr": "جاهز لأندرويد 17. فتح الإشعار من قائمة التطبيق يعمل بالطريقة التي تطلبها إصدارات أندرويد الأحدث. الشكل وترتيبك وإعداداتك تبقى كما هي.",
-      "updatedAt": "2026-12-28T08:57:40Z",
-      "release": "xq55-launcher-v12.3-114",
+      "sha256": "f3a122a0da88f4b2c2368132b63e7d2b3d1948d3c9503008a3f984eec98e67f4",
+      "changelog": "12.4 The widget list has a search field, and widgets are grouped under the name of their app. Widgets that an app asks to hide no longer appear as repeats, and widgets of apps without an icon of their own are now listed.",
+      "changelogAr": "قائمة الودجت فيها الآن حقل بحث، والودجت مجموعة تحت اسم تطبيقها. الودجت التي يطلب التطبيق إخفاءها لم تعد تظهر مكررة، وظهرت ودجت التطبيقات التي ليست لها أيقونة.",
+      "updatedAt": "2026-12-28T09:08:28Z",
+      "release": "xq55-launcher-v12.4-115",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T08:57:45Z"
+  "generatedAt": "2026-12-28T09:08:31Z"
 }
