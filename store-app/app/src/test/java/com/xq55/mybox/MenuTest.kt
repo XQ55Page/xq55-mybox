@@ -3,6 +3,7 @@ package com.xq55.mybox
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -52,15 +53,32 @@ class MenuTest {
     private fun arabic(name: String) {
         open("ar", "خيارات أخرى")
         shot(name)
-        val rows = listOf("التحديث التلقائي", "المظهر", "مثل الجهاز", "فاتح", "داكن", "ألوان XQ55", "اللغة", "العربية", "English")
+        val rows = listOf("التحديث التلقائي", "التحديث بصمت", "المظهر", "مثل الجهاز", "فاتح", "داكن", "ألوان XQ55", "اللغة", "العربية", "English")
         assertEquals(rows.associateWith { bounds(rows[0]).right.value.toInt() }, rows.associateWith { bounds(it).right.value.toInt() })
     }
 
     private fun english(name: String) {
         open("en", "More options")
         shot(name)
-        val rows = listOf("Auto-update", "Appearance", "Same as device", "Light", "Dark", "XQ55 colours", "Language", "العربية", "English")
+        val rows = listOf("Auto-update", "Update silently", "Appearance", "Same as device", "Light", "Dark", "XQ55 colours", "Language", "العربية", "English")
         assertEquals(rows.associateWith { bounds(rows[0]).left.value.toInt() }, rows.associateWith { bounds(it).left.value.toInt() })
+    }
+
+    /** Silent updates are offered only while apps update by themselves, and the choice is kept. */
+    @Test @Config(qualifiers = "en-w400dp-h700dp-notnight") fun silentUpdates() {
+        open("en", "More options")
+        rule.onNodeWithText("Update silently").performClick()
+        assertEquals(true, Settings.silentUpdate(rule.activity))
+        rule.onNodeWithText("Auto-update").performClick()
+        rule.onNodeWithText("Update silently").assertDoesNotExist()
+        rule.onNodeWithText("Auto-update").performClick()
+        rule.onNodeWithText("Update silently").assertIsOn()
+    }
+
+    @Test @Config(sdk = [30], qualifiers = "en-w400dp-h700dp-notnight") fun noSilentUpdatesBeforeAndroid12() {
+        open("en", "More options")
+        rule.onNodeWithText("Auto-update").assertExists()
+        rule.onNodeWithText("Update silently").assertDoesNotExist()
     }
 
     @Test @Config(qualifiers = "en-w400dp-h700dp-notnight") fun arabicOnAnEnglishPhone() = arabic("popup-ar-on-en")

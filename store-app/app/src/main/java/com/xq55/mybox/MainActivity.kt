@@ -88,6 +88,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -156,7 +157,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AppLanguage(content: @Composable () -> Unit) {
     val base = LocalContext.current
-    val lang by Settings.language(base).collectAsState()
+    val lang by Settings.language(base).collectAsStateWithLifecycle()
     val ctx = remember(base, lang) { Settings.localized(base, lang) }
     val conf = ctx.resources.configuration
     val dir = if (conf.layoutDirection == View.LAYOUT_DIRECTION_RTL) LayoutDirection.Rtl else LayoutDirection.Ltr
@@ -186,8 +187,8 @@ fun StoreScreen(
     var loading by remember { mutableStateOf(preview == null) }
     var error by remember { mutableStateOf<String?>(null) }
     var refreshTick by remember { mutableIntStateOf(0) }
-    val tasks by Installer.tasks.collectAsState()
-    val installEvents by Installer.installEvents.collectAsState()
+    val tasks by Installer.tasks.collectAsStateWithLifecycle()
+    val installEvents by Installer.installEvents.collectAsStateWithLifecycle()
     var loadJob by remember { mutableStateOf<Job?>(null) }
     var lastLoad by remember { mutableLongStateOf(0L) }
 
@@ -312,7 +313,7 @@ private fun StoreList(
                 // One item that is always there: the list holds on to its first item, so whatever
                 // appears here, or changes order below, stays in sight instead of above the edge.
                 item(key = "top") {
-                    Column(Modifier.fillMaxWidth().heightIn(min = 1.dp)) {
+                    Column(Modifier.readingWidth().heightIn(min = 1.dp)) {
                         if (updates.size > 1) {
                             Button(onClick = { onInstallAll(updates.map { it.app }) }, shapes = ButtonDefaults.shapes(),
                                 modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
@@ -344,20 +345,23 @@ private fun StoreList(
     }
 }
 
+/** The whole width of a phone; on a large screen no wider than is easy to read, in the middle. */
+internal fun Modifier.readingWidth() = fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 840.dp).fillMaxWidth()
+
 /** One app, number [index] of [count]: the list is one block, rounder at its first and last app. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onDetails: () -> Unit, index: Int, count: Int) {
     val context = LocalContext.current
     val app = entry.app
-    val language = Settings.language(context).collectAsState().value
+    val language = Settings.language(context).collectAsStateWithLifecycle().value
     // With large text the button goes under the words, which then have the whole width.
     val large = LocalDensity.current.fontScale >= LARGE_TEXT
     val details = stringResource(R.string.details)
     SegmentedListItem(
         onClick = onDetails,
         shapes = ListItemDefaults.segmentedShapes(index, count),
-        modifier = Modifier.fillMaxWidth().semantics { onClick(details, null) },
+        modifier = Modifier.readingWidth().semantics { onClick(details, null) },
         colors = ListItemDefaults.segmentedColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest, contentColor = MaterialTheme.colorScheme.onSurface,
         ),
@@ -572,18 +576,22 @@ fun XQ55Header(title: String, onBack: (() -> Unit)? = null, actions: @Composable
     }
 }
 
-/** The ⋮ menu in three groups: auto-update on/off, the look and colours, and the app language. */
+/** The ⋮ menu in three groups: updates, the look and colours, and the app language. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SettingsMenuItems() {
     val context = LocalContext.current
     var autoUpdate by remember { mutableStateOf(Settings.autoUpdate(context)) }
-    val lang by Settings.language(context).collectAsState()
+    var silent by remember { mutableStateOf(Settings.silentUpdate(context)) }
+    val lang by Settings.language(context).collectAsStateWithLifecycle()
     val activity = LocalActivity.current
-    val look by Settings.look(context).collectAsState()
-    val brand by Settings.xq55Colors(context).collectAsState()
+    val look by Settings.look(context).collectAsStateWithLifecycle()
+    val brand by Settings.xq55Colors(context).collectAsStateWithLifecycle()
     MenuGroup(0) {
-        SwitchItem(stringResource(R.string.auto_update), autoUpdate, 0, 1) { autoUpdate = it; Settings.setAutoUpdate(context, it) }
+        // Before Android 12 every update asks first, so there is nothing to keep silent.
+        val rows = if (autoUpdate && Build.VERSION.SDK_INT >= 31) 2 else 1
+        SwitchItem(stringResource(R.string.auto_update), autoUpdate, 0, rows) { autoUpdate = it; Settings.setAutoUpdate(context, it) }
+        if (rows == 2) SwitchItem(stringResource(R.string.silent_update), silent, 1, rows) { silent = it; Settings.setSilentUpdate(context, it) }
     }
     MenuGroup(1) {
         MenuTitle(stringResource(R.string.appearance))

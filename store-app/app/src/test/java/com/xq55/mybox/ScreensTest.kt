@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
@@ -150,6 +151,16 @@ class ScreensTest {
     @Test @Config(qualifiers = "ar-w320dp-h1500dp-night") fun pageArabicSmallDark() = shot("page-ar-small", open = listOf("XQ55 Docs"))
     @Test @Config(qualifiers = "en-w400dp-h1500dp-notnight") fun pageEnglishWhole() = shot("page-en-whole", open = listOf("XQ55 Docs"))
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun pageSoon() = shot("page-soon", open = listOf("XQ55 Keyboard"))
+
+    // Tablets and unfolded phones: the words stay in the middle, no wider than is easy to read.
+    @Test @Config(qualifiers = "ar-w840dp-h1000dp-notnight") fun listTablet() = shot("wide-840-ar")
+    @Test @Config(qualifiers = "en-w1280dp-h800dp-night") fun listWide() = shot("wide-1280-en")
+    @Test @Config(qualifiers = "ar-w1280dp-h800dp-notnight") fun pageWide() {
+        shot("wide-1280-page-ar", open = listOf("XQ55 Docs"))
+        val b = rule.onNodeWithText("أبلغ عن مشكلة").getUnclippedBoundsInRoot()
+        assertEquals(840 - 32, (b.right - b.left).value.toInt())
+        assertEquals(b.left.value, 1280 - b.right.value, 1f)
+    }
 
     // A download under way, one being installed and one that failed.
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun tasks() {

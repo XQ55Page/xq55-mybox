@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 
 private const val CONTACT_PAGE = "https://xq55.com/contact/"
@@ -45,7 +46,7 @@ private val PICTURE_HEIGHT = 320.dp
 fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val app = entry.app
-    val language = Settings.language(context).collectAsState().value
+    val language = Settings.language(context).collectAsStateWithLifecycle().value
     val news = app.whatsNew(language)
     val features = app.page.features.mapNotNull { it[language]?.takeIf(String::isNotBlank) }
     val pictures = app.page.pictures[language].orEmpty()
@@ -53,7 +54,7 @@ fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
 
     Scaffold(topBar = { XQ55Header(title = app.name, onBack = onBack) }) { pad ->
         Column(
-            Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).readingWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {

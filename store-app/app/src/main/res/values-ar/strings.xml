@@ -2,6 +2,7 @@
 <resources>
     <string name="refresh">تحديث</string>
     <string name="auto_update">التحديث التلقائي</string>
+    <string name="silent_update">التحديث بصمت</string>
     <string name="update_all">تحديث الكل: %d</string>
     <string name="load_error">تعذر تحميل المتجر: %s</string>
     <string name="no_apps">لا توجد تطبيقات بعد.</string>
@@ -32,7 +33,7 @@
         <item quantity="other">%d تطبيق جديد في المتجر</item>
     </plurals>
     <string name="notif_available">تحديثات متوفرة: %d</string>
-    <string name="list_separator">، </string>
+    <string name="list_separator">"،\u0020"</string>
     <string name="appearance">المظهر</string>
     <string name="theme_phone">مثل الجهاز</string>
     <string name="xq55_colors">ألوان XQ55</string>

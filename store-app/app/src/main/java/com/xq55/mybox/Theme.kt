@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /** Light or dark as chosen in the store, or whatever the phone uses. */
 enum class Look { PHONE, LIGHT, DARK }
@@ -111,7 +112,7 @@ private val StoreTypography = Typography().run {
 fun StoreTheme(phone: ColorScheme? = null, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val dark = isSystemInDarkTheme()
-    val brand = !hasPhoneColors || Settings.xq55Colors(context).collectAsState().value
+    val brand = !hasPhoneColors || Settings.xq55Colors(context).collectAsStateWithLifecycle().value
     val scheme = when {
         brand -> xq55ColorScheme(dark)
         phone != null -> phone

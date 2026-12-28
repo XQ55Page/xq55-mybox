@@ -60,43 +60,10 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             (StoreRepository.installedVersion(ctx, e.app.packageName) ?: 0) >= e.app.versionCode
         }
         val waiting = (others - updated.toSet()) + if (autoInstall) emptyList() else own
-        notify(ctx, updated.map { it.app.name }, waiting.map { it.app.name })
+        tell(ctx, updated.map { it.app }, waiting.map { it.app })
         // The store's own update goes last: installing it restarts this process.
         if (autoInstall) own.forEach { Installer.downloadAndInstall(ctx, it.app) }
         return Result.success()
-    }
-
-    /** One notification: updates still waiting for the person first, else what was updated. */
-    private fun notify(ctx: Context, updated: List<String>, waiting: List<String>) {
-        if (updated.isEmpty() && waiting.isEmpty()) return
-        val title = if (waiting.isNotEmpty()) {
-            ctx.getString(R.string.notif_available, waiting.size)
-        } else {
-            ctx.resources.getQuantityString(R.plurals.notif_updated, updated.size, updated.size)
-        }
-        post(ctx, NOTIFICATION_ID, title, waiting.ifEmpty { updated })
-    }
-
-    private fun post(ctx: Context, id: Int, title: String, names: List<String>) {
-        if (Build.VERSION.SDK_INT >= 33 &&
-            ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) return
-        val nm = ctx.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, ctx.getString(R.string.channel_updates), NotificationManager.IMPORTANCE_DEFAULT)
-        )
-        val open = PendingIntent.getActivity(
-            ctx, 0, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
-        )
-        val n = NotificationCompat.Builder(ctx, CHANNEL)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setColor(ctx.getColor(R.color.brand_gold_dark))
-            .setContentTitle(title)
-            .setContentText(names.joinToString(ctx.getString(R.string.list_separator)))
-            .setContentIntent(open)
-            .setAutoCancel(true)
-            .build()
-        NotificationManagerCompat.from(ctx).notify(id, n)
     }
 
     companion object {
@@ -111,6 +78,48 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             WorkManager.getInstance(context)
                 .enqueueUniquePeriodicWork("update-check", ExistingPeriodicWorkPolicy.KEEP, req)
         }
+
+        /**
+         * One notification: updates still waiting for the person first, else what was updated.
+         * With silent updates only what waits is told, and once for each version, not at every check.
+         */
+        internal fun tell(ctx: Context, updated: List<StoreApp>, waiting: List<StoreApp>) {
+            val silent = Settings.autoUpdate(ctx) && Settings.silentUpdate(ctx)
+            if (waiting.isEmpty()) {
+                if (silent) NotificationManagerCompat.from(ctx).cancel(NOTIFICATION_ID) // what waited is done
+                if (silent || updated.isEmpty()) return
+            }
+            val untold = Settings.untold(ctx, waiting)
+            if (silent && !untold) return
+            val title = if (waiting.isNotEmpty()) {
+                ctx.getString(R.string.notif_available, waiting.size)
+            } else {
+                ctx.resources.getQuantityString(R.plurals.notif_updated, updated.size, updated.size)
+            }
+            post(ctx, NOTIFICATION_ID, title, waiting.ifEmpty { updated }.map { it.name })
+        }
+
+        private fun post(ctx: Context, id: Int, title: String, names: List<String>) {
+            if (Build.VERSION.SDK_INT >= 33 &&
+                ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+            ) return
+            val nm = ctx.getSystemService(NotificationManager::class.java)
+            nm.createNotificationChannel(
+                NotificationChannel(CHANNEL, ctx.getString(R.string.channel_updates), NotificationManager.IMPORTANCE_DEFAULT)
+            )
+            val open = PendingIntent.getActivity(
+                ctx, 0, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
+            )
+            val n = NotificationCompat.Builder(ctx, CHANNEL)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setColor(ctx.getColor(R.color.brand_gold_dark))
+                .setContentTitle(title)
+                .setContentText(names.joinToString(ctx.getString(R.string.list_separator)))
+                .setContentIntent(open)
+                .setAutoCancel(true)
+                .build()
+            NotificationManagerCompat.from(ctx).notify(id, n)
+        }
     }
 }
 
@@ -118,6 +127,19 @@ object Settings {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
     fun autoUpdate(ctx: Context) = prefs(ctx).getBoolean("auto_update", true)
     fun setAutoUpdate(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("auto_update", v).apply()
+
+    /** Apps update without a notification. Off until chosen. */
+    fun silentUpdate(ctx: Context) = prefs(ctx).getBoolean("silent_update", false)
+    fun setSilentUpdate(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("silent_update", v).apply()
+
+    /** True when a version in [waiting] was not told about yet; remembers them all. */
+    @Synchronized
+    fun untold(ctx: Context, waiting: List<StoreApp>): Boolean {
+        val now = waiting.map { "${it.packageName}:${it.versionCode}" }.toSet()
+        val told = prefs(ctx).getStringSet("told_updates", null).orEmpty()
+        if (now != told) prefs(ctx).edit().putStringSet("told_updates", now).apply()
+        return !told.containsAll(now)
+    }
 
     /**
      * The apps of [apps] that were never seen in the store before, and remembers them all.
