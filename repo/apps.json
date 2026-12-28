@@ -171,8 +171,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 70,
-      "versionName": "8.7",
+      "versionCode": 71,
+      "versionName": "8.8",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -180,14 +180,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 958189454,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.7-70/xq55-docs-8.7.apk",
-      "size": 1634447,
-      "sha256": "197982906144adb38791badcce6085af33096f63d2edf88f9317f1584480620e",
-      "changelog": "8.7 Android 17, copying text from PDF fixed",
-      "changelogAr": "التطبيق مهيأ لأندرويد 17، وإصلاح تحديد النص ونسخه من ملفات بي دي إف باللمس الطويل.",
-      "updatedAt": "2026-12-28T11:56:17Z",
-      "release": "xq55-docs-v8.7-70",
+      "assetId": 960366802,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.8-71/xq55-docs-8.8.apk",
+      "size": 2278256,
+      "sha256": "f4ddb8cf173dc0aaf228d3de4f4ab56888bba3b5352a0610d386656d15fafd9e",
+      "changelog": "8.8 Arabic fonts, symbols, numbering, Hijri dates and old Arabic text files",
+      "changelogAr": "دعم أوسع للعربية: أشكال الخطوط والرموز والترقيم والتاريخ الهجري في ملفات وورد وباوربوينت وإكسل، وفتح النصوص العربية القديمة.",
+      "updatedAt": "2026-12-28T19:11:54Z",
+      "release": "xq55-docs-v8.8-71",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T18:53:36Z"
+  "generatedAt": "2026-12-28T19:12:03Z"
 }
