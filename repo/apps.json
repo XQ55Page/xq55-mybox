@@ -357,12 +357,12 @@
         "features": [],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-ar-1.webp?v=1593cdcfcc",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-ar-2.webp?v=899920060d"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-ar-1.webp?v=bb234ddbc8",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-ar-2.webp?v=cd332aeb57"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-en-1.webp?v=fdf27568c7",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-en-2.webp?v=71dec14c8d"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-en-1.webp?v=a5b70ea5da",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-en-2.webp?v=88dfc07fab"
           ]
         }
       }
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T06:29:35Z"
+  "generatedAt": "2026-12-28T06:36:02Z"
 }
