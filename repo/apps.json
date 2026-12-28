@@ -171,8 +171,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 68,
-      "versionName": "8.5",
+      "versionCode": 69,
+      "versionName": "8.6",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -180,14 +180,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 957016739,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.5-68/xq55-docs-8.5.apk",
+      "assetId": 957582238,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.6-69/xq55-docs-8.6.apk",
       "size": 1634447,
-      "sha256": "996d50b55d87b08052eb55ac1e5f53ed5715366e1a097bdad9ec7d0386a5b39d",
-      "changelog": "8.5 File screen in Material 3 Compose",
-      "changelogAr": "تصميم جديد لشاشة عرض الملف، واكتمل التصميم الجديد في كل شاشات التطبيق.",
-      "updatedAt": "2026-12-28T07:48:56Z",
-      "release": "xq55-docs-v8.5-68",
+      "sha256": "5dc0c34ee00896cd37a3df5bcba49b2a6215ad1855755de2fff9f485b076ae17",
+      "changelog": "8.6 Digits 0-9 in Arabic, connected option cards",
+      "changelogAr": "الأرقام بالشكل 1 2 3 في كل الواجهة العربية، وشكل جديد لنوافذ الخيارات مثل المظهر والترتيب.",
+      "updatedAt": "2026-12-28T09:51:45Z",
+      "release": "xq55-docs-v8.6-69",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T09:29:08Z"
+  "generatedAt": "2026-12-28T09:51:49Z"
 }
