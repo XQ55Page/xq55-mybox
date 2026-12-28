@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 34,
-      "versionName": "5.1",
+      "versionCode": 35,
+      "versionName": "5.2",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 955791193,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.1-34/xq55-browser-5.1.apk",
+      "assetId": 955827601,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.2-35/xq55-browser-5.2.apk",
       "size": 1724151,
-      "sha256": "ac57cce7830cf917fa6fc0047dd41bc8cbb3632117b2f4cd0fffbf996d065141",
-      "changelog": "5.1: full Material 3 Expressive design with grouped rounded menus, a clearly marked choice, buttons that change shape when pressed and a wavy loading bar",
-      "changelogAr": "اكتمال تصميم Material 3 Expressive، قوائم مقسمة بزوايا كبيرة، وخيار محدد بلون بارز، وأزرار يتغير شكلها عند الضغط، وشريط تحميل متموج",
-      "updatedAt": "2026-12-28T02:44:45Z",
-      "release": "xq55-browser-v5.1-34",
+      "sha256": "f5913d982436034f21e0b59e64fcec2b0a6076ad4531a6aa5de11e7b3dc70dd3",
+      "changelog": "5.2: the chosen item in menus uses the main colour of the device",
+      "changelogAr": "الخيار المحدد في القوائم بلون جهازك الأساسي بدل الوردي",
+      "updatedAt": "2026-12-28T02:54:23Z",
+      "release": "xq55-browser-v5.2-35",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -160,11 +160,11 @@
         "pictures": {
           "ar": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-ar-1.webp?v=b472374b1d",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-ar-2.webp?v=35e934bf18"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-ar-2.webp?v=1b6e4455a4"
           ],
           "en": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-en-1.webp?v=c245473a40",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-en-2.webp?v=f049403e27"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-en-2.webp?v=6d9fc472f7"
           ]
         }
       }
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T02:44:58Z"
+  "generatedAt": "2026-12-28T02:54:27Z"
 }
