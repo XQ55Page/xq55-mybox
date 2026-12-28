@@ -171,8 +171,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 65,
-      "versionName": "8.2",
+      "versionCode": 66,
+      "versionName": "8.3",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -180,14 +180,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 955954556,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.2-65/xq55-docs-8.2.apk",
-      "size": 1536143,
-      "sha256": "85d3df9acd376f7548dc09aba07e5f69b4225dcfb0f98f762bc222a82f10dc54",
-      "changelog": "8.2 Merge, page tools and all dialogs in Material 3 Compose",
-      "changelogAr": "شاشتا الدمج وتعديل الصفحات وكل النوافذ بتصميم أحدث، والخطأ يظهر تحت الحقل نفسه دون أن يضيع ما كتبته.",
-      "updatedAt": "2026-12-28T03:27:26Z",
-      "release": "xq55-docs-v8.2-65",
+      "assetId": 956296001,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.3-66/xq55-docs-8.3.apk",
+      "size": 1568911,
+      "sha256": "faf5ae35ffbc47d0c4f9bc3094de3cdf23e719dcb35060e4900086b09a2c5ad9",
+      "changelog": "8.3 Scan and sign in Material 3 Compose, and pictures on a page",
+      "changelogAr": "إضافة صورة أو نص إلى صفحات المستند، وتصميم جديد لشاشتي المسح والتوقيع.",
+      "updatedAt": "2026-12-28T04:55:40Z",
+      "release": "xq55-docs-v8.3-66",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -331,22 +331,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 54,
-      "versionName": "0.11.2",
+      "versionCode": 55,
+      "versionName": "0.12.0",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 955693074,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.11.2-54/xq55-keyboard-0.11.2.apk",
+      "assetId": 956296141,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.12.0-55/xq55-keyboard-0.12.0.apk",
       "size": 33181092,
-      "sha256": "26140b6d010463dcce3abc357e72bea44cc4ffcb6a119cac1553cf5544c2b3a1",
-      "changelog": "0.11.2: settings rows as Material 3 Expressive segmented list items, look choice as a connected button group, Expressive shapes on text and icon buttons",
-      "changelogAr": "الإعدادات بأحدث عناصر Material 3 Expressive: كل قسم مجموعة أسطر بزوايا مستديرة، والمظهر أزرار متصلة، والأزرار يتغير شكلها عند اللمس",
-      "updatedAt": "2026-12-28T02:20:43Z",
-      "release": "xq55-keyboard-v0.11.2-54",
+      "sha256": "6e097ebc168633fcf26a81c08a233e57d05b02bdc565bb495a2f97d1ce99e6f7",
+      "changelog": "0.12.0: target Android 17 (targetSdk 37), the latest stable release",
+      "changelogAr": "التطبيق يستهدف أندرويد 17 آخر إصدار مستقر، دون تغيير في الميزات أو الإعدادات المحفوظة",
+      "updatedAt": "2026-12-28T04:55:44Z",
+      "release": "xq55-keyboard-v0.12.0-55",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T03:27:30Z"
+  "generatedAt": "2026-12-28T04:55:49Z"
 }
