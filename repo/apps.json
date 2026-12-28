@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 47,
-      "versionName": "3.2.1",
+      "versionCode": 48,
+      "versionName": "3.2.2",
       "name": "XQ55 Calendar",
       "minSdk": 26,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 955791353,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.2.1-47/xq55-calendar-3.2.1.apk",
-      "size": 3322910,
-      "sha256": "7d436776880e14da3686fd33f2e0bb641de248ff8548b927c7991e068145cd09",
-      "changelog": "3.2.1: Widget settings in Material 3 Expressive",
-      "changelogAr": "إعدادات الويدجت في بطاقات مستديرة بالتصميم الجديد، ومظهر الويدجت وحجم الخط بأزرار متصلة، وصفوف التشغيل والإيقاف بالشكل نفسه في كل التطبيق",
-      "updatedAt": "2026-12-28T02:44:52Z",
-      "release": "xq55-calendar-v3.2.1-47",
+      "assetId": 956632210,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.2.2-48/xq55-calendar-3.2.2.apk",
+      "size": 2884638,
+      "sha256": "65e20bd98ad151e29fc9e219ba37e97b3f2e46e49b7b13ddf27a225cf436de8f",
+      "changelog": "3.2.2 Fix the menu in landscape, late widget updates, the day after midnight and mixed languages",
+      "changelogAr": "القائمة العلوية تتحرك فتصل إلى الإعدادات والهاتف بالعرض، والودجت يحدّث مواعيده بعد تغيّرها بقليل ولو كان التطبيق مغلقا، والتطبيق يفتح على اليوم الجديد بعد منتصف الليل، وأسماء الشهور تطابق لغة التطبيق",
+      "updatedAt": "2026-12-28T06:19:00Z",
+      "release": "xq55-calendar-v3.2.2-48",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -331,22 +331,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 55,
-      "versionName": "0.12.0",
+      "versionCode": 57,
+      "versionName": "0.12.2",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 956296141,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.12.0-55/xq55-keyboard-0.12.0.apk",
+      "assetId": 956631942,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.12.2-57/xq55-keyboard-0.12.2.apk",
       "size": 33181092,
-      "sha256": "6e097ebc168633fcf26a81c08a233e57d05b02bdc565bb495a2f97d1ce99e6f7",
-      "changelog": "0.12.0: target Android 17 (targetSdk 37), the latest stable release",
-      "changelogAr": "التطبيق يستهدف أندرويد 17 آخر إصدار مستقر، دون تغيير في الميزات أو الإعدادات المحفوظة",
-      "updatedAt": "2026-12-28T04:55:44Z",
-      "release": "xq55-keyboard-v0.12.0-55",
+      "sha256": "00778cdf0fafb4185643b2b3ce62c067339dd5e36974981b913d25ee3d9e4b02",
+      "changelog": "0.12.2: settings title shown whole, on two lines with a taller bar when one line is too narrow",
+      "changelogAr": "عنوان الإعدادات يظهر كاملا، ويصير سطرين على الشاشة الضيقة أو مع الخط الكبير",
+      "updatedAt": "2026-12-28T06:18:57Z",
+      "release": "xq55-keyboard-v0.12.2-57",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-28T05:53:02Z"
+  "generatedAt": "2026-12-28T06:19:06Z"
 }
