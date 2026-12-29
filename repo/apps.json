@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 40,
-      "versionName": "5.7",
+      "versionCode": 41,
+      "versionName": "5.8",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 966505963,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.7-40/xq55-browser-5.7.apk",
+      "assetId": 966805196,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.8-41/xq55-browser-5.8.apk",
       "size": 1765671,
-      "sha256": "1af38c8a239a0fd6c9ada1b4462eeddc6930c48146dca99f5bbf5dfc0deb3399",
-      "changelog": "5.7: XQ55 colours and coloured icons from the first opening; wallpaper colours and line icons are choices",
-      "changelogAr": "ألوان XQ55 والأيقونات الملونة من البداية، وللرجوع إلى ألوان خلفية جهازك أو الأيقونات الخطية افتح القائمة ثم الإعدادات ثم الثيم",
-      "updatedAt": "2026-12-29T17:36:05Z",
-      "release": "xq55-browser-v5.7-40",
+      "sha256": "63b4ad4a71bc550411a49d0da9ae27e5c604ed06b4f3ef78579d283e6915a1f3",
+      "changelog": "5.8: leaving clears waiting tabs too, and an ad inside a page can no longer move it to another site",
+      "changelogAr": "المسح عند الخروج يشمل كل التبويبات بعد تغيير الثيم، والإعلان داخل الصفحة لا ينقلك إلى موقع آخر، والرابط داخل نص مشارك يفتح صحيحا",
+      "updatedAt": "2026-12-29T18:36:35Z",
+      "release": "xq55-browser-v5.8-41",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T18:18:40Z"
+  "generatedAt": "2026-12-29T18:36:39Z"
 }
