@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 55,
-      "versionName": "3.5.0",
+      "versionCode": 56,
+      "versionName": "3.5.1",
       "name": "XQ55 Calendar",
       "minSdk": 29,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 966506179,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.5.0-55/xq55-calendar-3.5.0.apk",
+      "assetId": 966708610,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.5.1-56/xq55-calendar-3.5.1.apk",
       "size": 2911278,
-      "sha256": "f03b5018a530b3ce7e47bac4d5d13f3b52736132a35d6667ea58178f0b6833e3",
-      "changelog": "3.5.0 XQ55 colours and coloured icons from the start",
-      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل الآن، ومعها الويدجت، ومن اختار غيرها بنفسه يبقى اختياره. للرجوع إلى ألوان خلفية الجهاز: الإعدادات ثم الألوان ثم ألوان التطبيق. والأيقونات الخطية خيار في الأيقونات.",
-      "updatedAt": "2026-12-29T17:36:08Z",
-      "release": "xq55-calendar-v3.5.0-55",
+      "sha256": "427140c5fa664693c39cd2caecdf3e0d3d411f87a0e34c0d403ea2e5baba34ad",
+      "changelog": "3.5.1 Today stands out from the weekend",
+      "changelogAr": "يوم اليوم أوضح من أيام العطلة في الشهر والويدجت مع ألوان XQ55 وبقية الألوان الثابتة، والصلاة القادمة أوضح في ويدجت الصلاة.",
+      "updatedAt": "2026-12-29T18:17:05Z",
+      "release": "xq55-calendar-v3.5.1-56",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T18:09:54Z"
+  "generatedAt": "2026-12-29T18:17:11Z"
 }
