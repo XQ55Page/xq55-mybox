@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 37,
-      "versionName": "5.4",
+      "versionCode": 38,
+      "versionName": "5.5",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 957445910,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.4-37/xq55-browser-5.4.apk",
-      "size": 1724151,
-      "sha256": "50b81ce079a2d0c5eaaced6a3cdd4ae99a579a4a2e64eac00a4d722f2fc00065",
-      "changelog": "5.4: an old link no longer comes back after clearing, ads asked for in the background are blocked, and error pages show, copy and go back correctly",
-      "changelogAr": "الرابط القديم لا يعود بعد المسح، وحجب إعلانات تطلبها المواقع في الخلفية، وإصلاح العنوان والنسخ والرجوع عند تعذر فتح صفحة",
-      "updatedAt": "2026-12-28T09:23:05Z",
-      "release": "xq55-browser-v5.4-37",
+      "assetId": 962048899,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.5-38/xq55-browser-5.5.apk",
+      "size": 1756919,
+      "sha256": "92b764b12d2e17fb9cf943a619d403c3dd9843c475269faeb471f8f673a126c3",
+      "changelog": "5.5: the buttons of an error page answer to a normal press, and the latest stable design libraries",
+      "changelogAr": "أزرار صفحة الخطأ تستجيب لضغطة الإصبع العادية، وأحدث مكتبات التصميم المستقرة",
+      "updatedAt": "2026-12-29T01:37:06Z",
+      "release": "xq55-browser-v5.5-38",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 51,
-      "versionName": "3.2.5",
+      "versionCode": 52,
+      "versionName": "3.2.6",
       "name": "XQ55 Calendar",
       "minSdk": 26,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 961715256,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.2.5-51/xq55-calendar-3.2.5.apk",
-      "size": 2888734,
-      "sha256": "7c098b90927b2cfd3876f2dea479572bd7cff1bb33ed4b6122bb9691d1750a43",
-      "changelog": "3.2.5 Name the Google Calendar setting that shares events with other apps",
-      "changelogAr": "إذا لم تصل تقاويم قوقل إلى التطبيق يدلك على خيار المشاركة في تطبيق تقويم قوقل ويفتحه لك، وزر التحديث يطلب المزامنة في هذه الحالة أيضا.",
-      "updatedAt": "2026-12-29T00:17:47Z",
-      "release": "xq55-calendar-v3.2.5-51",
+      "assetId": 962050867,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.2.6-52/xq55-calendar-3.2.6.apk",
+      "size": 2921605,
+      "sha256": "8b63ee85cac92b2ae4e0ddb507387773cd07518070c1636e63312740dd7a6dac",
+      "changelog": "3.2.6 Update the Compose libraries to 1.13.1",
+      "changelogAr": "تحديث مكتبات الواجهة إلى آخر إصدار مستقر، والشكل والمزايا كما هي.",
+      "updatedAt": "2026-12-29T01:37:31Z",
+      "release": "xq55-calendar-v3.2.6-52",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -171,8 +171,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 71,
-      "versionName": "8.8",
+      "versionCode": 72,
+      "versionName": "8.9",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -180,14 +180,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 960366802,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.8-71/xq55-docs-8.8.apk",
-      "size": 2278256,
-      "sha256": "f4ddb8cf173dc0aaf228d3de4f4ab56888bba3b5352a0610d386656d15fafd9e",
-      "changelog": "8.8 Arabic fonts, symbols, numbering, Hijri dates and old Arabic text files",
-      "changelogAr": "دعم أوسع للعربية: أشكال الخطوط والرموز والترقيم والتاريخ الهجري في ملفات وورد وباوربوينت وإكسل، وفتح النصوص العربية القديمة.",
-      "updatedAt": "2026-12-28T19:11:54Z",
-      "release": "xq55-docs-v8.8-71",
+      "assetId": 962049126,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.9-72/xq55-docs-8.9.apk",
+      "size": 8070423,
+      "sha256": "37dfba4aae28b75fe1373ecd822a460fd6b65a476362ffe17c06c399546cfa3e",
+      "changelog": "8.9: text out of scanned pages and photos, read on the device in Arabic or English",
+      "changelogAr": "استخراج النص من المستندات الممسوحة والصور بالعربية أو الإنجليزية داخل الجهاز، ثم تصحيحه ونسخه ومشاركته وحفظه",
+      "updatedAt": "2026-12-29T01:37:22Z",
+      "release": "xq55-docs-v8.9-72",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -331,22 +331,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 58,
-      "versionName": "0.12.3",
+      "versionCode": 60,
+      "versionName": "0.12.5",
       "name": "XQ55 Keyboard",
-      "minSdk": 26,
+      "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 961944200,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.12.3-58/xq55-keyboard-0.12.3.apk",
-      "size": 33213963,
-      "sha256": "257edce9f7ebf24047a2a734eb81aab3f1237bc33a0a125a4851a0dda0b03b68",
-      "changelog": "0.12.3: Compose libraries to the latest stable (BOM 2026.12.00, Compose 1.13.1), material3 stays 1.5.0; compileSdk 37.1",
-      "changelogAr": "تحديث مكتبات Compose إلى أحدث إصدار مستقر دون تغيير في الشكل أو الإعدادات",
-      "updatedAt": "2026-12-29T01:13:05Z",
-      "release": "xq55-keyboard-v0.12.3-58",
+      "assetId": 962050565,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.12.5-60/xq55-keyboard-0.12.5.apk",
+      "size": 33177099,
+      "sha256": "f569c469192f22e32be63e1610ed42955826b8f05a834695d2e34930cb8c290b",
+      "changelog": "0.12.5: Android 10 and later (minSdk 29); dex kept compressed so the APK stays small",
+      "changelogAr": "اللوحة تعمل على أندرويد 10 فأحدث",
+      "updatedAt": "2026-12-29T01:37:29Z",
+      "release": "xq55-keyboard-v0.12.5-60",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -369,8 +369,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 116,
-      "versionName": "12.5",
+      "versionCode": 117,
+      "versionName": "12.6",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -379,14 +379,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 958295927,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.5-116/xq55-launcher-12.5.apk",
-      "size": 1407836,
-      "sha256": "6784aff36ac856edd9d60bb1730ee454b2ffb739e1c6333fef335dc3145c7073",
-      "changelog": "12.5 Import backup now reads a Nova Launcher file too. It brings the places of your apps, the folders with their names, the dock and the grid, and shows what it found before anything changes. Widgets are added again by you, and their place stays free.",
-      "changelogAr": "استيراد النسخة الاحتياطية يقرأ الآن ملف Nova Launcher أيضا. ينقل أماكن التطبيقات والمجلدات بأسمائها والشريط السفلي وعدد الأعمدة والصفوف، ويعرض ما وجده قبل أي تغيير. الودجت تضيفها أنت من جديد، ومكانها يبقى فارغا.",
-      "updatedAt": "2026-12-28T12:17:44Z",
-      "release": "xq55-launcher-v12.5-116",
+      "assetId": 962050362,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.6-117/xq55-launcher-12.6.apk",
+      "size": 1440707,
+      "sha256": "3e98fec9a7e2418ac3818c732d97f839576cde2938573d00ff76e904d3d3c26a",
+      "changelog": "12.6 Maintenance update: the libraries that draw Settings are now the latest stable ones. The look, your layout and your settings stay as they are.",
+      "changelogAr": "تحديث صيانة. المكتبات التي ترسم الإعدادات صارت بأحدث إصدار مستقر. الشكل وترتيبك وإعداداتك تبقى كما هي.",
+      "updatedAt": "2026-12-29T01:37:24Z",
+      "release": "xq55-launcher-v12.6-117",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T01:14:19Z"
+  "generatedAt": "2026-12-29T01:37:36Z"
 }
