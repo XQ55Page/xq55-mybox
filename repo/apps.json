@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 75,
-      "versionName": "9.2",
+      "versionCode": 76,
+      "versionName": "9.3",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 962844519,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.2-75/xq55-docs-9.2.apk",
-      "size": 8123671,
-      "sha256": "4b79d7e7b30179b5a875a450d0907c715c1e1d84679a8e22df0d24d4dee560d1",
-      "changelog": "9.2: newer stable interface libraries",
-      "changelogAr": "تحديث مكتبات الواجهة إلى أحدث إصدار مستقر، من أجل الثبات والتوافق مع إصدارات أندرويد الجديدة، والشكل والمزايا كما هي",
-      "updatedAt": "2026-12-29T04:43:57Z",
-      "release": "xq55-docs-v9.2-75",
+      "assetId": 964288467,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.3-76/xq55-docs-9.3.apk",
+      "size": 8141343,
+      "sha256": "e7c26a31690e894d150abe7cca74e94cb363cdc084dc43ac62224de155217ed9",
+      "changelog": "9.3: color icons as a choice",
+      "changelogAr": "أيقونات ملونة تختارها من المظهر، وتظهر في القوائم والحوارات والاختصارات والمجلدات",
+      "updatedAt": "2026-12-29T10:04:52Z",
+      "release": "xq55-docs-v9.3-76",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T09:58:14Z"
+  "generatedAt": "2026-12-29T10:05:00Z"
 }
