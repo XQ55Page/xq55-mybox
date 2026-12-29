@@ -1,8 +1,8 @@
 {
   "XQ55Page/xq55-click": {
-    "sha": "d9f757d0da57368e39203cc3f0c6d8b454f9a102",
+    "sha": "f28c6ead46f2fd48696ee7673d3145a03e5c26f9",
     "package": "com.xq55.click",
-    "versionCode": 43
+    "versionCode": 44
   },
   "XQ55Page/xq55-browser": {
     "sha": "a757e63af79367f770d0bcf98a3d785e30956b56",
@@ -25,9 +25,9 @@
     "versionCode": 123
   },
   "XQ55Page/xq55-keyboard": {
-    "sha": "f11f3afc0b742f62551d2a5aa246f583ad65aaca",
+    "sha": "751b5ba9bf535805516c889f965ff248d7f2aafe",
     "package": "com.xq55.keyboard",
-    "versionCode": 63
+    "versionCode": 64
   },
   "XQ55Page/xq55-calendar": {
     "sha": "a0a01462edc996b4f139a145fd94f78f8918e76e",
@@ -40,8 +40,8 @@
     "versionCode": 36
   },
   "XQ55Page/xq55-system-info": {
-    "sha": "2ce581587792634dab0364ac1b7cc236bc8ba3e9",
+    "sha": "40d46b2b3b0b9baf863d24c4ce72e00a81505420",
     "package": "com.xq55.systeminfo",
-    "versionCode": 38
+    "versionCode": 39
   }
 }

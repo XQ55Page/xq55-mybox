@@ -123,19 +123,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 43,
-      "versionName": "5.7",
+      "versionCode": 44,
+      "versionName": "5.8",
       "name": "XQ55 Click",
       "minSdk": 29,
       "permissions": [],
-      "assetId": 963919348,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.7-43/xq55-click-5.7.apk",
+      "assetId": 966419252,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.8-44/xq55-click-5.8.apk",
       "size": 1202996,
-      "sha256": "dce390f269a1b2049845acf93b02d4a87d7009a675abca16347d16f2aa123d2b",
-      "changelog": "5.7: coloured icons as an option in settings",
-      "changelogAr": "خيار أيقونات ملونة في الإعدادات، وسياسة الخصوصية تفتح صفحة تطبيقات XQ55 الجديدة.",
-      "updatedAt": "2026-12-29T08:47:08Z",
-      "release": "xq55-click-v5.7-43",
+      "sha256": "7d4f197b35b88bb0e7695a0de357d15ff4ef98eb197386d5743ccb7d471dfd30",
+      "changelog": "5.8: XQ55 colours and coloured icons from the first start",
+      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل، واختيارك السابق يبقى. للرجوع إلى ألوان خلفية جهازك أوقف ألوان XQ55 في الإعدادات.",
+      "updatedAt": "2026-12-29T17:18:31Z",
+      "release": "xq55-click-v5.8-44",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -335,22 +335,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 63,
-      "versionName": "0.14.0",
+      "versionCode": 64,
+      "versionName": "0.15.0",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 963856739,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.14.0-63/xq55-keyboard-0.14.0.apk",
+      "assetId": 966419507,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.0-64/xq55-keyboard-0.15.0.apk",
       "size": 33198925,
-      "sha256": "45ca73ab98221799c66b1cff4512d73236e34f159c7f82a76ab7e068ff284887",
-      "changelog": "0.14.0: XQ55 Color Icons in the settings as an option; المظهر instead of الثيم",
-      "changelogAr": "أيقونات ملونة في الإعدادات خيارا",
-      "updatedAt": "2026-12-29T08:34:13Z",
-      "release": "xq55-keyboard-v0.14.0-63",
+      "sha256": "b8f2e4e784426659b42a7318dd66808d67dc445d3a924ad480148d3c6cd0ebd6",
+      "changelog": "0.15.0: XQ55 colours, colour icons and the XQ55 keyboard style by default; phone colours and line icons as options",
+      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل، ونمط XQ55 للوحة",
+      "updatedAt": "2026-12-29T17:18:35Z",
+      "release": "xq55-keyboard-v0.15.0-64",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -555,8 +555,8 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 38,
-      "versionName": "4.5",
+      "versionCode": 39,
+      "versionName": "4.6",
       "name": "XQ55 System Info",
       "minSdk": 29,
       "permissions": [
@@ -564,14 +564,14 @@
         "android.permission.NFC",
         "android.permission.READ_BASIC_PHONE_STATE"
       ],
-      "assetId": 964256786,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.5-38/xq55-system-info-4.5.apk",
+      "assetId": 966419864,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.6-39/xq55-system-info-4.6.apk",
       "size": 4091509,
-      "sha256": "5a61e56bf46a2aca8be89e934ee00140879d81d1c04b5b1d0ac00ad70c626a59",
-      "changelog": "4.5 Colored spec card and dials",
-      "changelogAr": "مع الأيقونات الملونة، تصير بطاقة المواصفات وعدادات لوحة التحكم ملونة أيضا.",
-      "updatedAt": "2026-12-29T09:58:09Z",
-      "release": "xq55-system-info-v4.5-38",
+      "sha256": "966615ffbd13916ac90243e35d0fcc88b076419899c315bca8d078b12f36b70a",
+      "changelog": "4.6 The colors of XQ55 and colored icons from the first start",
+      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل من أول تشغيل. للرجوع إلى ألوان خلفية الجهاز أو الأيقونات الخطية: الإعدادات، ثم الألوان أو الأيقونات. من اختار بنفسه يبقى اختياره.",
+      "updatedAt": "2026-12-29T17:18:45Z",
+      "release": "xq55-system-info-v4.6-39",
       "about": {
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T17:04:48Z"
+  "generatedAt": "2026-12-29T17:18:54Z"
 }
