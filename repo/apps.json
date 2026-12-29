@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 53,
-      "versionName": "3.3.0",
+      "versionCode": 54,
+      "versionName": "3.4.0",
       "name": "XQ55 Calendar",
       "minSdk": 29,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 963519137,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.3.0-53/xq55-calendar-3.3.0.apk",
-      "size": 2893045,
-      "sha256": "fb8db3ab0576de065610b93d168979a8c843174e9ad3bbe19bad8ce112d398d9",
-      "changelog": "3.3.0 Widgets follow their size, and Android 10 or later",
-      "changelogAr": "الويدجت تتبع حجمها: كلما كبرت ويدجت الشهر عرضت أسابيع أكثر حتى الشهر كاملا، ويتناسب الخط معها، وويدجت الصلاة تصبح قائمة إذا زاد ارتفاعها. اختر تلقائي من إعدادات الويدجت الموجودة. يحتاج التطبيق الآن إلى أندرويد 10.",
-      "updatedAt": "2026-12-29T07:22:25Z",
-      "release": "xq55-calendar-v3.3.0-53",
+      "assetId": 963858063,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.4.0-54/xq55-calendar-3.4.0.apk",
+      "size": 2919470,
+      "sha256": "07d5885fcc628fbe12e559c3bc09cda3f0247409debd449b973171663dd6cf56",
+      "changelog": "3.4.0 Outline or coloured icons",
+      "changelogAr": "خيار جديد للأيقونات في الإعدادات ضمن الألوان: خطية أو ملونة. تظهر الملونة في الإعدادات والقائمة وقائمة المهمة، ويبقى الشكل الحالي حتى تغيره.",
+      "updatedAt": "2026-12-29T08:34:15Z",
+      "release": "xq55-calendar-v3.4.0-54",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -335,22 +335,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 62,
-      "versionName": "0.13.1",
+      "versionCode": 63,
+      "versionName": "0.14.0",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 963517095,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.13.1-62/xq55-keyboard-0.13.1.apk",
-      "size": 33177155,
-      "sha256": "cae97d8a29091032fe420b1f06536a6577cb56ea706c88756648271ab4d25582",
-      "changelog": "0.13.1: number row choice kept when changing key arrangement; Latin digits in arrangement names",
-      "changelogAr": "صف الأرقام يبقى كما اخترته عند تغيير ترتيب المفاتيح",
-      "updatedAt": "2026-12-29T07:22:22Z",
-      "release": "xq55-keyboard-v0.13.1-62",
+      "assetId": 963856739,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.14.0-63/xq55-keyboard-0.14.0.apk",
+      "size": 33198925,
+      "sha256": "45ca73ab98221799c66b1cff4512d73236e34f159c7f82a76ab7e068ff284887",
+      "changelog": "0.14.0: XQ55 Color Icons in the settings as an option; المظهر instead of الثيم",
+      "changelogAr": "أيقونات ملونة في الإعدادات خيارا",
+      "updatedAt": "2026-12-29T08:34:13Z",
+      "release": "xq55-keyboard-v0.14.0-63",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -555,8 +555,8 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 36,
-      "versionName": "4.3",
+      "versionCode": 37,
+      "versionName": "4.4",
       "name": "XQ55 System Info",
       "minSdk": 29,
       "permissions": [
@@ -564,14 +564,14 @@
         "android.permission.NFC",
         "android.permission.READ_BASIC_PHONE_STATE"
       ],
-      "assetId": 963407373,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.3-36/xq55-system-info-4.3.apk",
-      "size": 4051843,
-      "sha256": "20629102e1c88bc38a591c0dc99f9e8e59912a6ca9fa3eadb7d55ec2e3e35e70",
-      "changelog": "4.3 Tests for the power button, the charging port, wired headphones and the hinge of a folding phone",
-      "changelogAr": "فحص زر التشغيل ومنفذ الشحن بوجهي الرأس والسماعة السلكية ومفصل الهاتف القابل للطي، وتدخل نتائجها في شهادة الفحص.",
-      "updatedAt": "2026-12-29T06:57:17Z",
-      "release": "xq55-system-info-v4.3-36",
+      "assetId": 963858252,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.4-37/xq55-system-info-4.4.apk",
+      "size": 4091509,
+      "sha256": "7415a09f0d43da297ad8ffb140c6b4b67c75cec538052ee0c04df382064cf2da",
+      "changelog": "4.4 Colored icons as an option",
+      "changelogAr": "خيار «الأيقونات» في الإعدادات، خطية أو ملونة، وإصلاح ظهور 0MHz على المحاكيات.",
+      "updatedAt": "2026-12-29T08:34:23Z",
+      "release": "xq55-system-info-v4.4-37",
       "about": {
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T07:40:36Z"
+  "generatedAt": "2026-12-29T08:34:31Z"
 }
