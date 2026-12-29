@@ -123,19 +123,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 41,
-      "versionName": "5.5",
+      "versionCode": 42,
+      "versionName": "5.6",
       "name": "XQ55 Click",
       "minSdk": 29,
       "permissions": [],
-      "assetId": 961943573,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.5-41/xq55-click-5.5.apk",
-      "size": 2410868,
-      "sha256": "d8835925db6e02ac0f6f80dd5086baf2b4e09d680e765733c022abc09f45887b",
-      "changelog": "5.5: starts from Android 10, newer Compose",
-      "changelogAr": "يعمل على أندرويد 10 فأحدث، مع أحدث مكتبات Compose. لا تغيير في الشكل أو الصلاحيات.",
-      "updatedAt": "2026-12-29T01:12:55Z",
-      "release": "xq55-click-v5.5-41",
+      "assetId": 962176325,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.6-42/xq55-click-5.6.apk",
+      "size": 1198508,
+      "sha256": "79138ca643a98390d68b28b3b1dcb450e1f99aebabf847335c13b7bf9b67a340",
+      "changelog": "5.6: share the number as a WhatsApp link",
+      "changelogAr": "زر يحول الرقم إلى رابط واتساب ويفتح قائمة المشاركة، وملف أصغر بنحو النصف.",
+      "updatedAt": "2026-12-29T02:07:31Z",
+      "release": "xq55-click-v5.6-42",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -369,8 +369,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 117,
-      "versionName": "12.6",
+      "versionCode": 118,
+      "versionName": "12.7",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -379,14 +379,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 962050362,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.6-117/xq55-launcher-12.6.apk",
-      "size": 1440707,
-      "sha256": "3e98fec9a7e2418ac3818c732d97f839576cde2938573d00ff76e904d3d3c26a",
-      "changelog": "12.6 Maintenance update: the libraries that draw Settings are now the latest stable ones. The look, your layout and your settings stay as they are.",
-      "changelogAr": "تحديث صيانة. المكتبات التي ترسم الإعدادات صارت بأحدث إصدار مستقر. الشكل وترتيبك وإعداداتك تبقى كما هي.",
-      "updatedAt": "2026-12-29T01:37:24Z",
-      "release": "xq55-launcher-v12.6-117",
+      "assetId": 962176629,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.7-118/xq55-launcher-12.7.apk",
+      "size": 1457147,
+      "sha256": "e2045de9619b6e0b0c04cb4887f3e29492404b0bdd69eb251c741ce9255ffc55",
+      "changelog": "12.7 Arrange the pages and choose the home page: hold an empty place and tap Pages. Swipe gestures also work over widgets. The widget list also shows the shortcuts an app offers, such as a contact to call. A shortcut that Android refuses no longer closes the launcher.",
+      "changelogAr": "رتب الصفحات واختر الصفحة الرئيسية بالضغط المطول على مكان فارغ ثم الصفحات. إيماءات السحب تعمل فوق الودجت أيضا. قائمة الودجت تعرض أيضا الاختصارات التي يقدمها التطبيق، مثل جهة اتصال للاتصال بها. وعولج توقف اللانشر عند إضافة اختصار يرفضه أندرويد.",
+      "updatedAt": "2026-12-29T02:07:36Z",
+      "release": "xq55-launcher-v12.7-118",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -551,23 +551,23 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 35,
-      "versionName": "3.0.2",
+      "versionCode": 36,
+      "versionName": "3.0.3",
       "name": "XQ55 Website",
-      "minSdk": 24,
+      "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 961943781,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.0.2-35/xq55-website-3.0.2.apk",
-      "size": 1647823,
-      "sha256": "45c0b82542844eb8bfe22de4bb673b74d4b71a7df859550d36011a77085182f3",
-      "changelog": "3.0.2: newer Compose libraries, the same look",
-      "changelogAr": "مكتبات الواجهة أحدث، والشكل كما هو",
-      "updatedAt": "2026-12-29T01:13:01Z",
-      "release": "xq55-website-v3.0.2-35",
+      "assetId": 962176473,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.0.3-36/xq55-website-3.0.3.apk",
+      "size": 1631439,
+      "sha256": "8427746fc962dcf9e00c3ae4c0146eb8a81138ecdde66c54098f3e27867b1e81",
+      "changelog": "3.0.3: Android 10 or later",
+      "changelogAr": "يعمل التطبيق على أندرويد 10 فأحدث، والشكل كما هو",
+      "updatedAt": "2026-12-29T02:07:33Z",
+      "release": "xq55-website-v3.0.3-36",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T01:56:10Z"
+  "generatedAt": "2026-12-29T02:07:40Z"
 }
