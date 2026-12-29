@@ -373,8 +373,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 119,
-      "versionName": "12.8",
+      "versionCode": 120,
+      "versionName": "12.9",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -383,14 +383,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 962416050,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.8-119/xq55-launcher-12.8.apk",
-      "size": 1457147,
-      "sha256": "9fb0ce24199228c158df4ce7d039221217a92ec97dab3780db9e08ea55c2ee3a",
-      "changelog": "12.8 Names in the bottom bar: turn them on in Settings, or hold a folder there and tap Show name. A folder can hide its own name.",
-      "changelogAr": "أسماء في الشريط السفلي. فعلها من الإعدادات، أو اضغط مطولا على مجلد فيه ثم إظهار الاسم. ويمكن إخفاء اسم المجلد وحده.",
-      "updatedAt": "2026-12-29T03:02:47Z",
-      "release": "xq55-launcher-v12.8-119",
+      "assetId": 962726393,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.9-120/xq55-launcher-12.9.apk",
+      "size": 1457259,
+      "sha256": "134bd5759de1c9268d08e4d7a54d7f10df691d8906c8a3fde5841529ca38fad6",
+      "changelog": "12.9 All apps icon: add it from the widget list, under XQ55 Launcher. It opens your apps from A to Z with a search field.",
+      "changelogAr": "أيقونة كل التطبيقات. أضفها من قائمة الودجت تحت XQ55 Launcher، وتفتح تطبيقاتك مرتبة أبجديا مع حقل بحث.",
+      "updatedAt": "2026-12-29T04:15:47Z",
+      "release": "xq55-launcher-v12.9-120",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -660,5 +660,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T03:47:37Z"
+  "generatedAt": "2026-12-29T04:15:53Z"
 }
