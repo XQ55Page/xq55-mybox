@@ -5,8 +5,8 @@
     "minSdk": 30
   },
   "com.xq55.news": {
-    "versionCode": 8,
-    "versionName": "1.4",
+    "versionCode": 9,
+    "versionName": "1.5",
     "minSdk": 29
   }
 }
