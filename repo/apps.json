@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 25,
-      "versionName": "1.12.0",
+      "versionCode": 26,
+      "versionName": "1.12.1",
       "minSdk": 30,
       "name": "XQ55 File Manager",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -373,8 +373,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 122,
-      "versionName": "13.1",
+      "versionCode": 123,
+      "versionName": "13.2",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -383,14 +383,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 963574396,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.1-122/xq55-launcher-13.1.apk",
-      "size": 1461411,
-      "sha256": "daa4e3dd54e5b7f37a694556a7f8bf322aa0c7daab62b053081bd66bf8e5b588",
-      "changelog": "13.1 Screen orientation in Settings: Portrait, Landscape or Auto-rotate. Phones stay in portrait until you change it. On a phone on its side, app names stand beside the icons.",
-      "changelogAr": "اتجاه الشاشة في الإعدادات، عمودي أو أفقي أو تدوير تلقائي. يبقى الهاتف عموديا حتى تغيره. وفي الوضع الأفقي تظهر أسماء التطبيقات بجانب الأيقونات.",
-      "updatedAt": "2026-12-29T07:33:49Z",
-      "release": "xq55-launcher-v13.1-122",
+      "assetId": 963958225,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.2-123/xq55-launcher-13.2.apk",
+      "size": 1475043,
+      "sha256": "5e08159fcf0628d33cb95ac7ed29da77317da1743cc8ad6977c8785364822853",
+      "changelog": "13.2 Settings icons: choose Outlined or Colored in Settings, under Look. Colored icons show in Settings and in the menus. Your app icons stay as they are.",
+      "changelogAr": "أيقونات الإعدادات، اختر خطية أو ملونة من قسم الشكل في الإعدادات. تظهر الملونة في الإعدادات والقوائم، وتبقى أيقونات تطبيقاتك كما هي.",
+      "updatedAt": "2026-12-29T08:55:27Z",
+      "release": "xq55-launcher-v13.2-123",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -514,8 +514,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 7,
-      "versionName": "1.3",
+      "versionCode": 8,
+      "versionName": "1.4",
       "minSdk": 29,
       "name": "XQ55 News",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -625,8 +625,8 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 36,
-      "versionName": "3.0.3",
+      "versionCode": 37,
+      "versionName": "3.1.0",
       "name": "XQ55 Website",
       "minSdk": 29,
       "permissions": [
@@ -634,14 +634,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 962176473,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.0.3-36/xq55-website-3.0.3.apk",
-      "size": 1631439,
-      "sha256": "8427746fc962dcf9e00c3ae4c0146eb8a81138ecdde66c54098f3e27867b1e81",
-      "changelog": "3.0.3: Android 10 or later",
-      "changelogAr": "يعمل التطبيق على أندرويد 10 فأحدث، والشكل كما هو",
-      "updatedAt": "2026-12-29T02:07:33Z",
-      "release": "xq55-website-v3.0.3-36",
+      "assetId": 963957812,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.1.0-37/xq55-website-3.1.0.apk",
+      "size": 1644959,
+      "sha256": "f369ac96cb9f05c8adf90d283720106bc8c8da289365d0d6466573e89916a17a",
+      "changelog": "3.1.0: coloured icons as a choice",
+      "changelogAr": "خيار الأيقونات الملونة في المظهر، للأقسام والإعدادات وقائمة المقالة",
+      "updatedAt": "2026-12-29T08:55:22Z",
+      "release": "xq55-website-v3.1.0-37",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T08:47:20Z"
+  "generatedAt": "2026-12-29T08:55:32Z"
 }
