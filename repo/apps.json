@@ -513,6 +513,47 @@
       }
     },
     {
+      "packageName": "com.xq55.news",
+      "versionCode": 3,
+      "versionName": "1.0.2",
+      "minSdk": 29,
+      "name": "XQ55 News",
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
+      "size": 0,
+      "about": {
+        "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
+        "en": "Tech news from its sites, minus what you hide"
+      },
+      "available": false,
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.news.png?v=1f709cffe6",
+      "page": {
+        "features": [
+          {
+            "ar": "يخفي كل خبر فيه كلمة لا تريدها، ويريك ما أخفاه",
+            "en": "Hides any story with a word you do not want, and shows what it hid"
+          },
+          {
+            "ar": "أخبار الشركات من مواقعها الرسمية، وتضيف أي موقع برابطه",
+            "en": "Company news from official sites, and any site by its link"
+          },
+          {
+            "ar": "بلا حساب ولا إعلانات، ومصادرك وكلماتك تبقى في جهازك",
+            "en": "No account, no ads, and your sources and words stay on your device"
+          }
+        ],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-1.webp?v=d7c52ba09d",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-2.webp?v=e95cac69bc"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-1.webp?v=959072a63d",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-2.webp?v=9edd9ec8df"
+          ]
+        }
+      }
+    },
+    {
       "packageName": "com.xq55.systeminfo",
       "versionCode": 34,
       "versionName": "4.1",
@@ -619,5 +660,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T03:16:26Z"
+  "generatedAt": "2026-12-29T03:47:37Z"
 }
