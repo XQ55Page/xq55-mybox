@@ -58,23 +58,23 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 52,
-      "versionName": "3.2.6",
+      "versionCode": 53,
+      "versionName": "3.3.0",
       "name": "XQ55 Calendar",
-      "minSdk": 26,
+      "minSdk": 29,
       "permissions": [
         "android.permission.READ_CALENDAR",
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 962050867,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.2.6-52/xq55-calendar-3.2.6.apk",
-      "size": 2921605,
-      "sha256": "8b63ee85cac92b2ae4e0ddb507387773cd07518070c1636e63312740dd7a6dac",
-      "changelog": "3.2.6 Update the Compose libraries to 1.13.1",
-      "changelogAr": "تحديث مكتبات الواجهة إلى آخر إصدار مستقر، والشكل والمزايا كما هي.",
-      "updatedAt": "2026-12-29T01:37:31Z",
-      "release": "xq55-calendar-v3.2.6-52",
+      "assetId": 963519137,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.3.0-53/xq55-calendar-3.3.0.apk",
+      "size": 2893045,
+      "sha256": "fb8db3ab0576de065610b93d168979a8c843174e9ad3bbe19bad8ce112d398d9",
+      "changelog": "3.3.0 Widgets follow their size, and Android 10 or later",
+      "changelogAr": "الويدجت تتبع حجمها: كلما كبرت ويدجت الشهر عرضت أسابيع أكثر حتى الشهر كاملا، ويتناسب الخط معها، وويدجت الصلاة تصبح قائمة إذا زاد ارتفاعها. اختر تلقائي من إعدادات الويدجت الموجودة. يحتاج التطبيق الآن إلى أندرويد 10.",
+      "updatedAt": "2026-12-29T07:22:25Z",
+      "release": "xq55-calendar-v3.3.0-53",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -335,22 +335,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 61,
-      "versionName": "0.13.0",
+      "versionCode": 62,
+      "versionName": "0.13.1",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 963406852,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.13.0-61/xq55-keyboard-0.13.0.apk",
+      "assetId": 963517095,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.13.1-62/xq55-keyboard-0.13.1.apk",
       "size": 33177155,
-      "sha256": "1505e0cc4a4106f0bd48221d36e93028c59117094a6621f0bf94b7d12379ed93",
-      "changelog": "0.13.0: key arrangements for people coming from other keyboards (symbols on letters, plain keys, number row with emoji key)",
-      "changelogAr": "ترتيب المفاتيح في الإعدادات لمن اعتاد لوحة أخرى",
-      "updatedAt": "2026-12-29T06:57:14Z",
-      "release": "xq55-keyboard-v0.13.0-61",
+      "sha256": "cae97d8a29091032fe420b1f06536a6577cb56ea706c88756648271ab4d25582",
+      "changelog": "0.13.1: number row choice kept when changing key arrangement; Latin digits in arrangement names",
+      "changelogAr": "صف الأرقام يبقى كما اخترته عند تغيير ترتيب المفاتيح",
+      "updatedAt": "2026-12-29T07:22:22Z",
+      "release": "xq55-keyboard-v0.13.1-62",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -514,8 +514,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 6,
-      "versionName": "1.2",
+      "versionCode": 7,
+      "versionName": "1.3",
       "minSdk": 29,
       "name": "XQ55 News",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T06:57:22Z"
+  "generatedAt": "2026-12-29T07:22:34Z"
 }
