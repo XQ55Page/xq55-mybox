@@ -443,8 +443,8 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 47,
-      "versionName": "1.0.47",
+      "versionCode": 48,
+      "versionName": "1.0.48",
       "name": "XQ55 My Box",
       "minSdk": 29,
       "permissions": [
@@ -453,14 +453,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 962124167,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.47/xq55-mybox.apk",
-      "size": 1904349,
-      "sha256": "67fdbbf139c25fc960bfbd577e5df38e9214d17d3c37c1b85fb72e7a5345dbb2",
-      "changelog": "Quick note: write to us about any app from its page, without leaving the store",
-      "changelogAr": "ملاحظة سريعة: اكتب ملاحظتك على أي تطبيق من صفحته وأرسلها دون مغادرة المتجر",
-      "updatedAt": "2026-12-29T01:55:49Z",
-      "release": "store-v1.0.47",
+      "assetId": 962808736,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.48/xq55-mybox.apk",
+      "size": 1904345,
+      "sha256": "e8dec28b881ea4920c9a67a7f0a6da2e9fd7ed990026a1e52d4c4d70a8babab7",
+      "changelog": "Beta apps are marked, starting with XQ55 System Info",
+      "changelogAr": "علامة بيتا بجانب التطبيق الذي ما زال قيد التجربة، وأولها XQ55 System Info.",
+      "updatedAt": "2026-12-29T04:35:11Z",
+      "release": "store-v1.0.48",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -665,5 +665,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T04:29:24Z"
+  "generatedAt": "2026-12-29T04:35:31Z"
 }
