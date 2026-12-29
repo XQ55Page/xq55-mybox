@@ -43,7 +43,7 @@ internal class RowIcon private constructor(@DrawableRes val picture: Int?, val l
 /** [onColour]: what is behind is too strong or too grey for 3:1 with the icon, which gets a piece of the plain menu colour under it. */
 @Composable
 internal fun ColorIcon(icon: RowIcon, onColour: Boolean = false) = Box(Modifier.size(24.dp).clearAndSetSemantics { }, Alignment.Center) {
-    if (onColour) Box(Modifier.requiredSize(34.dp).background(MaterialTheme.colorScheme.surfaceContainerLow, MaterialTheme.shapes.small))
+    if (onColour) Box(Modifier.requiredSize(32.dp).background(MaterialTheme.colorScheme.surfaceContainerLow, MaterialTheme.shapes.small))
     if (icon.picture != null) Image(painterResource(icon.picture), null, Modifier.requiredSize(28.dp))
     else Box(Modifier.requiredSize(22.dp, 20.dp).background(IconHues.teal, RoundedCornerShape(3.dp)), Alignment.Center) {
         val size = with(LocalDensity.current) { 14.dp.toSp() } // a drawing: it does not grow with the text

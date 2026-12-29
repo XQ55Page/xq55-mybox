@@ -636,7 +636,10 @@ private fun MenuTitle(text: String) {
 /** The icon at the start of a menu row, or null while coloured icons are off: the row is then as it was without them. */
 @Composable
 private fun rowIcon(icon: RowIcon, onColour: Boolean = false): (@Composable () -> Unit)? =
-    if (Settings.colorIcons(LocalContext.current).collectAsStateWithLifecycle().value) { { ColorIcon(icon, onColour) } } else null
+    if (Settings.colorIcons(LocalContext.current).collectAsStateWithLifecycle().value) {
+        // The piece under a chosen row's icon is 8dp from the row's edges, and 12dp from the text.
+        { Box(Modifier.padding(end = 8.dp)) { ColorIcon(icon, onColour) } }
+    } else null
 
 /** Something that is on or off, row [index] of [count] in its group. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

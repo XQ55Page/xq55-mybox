@@ -87,7 +87,7 @@ class MenuTest {
         shot("popup-ar-icons")
         assertEquals(true, Settings.colorIcons(rule.activity).value)
         assertEquals(rows.associateWith { bounds(rows[0]).right.value.toInt() }, rows.associateWith { bounds(it).right.value.toInt() })
-        assertEquals(32, step())
+        assertEquals(40, step())
         rule.onNodeWithText("أيقونات ملونة").performClick()
         rule.waitForIdle()
         assertEquals(0, step())

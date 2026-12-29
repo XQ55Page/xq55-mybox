@@ -119,7 +119,7 @@ private fun Part(title: String, @DrawableRes icon: Int, content: @Composable Col
 private fun PartTitle(title: String, @DrawableRes icon: Int, onCard: Boolean = false) {
     val icons by Settings.colorIcons(LocalContext.current).collectAsStateWithLifecycle()
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (icons) Box(Modifier.padding(if (onCard) 5.dp else 0.dp)) { ColorIcon(RowIcon.picture(icon), onCard) }
+        if (icons) Box(Modifier.padding(if (onCard) 4.dp else 0.dp)) { ColorIcon(RowIcon.picture(icon), onCard) }
         Text(title, Modifier.semantics { heading() }, MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.titleMediumEmphasized)
     }
 }
