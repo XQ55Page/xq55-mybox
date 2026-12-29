@@ -543,12 +543,12 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-1.webp?v=d7c52ba09d",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-2.webp?v=e95cac69bc"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-1.webp?v=94b26ef236",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-2.webp?v=e55f651b2b"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-1.webp?v=959072a63d",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-2.webp?v=9edd9ec8df"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-1.webp?v=abb051583b",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-2.webp?v=157f994b2e"
           ]
         }
       }
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T20:13:29Z"
+  "generatedAt": "2026-12-29T20:37:21Z"
 }
