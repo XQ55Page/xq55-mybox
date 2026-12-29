@@ -566,6 +566,7 @@
         "en": "Your device, its parts and live state"
       },
       "available": false,
+      "beta": true,
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.systeminfo.png?v=54e5380e3f",
       "page": {
         "features": [
@@ -574,8 +575,12 @@
             "en": "Shows the processor, memory, screen, cameras and battery"
           },
           {
-            "ar": "يذكر شركة كل قطعة يعلنها الهاتف",
-            "en": "Names the company of each part the phone reveals"
+            "ar": "شهادة فحص للهاتف المستعمل في صورة واحدة",
+            "en": "A used phone certificate in one picture"
+          },
+          {
+            "ar": "يقارن هاتفك بـ63 هاتفا",
+            "en": "Compares your phone with 63 others"
           },
           {
             "ar": "يعمل دون إنترنت ولا يجمع أي معلومات",
@@ -660,5 +665,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T04:15:53Z"
+  "generatedAt": "2026-12-29T04:29:24Z"
 }
