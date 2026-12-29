@@ -46,7 +46,8 @@ class ScreensTest {
                 .copy(pictures = listOf("ar", "en").associateWith { l -> (1..2).map { File("../../repo/pictures/com.xq55.docs-$l-$it.webp").toURI().toString() } })),
     )
 
-    private fun shot(name: String, appLanguage: String? = null, menu: Boolean = false, open: List<String> = emptyList(), xq55: Boolean = false, phone: ColorScheme? = null) {
+    private fun shot(name: String, appLanguage: String? = null, menu: Boolean = false, open: List<String> = emptyList(), xq55: Boolean = false, phone: ColorScheme? = null, icons: Boolean = false) {
+        Settings.setColorIcons(rule.activity, icons)
         Settings.setXq55Colors(rule.activity, xq55)
         Settings.setLanguage(rule.activity, appLanguage ?: rule.activity.resources.configuration.locales[0].language)
         // Pictures come from the repository's files, read at once.
@@ -110,7 +111,7 @@ class ScreensTest {
                 s.onPrimary to s.primary, s.onSecondaryContainer to s.secondaryContainer, s.onPrimaryContainer to s.primaryContainer,
                 s.onSurface to s.surfaceContainerLow, s.onSurfaceVariant to s.surfaceContainerLow, s.onSurface to s.surfaceContainerHigh)
             text.mapIndexedNotNull { i, (a, b) -> "$name text $i ${ratio(a, b)}".takeIf { ratio(a, b) < 4.5f } } +
-                listOf(s.primary to card, s.primary to s.surface).mapIndexedNotNull { i, (a, b) -> "$name mark $i ${ratio(a, b)}".takeIf { ratio(a, b) < 3f } }
+                (listOf(s.primary to card, s.primary to s.surface) + IconHues.all.flatMap { listOf(it to s.surface, it to s.surfaceContainerLow, Color.White to it) }).mapIndexedNotNull { i, (a, b) -> "$name mark $i ${ratio(a, b)}".takeIf { ratio(a, b) < 3f } }
         }
         assertEquals(emptyList<String>(), bad)
     }
@@ -182,4 +183,14 @@ class ScreensTest {
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun menuArabic() = shot("menu-ar", menu = true)
     @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun menuEnglish() = shot("menu-en", menu = true)
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun menuXq55() = shot("menu-xq55", menu = true, xq55 = true)
+
+    // Coloured icons, chosen in the menu: every kind of background, and large text.
+    @Test @Config(qualifiers = "ar-w400dp-h800dp-notnight") fun iconsMenuLight() = shot("icons-menu-light", menu = true, icons = true)
+    @Test @Config(qualifiers = "ar-w400dp-h800dp-night") fun iconsMenuDark() = shot("icons-menu-dark", menu = true, icons = true)
+    @Test @Config(qualifiers = "ar-w400dp-h800dp-notnight") fun iconsMenuXq55Light() = shot("icons-menu-xq55-light", menu = true, xq55 = true, icons = true)
+    @Test @Config(qualifiers = "ar-w400dp-h800dp-night") fun iconsMenuXq55Dark() = shot("icons-menu-xq55-dark", menu = true, xq55 = true, icons = true)
+    @Test @Config(qualifiers = "en-w400dp-h800dp-night") fun iconsMenuGreyDark() = shot("icons-menu-grey-en-dark", menu = true, icons = true, phone = greyScheme(true))
+    @Test @Config(fontScale = 2f, qualifiers = "ar-w400dp-h1500dp-notnight") fun iconsMenuLargeText() = shot("icons-menu-font200", menu = true, icons = true)
+    @Test @Config(qualifiers = "ar-w400dp-h1500dp-notnight") fun iconsPageLight() = shot("icons-page-light", open = listOf("XQ55 Docs"), icons = true)
+    @Test @Config(qualifiers = "ar-w400dp-h1500dp-night") fun iconsPageDark() = shot("icons-page-dark", open = listOf("XQ55 Docs"), icons = true)
 }

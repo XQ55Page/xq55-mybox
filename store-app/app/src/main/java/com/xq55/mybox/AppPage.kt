@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Build
 import android.util.Patterns
 import android.widget.Toast
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -81,12 +82,12 @@ fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
                     ButtonDefaults.MediumContainerHeight)
                 TaskProgress(task)
             }
-            if (features.isNotEmpty()) Part(stringResource(R.string.features)) { features.forEach { Point(it) } }
+            if (features.isNotEmpty()) Part(stringResource(R.string.features), R.drawable.ic_color_star) { features.forEach { Point(it) } }
             if (pictures.isNotEmpty()) Pictures(pictures)
             // A release without Arabic text shows the English one: each reads in its own direction.
-            if (news.isNotEmpty()) Part(stringResource(R.string.whats_new)) { Point(news) }
+            if (news.isNotEmpty()) Part(stringResource(R.string.whats_new), R.drawable.ic_color_update) { Point(news) }
             app.page.access?.let { access ->
-                Part(stringResource(R.string.access)) {
+                Part(stringResource(R.string.access), R.drawable.ic_color_privacy) {
                     if (access.isEmpty()) Point(stringResource(R.string.access_none))
                     access.forEach { Point(it[language].orEmpty()) }
                 }
@@ -102,13 +103,24 @@ fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
 
 /** A titled box of short lines. */
 @Composable
-private fun Part(title: String, content: @Composable ColumnScope.() -> Unit) {
+private fun Part(title: String, @DrawableRes icon: Int, content: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large).background(MaterialTheme.colorScheme.surfaceContainerHighest).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(title, Modifier.semantics { heading() }, MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.titleMediumEmphasized)
+        PartTitle(title, icon, onCard = true)
         content()
+    }
+}
+
+/** A part's title, after its icon when coloured icons are on. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun PartTitle(title: String, @DrawableRes icon: Int, onCard: Boolean = false) {
+    val icons by Settings.colorIcons(LocalContext.current).collectAsStateWithLifecycle()
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (icons) Box(Modifier.padding(if (onCard) 5.dp else 0.dp)) { ColorIcon(RowIcon.picture(icon), onCard) }
+        Text(title, Modifier.semantics { heading() }, MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.titleMediumEmphasized)
     }
 }
 
@@ -132,7 +144,7 @@ private fun Pictures(addresses: List<String>) {
     var large by rememberSaveable { mutableStateOf<String?>(null) }
     val background = MaterialTheme.colorScheme.surfaceContainerHighest
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.pictures), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMediumEmphasized)
+        PartTitle(stringResource(R.string.pictures), R.drawable.ic_color_image)
         // The place is kept while a picture loads: nothing below it moves.
         HorizontalUncontainedCarousel(
             rememberCarouselState { addresses.size }, itemWidth = PICTURE_HEIGHT * PICTURE_SHAPE,

@@ -17,6 +17,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -587,27 +588,32 @@ fun SettingsMenuItems() {
     val activity = LocalActivity.current
     val look by Settings.look(context).collectAsStateWithLifecycle()
     val brand by Settings.xq55Colors(context).collectAsStateWithLifecycle()
+    val icons by Settings.colorIcons(context).collectAsStateWithLifecycle()
     MenuGroup(0) {
         // Before Android 12 every update asks first, so there is nothing to keep silent.
         val rows = if (autoUpdate && Build.VERSION.SDK_INT >= 31) 2 else 1
-        SwitchItem(stringResource(R.string.auto_update), autoUpdate, 0, rows) { autoUpdate = it; Settings.setAutoUpdate(context, it) }
-        if (rows == 2) SwitchItem(stringResource(R.string.silent_update), silent, 1, rows) { silent = it; Settings.setSilentUpdate(context, it) }
+        SwitchItem(stringResource(R.string.auto_update), R.drawable.ic_color_update, autoUpdate, 0, rows) { autoUpdate = it; Settings.setAutoUpdate(context, it) }
+        if (rows == 2) SwitchItem(stringResource(R.string.silent_update), R.drawable.ic_color_bell, silent, 1, rows) { silent = it; Settings.setSilentUpdate(context, it) }
     }
     MenuGroup(1) {
         MenuTitle(stringResource(R.string.appearance))
         // Before Android 12 the phone has no colours of its own to offer: the store is always in XQ55's.
-        val looks = listOf(Look.PHONE to R.string.theme_phone, Look.LIGHT to R.string.theme_light, Look.DARK to R.string.theme_dark)
-        val rows = looks.size + if (hasPhoneColors) 1 else 0
-        looks.forEachIndexed { i, (value, name) ->
-            ChoiceItem(stringResource(name), chosen = look == value, i, rows) { chooseLook(activity, context, value) }
+        val looks = listOf(
+            Triple(Look.PHONE, R.string.theme_phone, R.drawable.ic_color_device), Triple(Look.LIGHT, R.string.theme_light, R.drawable.ic_color_light),
+            Triple(Look.DARK, R.string.theme_dark, R.drawable.ic_color_dark),
+        )
+        val rows = looks.size + if (hasPhoneColors) 2 else 1
+        looks.forEachIndexed { i, (value, name, icon) ->
+            ChoiceItem(stringResource(name), RowIcon.picture(icon), chosen = look == value, i, rows) { chooseLook(activity, context, value) }
         }
-        if (hasPhoneColors) SwitchItem(stringResource(R.string.xq55_colors), brand, rows - 1, rows) { Settings.setXq55Colors(context, it) }
+        if (hasPhoneColors) SwitchItem(stringResource(R.string.xq55_colors), R.drawable.ic_color_palette, brand, rows - 2, rows) { Settings.setXq55Colors(context, it) }
+        SwitchItem(stringResource(R.string.color_icons), R.drawable.ic_color_image, icons, rows - 1, rows) { Settings.setColorIcons(context, it) }
     }
     MenuGroup(2) {
         MenuTitle(stringResource(R.string.language))
         // Language names are written in their own language, so each is readable whatever is chosen.
-        listOf("ar" to "العربية", "en" to "English").forEachIndexed { i, (code, label) ->
-            ChoiceItem(label, chosen = lang == code, i, 2) { Settings.setLanguage(context, code) }
+        listOf(Triple("ar", "العربية", "ع"), Triple("en", "English", "A")).forEachIndexed { i, (code, label, letter) ->
+            ChoiceItem(label, RowIcon.letter(letter), chosen = lang == code, i, 2) { Settings.setLanguage(context, code) }
         }
     }
 }
@@ -627,15 +633,21 @@ private fun MenuTitle(text: String) {
     MenuDefaults.DropdownMenuGroupLabel(padding = PaddingValues(horizontal = 16.dp)) { Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant) }
 }
 
+/** The icon at the start of a menu row, or null while coloured icons are off: the row is then as it was without them. */
+@Composable
+private fun rowIcon(icon: RowIcon, onColour: Boolean = false): (@Composable () -> Unit)? =
+    if (Settings.colorIcons(LocalContext.current).collectAsStateWithLifecycle().value) { { ColorIcon(icon, onColour) } } else null
+
 /** Something that is on or off, row [index] of [count] in its group. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun SwitchItem(label: String, on: Boolean, index: Int, count: Int, onChange: (Boolean) -> Unit) {
+private fun SwitchItem(label: String, @DrawableRes icon: Int, on: Boolean, index: Int, count: Int, onChange: (Boolean) -> Unit) {
     DropdownMenuItem(
         onClick = { onChange(!on) },
         text = { Text(label) },
         shape = MenuDefaults.itemShape(index, count).shape,
         modifier = Modifier.semantics { toggleableState = ToggleableState(on) },
+        leadingIcon = rowIcon(RowIcon.picture(icon)),
         trailingContent = { Checkbox(checked = on, onCheckedChange = null) }, // the whole row is tapped
     )
 }
@@ -643,7 +655,7 @@ private fun SwitchItem(label: String, on: Boolean, index: Int, count: Int, onCha
 /** One of several choices. The check mark is at the end, under the checkbox, so all rows start at one edge. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun ChoiceItem(label: String, chosen: Boolean, index: Int, count: Int, onClick: () -> Unit) {
+private fun ChoiceItem(label: String, icon: RowIcon, chosen: Boolean, index: Int, count: Int, onClick: () -> Unit) {
     SelectableDropdownMenuItem(
         selected = chosen,
         onClick = onClick,
@@ -654,6 +666,7 @@ private fun ChoiceItem(label: String, chosen: Boolean, index: Int, count: Int, o
             selectedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
             selectedTrailingContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ),
+        leadingIcon = rowIcon(icon, chosen),
         trailingContent = {
             Box(Modifier.size(24.dp)) { if (chosen) Icon(Icons.Default.Check, null) }
         },

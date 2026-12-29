@@ -30,6 +30,7 @@ class MenuTest {
 
     private fun open(lang: String, button: String) {
         Settings.setLanguage(rule.activity, lang)
+        Settings.setColorIcons(rule.activity, false) // another test may have left them on
         rule.setContent { AppLanguage { StoreTheme { StoreScreen(onInstall = {}, preview = emptyList()) } } }
         rule.onNodeWithContentDescription(button).performClick()
         rule.waitForIdle()
@@ -53,14 +54,14 @@ class MenuTest {
     private fun arabic(name: String) {
         open("ar", "خيارات أخرى")
         shot(name)
-        val rows = listOf("التحديث التلقائي", "التحديث بصمت", "المظهر", "مثل الجهاز", "فاتح", "داكن", "ألوان XQ55", "اللغة", "العربية", "English")
+        val rows = listOf("التحديث التلقائي", "التحديث بصمت", "المظهر", "مثل الجهاز", "فاتح", "داكن", "ألوان XQ55", "أيقونات ملونة", "اللغة", "العربية", "English")
         assertEquals(rows.associateWith { bounds(rows[0]).right.value.toInt() }, rows.associateWith { bounds(it).right.value.toInt() })
     }
 
     private fun english(name: String) {
         open("en", "More options")
         shot(name)
-        val rows = listOf("Auto-update", "Update silently", "Appearance", "Same as device", "Light", "Dark", "XQ55 colours", "Language", "العربية", "English")
+        val rows = listOf("Auto-update", "Update silently", "Appearance", "Same as device", "Light", "Dark", "XQ55 colours", "Coloured icons", "Language", "العربية", "English")
         assertEquals(rows.associateWith { bounds(rows[0]).left.value.toInt() }, rows.associateWith { bounds(it).left.value.toInt() })
     }
 
@@ -73,6 +74,23 @@ class MenuTest {
         rule.onNodeWithText("Update silently").assertDoesNotExist()
         rule.onNodeWithText("Auto-update").performClick()
         rule.onNodeWithText("Update silently").assertIsOn()
+    }
+
+    /** Off until chosen; then every row moves by the same step, its text after its icon. */
+    @Test @Config(qualifiers = "ar-w400dp-h800dp-notnight") fun colouredIcons() {
+        open("ar", "خيارات أخرى")
+        val rows = listOf("التحديث التلقائي", "التحديث بصمت", "مثل الجهاز", "فاتح", "داكن", "ألوان XQ55", "أيقونات ملونة", "العربية", "English")
+        fun step() = (bounds("المظهر").right - bounds(rows[0]).right).value.toInt() // the titles stay at the edge
+        assertEquals(0, step())
+        rule.onNodeWithText("أيقونات ملونة").performClick()
+        rule.waitForIdle()
+        shot("popup-ar-icons")
+        assertEquals(true, Settings.colorIcons(rule.activity).value)
+        assertEquals(rows.associateWith { bounds(rows[0]).right.value.toInt() }, rows.associateWith { bounds(it).right.value.toInt() })
+        assertEquals(32, step())
+        rule.onNodeWithText("أيقونات ملونة").performClick()
+        rule.waitForIdle()
+        assertEquals(0, step())
     }
 
     @Test @Config(sdk = [30], qualifiers = "en-w400dp-h700dp-notnight") fun noSilentUpdatesBeforeAndroid12() {

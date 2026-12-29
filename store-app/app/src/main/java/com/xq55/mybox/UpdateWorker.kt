@@ -186,6 +186,18 @@ object Settings {
         (xq55Colors(ctx) as MutableStateFlow).value = v
     }
 
+    /** XQ55 Color Icons in the menu and on the apps' pages. Off until chosen. */
+    private var colorIcons: MutableStateFlow<Boolean>? = null
+
+    @Synchronized
+    fun colorIcons(ctx: Context): StateFlow<Boolean> =
+        colorIcons ?: MutableStateFlow(prefs(ctx).getBoolean("color_icons", false)).also { colorIcons = it }
+
+    fun setColorIcons(ctx: Context, v: Boolean) {
+        prefs(ctx).edit().putBoolean("color_icons", v).apply()
+        (colorIcons(ctx) as MutableStateFlow).value = v
+    }
+
     /** App language: "ar" or "en". Starts as the phone's language when it is Arabic, else English. */
     private var language: MutableStateFlow<String>? = null
 
