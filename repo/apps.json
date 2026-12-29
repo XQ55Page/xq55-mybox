@@ -163,12 +163,12 @@
         "access": [],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-ar-1.webp?v=8af425f4c6",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-ar-2.webp?v=16bd7ee23c"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-ar-1.webp?v=de0f8e1af8",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-ar-2.webp?v=e0be913d52"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-en-1.webp?v=4192e4b9d1",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-en-2.webp?v=fc4b5d1d0b"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-en-1.webp?v=5aa004a4cf",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.click-en-2.webp?v=32710455cd"
           ]
         }
       }
@@ -514,8 +514,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 11,
-      "versionName": "1.6",
+      "versionCode": 12,
+      "versionName": "1.6.1",
       "minSdk": 29,
       "name": "XQ55 News",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -613,12 +613,12 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-1.webp?v=280e1e530a",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-2.webp?v=b3dd86e7e4"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-1.webp?v=dc532b41ac",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-2.webp?v=fec38e6616"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-1.webp?v=76e8415622",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-2.webp?v=8758111ad0"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-1.webp?v=34fb99e7de",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-2.webp?v=e49103620e"
           ]
         }
       }
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T17:24:23Z"
+  "generatedAt": "2026-12-29T17:33:01Z"
 }
