@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 74,
-      "versionName": "9.1",
+      "versionCode": 75,
+      "versionName": "9.2",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 962471362,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.1-74/xq55-docs-9.1.apk",
-      "size": 8082711,
-      "sha256": "1676da7c8055411ed468996ad5532fa3f10f5346615e38d3c937c73a7b8a1ecc",
-      "changelog": "9.1: filling in PDF forms",
-      "changelogAr": "تعبئة نماذج PDF بالكتابة في الحقول وتحديد مربعات الاختيار والاختيار من القوائم، ثم التوقيع والحفظ في نسخة واحدة",
-      "updatedAt": "2026-12-29T03:15:13Z",
-      "release": "xq55-docs-v9.1-74",
+      "assetId": 962844519,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.2-75/xq55-docs-9.2.apk",
+      "size": 8123671,
+      "sha256": "4b79d7e7b30179b5a875a450d0907c715c1e1d84679a8e22df0d24d4dee560d1",
+      "changelog": "9.2: newer stable interface libraries",
+      "changelogAr": "تحديث مكتبات الواجهة إلى أحدث إصدار مستقر، من أجل الثبات والتوافق مع إصدارات أندرويد الجديدة، والشكل والمزايا كما هي",
+      "updatedAt": "2026-12-29T04:43:57Z",
+      "release": "xq55-docs-v9.2-75",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -373,8 +373,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 120,
-      "versionName": "12.9",
+      "versionCode": 121,
+      "versionName": "13.0",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -383,14 +383,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 962726393,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.9-120/xq55-launcher-12.9.apk",
+      "assetId": 962844740,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.0-121/xq55-launcher-13.0.apk",
       "size": 1457259,
-      "sha256": "134bd5759de1c9268d08e4d7a54d7f10df691d8906c8a3fde5841529ca38fad6",
-      "changelog": "12.9 All apps icon: add it from the widget list, under XQ55 Launcher. It opens your apps from A to Z with a search field.",
-      "changelogAr": "أيقونة كل التطبيقات. أضفها من قائمة الودجت تحت XQ55 Launcher، وتفتح تطبيقاتك مرتبة أبجديا مع حقل بحث.",
-      "updatedAt": "2026-12-29T04:15:47Z",
-      "release": "xq55-launcher-v12.9-120",
+      "sha256": "d1b5c3275057cbec24f097f6f91c89fa779270dcedf7c63e5c701e757ef2325d",
+      "changelog": "13.0 Name of one app in the bottom bar: hold the app there and tap Show name. The others stay without names. The same works for a folder.",
+      "changelogAr": "اسم تطبيق واحد في الشريط السفلي. اضغط مطولا على التطبيق ثم إظهار الاسم، وتبقى البقية بلا أسماء. والمجلد مثله.",
+      "updatedAt": "2026-12-29T04:44:00Z",
+      "release": "xq55-launcher-v13.0-121",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -665,5 +665,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T04:35:31Z"
+  "generatedAt": "2026-12-29T04:44:07Z"
 }

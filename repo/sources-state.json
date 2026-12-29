@@ -10,9 +10,9 @@
     "versionCode": 38
   },
   "XQ55Page/xq55-docs": {
-    "sha": "399f7fb1aba69300fff9f4b2608be1464185b033",
+    "sha": "8bb485673b6ddf2663c2dddc0cfb74786805d4ba",
     "package": "com.xq55.docs",
-    "versionCode": 74
+    "versionCode": 75
   },
   "XQ55Page/xq55-website": {
     "sha": "d531abbc1ffd3b62aadbbf305f8bc4d62565dc2c",
@@ -20,9 +20,9 @@
     "versionCode": 36
   },
   "XQ55Page/xq55-launcher": {
-    "sha": "dc7a4d9cb5161221b23213294338fb942959b3ac",
+    "sha": "e522ace16bf7c0092e83ad6ceb8aba3345fd50e1",
     "package": "com.xq55.launcher",
-    "versionCode": 120
+    "versionCode": 121
   },
   "XQ55Page/xq55-keyboard": {
     "sha": "2e1fe6a1aa2f99b76a443bde1b1d84b77e766404",
