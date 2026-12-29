@@ -8,11 +8,17 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.util.Patterns
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.maxLength
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.material3.carousel.HorizontalUncontainedCarousel
@@ -25,8 +31,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -40,7 +50,7 @@ private const val CONTACT_PAGE = "https://xq55.com/contact/"
 private const val PICTURE_SHAPE = 540f / 1200f
 private val PICTURE_HEIGHT = 320.dp
 
-/** One app: what it does, how it looks, what it asks for and why, and a way to report a problem. */
+/** One app: what it does, how it looks, what it asks for and why, and a quick note about it. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onBack: () -> Unit) {
@@ -50,7 +60,7 @@ fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
     val news = app.whatsNew(language)
     val features = app.page.features.mapNotNull { it[language]?.takeIf(String::isNotBlank) }
     val pictures = app.page.pictures[language].orEmpty()
-    var reporting by rememberSaveable { mutableStateOf(false) }
+    var writing by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(topBar = { XQ55Header(title = app.name, onBack = onBack) }) { pad ->
         Column(
@@ -83,11 +93,11 @@ fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
             }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 app.page.article?.let { WideButton(stringResource(R.string.article)) { openLink(context, it) } }
-                WideButton(stringResource(R.string.report)) { reporting = true }
+                WideButton(stringResource(R.string.note)) { writing = true }
             }
         }
     }
-    if (reporting) ReportDialog(app) { reporting = false }
+    if (writing) NoteDialog(app) { writing = false }
 }
 
 /** A titled box of short lines. */
@@ -145,34 +155,71 @@ private fun Pictures(addresses: List<String>) {
     }
 }
 
-/** Shows every word of the report before anything is copied: the store itself sends nothing. */
+/** A note about [app]: what is written here and the details under it are sent when Send is tapped, and nothing else. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun ReportDialog(app: StoreApp, onClose: () -> Unit) {
-    Dialog(onDismissRequest = onClose) {
+private fun NoteDialog(app: StoreApp, onClose: () -> Unit) {
+    val state by QuickNote.state.collectAsStateWithLifecycle()
+    val note = rememberTextFieldState()
+    val email = rememberTextFieldState()
+    var wrongEmail by rememberSaveable { mutableStateOf(false) }
+    val sending = state == NoteState.SENDING
+    val close = { QuickNote.writeAgain(); onClose() }
+    LaunchedEffect(Unit) { QuickNote.prepare() }
+    // A tap beside the dialog must not lose what was written.
+    Dialog(onDismissRequest = close, properties = DialogProperties(dismissOnClickOutside = false)) {
         // A dialog is a window of its own, which starts from the phone's language again.
         AppLanguage {
             val context = LocalContext.current
             val report = remember(app) { reportText(context, app) }
-            val title = stringResource(R.string.report)
             Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh, contentColor = MaterialTheme.colorScheme.onSurface) {
                 Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(stringResource(R.string.report), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLargeEmphasized)
-                    Text(stringResource(R.string.report_how), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.note), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLargeEmphasized)
+                    if (state == NoteState.SENT) {
+                        Text(stringResource(R.string.note_sent), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyLarge)
+                        WideButton(stringResource(R.string.close), close)
+                        return@Column
+                    }
+                    val typed = LocalTextStyle.current.copy(textDirection = TextDirection.Content)
+                    OutlinedTextField(
+                        note, Modifier.fillMaxWidth(), enabled = !sending, textStyle = typed, label = { Text(stringResource(R.string.note_text)) },
+                        inputTransformation = InputTransformation.maxLength(QuickNote.MAX_NOTE), lineLimits = TextFieldLineLimits.MultiLine(3, 6),
+                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                    )
+                    OutlinedTextField(
+                        email, Modifier.fillMaxWidth(), enabled = !sending, textStyle = typed, label = { Text(stringResource(R.string.note_email)) },
+                        isError = wrongEmail, supportingText = if (wrongEmail) { { Text(stringResource(R.string.note_email_wrong)) } } else null,
+                        lineLimits = TextFieldLineLimits.SingleLine, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    )
+                    Text(stringResource(R.string.note_with), style = MaterialTheme.typography.bodyMedium)
                     Text(
                         report, Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerHighest).padding(12.dp),
                         MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.bodyMedium,
                     )
+                    val failed = state == NoteState.FAILED || state == NoteState.BUSY
+                    if (failed) Text(
+                        stringResource(if (state == NoteState.BUSY) R.string.note_busy else R.string.note_failed),
+                        Modifier.semantics { liveRegion = LiveRegionMode.Polite }, MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium,
+                    )
                     Button(
                         onClick = {
-                            context.getSystemService(ClipboardManager::class.java)
-                                .setPrimaryClip(ClipData.newPlainText(title, report))
-                            openLink(context, CONTACT_PAGE)
-                            onClose()
+                            val address = email.text.trim().toString()
+                            wrongEmail = address.isNotEmpty() && !Patterns.EMAIL_ADDRESS.matcher(address).matches()
+                            if (!wrongEmail) QuickNote.send(app.name, note.text.trim().toString(), address, report)
                         },
-                        shapes = ButtonDefaults.shapes(),
+                        shapes = ButtonDefaults.shapes(), enabled = !sending && note.text.isNotBlank(),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) { ButtonLabel(stringResource(R.string.report_send)) }
-                    WideButton(stringResource(R.string.cancel), onClose)
+                    ) { ButtonLabel(stringResource(if (sending) R.string.note_sending else R.string.note_send)) }
+                    // The way that always works: the note is copied, to paste on the contact page.
+                    if (failed) {
+                        val title = stringResource(R.string.note)
+                        WideButton(stringResource(R.string.note_copy)) {
+                            context.getSystemService(ClipboardManager::class.java)
+                                .setPrimaryClip(ClipData.newPlainText(title, "${note.text.trim()}\n\n$report"))
+                            openLink(context, CONTACT_PAGE)
+                        }
+                    }
+                    WideButton(stringResource(if (sending) R.string.close else R.string.cancel), close)
                 }
             }
         }

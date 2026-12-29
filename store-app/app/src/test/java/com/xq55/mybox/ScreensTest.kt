@@ -157,7 +157,7 @@ class ScreensTest {
     @Test @Config(qualifiers = "en-w1280dp-h800dp-night") fun listWide() = shot("wide-1280-en")
     @Test @Config(qualifiers = "ar-w1280dp-h800dp-notnight") fun pageWide() {
         shot("wide-1280-page-ar", open = listOf("XQ55 Docs"))
-        val b = rule.onNodeWithText("أبلغ عن مشكلة").getUnclippedBoundsInRoot()
+        val b = rule.onNodeWithText("ملاحظة سريعة").getUnclippedBoundsInRoot()
         assertEquals(840 - 32, (b.right - b.left).value.toInt())
         assertEquals(b.left.value, 1280 - b.right.value, 1f)
     }

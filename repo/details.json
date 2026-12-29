@@ -243,8 +243,8 @@
     ],
     "permissions": {
       "android.permission.INTERNET": {
-        "ar": "الإنترنت: لتنزيل التطبيقات",
-        "en": "Internet: to download apps"
+        "ar": "الإنترنت: لتنزيل التطبيقات، وإرسال ملاحظتك إن كتبتها",
+        "en": "Internet: to download apps, and to send a note if you write one"
       },
       "android.permission.REQUEST_INSTALL_PACKAGES": {
         "ar": "تثبيت التطبيقات: لتثبيت ما تختاره وتحديثه",
