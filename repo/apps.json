@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 73,
-      "versionName": "9.0",
+      "versionCode": 74,
+      "versionName": "9.1",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 962415832,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.0-73/xq55-docs-9.0.apk",
-      "size": 8074519,
-      "sha256": "6b56c9a32f7fc1b97b8fe52cd53e51bbb547acd35febb7707ee0af6f049f58a7",
-      "changelog": "9.0: stamps and signatures on pages are shown, zoom and page jump while signing",
-      "changelogAr": "ظهور الأختام والتوقيعات غير المسطحة، والتكبير عند إضافة نص أو توقيع، والبدء من الصفحة المفتوحة والانتقال إلى أي صفحة",
-      "updatedAt": "2026-12-29T03:02:42Z",
-      "release": "xq55-docs-v9.0-73",
+      "assetId": 962471362,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.1-74/xq55-docs-9.1.apk",
+      "size": 8082711,
+      "sha256": "1676da7c8055411ed468996ad5532fa3f10f5346615e38d3c937c73a7b8a1ecc",
+      "changelog": "9.1: filling in PDF forms",
+      "changelogAr": "تعبئة نماذج PDF بالكتابة في الحقول وتحديد مربعات الاختيار والاختيار من القوائم، ثم التوقيع والحفظ في نسخة واحدة",
+      "updatedAt": "2026-12-29T03:15:13Z",
+      "release": "xq55-docs-v9.1-74",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -619,5 +619,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T03:08:11Z"
+  "generatedAt": "2026-12-29T03:15:18Z"
 }
