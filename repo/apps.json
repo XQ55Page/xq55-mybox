@@ -443,8 +443,8 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 50,
-      "versionName": "1.0.50",
+      "versionCode": 51,
+      "versionName": "1.0.51",
       "name": "XQ55 My Box",
       "minSdk": 29,
       "permissions": [
@@ -453,14 +453,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 964177132,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.50/xq55-mybox.apk",
-      "size": 1910593,
-      "sha256": "f39dc563bd4f02e7bd8130c73d9a263b0aabb1b78a92b061034d4863fff46c3d",
-      "changelog": "Coloured icons: even spacing between the icons, the text and the edges",
-      "changelogAr": "مسافات أفضل للأيقونات الملونة بينها وبين النص وحواف الصف",
-      "updatedAt": "2026-12-29T09:41:21Z",
-      "release": "store-v1.0.50",
+      "assetId": 966349853,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.51/xq55-mybox.apk",
+      "size": 1910957,
+      "sha256": "4c3b9d85fa1633ad1de1f27f666238876b9bd143c37c74f8c7d026a659c90391",
+      "changelog": "XQ55 colours and coloured icons from the start. For your wallpaper's colours: the menu, then Wallpaper colours",
+      "changelogAr": "ألوان XQ55 والأيقونات الملونة من البداية. للرجوع إلى ألوان خلفية جهازك افتح قائمة النقاط الثلاث ثم «ألوان خلفية الجهاز»",
+      "updatedAt": "2026-12-29T17:04:25Z",
+      "release": "store-v1.0.51",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -514,8 +514,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 10,
-      "versionName": "1.5.1",
+      "versionCode": 11,
+      "versionName": "1.6",
       "minSdk": 29,
       "name": "XQ55 News",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T15:29:01Z"
+  "generatedAt": "2026-12-29T17:04:48Z"
 }
