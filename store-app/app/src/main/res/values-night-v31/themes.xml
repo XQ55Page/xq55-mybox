@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Whoever chose the phone's colours: the window in them until the store is drawn. -->
+    <style name="Theme.XQ55Apps.Phone">
+        <item name="android:windowBackground">@android:color/system_neutral1_900</item>
+        <item name="android:statusBarColor">@android:color/system_neutral1_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@android:color/system_neutral1_900</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

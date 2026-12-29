@@ -40,6 +40,29 @@ class ThemeTest {
     }
 
     @Test fun nothingChosenFollowsThePhone() = assertEquals(Look.PHONE, Settings.savedLook(app))
+    // XQ55's colours and coloured icons: a new install, an update of someone who never chose, and of someone who did.
+    private fun saved(vararg values: Pair<String, Boolean>) =
+        app.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().apply { values.forEach { (k, v) -> putBoolean(k, v) } }.commit()
+
+    private fun colours() = Settings.savedXq55Colors(app) to Settings.savedColorIcons(app)
+
+    @Test fun newInstallIsXq55() = assertEquals(true to true, colours())
+    @Test fun updateWithoutAChoiceIsXq55() { saved("auto_update" to false, "silent_update" to true); assertEquals(true to true, colours()) }
+    @Test fun phoneColoursChosenBeforeAreKept() { saved("xq55_colors" to false); assertEquals(false to true, colours()) }
+    @Test fun plainRowsChosenBeforeAreKept() { saved("color_icons" to false); assertEquals(true to false, colours()) }
+
+    /** The window has the chosen colours before the store is drawn. */
+    @Test fun openingWindow() {
+        try {
+            Settings.setXq55Colors(app, true)
+            assertEquals(R.style.Theme_XQ55Apps, openingTheme(app))
+            Settings.setXq55Colors(app, false)
+            assertEquals(if (hasPhoneColors) R.style.Theme_XQ55Apps_Phone else R.style.Theme_XQ55Apps, openingTheme(app))
+        } finally {
+            Settings.setXq55Colors(app, true)
+        }
+    }
+
     @Test fun oldDarkChoiceIsKept() { old(true); assertEquals(Look.DARK, Settings.savedLook(app)) }
     @Test fun oldLightChoiceIsKept() { old(false); assertEquals(Look.LIGHT, Settings.savedLook(app)) }
 }

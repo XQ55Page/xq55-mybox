@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.XQ55Apps" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg_surface</item>
         <item name="android:statusBarColor">@color/bar_status</item>
         <item name="android:navigationBarColor">@color/bar_navigation</item>
         <item name="android:windowLightNavigationBar">true</item>

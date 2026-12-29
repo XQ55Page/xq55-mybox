@@ -34,6 +34,15 @@ internal fun tellSystemTheLook(context: Context) {
     )
 }
 
+/** The window's colours before the store is drawn: XQ55's, or the phone's when chosen. */
+internal fun openingTheme(context: Context): Int =
+    if (hasPhoneColors && !Settings.xq55Colors(context).value) R.style.Theme_XQ55Apps_Phone else R.style.Theme_XQ55Apps
+
+/** Android 12+: the opening screen of the next start is in the chosen colours too. The system remembers it. */
+internal fun tellSystemTheColours(activity: Activity?) {
+    if (Build.VERSION.SDK_INT >= 31) activity?.splashScreen?.setSplashScreenTheme(openingTheme(activity))
+}
+
 /** Saves the look and redraws the store in it. Installs under way are not touched. */
 internal fun chooseLook(activity: Activity?, context: Context, look: Look) {
     if (Settings.look(context).value == look) return
@@ -104,8 +113,8 @@ private val StoreTypography = Typography().run {
 }
 
 /**
- * Material 3 Expressive with its standard shapes and springy motion, in the phone's colours,
- * or in XQ55's when chosen in the menu and before Android 12. [phone]: other phone colours, for tests.
+ * Material 3 Expressive with its standard shapes and springy motion, in XQ55's colours,
+ * or in the phone's when chosen in the menu, from Android 12. [phone]: other phone colours, for tests.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

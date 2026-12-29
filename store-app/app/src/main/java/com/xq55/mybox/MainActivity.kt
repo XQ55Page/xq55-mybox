@@ -114,12 +114,14 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(openingTheme(this))
         super.onCreate(savedInstanceState)
         // The full name outside the launcher icon: recent apps and screen readers.
         setTitle(R.string.app_name)
         @Suppress("DEPRECATION")
         setTaskDescription(android.app.ActivityManager.TaskDescription(getString(R.string.app_name)))
         tellSystemTheLook(this)
+        tellSystemTheColours(this)
         if (BuildConfig.DEBUG) {
             // Debug builds only: report disk and network work on the main thread in logcat.
             StrictMode.setThreadPolicy(
@@ -606,7 +608,10 @@ fun SettingsMenuItems() {
         looks.forEachIndexed { i, (value, name, icon) ->
             ChoiceItem(stringResource(name), RowIcon.picture(icon), chosen = look == value, i, rows) { chooseLook(activity, context, value) }
         }
-        if (hasPhoneColors) SwitchItem(stringResource(R.string.xq55_colors), R.drawable.ic_color_palette, brand, rows - 2, rows) { Settings.setXq55Colors(context, it) }
+        if (hasPhoneColors) SwitchItem(stringResource(R.string.phone_colors), R.drawable.ic_color_palette, !brand, rows - 2, rows) {
+            Settings.setXq55Colors(context, !it)
+            tellSystemTheColours(activity)
+        }
         SwitchItem(stringResource(R.string.color_icons), R.drawable.ic_color_image, icons, rows - 1, rows) { Settings.setColorIcons(context, it) }
     }
     MenuGroup(2) {

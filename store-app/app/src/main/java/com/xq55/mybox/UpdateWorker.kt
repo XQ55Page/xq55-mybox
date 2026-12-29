@@ -174,24 +174,28 @@ object Settings {
         (look(ctx) as MutableStateFlow).value = v
     }
 
-    /** XQ55's black and gold instead of the phone's colours. Off until chosen. */
+    /** XQ55's black and gold instead of the phone's colours. On from the start since 1.0.51; whoever chose before it keeps the choice. */
     private var xq55Colors: MutableStateFlow<Boolean>? = null
 
     @Synchronized
     fun xq55Colors(ctx: Context): StateFlow<Boolean> =
-        xq55Colors ?: MutableStateFlow(prefs(ctx).getBoolean("xq55_colors", false)).also { xq55Colors = it }
+        xq55Colors ?: MutableStateFlow(savedXq55Colors(ctx)).also { xq55Colors = it }
+
+    internal fun savedXq55Colors(ctx: Context) = prefs(ctx).getBoolean("xq55_colors", true)
 
     fun setXq55Colors(ctx: Context, v: Boolean) {
         prefs(ctx).edit().putBoolean("xq55_colors", v).apply()
         (xq55Colors(ctx) as MutableStateFlow).value = v
     }
 
-    /** XQ55 Color Icons in the menu and on the apps' pages. Off until chosen. */
+    /** XQ55 Color Icons in the menu and on the apps' pages. On from the start since 1.0.51; whoever chose before it keeps the choice. */
     private var colorIcons: MutableStateFlow<Boolean>? = null
 
     @Synchronized
     fun colorIcons(ctx: Context): StateFlow<Boolean> =
-        colorIcons ?: MutableStateFlow(prefs(ctx).getBoolean("color_icons", false)).also { colorIcons = it }
+        colorIcons ?: MutableStateFlow(savedColorIcons(ctx)).also { colorIcons = it }
+
+    internal fun savedColorIcons(ctx: Context) = prefs(ctx).getBoolean("color_icons", true)
 
     fun setColorIcons(ctx: Context, v: Boolean) {
         prefs(ctx).edit().putBoolean("color_icons", v).apply()

@@ -78,7 +78,9 @@ class ScreensTest {
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun arabicLight() = shot("ar-light")
     @Test @Config(qualifiers = "ar-w400dp-h700dp-night") fun arabicDark() = shot("ar-dark")
 
-    // XQ55's own colours, chosen in the menu, and always before Android 12.
+    // XQ55's own colours: the store's from the start, and always before Android 12.
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun startLight() = shot("start-ar-light", open = listOf("XQ55 Docs"), xq55 = true, icons = true)
+    @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun startDark() = shot("start-en-dark", open = listOf("XQ55 Docs"), xq55 = true, icons = true)
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun xq55Light() = shot("xq55-ar-light", xq55 = true)
     @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun xq55Dark() = shot("xq55-en-dark", xq55 = true)
     @Test @Config(sdk = [29], qualifiers = "ar-w400dp-h700dp-notnight") fun xq55BeforeAndroid12() = shot("xq55-android10")
