@@ -165,8 +165,15 @@ def publish():
         if DRY:
             print("  would be published")
             continue
-        sh(["gh", "release", "create", p["tag"], os.path.join(PENDING_DIR, p["file"]),
-            "--repo", os.environ["GITHUB_REPOSITORY"], "--title", p["title"], "--notes", p["notes"]])
+        apk, store = os.path.join(PENDING_DIR, p["file"]), ["--repo", os.environ["GITHUB_REPOSITORY"]]
+        # An earlier run may have released it and then failed to save that: keep that release and go on.
+        found = sh(["gh", "release", "view", p["tag"], *store, "--json", "assets"], check=False)
+        if found.returncode != 0:
+            sh(["gh", "release", "create", p["tag"], apk, *store, "--title", p["title"], "--notes", p["notes"]])
+        elif any(a["name"] == p["file"] and a["state"] == "uploaded" for a in json.loads(found.stdout)["assets"]):
+            print(f"  {p['tag']} is already released")
+        else:
+            sh(["gh", "release", "upload", p["tag"], apk, *store, "--clobber"])
         icon = os.path.join(PENDING_DIR, p["package"] + ".png")
         if os.path.exists(icon):
             shutil.copy(icon, os.path.join(ROOT, "repo", "icons"))
