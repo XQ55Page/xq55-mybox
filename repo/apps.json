@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 27,
-      "versionName": "1.12.2",
+      "versionCode": 28,
+      "versionName": "1.13.0",
       "minSdk": 30,
       "name": "XQ55 File Manager",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -625,8 +625,8 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 37,
-      "versionName": "3.1.0",
+      "versionCode": 38,
+      "versionName": "3.2.0",
       "name": "XQ55 Website",
       "minSdk": 29,
       "permissions": [
@@ -634,14 +634,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 963957812,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.1.0-37/xq55-website-3.1.0.apk",
+      "assetId": 966447960,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.2.0-38/xq55-website-3.2.0.apk",
       "size": 1644959,
-      "sha256": "f369ac96cb9f05c8adf90d283720106bc8c8da289365d0d6466573e89916a17a",
-      "changelog": "3.1.0: coloured icons as a choice",
-      "changelogAr": "خيار الأيقونات الملونة في المظهر، للأقسام والإعدادات وقائمة المقالة",
-      "updatedAt": "2026-12-29T08:55:22Z",
-      "release": "xq55-website-v3.1.0-37",
+      "sha256": "a2e97f2b8217a5fbc1d3f89e661c0834aae251238b77d1b607d30f3096165ae5",
+      "changelog": "3.2.0: XQ55 colours and coloured icons from the start",
+      "changelogAr": "ألوان XQ55 والأيقونات الملونة من أول تشغيل. للرجوع إلى ألوان جهازك افتح المزيد ثم المظهر وفعل ألوان خلفية الجهاز، وفيه خيار الأيقونات الخطية",
+      "updatedAt": "2026-12-29T17:24:16Z",
+      "release": "xq55-website-v3.2.0-38",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T17:18:54Z"
+  "generatedAt": "2026-12-29T17:24:23Z"
 }
