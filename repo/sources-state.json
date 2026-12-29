@@ -25,9 +25,9 @@
     "versionCode": 121
   },
   "XQ55Page/xq55-keyboard": {
-    "sha": "2e1fe6a1aa2f99b76a443bde1b1d84b77e766404",
+    "sha": "2258cf648873d66e31395a64186a141a38a17765",
     "package": "com.xq55.keyboard",
-    "versionCode": 60
+    "versionCode": 61
   },
   "XQ55Page/xq55-calendar": {
     "sha": "ad1f275f50f2ceff5c3f3a3685c3113dd4dc0ff1",
@@ -40,8 +40,8 @@
     "versionCode": 34
   },
   "XQ55Page/xq55-system-info": {
-    "sha": "ad313ad424434c2a0279965059fd19225c9fe2fe",
+    "sha": "0a8e7ccb83f932898c323731c77c1c2c25ad63aa",
     "package": "com.xq55.systeminfo",
-    "versionCode": 35
+    "versionCode": 36
   }
 }

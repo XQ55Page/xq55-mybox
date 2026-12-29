@@ -335,22 +335,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 60,
-      "versionName": "0.12.5",
+      "versionCode": 61,
+      "versionName": "0.13.0",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 962050565,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.12.5-60/xq55-keyboard-0.12.5.apk",
-      "size": 33177099,
-      "sha256": "f569c469192f22e32be63e1610ed42955826b8f05a834695d2e34930cb8c290b",
-      "changelog": "0.12.5: Android 10 and later (minSdk 29); dex kept compressed so the APK stays small",
-      "changelogAr": "اللوحة تعمل على أندرويد 10 فأحدث",
-      "updatedAt": "2026-12-29T01:37:29Z",
-      "release": "xq55-keyboard-v0.12.5-60",
+      "assetId": 963406852,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.13.0-61/xq55-keyboard-0.13.0.apk",
+      "size": 33177155,
+      "sha256": "1505e0cc4a4106f0bd48221d36e93028c59117094a6621f0bf94b7d12379ed93",
+      "changelog": "0.13.0: key arrangements for people coming from other keyboards (symbols on letters, plain keys, number row with emoji key)",
+      "changelogAr": "ترتيب المفاتيح في الإعدادات لمن اعتاد لوحة أخرى",
+      "updatedAt": "2026-12-29T06:57:14Z",
+      "release": "xq55-keyboard-v0.13.0-61",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -514,8 +514,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 4,
-      "versionName": "1.1",
+      "versionCode": 6,
+      "versionName": "1.2",
       "minSdk": 29,
       "name": "XQ55 News",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -555,8 +555,8 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 35,
-      "versionName": "4.2",
+      "versionCode": 36,
+      "versionName": "4.3",
       "name": "XQ55 System Info",
       "minSdk": 29,
       "permissions": [
@@ -564,14 +564,14 @@
         "android.permission.NFC",
         "android.permission.READ_BASIC_PHONE_STATE"
       ],
-      "assetId": 962896928,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.2-35/xq55-system-info-4.2.apk",
-      "size": 4027267,
-      "sha256": "4c9c8bfeae9bf67dba35eae8616745c6858bb70bb9c7dbc983b1ccef3ca37de7",
-      "changelog": "4.2 A certificate for a used phone, a comparison with 63 phones, and what changed after an update",
-      "changelogAr": "شهادة فحص للهاتف المستعمل في صورة واحدة، وجدول يقارن هاتفك بـ63 هاتفا، وعرض لما تغير في النظام بعد كل تحديث.",
-      "updatedAt": "2026-12-29T04:56:26Z",
-      "release": "xq55-system-info-v4.2-35",
+      "assetId": 963407373,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.3-36/xq55-system-info-4.3.apk",
+      "size": 4051843,
+      "sha256": "20629102e1c88bc38a591c0dc99f9e8e59912a6ca9fa3eadb7d55ec2e3e35e70",
+      "changelog": "4.3 Tests for the power button, the charging port, wired headphones and the hinge of a folding phone",
+      "changelogAr": "فحص زر التشغيل ومنفذ الشحن بوجهي الرأس والسماعة السلكية ومفصل الهاتف القابل للطي، وتدخل نتائجها في شهادة الفحص.",
+      "updatedAt": "2026-12-29T06:57:17Z",
+      "release": "xq55-system-info-v4.3-36",
       "about": {
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T05:10:11Z"
+  "generatedAt": "2026-12-29T06:57:22Z"
 }
