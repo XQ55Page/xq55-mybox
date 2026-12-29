@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 39,
-      "versionName": "5.6",
+      "versionCode": 40,
+      "versionName": "5.7",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 963919588,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.6-39/xq55-browser-5.6.apk",
+      "assetId": 966505963,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.7-40/xq55-browser-5.7.apk",
       "size": 1765671,
-      "sha256": "eb4230cc3183f83379bd1e5c13170b25b89ad4b675ea10ebc7d3e2cb5eabe0fc",
-      "changelog": "5.6: a choice of coloured icons in the menus",
-      "changelogAr": "خيار أيقونات ملونة في القوائم، من الإعدادات ثم الثيم",
-      "updatedAt": "2026-12-29T08:47:11Z",
-      "release": "xq55-browser-v5.6-39",
+      "sha256": "1af38c8a239a0fd6c9ada1b4462eeddc6930c48146dca99f5bbf5dfc0deb3399",
+      "changelog": "5.7: XQ55 colours and coloured icons from the first opening; wallpaper colours and line icons are choices",
+      "changelogAr": "ألوان XQ55 والأيقونات الملونة من البداية، وللرجوع إلى ألوان خلفية جهازك أو الأيقونات الخطية افتح القائمة ثم الإعدادات ثم الثيم",
+      "updatedAt": "2026-12-29T17:36:05Z",
+      "release": "xq55-browser-v5.7-40",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 54,
-      "versionName": "3.4.0",
+      "versionCode": 55,
+      "versionName": "3.5.0",
       "name": "XQ55 Calendar",
       "minSdk": 29,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 963858063,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.4.0-54/xq55-calendar-3.4.0.apk",
-      "size": 2919470,
-      "sha256": "07d5885fcc628fbe12e559c3bc09cda3f0247409debd449b973171663dd6cf56",
-      "changelog": "3.4.0 Outline or coloured icons",
-      "changelogAr": "خيار جديد للأيقونات في الإعدادات ضمن الألوان: خطية أو ملونة. تظهر الملونة في الإعدادات والقائمة وقائمة المهمة، ويبقى الشكل الحالي حتى تغيره.",
-      "updatedAt": "2026-12-29T08:34:15Z",
-      "release": "xq55-calendar-v3.4.0-54",
+      "assetId": 966506179,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.5.0-55/xq55-calendar-3.5.0.apk",
+      "size": 2911278,
+      "sha256": "f03b5018a530b3ce7e47bac4d5d13f3b52736132a35d6667ea58178f0b6833e3",
+      "changelog": "3.5.0 XQ55 colours and coloured icons from the start",
+      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل الآن، ومعها الويدجت، ومن اختار غيرها بنفسه يبقى اختياره. للرجوع إلى ألوان خلفية الجهاز: الإعدادات ثم الألوان ثم ألوان التطبيق. والأيقونات الخطية خيار في الأيقونات.",
+      "updatedAt": "2026-12-29T17:36:08Z",
+      "release": "xq55-calendar-v3.5.0-55",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T17:33:01Z"
+  "generatedAt": "2026-12-29T17:51:31Z"
 }
