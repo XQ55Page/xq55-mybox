@@ -13,7 +13,7 @@ import org.robolectric.annotation.Config
 
 /** The store follows the phone's light or dark until one is chosen in it. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [28, 34])
+@Config(sdk = [29, 34])
 class ThemeTest {
     private val app: Context get() = RuntimeEnvironment.getApplication()
 

@@ -80,7 +80,7 @@ class ScreensTest {
     // XQ55's own colours, chosen in the menu, and always before Android 12.
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun xq55Light() = shot("xq55-ar-light", xq55 = true)
     @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun xq55Dark() = shot("xq55-en-dark", xq55 = true)
-    @Test @Config(sdk = [28], qualifiers = "ar-w400dp-h700dp-notnight") fun xq55BeforeAndroid12() = shot("xq55-android9")
+    @Test @Config(sdk = [29], qualifiers = "ar-w400dp-h700dp-notnight") fun xq55BeforeAndroid12() = shot("xq55-android10")
 
     // A grey wallpaper: a colour and its container are then close, so each needs its own pair.
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun greyLight() = shot("grey-ar-light", phone = greyScheme(false))

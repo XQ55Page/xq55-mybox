@@ -411,22 +411,13 @@ object Installer {
     }
 
     private fun archiveInfo(pm: PackageManager, apk: File): PackageInfo? =
-        if (Build.VERSION.SDK_INT >= 28) {
-            pm.getPackageArchiveInfo(apk.absolutePath, PackageManager.GET_SIGNING_CERTIFICATES)
-        } else {
-            @Suppress("DEPRECATION")
-            pm.getPackageArchiveInfo(apk.absolutePath, PackageManager.GET_SIGNATURES)
-        }
+        pm.getPackageArchiveInfo(apk.absolutePath, PackageManager.GET_SIGNING_CERTIFICATES)
 
     /** SHA-256 of each certificate that signed the APK, lowercase hex. */
     private fun signingCertificates(info: PackageInfo): List<String> {
-        val signatures = if (Build.VERSION.SDK_INT >= 28) {
-            val signing = info.signingInfo ?: return emptyList()
-            if (signing.hasMultipleSigners()) signing.apkContentsSigners else signing.signingCertificateHistory
-        } else {
-            @Suppress("DEPRECATION")
-            info.signatures
-        } ?: return emptyList()
+        val signing = info.signingInfo ?: return emptyList()
+        val signatures = (if (signing.hasMultipleSigners()) signing.apkContentsSigners else signing.signingCertificateHistory)
+            ?: return emptyList()
         return signatures.map { MessageDigest.getInstance("SHA-256").digest(it.toByteArray()).toHex() }
     }
 

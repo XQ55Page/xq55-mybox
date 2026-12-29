@@ -235,8 +235,7 @@ object StoreRepository {
     }
 
     fun installedVersion(context: Context, pkg: String): Long? = try {
-        val info = context.packageManager.getPackageInfo(pkg, 0)
-        if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else @Suppress("DEPRECATION") info.versionCode.toLong()
+        context.packageManager.getPackageInfo(pkg, 0).longVersionCode
     } catch (_: PackageManager.NameNotFoundException) {
         null
     }
