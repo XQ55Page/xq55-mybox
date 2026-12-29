@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 41,
-      "versionName": "5.8",
+      "versionCode": 42,
+      "versionName": "5.9",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 966805196,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.8-41/xq55-browser-5.8.apk",
+      "assetId": 967243801,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.9-42/xq55-browser-5.9.apk",
       "size": 1765671,
-      "sha256": "63b4ad4a71bc550411a49d0da9ae27e5c604ed06b4f3ef78579d283e6915a1f3",
-      "changelog": "5.8: leaving clears waiting tabs too, and an ad inside a page can no longer move it to another site",
-      "changelogAr": "المسح عند الخروج يشمل كل التبويبات بعد تغيير الثيم، والإعلان داخل الصفحة لا ينقلك إلى موقع آخر، والرابط داخل نص مشارك يفتح صحيحا",
-      "updatedAt": "2026-12-29T18:36:35Z",
-      "release": "xq55-browser-v5.8-41",
+      "sha256": "c07c2efd5e11aa606367d719fbf389998364217cb1c0d2d32b119aaad7079efc",
+      "changelog": "5.9: Clear all and exit now also removes the page engine's own files at once",
+      "changelogAr": "مسح الكل والخروج يحذف ملفات محرك الصفحات كلها فورا، فلا يبقى اسم أي موقع على جهازك",
+      "updatedAt": "2026-12-29T20:13:22Z",
+      "release": "xq55-browser-v5.9-42",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T18:51:56Z"
+  "generatedAt": "2026-12-29T20:13:29Z"
 }
