@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 38,
-      "versionName": "5.5",
+      "versionCode": 39,
+      "versionName": "5.6",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 962048899,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.5-38/xq55-browser-5.5.apk",
-      "size": 1756919,
-      "sha256": "92b764b12d2e17fb9cf943a619d403c3dd9843c475269faeb471f8f673a126c3",
-      "changelog": "5.5: the buttons of an error page answer to a normal press, and the latest stable design libraries",
-      "changelogAr": "أزرار صفحة الخطأ تستجيب لضغطة الإصبع العادية، وأحدث مكتبات التصميم المستقرة",
-      "updatedAt": "2026-12-29T01:37:06Z",
-      "release": "xq55-browser-v5.5-38",
+      "assetId": 963919588,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.6-39/xq55-browser-5.6.apk",
+      "size": 1765671,
+      "sha256": "eb4230cc3183f83379bd1e5c13170b25b89ad4b675ea10ebc7d3e2cb5eabe0fc",
+      "changelog": "5.6: a choice of coloured icons in the menus",
+      "changelogAr": "خيار أيقونات ملونة في القوائم، من الإعدادات ثم الثيم",
+      "updatedAt": "2026-12-29T08:47:11Z",
+      "release": "xq55-browser-v5.6-39",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -123,19 +123,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 42,
-      "versionName": "5.6",
+      "versionCode": 43,
+      "versionName": "5.7",
       "name": "XQ55 Click",
       "minSdk": 29,
       "permissions": [],
-      "assetId": 962176325,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.6-42/xq55-click-5.6.apk",
-      "size": 1198508,
-      "sha256": "79138ca643a98390d68b28b3b1dcb450e1f99aebabf847335c13b7bf9b67a340",
-      "changelog": "5.6: share the number as a WhatsApp link",
-      "changelogAr": "زر يحول الرقم إلى رابط واتساب ويفتح قائمة المشاركة، وملف أصغر بنحو النصف.",
-      "updatedAt": "2026-12-29T02:07:31Z",
-      "release": "xq55-click-v5.6-42",
+      "assetId": 963919348,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.7-43/xq55-click-5.7.apk",
+      "size": 1202996,
+      "sha256": "dce390f269a1b2049845acf93b02d4a87d7009a675abca16347d16f2aa123d2b",
+      "changelog": "5.7: coloured icons as an option in settings",
+      "changelogAr": "خيار أيقونات ملونة في الإعدادات، وسياسة الخصوصية تفتح صفحة تطبيقات XQ55 الجديدة.",
+      "updatedAt": "2026-12-29T08:47:08Z",
+      "release": "xq55-click-v5.7-43",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -278,8 +278,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 35,
-      "versionName": "1.34",
+      "versionCode": 36,
+      "versionName": "1.35",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -292,14 +292,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 963574805,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.34-35/xq55-guard-1.34.apk",
-      "size": 3388065,
-      "sha256": "785bb04469f0c306c57f2c3766a561dc4f990657c04e246a7f4164ec2e9d2f90",
-      "changelog": "1.34: the widgets fit the size you give them, from two small cells to large icons and text",
-      "changelogAr": "الويدجت يتكيف مع حجمه، فالضيق يعرض خانتين في الصف، والقصير يعرض أيقونات فقط، والكبير يعرض أيقونات وخطا أكبر، ولغة الويدجت واتجاهه يتبعان لغة التطبيق",
-      "updatedAt": "2026-12-29T07:33:52Z",
-      "release": "xq55-guard-v1.34-35",
+      "assetId": 963919800,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.35-36/xq55-guard-1.35.apk",
+      "size": 3401138,
+      "sha256": "b2ca5774c80ecd86b67b95285be43f3507d38514111d94f61e9eb4dbb29052c3",
+      "changelog": "1.35: a new choice in the menu, colored icons, beside the usual line icons",
+      "changelogAr": "خيار أيقونات ملونة في قائمة النقاط الثلاث، ويعمل مع ألوان XQ55 ومع ألوان الخلفية، والشكل المعتاد يبقى حتى تختاره",
+      "updatedAt": "2026-12-29T08:47:14Z",
+      "release": "xq55-guard-v1.35-36",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T08:34:31Z"
+  "generatedAt": "2026-12-29T08:47:20Z"
 }
