@@ -278,8 +278,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 33,
-      "versionName": "1.32",
+      "versionCode": 34,
+      "versionName": "1.33",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -292,14 +292,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 961944474,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.32-33/xq55-guard-1.32.apk",
+      "assetId": 962440741,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.33-34/xq55-guard-1.33.apk",
       "size": 3387897,
-      "sha256": "e88a6fee418570e96bd56c3bba58c2fb754a611fbe2df254e2dfd574c01a8118",
-      "changelog": "1.32: newer interface libraries, with the same look, settings and permissions",
-      "changelogAr": "تحديث مكتبات الواجهة، والشكل والإعدادات والأذونات كما هي",
-      "updatedAt": "2026-12-29T01:13:08Z",
-      "release": "xq55-guard-v1.32-33",
+      "sha256": "bbe294854cc057004c4ed5927d7575254ceba99923efc4e86f13934360f9f872",
+      "changelog": "1.33: arranging the list works every time, and the window shows the same order as the screen",
+      "changelogAr": "إصلاح ترتيب القائمة، فكل تعديل يظهر بعد الحفظ، والنافذة تعرض ترتيب الشاشة نفسه، والنقل الذي يخالف الترتيب التلقائي يوقفه ويبقي ترتيبك",
+      "updatedAt": "2026-12-29T03:08:05Z",
+      "release": "xq55-guard-v1.33-34",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -619,5 +619,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T03:02:57Z"
+  "generatedAt": "2026-12-29T03:08:11Z"
 }
