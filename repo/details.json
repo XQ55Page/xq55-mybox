@@ -280,5 +280,21 @@
         "en": "Works without internet and collects nothing"
       }
     ]
+  },
+  "com.xq55.news": {
+    "features": [
+      {
+        "ar": "يخفي كل خبر فيه كلمة لا تريدها، ويريك ما أخفاه",
+        "en": "Hides any story with a word you do not want, and shows what it hid"
+      },
+      {
+        "ar": "أخبار الشركات من مواقعها الرسمية، وتضيف أي موقع برابطه",
+        "en": "Company news from official sites, and any site by its link"
+      },
+      {
+        "ar": "بلا حساب ولا إعلانات، ومصادرك وكلماتك تبقى في جهازك",
+        "en": "No account, no ads, and your sources and words stay on your device"
+      }
+    ]
   }
 }
