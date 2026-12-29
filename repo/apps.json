@@ -555,19 +555,29 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 34,
-      "versionName": "4.1",
-      "minSdk": 29,
+      "versionCode": 35,
+      "versionName": "4.2",
       "name": "XQ55 System Info",
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
-      "size": 0,
+      "minSdk": 29,
+      "permissions": [
+        "android.permission.BLUETOOTH",
+        "android.permission.NFC",
+        "android.permission.READ_BASIC_PHONE_STATE"
+      ],
+      "assetId": 962896928,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.2-35/xq55-system-info-4.2.apk",
+      "size": 4027267,
+      "sha256": "4c9c8bfeae9bf67dba35eae8616745c6858bb70bb9c7dbc983b1ccef3ca37de7",
+      "changelog": "4.2 A certificate for a used phone, a comparison with 63 phones, and what changed after an update",
+      "changelogAr": "شهادة فحص للهاتف المستعمل في صورة واحدة، وجدول يقارن هاتفك بـ63 هاتفا، وعرض لما تغير في النظام بعد كل تحديث.",
+      "updatedAt": "2026-12-29T04:56:26Z",
+      "release": "xq55-system-info-v4.2-35",
       "about": {
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
       },
-      "available": false,
       "beta": true,
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.systeminfo.png?v=54e5380e3f",
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.systeminfo.png?v=cf70018dc9",
       "page": {
         "features": [
           {
@@ -585,6 +595,20 @@
           {
             "ar": "يعمل دون إنترنت ولا يجمع أي معلومات",
             "en": "Works without internet and collects nothing"
+          }
+        ],
+        "access": [
+          {
+            "ar": "بلوتوث، حتى أندرويد 11 فقط: لمعرفة هل هو مشغل",
+            "en": "Bluetooth, up to Android 11 only: to tell whether it is on"
+          },
+          {
+            "ar": "NFC: لمعرفة هل هو مشغل",
+            "en": "NFC: to tell whether it is on"
+          },
+          {
+            "ar": "حالة الهاتف الأساسية: لعرض نوع الشبكة، ولا يرى رقمك ولا مكالماتك",
+            "en": "Basic phone state: to show the network type, never your number or calls"
           }
         ],
         "pictures": {
@@ -665,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T04:44:07Z"
+  "generatedAt": "2026-12-29T04:56:32Z"
 }

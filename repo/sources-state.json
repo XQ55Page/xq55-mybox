@@ -38,5 +38,10 @@
     "sha": "7960a8a62e56ac246b984ea5ace61bb3ad240ccf",
     "package": "com.xq55.guard",
     "versionCode": 34
+  },
+  "XQ55Page/xq55-system-info": {
+    "sha": "ad313ad424434c2a0279965059fd19225c9fe2fe",
+    "package": "com.xq55.systeminfo",
+    "versionCode": 35
   }
 }
