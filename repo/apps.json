@@ -123,19 +123,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 40,
-      "versionName": "5.4",
+      "versionCode": 41,
+      "versionName": "5.5",
       "name": "XQ55 Click",
-      "minSdk": 23,
+      "minSdk": 29,
       "permissions": [],
-      "assetId": 957445699,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.4-40/xq55-click-5.4.apk",
-      "size": 1227740,
-      "sha256": "0f5589ba474211977d188704be3ce97cb9e37b870b9969957e3143b373f53d26",
-      "changelog": "5.4: privacy policy in Settings",
-      "changelogAr": "سطر سياسة الخصوصية في آخر الإعدادات، يفتح صفحتها في المتصفح.",
-      "updatedAt": "2026-12-28T09:23:02Z",
-      "release": "xq55-click-v5.4-40",
+      "assetId": 961943573,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.5-41/xq55-click-5.5.apk",
+      "size": 2410868,
+      "sha256": "d8835925db6e02ac0f6f80dd5086baf2b4e09d680e765733c022abc09f45887b",
+      "changelog": "5.5: starts from Android 10, newer Compose",
+      "changelogAr": "يعمل على أندرويد 10 فأحدث، مع أحدث مكتبات Compose. لا تغيير في الشكل أو الصلاحيات.",
+      "updatedAt": "2026-12-29T01:12:55Z",
+      "release": "xq55-click-v5.5-41",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -274,8 +274,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 32,
-      "versionName": "1.31",
+      "versionCode": 33,
+      "versionName": "1.32",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -288,14 +288,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 958477877,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.31-32/xq55-guard-1.31.apk",
-      "size": 3322258,
-      "sha256": "8acdb215990b8c7d1e2288aa869d048ff96a5ca24646a8ad418775596b4a4cad",
-      "changelog": "1.31: ready for Android 17, with the same settings and permissions",
-      "changelogAr": "التطبيق مهيأ لأندرويد 17، والإعدادات والأذونات كما هي",
-      "updatedAt": "2026-12-28T12:53:56Z",
-      "release": "xq55-guard-v1.31-32",
+      "assetId": 961944474,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.32-33/xq55-guard-1.32.apk",
+      "size": 3387897,
+      "sha256": "e88a6fee418570e96bd56c3bba58c2fb754a611fbe2df254e2dfd574c01a8118",
+      "changelog": "1.32: newer interface libraries, with the same look, settings and permissions",
+      "changelogAr": "تحديث مكتبات الواجهة، والشكل والإعدادات والأذونات كما هي",
+      "updatedAt": "2026-12-29T01:13:08Z",
+      "release": "xq55-guard-v1.32-33",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -331,22 +331,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 57,
-      "versionName": "0.12.2",
+      "versionCode": 58,
+      "versionName": "0.12.3",
       "name": "XQ55 Keyboard",
       "minSdk": 26,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 956631942,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.12.2-57/xq55-keyboard-0.12.2.apk",
-      "size": 33181092,
-      "sha256": "00778cdf0fafb4185643b2b3ce62c067339dd5e36974981b913d25ee3d9e4b02",
-      "changelog": "0.12.2: settings title shown whole, on two lines with a taller bar when one line is too narrow",
-      "changelogAr": "عنوان الإعدادات يظهر كاملا، ويصير سطرين على الشاشة الضيقة أو مع الخط الكبير",
-      "updatedAt": "2026-12-28T06:18:57Z",
-      "release": "xq55-keyboard-v0.12.2-57",
+      "assetId": 961944200,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.12.3-58/xq55-keyboard-0.12.3.apk",
+      "size": 33213963,
+      "sha256": "257edce9f7ebf24047a2a734eb81aab3f1237bc33a0a125a4851a0dda0b03b68",
+      "changelog": "0.12.3: Compose libraries to the latest stable (BOM 2026.12.00, Compose 1.13.1), material3 stays 1.5.0; compileSdk 37.1",
+      "changelogAr": "تحديث مكتبات Compose إلى أحدث إصدار مستقر دون تغيير في الشكل أو الإعدادات",
+      "updatedAt": "2026-12-29T01:13:05Z",
+      "release": "xq55-keyboard-v0.12.3-58",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -439,24 +439,24 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 45,
-      "versionName": "1.0.45",
+      "versionCode": 46,
+      "versionName": "1.0.46",
       "name": "XQ55 My Box",
-      "minSdk": 26,
+      "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 961592334,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.45/xq55-mybox.apk",
-      "size": 1683278,
-      "sha256": "fe1eccf5fbd66f6d36ec760ff124a6fb5b95ce0a12d2a69f2a532918fb6072d9",
-      "changelog": "Update silently: a new choice in the menu hides the notification after apps update",
-      "changelogAr": "خيار «التحديث بصمت» في القائمة، فتُحدّث التطبيقات دون إشعار، وعرض أفضل على الشاشات الكبيرة",
-      "updatedAt": "2026-12-28T23:49:22Z",
-      "release": "store-v1.0.45",
+      "assetId": 961885829,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.46/xq55-mybox.apk",
+      "size": 1699105,
+      "sha256": "200f8697c34307ce3c01e1088e171b15e6f22d11bb69ed1c48d3765454b2f0b0",
+      "changelog": "Needs Android 10 or later now, with newer design libraries inside; it looks and works as before",
+      "changelogAr": "يعمل المتجر الآن على أندرويد 10 فأحدث، ومكتبات تصميم أحدث داخله، ولا يتغير شكله ولا طريقة عمله",
+      "updatedAt": "2026-12-29T00:58:35Z",
+      "release": "store-v1.0.46",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -551,8 +551,8 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 34,
-      "versionName": "3.0.1",
+      "versionCode": 35,
+      "versionName": "3.0.2",
       "name": "XQ55 Website",
       "minSdk": 24,
       "permissions": [
@@ -560,14 +560,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 956907107,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.0.1-34/xq55-website-3.0.1.apk",
-      "size": 1615055,
-      "sha256": "a445059f3248ef7dfef14c9395742e00b6a4c6a423416b0c503148081cd06efe",
-      "changelog": "3.0.1: contact opens in your browser, no visit counting inside the app, switches read out as switches",
-      "changelogAr": "صفحة «اتصل» تفتح في متصفحك، والتطبيق لا يجمع أي بيانات ولا يسجل زيارة في عداد الموقع، وقارئ الشاشة يعلن مفاتيح التشغيل بشكل صحيح",
-      "updatedAt": "2026-12-28T07:22:14Z",
-      "release": "xq55-website-v3.0.1-34",
+      "assetId": 961943781,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.0.2-35/xq55-website-3.0.2.apk",
+      "size": 1647823,
+      "sha256": "45c0b82542844eb8bfe22de4bb673b74d4b71a7df859550d36011a77085182f3",
+      "changelog": "3.0.2: newer Compose libraries, the same look",
+      "changelogAr": "مكتبات الواجهة أحدث، والشكل كما هو",
+      "updatedAt": "2026-12-29T01:13:01Z",
+      "release": "xq55-website-v3.0.2-35",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app"
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T00:57:58Z"
+  "generatedAt": "2026-12-29T01:13:16Z"
 }
