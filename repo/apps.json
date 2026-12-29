@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 76,
-      "versionName": "9.3",
+      "versionCode": 77,
+      "versionName": "9.4",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 964288467,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.3-76/xq55-docs-9.3.apk",
-      "size": 8141343,
-      "sha256": "e7c26a31690e894d150abe7cca74e94cb363cdc084dc43ac62224de155217ed9",
-      "changelog": "9.3: color icons as a choice",
-      "changelogAr": "أيقونات ملونة تختارها من المظهر، وتظهر في القوائم والحوارات والاختصارات والمجلدات",
-      "updatedAt": "2026-12-29T10:04:52Z",
-      "release": "xq55-docs-v9.3-76",
+      "assetId": 966670980,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.4-77/xq55-docs-9.4.apk",
+      "size": 8145439,
+      "sha256": "2425ef98e27b2dc25ae86c8d79e01aeba46c3ab6b088dda411b5455b83c00d95",
+      "changelog": "9.4: XQ55 colors and color icons from the start",
+      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل، ويبقى ما اخترته بنفسك. للرجوع افتح المظهر واختر ألوان خلفية الجهاز أو الأيقونات الخطية",
+      "updatedAt": "2026-12-29T18:09:41Z",
+      "release": "xq55-docs-v9.4-77",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -278,8 +278,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 36,
-      "versionName": "1.35",
+      "versionCode": 37,
+      "versionName": "1.36",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -292,14 +292,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 963919800,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.35-36/xq55-guard-1.35.apk",
+      "assetId": 966671460,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.36-37/xq55-guard-1.36.apk",
       "size": 3401138,
-      "sha256": "b2ca5774c80ecd86b67b95285be43f3507d38514111d94f61e9eb4dbb29052c3",
-      "changelog": "1.35: a new choice in the menu, colored icons, beside the usual line icons",
-      "changelogAr": "خيار أيقونات ملونة في قائمة النقاط الثلاث، ويعمل مع ألوان XQ55 ومع ألوان الخلفية، والشكل المعتاد يبقى حتى تختاره",
-      "updatedAt": "2026-12-29T08:47:14Z",
-      "release": "xq55-guard-v1.35-36",
+      "sha256": "a5878e5934fc1fb078d9f44bc087638b4c3c192c28e61e2abd434353ce9c5a7c",
+      "changelog": "1.36: XQ55 colors and colored icons from the first start; wallpaper colors and line icons are choices in the menu",
+      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل من أول تشغيل ومعها الويدجت، وللرجوع إلى ألوان الخلفية افتح قائمة النقاط الثلاث واختر ألوان خلفية الجهاز، ومن اختار من قبل يبقى اختياره",
+      "updatedAt": "2026-12-29T18:09:49Z",
+      "release": "xq55-guard-v1.36-37",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -373,8 +373,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 123,
-      "versionName": "13.2",
+      "versionCode": 124,
+      "versionName": "13.3",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -383,14 +383,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 963958225,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.2-123/xq55-launcher-13.2.apk",
+      "assetId": 966671222,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.3-124/xq55-launcher-13.3.apk",
       "size": 1475043,
-      "sha256": "5e08159fcf0628d33cb95ac7ed29da77317da1743cc8ad6977c8785364822853",
-      "changelog": "13.2 Settings icons: choose Outlined or Colored in Settings, under Look. Colored icons show in Settings and in the menus. Your app icons stay as they are.",
-      "changelogAr": "أيقونات الإعدادات، اختر خطية أو ملونة من قسم الشكل في الإعدادات. تظهر الملونة في الإعدادات والقوائم، وتبقى أيقونات تطبيقاتك كما هي.",
-      "updatedAt": "2026-12-29T08:55:27Z",
-      "release": "xq55-launcher-v13.2-123",
+      "sha256": "4e46f58dcdca3ab5ec84fd31e060cd0022f2c708b0c3b4a94aaebcfbb23c1bc8",
+      "changelog": "13.3 XQ55 colors and colored icons are now the default in Settings and menus. To go back: Settings, Look, turn on Wallpaper colors or set Settings icons to Outlined. What you chose before stays, and your home screen does not change.",
+      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل الآن في الإعدادات والقوائم. للرجوع افتح الإعدادات ثم قسم الشكل، وفعل ألوان الخلفية أو اختر أيقونات خطية. ما اخترته من قبل يبقى، ولا تتغير شاشتك الرئيسية.",
+      "updatedAt": "2026-12-29T18:09:43Z",
+      "release": "xq55-launcher-v13.3-124",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T17:51:31Z"
+  "generatedAt": "2026-12-29T18:09:54Z"
 }
