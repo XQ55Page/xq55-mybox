@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 72,
-      "versionName": "8.9",
+      "versionCode": 73,
+      "versionName": "9.0",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 962049126,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v8.9-72/xq55-docs-8.9.apk",
-      "size": 8070423,
-      "sha256": "37dfba4aae28b75fe1373ecd822a460fd6b65a476362ffe17c06c399546cfa3e",
-      "changelog": "8.9: text out of scanned pages and photos, read on the device in Arabic or English",
-      "changelogAr": "استخراج النص من المستندات الممسوحة والصور بالعربية أو الإنجليزية داخل الجهاز، ثم تصحيحه ونسخه ومشاركته وحفظه",
-      "updatedAt": "2026-12-29T01:37:22Z",
-      "release": "xq55-docs-v8.9-72",
+      "assetId": 962415832,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.0-73/xq55-docs-9.0.apk",
+      "size": 8074519,
+      "sha256": "6b56c9a32f7fc1b97b8fe52cd53e51bbb547acd35febb7707ee0af6f049f58a7",
+      "changelog": "9.0: stamps and signatures on pages are shown, zoom and page jump while signing",
+      "changelogAr": "ظهور الأختام والتوقيعات غير المسطحة، والتكبير عند إضافة نص أو توقيع، والبدء من الصفحة المفتوحة والانتقال إلى أي صفحة",
+      "updatedAt": "2026-12-29T03:02:42Z",
+      "release": "xq55-docs-v9.0-73",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -373,8 +373,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 118,
-      "versionName": "12.7",
+      "versionCode": 119,
+      "versionName": "12.8",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -383,14 +383,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 962176629,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.7-118/xq55-launcher-12.7.apk",
+      "assetId": 962416050,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v12.8-119/xq55-launcher-12.8.apk",
       "size": 1457147,
-      "sha256": "e2045de9619b6e0b0c04cb4887f3e29492404b0bdd69eb251c741ce9255ffc55",
-      "changelog": "12.7 Arrange the pages and choose the home page: hold an empty place and tap Pages. Swipe gestures also work over widgets. The widget list also shows the shortcuts an app offers, such as a contact to call. A shortcut that Android refuses no longer closes the launcher.",
-      "changelogAr": "رتب الصفحات واختر الصفحة الرئيسية بالضغط المطول على مكان فارغ ثم الصفحات. إيماءات السحب تعمل فوق الودجت أيضا. قائمة الودجت تعرض أيضا الاختصارات التي يقدمها التطبيق، مثل جهة اتصال للاتصال بها. وعولج توقف اللانشر عند إضافة اختصار يرفضه أندرويد.",
-      "updatedAt": "2026-12-29T02:07:36Z",
-      "release": "xq55-launcher-v12.7-118",
+      "sha256": "9fb0ce24199228c158df4ce7d039221217a92ec97dab3780db9e08ea55c2ee3a",
+      "changelog": "12.8 Names in the bottom bar: turn them on in Settings, or hold a folder there and tap Show name. A folder can hide its own name.",
+      "changelogAr": "أسماء في الشريط السفلي. فعلها من الإعدادات، أو اضغط مطولا على مجلد فيه ثم إظهار الاسم. ويمكن إخفاء اسم المجلد وحده.",
+      "updatedAt": "2026-12-29T03:02:47Z",
+      "release": "xq55-launcher-v12.8-119",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -619,5 +619,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T02:51:11Z"
+  "generatedAt": "2026-12-29T03:02:57Z"
 }
