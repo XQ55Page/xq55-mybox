@@ -4,11 +4,6 @@
     "versionName": "1.11.1",
     "minSdk": 30
   },
-  "com.xq55.systeminfo": {
-    "versionCode": 34,
-    "versionName": "4.1",
-    "minSdk": 29
-  },
   "com.xq55.news": {
     "versionCode": 3,
     "versionName": "1.0.2",
