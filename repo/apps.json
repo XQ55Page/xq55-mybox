@@ -439,8 +439,8 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 46,
-      "versionName": "1.0.46",
+      "versionCode": 47,
+      "versionName": "1.0.47",
       "name": "XQ55 My Box",
       "minSdk": 29,
       "permissions": [
@@ -449,14 +449,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 961885829,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.46/xq55-mybox.apk",
-      "size": 1699105,
-      "sha256": "200f8697c34307ce3c01e1088e171b15e6f22d11bb69ed1c48d3765454b2f0b0",
-      "changelog": "Needs Android 10 or later now, with newer design libraries inside; it looks and works as before",
-      "changelogAr": "يعمل المتجر الآن على أندرويد 10 فأحدث، ومكتبات تصميم أحدث داخله، ولا يتغير شكله ولا طريقة عمله",
-      "updatedAt": "2026-12-29T00:58:35Z",
-      "release": "store-v1.0.46",
+      "assetId": 962124167,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.47/xq55-mybox.apk",
+      "size": 1904349,
+      "sha256": "67fdbbf139c25fc960bfbd577e5df38e9214d17d3c37c1b85fb72e7a5345dbb2",
+      "changelog": "Quick note: write to us about any app from its page, without leaving the store",
+      "changelogAr": "ملاحظة سريعة: اكتب ملاحظتك على أي تطبيق من صفحته وأرسلها دون مغادرة المتجر",
+      "updatedAt": "2026-12-29T01:55:49Z",
+      "release": "store-v1.0.47",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -479,8 +479,8 @@
         ],
         "access": [
           {
-            "ar": "الإنترنت: لتنزيل التطبيقات",
-            "en": "Internet: to download apps"
+            "ar": "الإنترنت: لتنزيل التطبيقات، وإرسال ملاحظتك إن كتبتها",
+            "en": "Internet: to download apps, and to send a note if you write one"
           },
           {
             "ar": "الإشعارات: لتنبيهك بالتحديثات",
@@ -615,5 +615,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T01:37:36Z"
+  "generatedAt": "2026-12-29T01:56:10Z"
 }
