@@ -58,6 +58,10 @@
         "en": "Message an unsaved number by WhatsApp or SMS"
       },
       {
+        "ar": "تحويل الرقم إلى رابط واتساب ومشاركته",
+        "en": "Turns a number into a WhatsApp link to share"
+      },
+      {
         "ar": "يأخذ الرقم من نص تحدده في أي تطبيق",
         "en": "Takes the number from text you select in any app"
       },
