@@ -516,15 +516,25 @@
       "packageName": "com.xq55.news",
       "versionCode": 17,
       "versionName": "1.7.3",
-      "minSdk": 29,
       "name": "XQ55 News",
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
-      "size": 0,
+      "minSdk": 29,
+      "permissions": [
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.INTERNET",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
+      ],
+      "assetId": 969981797,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.3-17/xq55-news-1.7.3.apk",
+      "size": 6971485,
+      "sha256": "fba559a76ba1e40008584fd70b1e05a63f6e4e9c86b7c8de1d2bb27393cc73a6",
+      "changelog": "First release in the store: tech news from its sites, with the words and topics you do not want hidden, and stories translated and read aloud on your device",
+      "changelogAr": "أول إصدار في المتجر: أخبار التقنية من مواقعها، مع حجب الكلمات والمواضيع التي لا تريدها، وترجمة الأخبار وقراءتها بالصوت داخل جهازك",
+      "updatedAt": "2026-12-30T06:51:35Z",
+      "release": "xq55-news-v1.7.3-17",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
       },
-      "available": false,
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.news.png?v=854338a331",
       "page": {
         "features": [
@@ -539,6 +549,20 @@
           {
             "ar": "بلا حساب ولا إعلانات، ومصادرك وكلماتك تبقى في جهازك",
             "en": "No account, no ads, and your sources and words stay on your device"
+          }
+        ],
+        "access": [
+          {
+            "ar": "تشغيل الصوت في الخلفية: لمتابعة قراءة الخبر والشاشة مغلقة",
+            "en": "Background audio: to keep reading a story aloud with the screen off"
+          },
+          {
+            "ar": "الإنترنت: لجلب الأخبار من مواقعها مباشرة",
+            "en": "Internet: to get the news directly from its sites"
+          },
+          {
+            "ar": "العمل بعد تشغيل الجهاز: ليستمر التحديث التلقائي إن اخترته",
+            "en": "Run after a restart: to keep refreshing by itself, if you chose that"
           }
         ],
         "pictures": {
@@ -688,5 +712,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T06:46:44Z"
+  "generatedAt": "2026-12-30T06:51:38Z"
 }
