@@ -186,6 +186,7 @@ object Installer {
     }
 
     private fun fail(context: Context, pkg: String, message: Int) {
+        sessions.remove(pkg)?.let { abandon(context.packageManager.packageInstaller, it) }
         set(pkg, TaskState.Failed(Settings.localized(context).getString(message)))
         finished.remove(pkg)?.complete(Unit)
     }
@@ -423,7 +424,7 @@ object Installer {
 
     private fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it) }
 
-    private suspend fun install(context: Context, apk: File, pkg: String, byUser: Boolean) = withContext(Dispatchers.IO) {
+    internal suspend fun install(context: Context, apk: File, pkg: String, byUser: Boolean) = withContext(Dispatchers.IO) {
         val installer = context.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
             setAppPackageName(pkg)
@@ -433,6 +434,8 @@ object Installer {
             }
         }
         sessions.remove(pkg)?.let { abandon(installer, it) }
+        // Those of an earlier run: the phone allows an app 50, and each holds a copy of its APK.
+        installer.mySessions.map { it.sessionId }.filter { it !in sessions.values }.forEach { abandon(installer, it) }
         val sessionId = installer.createSession(params)
         sessions[pkg] = sessionId
         installer.openSession(sessionId).use { session ->
@@ -481,7 +484,9 @@ object Installer {
             return
         }
         forget(pkg)
-        sessions.remove(pkg)
+        val session = sessions.remove(pkg)
+        // One that ended without installing may still be open, as when a confirmation was not shown.
+        if (session != null && status != PackageInstaller.STATUS_SUCCESS) abandon(context.packageManager.packageInstaller, session)
         targets.remove(pkg)
         apkPath?.let { path -> io.launch { File(path).delete() } }
         when (status) {
@@ -506,9 +511,9 @@ class InstallReceiver : BroadcastReceiver() {
             XLog.i("$pkg needs confirmation, byUser=${intent.getBooleanExtra(EXTRA_BY_USER, false)}")
             if (confirm == null || !intent.getBooleanExtra(EXTRA_BY_USER, false)) {
                 // An automatic update can't show a confirmation: leave the app with its
-                // Update button and the update notification instead.
-                Installer.onResult(context, pkg, intent.getStringExtra(EXTRA_APK),
-                    PackageInstaller.STATUS_FAILURE_ABORTED, null)
+                // Update button and the update notification instead. Its file stays, so neither
+                // that button nor the next check downloads it again.
+                Installer.onResult(context, pkg, null, PackageInstaller.STATUS_FAILURE_ABORTED, null)
                 return
             }
             if (!Installer.showConfirmation(context, confirm, pkg)) {
