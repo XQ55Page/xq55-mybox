@@ -101,6 +101,14 @@ class MainActivity : ComponentActivity() {
     private val notifPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
+    /** Tapped before the store was allowed to install apps; they go on once it is. */
+    private var held = emptyList<StoreApp>()
+    private val installPermission = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        val apps = held
+        held = emptyList()
+        if (packageManager.canRequestPackageInstalls()) install(apps)
+    }
+
     /** Light or dark chosen in the store wins over the phone's from the first frame. */
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
@@ -139,12 +147,13 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** Installs or updates [apps]. Without the install permission it opens its settings screen once. */
-    private fun install(apps: List<StoreApp>) {
+    /** Installs or updates [apps]. Without the install permission it opens its settings screen once, and goes on after it. */
+    internal fun install(apps: List<StoreApp>) {
         if (!packageManager.canRequestPackageInstalls()) {
             // Ask the user (once) to allow this store to install apps.
             try {
-                startActivity(
+                held = apps
+                installPermission.launch(
                     Intent(SysSettings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))
                 )
             } catch (e: ActivityNotFoundException) {
