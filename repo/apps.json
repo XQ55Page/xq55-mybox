@@ -373,8 +373,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 124,
-      "versionName": "13.3",
+      "versionCode": 125,
+      "versionName": "13.4",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -383,14 +383,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 966671222,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.3-124/xq55-launcher-13.3.apk",
+      "assetId": 968417833,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.4-125/xq55-launcher-13.4.apk",
       "size": 1475043,
-      "sha256": "4e46f58dcdca3ab5ec84fd31e060cd0022f2c708b0c3b4a94aaebcfbb23c1bc8",
-      "changelog": "13.3 XQ55 colors and colored icons are now the default in Settings and menus. To go back: Settings, Look, turn on Wallpaper colors or set Settings icons to Outlined. What you chose before stays, and your home screen does not change.",
-      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل الآن في الإعدادات والقوائم. للرجوع افتح الإعدادات ثم قسم الشكل، وفعل ألوان الخلفية أو اختر أيقونات خطية. ما اخترته من قبل يبقى، ولا تتغير شاشتك الرئيسية.",
-      "updatedAt": "2026-12-29T18:09:43Z",
-      "release": "xq55-launcher-v13.3-124",
+      "sha256": "d2307d584801cb75f3f33a9208beadb3f90f47a855fdc21d4fda647a823f3190",
+      "changelog": "13.4 Folders: the small icons of a closed folder stand where they are when it opens, with 3 or 4 columns. Three columns are no longer far apart. A new choice opens folders in a window instead of the full screen. Shortcuts can go into folders too. Back leaves Settings in one press.",
+      "changelogAr": "أماكن الأيقونات المصغرة في المجلد المغلق تطابق أماكنها عند فتحه مع 3 أو 4 أعمدة، ولم تعد الأعمدة الثلاثة متباعدة. وخيار جديد يفتح المجلد في نافذة بدل ملء الشاشة. ويمكن وضع الاختصارات داخل المجلدات. وزر الرجوع يخرج من الإعدادات بضغطة واحدة.",
+      "updatedAt": "2026-12-30T00:35:19Z",
+      "release": "xq55-launcher-v13.4-125",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-29T20:37:21Z"
+  "generatedAt": "2026-12-30T00:35:26Z"
 }
