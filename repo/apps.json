@@ -584,7 +584,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.9-28/xq55-news-1.9.apk",
       "size": 7108054,
       "sha256": "11618b8409ecad48425d0307286f9a04d2973c931d69fea2e264cbc21ee21b98",
-      "changelog": "1.9: repeated news joined, podcasts, a summary of a story, and a crash report",
+      "changelog": "Repeated news from several sources is joined into one story, podcasts play inside the app with 14 technology podcasts ready on the Sources page, a button sums up a story on your device, and a crash report stays on your device and leaves it only if you share it",
       "changelogAr": "جمع الخبر المكرر من عدة مصادر في خبر واحد، والبودكاست داخل التطبيق مع 14 بودكاست تقني جاهز في صفحة المصادر، وزر لتلخيص الخبر في جهازك، وتقرير عطل يبقى في جهازك ولا يخرج إلا إذا شاركته.",
       "updatedAt": "2026-12-30T23:24:23Z",
       "release": "xq55-news-v1.9-28",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T23:24:29Z"
+  "generatedAt": "2026-12-30T23:26:17Z"
 }
