@@ -354,8 +354,8 @@
         "en": "Run after a restart: to keep refreshing by itself, if you chose that"
       },
       "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK": {
-        "ar": "تشغيل الصوت في الخلفية: لمتابعة قراءة الخبر والشاشة مغلقة",
-        "en": "Background audio: to keep reading a story aloud with the screen off"
+        "ar": "تشغيل الصوت في الخلفية: لتستمر القراءة والدبلجة والبودكاست عند الخروج من التطبيق أو إطفاء الشاشة",
+        "en": "Background audio: so reading, dubbing and podcasts go on when you leave the app or the screen is off"
       }
     }
   },
