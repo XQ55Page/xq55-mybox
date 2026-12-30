@@ -373,8 +373,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 127,
-      "versionName": "13.6",
+      "versionCode": 128,
+      "versionName": "13.7",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -383,14 +383,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 969693482,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.6-127/xq55-launcher-13.6.apk",
-      "size": 1729596,
-      "sha256": "f7221e98af1a77b5c2f06ff025a1d2fa7ac122ae87def44fe0b8cf902aff9808",
-      "changelog": "13.6 XQ55 icons now cover 1058 phone apps, up from 588. If you use them, more of your apps get a drawing after the update. Your other icons and settings stay as they are.",
-      "changelogAr": "أيقونات XQ55 تشمل الآن 1058 من تطبيقات الهاتف بعد أن كانت 588. إن كنت تستخدمها فستظهر رسمات لتطبيقات أكثر بعد التحديث. وتبقى أيقوناتك وإعداداتك الأخرى كما هي.",
-      "updatedAt": "2026-12-30T05:44:25Z",
-      "release": "xq55-launcher-v13.6-127",
+      "assetId": 969852718,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.7-128/xq55-launcher-13.7.apk",
+      "size": 1475043,
+      "sha256": "c9a4eab81361c55da358dc987d8a8280fbe9a58c434eafc43ca3579ee286057b",
+      "changelog": "13.7 The XQ55 icons for apps are removed for now. If you used them, your apps show their own icons again. Your layout, other icon packs and settings stay as they are.",
+      "changelogAr": "أزيلت أيقونات XQ55 للتطبيقات مؤقتا. إن كنت تستخدمها فستعود أيقونات التطبيقات الأصلية. ويبقى الترتيب وحزم الأيقونات الأخرى والإعدادات كما هي.",
+      "updatedAt": "2026-12-30T06:23:21Z",
+      "release": "xq55-launcher-v13.7-128",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T06:01:30Z"
+  "generatedAt": "2026-12-30T06:23:26Z"
 }
