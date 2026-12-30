@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 31,
-      "versionName": "1.16.0",
+      "versionCode": 33,
+      "versionName": "1.17.1",
       "minSdk": 30,
       "name": "XQ55 File Manager",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -712,5 +712,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T07:35:06Z"
+  "generatedAt": "2026-12-30T07:56:26Z"
 }
