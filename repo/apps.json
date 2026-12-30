@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 30,
-      "versionName": "1.15.0",
+      "versionCode": 31,
+      "versionName": "1.16.0",
       "minSdk": 30,
       "name": "XQ55 File Manager",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -252,8 +252,8 @@
       "page": {
         "features": [
           {
-            "ar": "ينسخ الملفات وينقلها ويفتح الأرشيفات",
-            "en": "Copies and moves files, and opens archives"
+            "ar": "ينسخ الملفات وينقلها، ويفتح الأرشيفات، ويثبت ملفات APK",
+            "en": "Copies and moves files, opens archives and installs APK files"
           },
           {
             "ar": "خزنة مشفرة لملفاتك الخاصة",
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T05:44:29Z"
+  "generatedAt": "2026-12-30T05:45:46Z"
 }
