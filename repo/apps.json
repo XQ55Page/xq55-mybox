@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 59,
-      "versionName": "3.5.4",
+      "versionCode": 60,
+      "versionName": "3.5.5",
       "name": "XQ55 Calendar",
       "minSdk": 29,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 969942424,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.5.4-59/xq55-calendar-3.5.4.apk",
-      "size": 2911278,
-      "sha256": "94f92bba791610621878aa1c672e3a0425f5caf9edc87b98b44f60c4efc01539",
-      "changelog": "A calendar named Task is found as the tasks calendar without choosing it in Settings; one named Tasks still comes first. London has Fajr and Isha all summer",
-      "changelogAr": "التقويم الذي اسمه مهمة أو Task يُعرف الآن تقويما للمهام دون اختياره من الإعدادات، والأولوية تبقى لتقويم المهام و Tasks. وتظهر الفجر والعشاء في لندن طوال الصيف",
-      "updatedAt": "2026-12-30T06:42:33Z",
-      "release": "xq55-calendar-v3.5.4-59",
+      "assetId": 973696753,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.5.5-60/xq55-calendar-3.5.5.apk",
+      "size": 2919470,
+      "sha256": "f49e51f59bd3be925d0bda38c7cfee3035aaf02d728ef6d740f3777211982a81",
+      "changelog": "The colours of the app and the widgets follow your wallpaper from Android 12, and colours you chose yourself stay. XQ55 colours are an option in Settings, Colours, App colours. Today is clearer with the wallpaper colours",
+      "changelogAr": "ألوان التطبيق والويدجت تتبع خلفية جهازك تلقائيا من أندرويد 12، ومن اختار ألوانا بنفسه يبقى اختياره. ألوان XQ55 خيار في الإعدادات ثم الألوان ثم ألوان التطبيق. ويوم اليوم أوضح مع ألوان الجهاز.",
+      "updatedAt": "2026-12-30T19:42:03Z",
+      "release": "xq55-calendar-v3.5.5-60",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T19:30:53Z"
+  "generatedAt": "2026-12-30T19:42:08Z"
 }
