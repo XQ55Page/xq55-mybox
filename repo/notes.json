@@ -68,5 +68,8 @@
   },
   "xq55-calendar-v3.6.0-61": {
     "en": "The place of an event opens in maps, links in its notes open with a tap, and a button joins the meeting. You can copy an event, add one from another app, and start with an event, a task or a search by holding the app's icon. The app asks before you leave without saving, and the next prayer is marked under the month."
+  },
+  "xq55-launcher-v14.4-135": {
+    "en": "A new choice for folders, off until you turn it on: a tap on a folder opens its first app, and a swipe up opens the folder. If the launcher ever stops, a crash report appears in About. It stays on your device, and you can read it, share it or delete it."
   }
 }
