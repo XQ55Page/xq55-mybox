@@ -514,8 +514,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 12,
-      "versionName": "1.6.1",
+      "versionCode": 14,
+      "versionName": "1.7",
       "minSdk": 29,
       "name": "XQ55 News",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T03:32:02Z"
+  "generatedAt": "2026-12-30T03:33:42Z"
 }
