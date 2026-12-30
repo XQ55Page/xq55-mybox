@@ -558,8 +558,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 20,
-      "versionName": "1.7.6",
+      "versionCode": 21,
+      "versionName": "1.7.7",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -567,14 +567,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 970685488,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.6-20/xq55-news-1.7.6.apk",
-      "size": 6988149,
-      "sha256": "ba5af1b73574f29798678643e2444f975053a4d896f031dae41bf33ff67d7906",
-      "changelog": "1.7.6: three Chinese sources that do not work are gone",
-      "changelogAr": "حذف ثلاثة مصادر صينية لا تعمل: 36Kr و Leiphone و GeekPark",
-      "updatedAt": "2026-12-30T09:23:56Z",
-      "release": "xq55-news-v1.7.6-20",
+      "assetId": 970813829,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.7-21/xq55-news-1.7.7.apk",
+      "size": 6992245,
+      "sha256": "f22bb0f04fb6abaa9d42558c1b45dfebe79e1afd316b952c0075bc5c85424136",
+      "changelog": "1.7.7: pictures arrive sooner",
+      "changelogAr": "صور الأخبار تظهر أسرع، وتجهز مسبقا على شبكة Wi-Fi",
+      "updatedAt": "2026-12-30T09:51:46Z",
+      "release": "xq55-news-v1.7.7-21",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -756,5 +756,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T09:36:17Z"
+  "generatedAt": "2026-12-30T09:51:51Z"
 }
