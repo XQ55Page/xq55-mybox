@@ -114,7 +114,37 @@
         "ar": "يعمل دون إنترنت، ولا إذن له للاتصال بالشبكة",
         "en": "Works offline, with no permission for the network"
       }
-    ]
+    ],
+    "permissions": {
+      "android.permission.MANAGE_EXTERNAL_STORAGE": {
+        "ar": "الوصول إلى كل الملفات: لعرض ملفاتك وإدارتها",
+        "en": "All files access: to show and manage your files"
+      },
+      "android.permission.POST_NOTIFICATIONS": {
+        "ar": "الإشعارات: لمتابعة النسخ والنقل",
+        "en": "Notifications: to follow copies and moves"
+      },
+      "android.permission.REQUEST_INSTALL_PACKAGES": {
+        "ar": "تثبيت التطبيقات: لتسليم ملف APK تفتحه إلى مثبت أندرويد",
+        "en": "Install apps: to hand an APK file you open to the Android installer"
+      },
+      "android.permission.REQUEST_DELETE_PACKAGES": {
+        "ar": "طلب إلغاء التثبيت: لحذف تطبيق من قائمته",
+        "en": "Request uninstall: to remove an app from its list"
+      },
+      "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK": {
+        "ar": "تشغيل الصوت في الخلفية: لمتابعة الاستماع والشاشة مغلقة",
+        "en": "Background audio: to keep playing with the screen off"
+      },
+      "android.permission.RECEIVE_BOOT_COMPLETED": {
+        "ar": "العمل بعد تشغيل الجهاز: لتستمر الوصفات التي جدولتها",
+        "en": "Run after a restart: to keep the recipes you scheduled"
+      },
+      "android.permission.USE_BIOMETRIC": {
+        "ar": "البصمة: لفتح الخزنة",
+        "en": "Fingerprint: to open the vault"
+      }
+    }
   },
   "com.xq55.guard": {
     "features": [
