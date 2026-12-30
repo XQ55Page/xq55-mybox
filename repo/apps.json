@@ -266,11 +266,11 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-ar-1.webp?v=48ea362a94",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-ar-1.webp?v=763f12ef14",
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-ar-2.webp?v=2f89ceb97a"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-en-1.webp?v=97fa940308",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-en-1.webp?v=18219eb9c3",
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-en-2.webp?v=e5a174335f"
           ]
         }
@@ -335,22 +335,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 66,
-      "versionName": "0.15.2",
+      "versionCode": 67,
+      "versionName": "0.15.3",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 970147079,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.2-66/xq55-keyboard-0.15.2.apk",
-      "size": 33198925,
-      "sha256": "a426bf35823f6a85489180cc453464659e12fa1fbc2cef73ef39c71a90b45441",
-      "changelog": "0.15.2: no ML Kit usage reports; shortcuts and per-app language kept out of backup",
-      "changelogAr": "لا بيانات استعمال لمكتبة الترجمة، والاختصارات خارج النسخ الاحتياطي",
-      "updatedAt": "2026-12-30T07:28:03Z",
-      "release": "xq55-keyboard-v0.15.2-66",
+      "assetId": 970374309,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.3-67/xq55-keyboard-0.15.3.apk",
+      "size": 33215309,
+      "sha256": "e2befa707f8dc37b8cca468b416b40722d7337c036fc94144c78a12177903805",
+      "changelog": "0.15.3: microphone request only from the keyboard, with a one-time code",
+      "changelogAr": "طلب إذن الميكروفون لا يظهر إلا من زر الصوت في اللوحة",
+      "updatedAt": "2026-12-30T08:17:14Z",
+      "release": "xq55-keyboard-v0.15.3-67",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -373,8 +373,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 129,
-      "versionName": "13.8",
+      "versionCode": 130,
+      "versionName": "13.9",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -383,14 +383,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 970180961,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.8-129/xq55-launcher-13.8.apk",
+      "assetId": 970373917,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.9-130/xq55-launcher-13.9.apk",
       "size": 1475043,
-      "sha256": "d1abe078fe19faeb7be7209effbbbd4cffcf9bc0a7aa92f6a9cf6735ac348f03",
-      "changelog": "13.8 Fixes after a full check. A device without a file window now shows a message instead of closing the launcher. An image you pick for an icon is no longer lost if Android closes the launcher meanwhile. A shortcut without an icon of its own shows the new icon of its app after an update.",
-      "changelogAr": "إصلاحات بعد فحص شامل. إذا لم تتوفر نافذة اختيار الملفات في جهازك فستظهر رسالة بدل توقف اللانشر. ولا تضيع الصورة التي تختارها لأيقونة إذا أغلق النظام اللانشر أثناء الاختيار. والاختصار الذي ليس له أيقونة خاصة يعرض أيقونة تطبيقه الجديدة بعد تحديث التطبيق.",
-      "updatedAt": "2026-12-30T07:35:01Z",
-      "release": "xq55-launcher-v13.8-129",
+      "sha256": "520b2f14324c32c8d72ab3f1b96008b20a7b6f323b33ce52c815b329393b3cda",
+      "changelog": "13.9 Two new choices for how a folder opens: a panel from the bottom, close to your thumb, or a small window next to the folder. Find them in Settings, Folders, Open folder. Full screen stays the default, and your choice does not change.",
+      "changelogAr": "خياران جديدان لفتح المجلد: لوحة من الأسفل قريبة من الإبهام، أو نافذة صغيرة بجانب المجلد. تجدهما في الإعدادات ثم المجلدات ثم المجلد المفتوح. ويبقى ملء الشاشة هو التلقائي، ولا يتغير اختيارك السابق.",
+      "updatedAt": "2026-12-30T08:17:09Z",
+      "release": "xq55-launcher-v13.9-130",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -712,5 +712,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T07:59:33Z"
+  "generatedAt": "2026-12-30T08:17:24Z"
 }
