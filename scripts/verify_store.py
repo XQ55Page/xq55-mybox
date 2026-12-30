@@ -142,6 +142,32 @@ def tap_texts(xml, texts):
             time.sleep(0.3)
     return n
 
+def changed_since_start():
+    """Apps added, released or withdrawn in the store list while this check runs, as {package: name}.
+    The store on the phone reads the list as it is now, the check the one it started with."""
+    try:
+        now = json.loads(sh("gh", "api", "-H", "Accept: application/vnd.github.raw+json",
+                            f"repos/{REPO}/contents/repo/apps.json"))["apps"]
+    except Exception as e:
+        print("could not read the list as it is now:", str(e)[-200:], flush=True)
+        return {}
+    before = {a["packageName"]: a.get("available", True) for a in index}
+    after = {a["packageName"]: a.get("available", True) for a in now}
+    names = {a["packageName"]: a["name"] for a in index + now}
+    return {p: n for p, n in names.items() if before.get(p) != after.get(p)}
+
+def install_buttons(xml):
+    """The app name above each Install button in the store's list; "" when it is off the screen."""
+    texts = [t for t in re.findall(r'text="([^"]*)"', xml) if t]
+    out, name = [], ""
+    for i, t in enumerate(texts):
+        if re.match(r"Version\s", t):  # a card reads: name, summary, version, button
+            name = texts[i - 2] if i >= 2 else ""
+        elif t == "Install":
+            out.append(name)
+            name = ""
+    return out
+
 store = "com.xq55.mybox"
 others = [a["packageName"] for a in index if a["packageName"] != store and a.get("available", True)]
 # Apps marked "coming soon" must show Soon and must not get installed from the store.
@@ -220,15 +246,22 @@ elif installed_code(store) is not None:
     adb("shell", "am", "force-stop", store, check=False)
     adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
     time.sleep(10)
-    seen = ""
+    seen, buttons = "", []
     for _ in range(3):
-        seen += ui()
+        xml = ui()
+        seen += xml
+        buttons += install_buttons(xml)
         adb("shell", "input", "swipe", str(w // 2), str(h * 4 // 5), str(w // 2), str(h // 4), "600", check=False)
         time.sleep(2)
-    still_install = len(re.findall(r'text="Install"', seen))
+    changed = changed_since_start()
+    if changed:  # a button without a name above it may be one of theirs
+        print("changed in the store list during this check, not counted:", ", ".join(changed.values()), flush=True)
+        buttons = [b for b in buttons if b and b not in changed.values()]
+    others = [p for p in others if p not in changed]
+    soon = [p for p in soon if p not in changed]
     left = [p for p in others if installed_code(p) is None]
-    if still_install and not left:
-        left = [f"store still shows Install {still_install} time(s)"]
+    if buttons and not left:
+        left = ["store still shows Install for " + ", ".join(sorted({b or "an app" for b in buttons}))]
     for p in soon:
         if installed_code(p) is not None:
             left.append(f"{p} is coming soon but got installed")
@@ -242,6 +275,7 @@ elif installed_code(store) is not None:
                  f"tapped {tapped}, confirmed {confirms}, tapped again {retaps}, "
                  f"{len(others) - len(left)}/{len(others)} installed in {int(time.time() - start)}s, "
                  f"{sum('Session was abandoned' in l for l in mine)} confirmation(s) dropped by the store"
+                 + (f"; changed during the check: {', '.join(changed.values())}" if changed else "")
                  + (f"; missing: {', '.join(left)}" if left else "")))
 
 # Third check: without internet the store still lists the apps from its saved list and says so,
