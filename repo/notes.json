@@ -37,5 +37,11 @@
   },
   "xq55-system-info-v4.9-42": {
     "en": "The battery is no longer shown as good with a green mark only because Android reports no fault, since Android does not measure its wear. It now says that no fault is reported, with a clearer explanation"
+  },
+  "xq55-news-v1.8-26": {
+    "en": "A new layout called Front page, with a main story, what is new from every source, then your folders. A clearer story page with the reading time and a line that shows how far you have read"
+  },
+  "xq55-docs-v9.7-80": {
+    "en": "The colours follow your wallpaper from the first start, and what you chose yourself stays. For XQ55 colours, open Appearance and choose them"
   }
 }
