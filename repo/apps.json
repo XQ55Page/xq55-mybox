@@ -417,8 +417,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 130,
-      "versionName": "13.9",
+      "versionCode": 131,
+      "versionName": "14.0",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -427,14 +427,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 970373917,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.9-130/xq55-launcher-13.9.apk",
+      "assetId": 970742707,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.0-131/xq55-launcher-14.0.apk",
       "size": 1475043,
-      "sha256": "520b2f14324c32c8d72ab3f1b96008b20a7b6f323b33ce52c815b329393b3cda",
-      "changelog": "13.9 Two new choices for how a folder opens: a panel from the bottom, close to your thumb, or a small window next to the folder. Find them in Settings, Folders, Open folder. Full screen stays the default, and your choice does not change.",
-      "changelogAr": "خياران جديدان لفتح المجلد: لوحة من الأسفل قريبة من الإبهام، أو نافذة صغيرة بجانب المجلد. تجدهما في الإعدادات ثم المجلدات ثم المجلد المفتوح. ويبقى ملء الشاشة هو التلقائي، ولا يتغير اختيارك السابق.",
-      "updatedAt": "2026-12-30T08:17:09Z",
-      "release": "xq55-launcher-v13.9-130",
+      "sha256": "849e5c3559262c19bb00ce8fe2a6a5a5d0e6459a5a80257c940350ca22d0122e",
+      "changelog": "14.0 Folders can open as a popup right over their icon: small, as wide as their apps, with the rest of the home screen in sight. Choose it in Settings, Folders, Open folder. It replaces Next to the folder, and the panel from the bottom is removed. If you used the panel, folders open in full screen.",
+      "changelogAr": "يمكن أن يفتح المجلد منبثقا فوق أيقونته نفسها: صغيرا بحجم تطبيقاته، وبقية الشاشة الرئيسية ظاهرة. اختره من الإعدادات ثم المجلدات ثم المجلد المفتوح. وهو بدل خيار بجانب المجلد، وحذفت اللوحة من الأسفل. إن كنت تستخدم اللوحة فستفتح المجلدات بملء الشاشة.",
+      "updatedAt": "2026-12-30T09:36:08Z",
+      "release": "xq55-launcher-v14.0-131",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -756,5 +756,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T09:24:21Z"
+  "generatedAt": "2026-12-30T09:36:17Z"
 }
