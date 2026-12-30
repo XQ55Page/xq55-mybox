@@ -444,7 +444,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.4-135/xq55-launcher-14.4.apk",
       "size": 1479251,
       "sha256": "84c37b71e41cc30fdab5f7e84c2bde6bf1fc221e7fda35171eab092b948fc7f7",
-      "changelog": "14.4 Folder tap opens its first app, and a crash report you can share",
+      "changelog": "A new choice for folders, off until you turn it on: a tap on a folder opens its first app, and a swipe up opens the folder. If the launcher ever stops, a crash report appears in About. It stays on your device, and you can read it, share it or delete it.",
       "changelogAr": "خيار جديد للمجلدات متوقف حتى تشغله، الضغط على المجلد يفتح أول تطبيق فيه والسحب لأعلى يفتح المجلد. وإذا توقف اللانشر يوما ظهر في حول التطبيق تقرير عن العطل يبقى في جهازك، تراه وتشاركه أو تحذفه.",
       "updatedAt": "2026-12-30T22:59:44Z",
       "release": "xq55-launcher-v14.4-135",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T22:59:49Z"
+  "generatedAt": "2026-12-30T23:01:41Z"
 }
