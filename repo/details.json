@@ -111,8 +111,8 @@
         "en": "An encrypted vault for your private files"
       },
       {
-        "ar": "يتصل بخوادم شبكتك ويشارك الملفات معها",
-        "en": "Connects to the servers on your network and shares files"
+        "ar": "يعمل دون إنترنت، ولا إذن له للاتصال بالشبكة",
+        "en": "Works offline, with no permission for the network"
       }
     ]
   },
