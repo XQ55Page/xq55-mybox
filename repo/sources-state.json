@@ -45,13 +45,13 @@
     "versionCode": 40
   },
   "XQ55Page/xq55-news": {
-    "sha": "723a4e263313cf0df58da3e81b8215e2e3af2943",
+    "sha": "50e89b7a1c37b3af1016223dcb55162a0ec5dfd7",
     "package": "com.xq55.news",
-    "versionCode": 19
+    "versionCode": 20
   },
   "XQ55Page/xq55-file-manager": {
-    "sha": "7438b21baad4c0b7e5eb6527c8170d95deebfedc",
+    "sha": "2922114ab2a3eb255fdbd34df5cd319df7d012b3",
     "package": "com.xq55.filemanager",
-    "versionCode": 33
+    "versionCode": 34
   }
 }

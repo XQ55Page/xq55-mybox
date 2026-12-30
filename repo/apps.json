@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 33,
-      "versionName": "1.17.1",
+      "versionCode": 34,
+      "versionName": "1.17.2",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -250,14 +250,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 970499318,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.1-33/xq55-file-manager-1.17.1.apk",
-      "size": 50001952,
-      "sha256": "9efdb015d2fd9496ac4563ece44c6001e7e83d2970e381899295ba6b14822ba1",
-      "changelog": "1.17.1: Correct mistakes found in a reading of the whole app",
-      "changelogAr": "إصلاحات بعد مراجعة التطبيق كله. لا يضيع ملف عند استبداله أو نقله في مجلد أضفته إذا رفضت الوحدة خطوة في المنتصف، ولا عند النقل بصلاحيات الجذر إذا انقطعت القراءة، ولا يفرغ مجلد محمي. وتستخرج الروابط في أرشيفات TAR بمحتواها بدل ملفات فارغة. ويتأكد تحليل التخزين قبل الحذف من بقاء نسخة أخرى ومن أن المجلد ما زال فارغا. ولا يختلط ملفان عند الحفظ في المحررات. ويحذف موقع الصورة من كل ملاحظاتها. وتقفل الخزنة إذا أظلمت الشاشة أثناء فتحها. ولا يغلق التطبيق عند صفحة PDF تالفة أو كتاب فيه اسم غريب أو مشاركة آلاف الملفات. وتبقى المجلدات المفتوحة في الشجرة كما كانت بعد العودة",
-      "updatedAt": "2026-12-30T08:44:03Z",
-      "release": "xq55-file-manager-v1.17.1-33",
+      "assetId": 970685730,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.2-34/xq55-file-manager-1.17.2.apk",
+      "size": 50006048,
+      "sha256": "bc7071372b9ae2fb6e5025cd717b051415a6e24cc5d01adec009f85dacbe956b",
+      "changelog": "1.17.2: a link to the privacy policy in the settings",
+      "changelogAr": "رابط سياسة الخصوصية في آخر الإعدادات. تفتح الصفحة في متصفح جهازك، ويبقى التطبيق دون إذن الإنترنت",
+      "updatedAt": "2026-12-30T09:24:15Z",
+      "release": "xq55-file-manager-v1.17.2-34",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -558,8 +558,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 19,
-      "versionName": "1.7.5",
+      "versionCode": 20,
+      "versionName": "1.7.6",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -567,14 +567,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 970571567,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.5-19/xq55-news-1.7.5.apk",
+      "assetId": 970685488,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.6-20/xq55-news-1.7.6.apk",
       "size": 6988149,
-      "sha256": "41b1c4bb310442d4981d6e74db55fb67dd1b3df6aa9c9b2dd6792fcc19374201",
-      "changelog": "1.7.5: four more ways to show the news, and titles that are never cut",
-      "changelogAr": "أربعة أشكال جديدة لعرض الأخبار، وخيار عناوين بلا انقطاع",
-      "updatedAt": "2026-12-30T08:59:49Z",
-      "release": "xq55-news-v1.7.5-19",
+      "sha256": "ba5af1b73574f29798678643e2444f975053a4d896f031dae41bf33ff67d7906",
+      "changelog": "1.7.6: three Chinese sources that do not work are gone",
+      "changelogAr": "حذف ثلاثة مصادر صينية لا تعمل: 36Kr و Leiphone و GeekPark",
+      "updatedAt": "2026-12-30T09:23:56Z",
+      "release": "xq55-news-v1.7.6-20",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -756,5 +756,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T08:59:57Z"
+  "generatedAt": "2026-12-30T09:24:21Z"
 }
