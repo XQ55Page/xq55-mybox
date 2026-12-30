@@ -15,9 +15,9 @@
     "versionCode": 77
   },
   "XQ55Page/xq55-website": {
-    "sha": "da2203786b6fac44840fad2ad86354be7174510d",
+    "sha": "c1b886020154bfc5ac9d2962f03558578f61f79c",
     "package": "com.xq55.website",
-    "versionCode": 38
+    "versionCode": 39
   },
   "XQ55Page/xq55-launcher": {
     "sha": "0309cbd32730d003b2f0fdc2ec4def30c0e569bd",
@@ -30,9 +30,9 @@
     "versionCode": 64
   },
   "XQ55Page/xq55-calendar": {
-    "sha": "a759723c8563512ecf3b00411fae6f791a7fa7cc",
+    "sha": "090c5c8a3cdc24da8cc049295e49138144ce04d5",
     "package": "com.xq55.calendar",
-    "versionCode": 57
+    "versionCode": 59
   },
   "XQ55Page/xq55-guard": {
     "sha": "278f53aa78e3519f11cff66794e3b73eab59ad53",

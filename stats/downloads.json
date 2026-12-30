@@ -530,7 +530,7 @@
   },
   "store-v1.0.51": {
    "app": "store",
-   "count": 446
+   "count": 450
   },
   "xq55-website-v3.2.0-38": {
    "app": "xq55-website",
@@ -554,11 +554,11 @@
   },
   "xq55-docs-v9.4-77": {
    "app": "xq55-docs",
-   "count": 382
+   "count": 384
   },
   "xq55-calendar-v3.5.1-56": {
    "app": "xq55-calendar",
-   "count": 78
+   "count": 82
   },
   "xq55-browser-v5.8-41": {
    "app": "xq55-browser",
@@ -594,6 +594,14 @@
   },
   "store-v1.0.52": {
    "app": "store",
+   "count": 0
+  },
+  "xq55-website-v3.2.1-39": {
+   "app": "xq55-website",
+   "count": 0
+  },
+  "xq55-calendar-v3.5.4-59": {
+   "app": "xq55-calendar",
    "count": 0
   }
  },
@@ -633,11 +641,11 @@
    "xq55-website": 816
   },
   "2026-12-30": {
-   "store": 3177,
+   "store": 3181,
    "xq55-browser": 1326,
-   "xq55-calendar": 1010,
+   "xq55-calendar": 1014,
    "xq55-click": 1135,
-   "xq55-docs": 4042,
+   "xq55-docs": 4044,
    "xq55-guard": 430,
    "xq55-keyboard": 417,
    "xq55-launcher": 953,
