@@ -379,22 +379,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 67,
-      "versionName": "0.15.3",
+      "versionCode": 68,
+      "versionName": "0.15.4",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 970374309,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.3-67/xq55-keyboard-0.15.3.apk",
-      "size": 33215309,
-      "sha256": "e2befa707f8dc37b8cca468b416b40722d7337c036fc94144c78a12177903805",
-      "changelog": "0.15.3: microphone request only from the keyboard, with a one-time code",
-      "changelogAr": "طلب إذن الميكروفون لا يظهر إلا من زر الصوت في اللوحة",
-      "updatedAt": "2026-12-30T08:17:14Z",
-      "release": "xq55-keyboard-v0.15.3-67",
+      "assetId": 973318494,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.4-68/xq55-keyboard-0.15.4.apk",
+      "size": 33198925,
+      "sha256": "8624ebc177697a5e47cedee3436561bc737a3f5a854bd716ac1f8c35573d17f2",
+      "changelog": "0.15.4: phone colours are the default again from Android 12; XQ55 colours and the XQ55 style are options",
+      "changelogAr": "ألوان جهازك هي الأصل، وألوان XQ55 ونمطها خياران",
+      "updatedAt": "2026-12-30T18:19:45Z",
+      "release": "xq55-keyboard-v0.15.4-68",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -558,8 +558,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 23,
-      "versionName": "1.7.9",
+      "versionCode": 24,
+      "versionName": "1.7.10",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -567,14 +567,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 973169863,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.9-23/xq55-news-1.7.9.apk",
+      "assetId": 973319059,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.10-24/xq55-news-1.7.10.apk",
       "size": 7004533,
-      "sha256": "7dddb91adb6c5f062d28336baf24380fc611e9d7095b7aaa73747c20abd2a0f1",
-      "changelog": "1.7.9: titles keep the side of their language, steadier addresses for cnBeta and TMTPost",
-      "changelogAr": "العنوان العربي يمينا والإنجليزي يسارا مهما كانت لغة التطبيق، وعنوانان أثبت لمصدري cnBeta و TMTPost",
-      "updatedAt": "2026-12-30T17:50:45Z",
-      "release": "xq55-news-v1.7.9-23",
+      "sha256": "84fc79f0aa133c27be1ac009a4388e4f7f6abf8550eea2fd18bcabce70ca49ce",
+      "changelog": "1.7.10: the colors of the device come first, those of XQ55 are a setting",
+      "changelogAr": "",
+      "updatedAt": "2026-12-30T18:20:03Z",
+      "release": "xq55-news-v1.7.10-24",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -623,8 +623,8 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 40,
-      "versionName": "4.7",
+      "versionCode": 41,
+      "versionName": "4.8",
       "name": "XQ55 System Info",
       "minSdk": 29,
       "permissions": [
@@ -632,14 +632,14 @@
         "android.permission.NFC",
         "android.permission.READ_BASIC_PHONE_STATE"
       ],
-      "assetId": 969901620,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.7-40/xq55-system-info-4.7.apk",
+      "assetId": 973318809,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.8-41/xq55-system-info-4.8.apk",
       "size": 4095605,
-      "sha256": "5606dae4c22119ddbe4e755712d435606b278ec85fb91b2e49a207ac2bf9195c",
-      "changelog": "4.7: fix a crash without a file picker and protect the history of measurements",
-      "changelogAr": "لا يغلق التطبيق عند الحفظ على أجهزة بلا تطبيق لاختيار الملفات، وسجل القياسات محمي إذا تعذرت قراءته، ومستشعر بلا حد معلن لا يخفي قسم المستشعرات، ولا تظهر القيمة -0.",
-      "updatedAt": "2026-12-30T06:33:47Z",
-      "release": "xq55-system-info-v4.7-40",
+      "sha256": "f5e7fd807dc94727a9a2480ee976a1518fd9f0ddd86163818cce2c7909da7f5f",
+      "changelog": "4.8: the colors of the device from the first start, XQ55 colors as a setting",
+      "changelogAr": "ألوان خلفية الجهاز هي الأصل منذ أندرويد 12، وألوان XQ55 خيار في الإعدادات، ثم الألوان. من اختار بنفسه يبقى اختياره.",
+      "updatedAt": "2026-12-30T18:19:48Z",
+      "release": "xq55-system-info-v4.8-41",
       "about": {
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
@@ -756,5 +756,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T17:50:52Z"
+  "generatedAt": "2026-12-30T18:20:09Z"
 }
