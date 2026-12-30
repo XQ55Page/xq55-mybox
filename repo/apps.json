@@ -379,22 +379,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 68,
-      "versionName": "0.15.4",
+      "versionCode": 69,
+      "versionName": "0.15.5",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 973318494,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.4-68/xq55-keyboard-0.15.4.apk",
+      "assetId": 973513806,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.5-69/xq55-keyboard-0.15.5.apk",
       "size": 33198925,
-      "sha256": "8624ebc177697a5e47cedee3436561bc737a3f5a854bd716ac1f8c35573d17f2",
-      "changelog": "0.15.4: phone colours are the default again from Android 12; XQ55 colours and the XQ55 style are options",
-      "changelogAr": "ألوان جهازك هي الأصل، وألوان XQ55 ونمطها خياران",
-      "updatedAt": "2026-12-30T18:19:45Z",
-      "release": "xq55-keyboard-v0.15.4-68",
+      "sha256": "00edd17407a1a058ac9091241eeeea09bbc837ecaaec3f05341c085f38945f68",
+      "changelog": "0.15.5: shortcuts go with a direct transfer to a new phone, never to the cloud backup",
+      "changelogAr": "الاختصارات تنتقل إلى جهازك الجديد، وتبقى خارج النسخ السحابي",
+      "updatedAt": "2026-12-30T19:01:39Z",
+      "release": "xq55-keyboard-v0.15.5-69",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -584,8 +584,8 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.11-25/xq55-news-1.7.11.apk",
       "size": 7021590,
       "sha256": "3904445ac218981937df9704ad667128552c6267a71315c64ecaf7331cb26ca5",
-      "changelog": "Six looks to choose from, and every paragraph of an Arabic article starts from the right",
-      "changelogAr": "ستة مظاهر تختار منها، وكل فقرات المقال العربي تبدأ من اليمين",
+      "changelog": "Six new looks in the settings, which the widget follows too, and an Arabic article starts from the right as a whole",
+      "changelogAr": "ستة مظاهر جديدة في الإعدادات يتبعها الويدجت، والمقال العربي كله يبدأ من اليمين",
       "updatedAt": "2026-12-30T18:51:28Z",
       "release": "xq55-news-v1.7.11-25",
       "about": {
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T18:55:30Z"
+  "generatedAt": "2026-12-30T19:01:58Z"
 }
