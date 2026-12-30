@@ -14,7 +14,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.12-45/xq55-browser-5.12.apk",
       "size": 1765671,
       "sha256": "18d44c1008724fc93be2b58187c53518723c71f8c93ef1631642734e15123b6e",
-      "changelog": "5.12: Colors follow your wallpaper from Android 12, and XQ55 colors are a choice in the theme menu",
+      "changelog": "The colours follow your wallpaper from Android 12, and XQ55 colours are an option in the theme menu. If you chose your colours before, they stay",
       "changelogAr": "ألوان المتصفح تتبع خلفية جهازك من أندرويد 12، وألوان XQ55 خيار في قائمة الثيم، ومن اختار ألوانه من قبل يبقى اختياره",
       "updatedAt": "2026-12-30T18:37:45Z",
       "release": "xq55-browser-v5.12-45",
@@ -88,7 +88,7 @@
           },
           {
             "ar": "التاريخ الهجري وأوقات الصلاة وإمساكية رمضان",
-            "en": "Hijri date, prayer times and the Ramadan imsakiya"
+            "en": "Hijri date, prayer times and the Ramadan Imsakiya timetable"
           },
           {
             "ar": "ويدجت للشهر والمهام وأوقات الصلاة",
@@ -132,7 +132,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.10-46/xq55-click-5.10.apk",
       "size": 1202996,
       "sha256": "a512f9e66bc989bd5914ceb254c4a02504935f3d1d0328d806d69d3a0348b7c8",
-      "changelog": "5.10: the device's colours from the first start, XQ55 colours as an option",
+      "changelog": "The colours of your wallpaper come first on Android 12 and later, and XQ55 colours are an option in the settings. Your earlier choice stays",
       "changelogAr": "الألوان من خلفية جهازك هي الأصل على أندرويد 12 فأحدث، وألوان XQ55 خيار في الإعدادات. اختيارك السابق يبقى.",
       "updatedAt": "2026-12-30T18:37:38Z",
       "release": "xq55-click-v5.10-46",
@@ -188,7 +188,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.6-79/xq55-docs-9.6.apk",
       "size": 8145439,
       "sha256": "d72a9e811d6c335e965079bef5aef06082947f955f813fb40f93da1dd086e574",
-      "changelog": "9.6 Whole sides of the scanned page can be dragged",
+      "changelog": "When you set the edges of the page after a scan, you can drag any of the four sides as a whole",
       "changelogAr": "عند ضبط حدود الورقة بعد المسح يمكنك سحب أي خط كاملا من الجهات الأربع",
       "updatedAt": "2026-12-30T18:37:49Z",
       "release": "xq55-docs-v9.6-79",
@@ -402,7 +402,20 @@
       "available": false,
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.keyboard.png?v=b1579ba7ef",
       "page": {
-        "features": [],
+        "features": [
+          {
+            "ar": "كتابة بالعربية والإنجليزية، وترتيب مفاتيح تختاره",
+            "en": "Typing in Arabic and English, with a key layout you choose"
+          },
+          {
+            "ar": "ترجمة ما تكتبه داخل جهازك",
+            "en": "Translates what you type, on your device"
+          },
+          {
+            "ar": "الحافظة والكلمات المتعلمة مشفرة في جهازك",
+            "en": "The clipboard and learned words are encrypted on your device"
+          }
+        ],
         "pictures": {
           "ar": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.keyboard-ar-1.webp?v=1a5bd8b73e",
@@ -571,8 +584,8 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.11-25/xq55-news-1.7.11.apk",
       "size": 7021590,
       "sha256": "3904445ac218981937df9704ad667128552c6267a71315c64ecaf7331cb26ca5",
-      "changelog": "1.7.11: six looks, and an Arabic article has one side",
-      "changelogAr": "",
+      "changelog": "Six looks to choose from, and every paragraph of an Arabic article starts from the right",
+      "changelogAr": "ستة مظاهر تختار منها، وكل فقرات المقال العربي تبدأ من اليمين",
       "updatedAt": "2026-12-30T18:51:28Z",
       "release": "xq55-news-v1.7.11-25",
       "about": {
@@ -636,7 +649,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.9-42/xq55-system-info-4.9.apk",
       "size": 4095605,
       "sha256": "a2607c0a8939db6877e2d3dafb34e7b16bb442b7c39606acd90a3ddab6fa2b2b",
-      "changelog": "4.9: do not call a battery good because Android reports no fault",
+      "changelog": "The battery is no longer shown as good with a green mark only because Android reports no fault, since Android does not measure its wear. It now says that no fault is reported, with a clearer explanation",
       "changelogAr": "لا تظهر البطارية جيدة بعلامة خضراء لمجرد أن أندرويد لم يعلن عطلا، لأنه لا يقيس تراجعها. تظهر الآن عبارة لا عطل معلن مع شرح أوضح.",
       "updatedAt": "2026-12-30T18:37:59Z",
       "release": "xq55-system-info-v4.9-42",
@@ -653,10 +666,10 @@
           },
           {
             "ar": "شهادة فحص للهاتف المستعمل في صورة واحدة",
-            "en": "A used phone certificate in one picture"
+            "en": "An inspection certificate for a used phone, in one picture"
           },
           {
-            "ar": "يقارن هاتفك بـ63 هاتفا",
+            "ar": "يقارن جهازك بـ63 هاتفا",
             "en": "Compares your phone with 63 others"
           },
           {
@@ -705,20 +718,20 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.3.0-40/xq55-website-3.3.0.apk",
       "size": 1644959,
       "sha256": "6def6b9301bf68b91dfc792aa9f1e25e81381392ff12c32ae55f0ba1758835ba",
-      "changelog": "3.3.0: the device's colours from the start, XQ55 colours as a choice",
+      "changelog": "The app has the colours of your wallpaper from the first start on Android 12 and later. XQ55 colours in black and gold are an option in the appearance settings. If you chose your colours before, they stay",
       "changelogAr": "التطبيق بألوان خلفية جهازك من أول تشغيل على أندرويد 12 فأحدث. لألوان XQ55 بالأسود والذهبي افتح المزيد ثم المظهر وفعل ألوان XQ55، ومن اختار ألوانه من قبل تبقى كما هي",
       "updatedAt": "2026-12-30T18:37:55Z",
       "release": "xq55-website-v3.3.0-40",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
-        "en": "The XQ55.com website app"
+        "en": "The XQ55.com website app, in Arabic"
       },
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.website.png?v=c432c874de",
       "page": {
         "features": [
           {
             "ar": "كل مقالات XQ55.com في تطبيق واحد",
-            "en": "Every XQ55.com article in one app"
+            "en": "Every XQ55.com article in one app, in Arabic"
           },
           {
             "ar": "حفظ المقالات وقراءتها دون إنترنت",
@@ -756,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T18:51:36Z"
+  "generatedAt": "2026-12-30T18:55:30Z"
 }
