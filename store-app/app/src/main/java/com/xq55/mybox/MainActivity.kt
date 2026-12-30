@@ -161,7 +161,7 @@ class MainActivity : ComponentActivity() {
             }
             return
         }
-        apps.forEach { Installer.start(applicationContext, it) }
+        Installer.start(applicationContext, apps)
     }
 }
 

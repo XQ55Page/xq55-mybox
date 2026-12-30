@@ -85,14 +85,18 @@ object Installer {
     private val work = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     /** Starts [downloadAndInstall] for an app the person tapped, independent of the screen's life. */
-    fun start(context: Context, app: StoreApp) {
-        val request = Any()
-        requested[request] = app.packageName // before the launch, so one started with it already counts it
-        work.launch {
-            try {
-                downloadAndInstall(context.applicationContext, app, byUser = true)
-            } finally {
-                requested.remove(request)
+    fun start(context: Context, app: StoreApp) = start(context, listOf(app))
+
+    /** The same for [apps] tapped together. All are noted before the first begins, so the store sees whom to wait for. */
+    fun start(context: Context, apps: List<StoreApp>) {
+        val requests = apps.map { app -> Any().also { requested[it] = app.packageName } }
+        apps.zip(requests).forEach { (app, request) ->
+            work.launch {
+                try {
+                    downloadAndInstall(context.applicationContext, app, byUser = true)
+                } finally {
+                    requested.remove(request)
+                }
             }
         }
     }
@@ -249,11 +253,32 @@ object Installer {
         if (visit != visits) return // the store went to the back since: a confirmation is showing
         for (pkg in closed) {
             if (_tasks.value[pkg] != TaskState.Installing) continue
+            if (isAccepted(context, pkg)) continue // confirmed, and the phone is still installing it
             val confirm = confirmations[pkg]
             if (confirm != null && reshown.add(pkg) && showConfirmation(context, confirm, pkg)) continue
             release(context, pkg)
         }
     }
+
+    /**
+     * True when the person confirmed and the system is at work, which a phone with its own scan
+     * can take long over: the system moves a session's progress only after the confirmation.
+     */
+    private fun isAccepted(context: Context, pkg: String): Boolean {
+        val before = askedAt[pkg] ?: return false
+        val now = progress(context, pkg) ?: return false
+        XLog.i("$pkg: session progress $before when asked, $now now")
+        return now > before
+    }
+
+    private fun progress(context: Context, pkg: String): Float? =
+        sessions[pkg]?.let { context.packageManager.packageInstaller.getSessionInfo(it)?.progress }
+
+    /** Session progress when the confirmation was shown, by package. */
+    private val askedAt = ConcurrentHashMap<String, Float>()
+
+    /** True when the person asked for [pkg], even if its update had begun by itself. */
+    internal fun isWanted(pkg: String): Boolean = running[pkg]?.byUser == true
 
     /** The store went to the back, usually because a confirmation opened over it. */
     fun onStorePaused() { visits++ }
@@ -540,19 +565,23 @@ object Installer {
      * is answered with "aborted", which would otherwise end the new one.
      */
     internal fun isStale(pkg: String, sessionId: Int): Boolean {
-        val now = sessions[pkg] ?: return false
-        return sessionId != -1 && sessionId != now
+        if (sessionId == -1) return false
+        // None yet while a new download runs; none at all after the store was closed and opened again.
+        val now = sessions[pkg] ?: return running.containsKey(pkg)
+        return sessionId != now
     }
 
     /** The confirmation for [pkg] is showing. */
-    internal fun onConfirmationShown(pkg: String, confirm: Intent) {
+    internal fun onConfirmationShown(context: Context, pkg: String, confirm: Intent) {
         confirmations[pkg] = confirm
+        progress(context, pkg)?.let { askedAt[pkg] = it }
         reshown.remove(pkg)
     }
 
     private fun forget(pkg: String) {
         awaitingUser.remove(pkg)
         confirmations.remove(pkg)
+        askedAt.remove(pkg)
         reshown.remove(pkg)
     }
 
@@ -605,8 +634,9 @@ class InstallReceiver : BroadcastReceiver() {
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             @Suppress("DEPRECATION")
             val confirm = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
-            XLog.i("$pkg needs confirmation, byUser=${intent.getBooleanExtra(EXTRA_BY_USER, false)}")
-            if (confirm == null || !intent.getBooleanExtra(EXTRA_BY_USER, false)) {
+            val byUser = intent.getBooleanExtra(EXTRA_BY_USER, false) || Installer.isWanted(pkg)
+            XLog.i("$pkg needs confirmation, byUser=$byUser")
+            if (confirm == null || !byUser) {
                 // An automatic update can't show a confirmation: leave the app with its
                 // Update button and the update notification instead. Its file stays, so neither
                 // that button nor the next check downloads it again.
@@ -618,7 +648,7 @@ class InstallReceiver : BroadcastReceiver() {
                     PackageInstaller.STATUS_FAILURE_ABORTED, null)
                 return
             }
-            Installer.onConfirmationShown(pkg, confirm)
+            Installer.onConfirmationShown(context, pkg, confirm)
         } else {
             if (status == PackageInstaller.STATUS_FAILURE_TIMEOUT) {
                 // In use all along: its file stays for the next check, or for the Update button.

@@ -103,6 +103,13 @@ class OneTapTest {
         assertEquals(null, Installer.tasks.value[pkg])
     }
 
+    @Test fun theEndOfAnEarlierSessionDoesNotStopANewDownload() {
+        Installer.start(context, app)
+        waitFor("downloading") { Installer.tasks.value[pkg] is TaskState.Downloading }
+        result(PackageInstaller.STATUS_FAILURE_ABORTED, session = 12345)
+        assertEquals(TaskState.Downloading(0f), Installer.tasks.value[pkg])
+    }
+
     @Test fun allowingInstallsGoesOnWithWhatWasTapped() {
         WorkManager.initialize(context, Configuration.Builder().build()) // the screen plans the update check
         val pm = shadowOf(context.packageManager)

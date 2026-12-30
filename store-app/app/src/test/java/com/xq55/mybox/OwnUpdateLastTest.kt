@@ -51,7 +51,7 @@ class OwnUpdateLastTest {
 
     @Test fun theStoreWaitsForEveryOtherUpdate() {
         finishDownload(own) // the small store is ready before all others
-        listOf(own, "com.xq55.docs", "com.xq55.click").forEach { Installer.start(context, app(it)) }
+        Installer.start(context, listOf(own, "com.xq55.docs", "com.xq55.click").map(::app))
         waitFor("the store is ready") { Installer.tasks.value[own] == TaskState.Waiting || own in open() }
         Thread.sleep(1500)
         assertEquals(emptyList<String>(), open())
