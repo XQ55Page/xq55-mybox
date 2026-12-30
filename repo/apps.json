@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 79,
-      "versionName": "9.6",
+      "versionCode": 80,
+      "versionName": "9.7",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 973406005,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.6-79/xq55-docs-9.6.apk",
+      "assetId": 973636948,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.7-80/xq55-docs-9.7.apk",
       "size": 8145439,
-      "sha256": "d72a9e811d6c335e965079bef5aef06082947f955f813fb40f93da1dd086e574",
-      "changelog": "When you set the edges of the page after a scan, you can drag any of the four sides as a whole",
-      "changelogAr": "عند ضبط حدود الورقة بعد المسح يمكنك سحب أي خط كاملا من الجهات الأربع",
-      "updatedAt": "2026-12-30T18:37:49Z",
-      "release": "xq55-docs-v9.6-79",
+      "sha256": "676f73d9036ec4f44c65529bb2aadac1a40504c0a5fa52c8bf6c29dd954e0c15",
+      "changelog": "9.7 Colors of the device from the start, XQ55 colors as a setting",
+      "changelogAr": "ألوان التطبيق تتبع خلفية جهازك من أول تشغيل، ويبقى ما اخترته بنفسك. لألوان XQ55 افتح المظهر واخترها",
+      "updatedAt": "2026-12-30T19:29:20Z",
+      "release": "xq55-docs-v9.7-80",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -322,8 +322,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 38,
-      "versionName": "1.37",
+      "versionCode": 39,
+      "versionName": "1.38",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -336,14 +336,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 970292264,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.37-38/xq55-guard-1.37.apk",
+      "assetId": 973638732,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.38-39/xq55-guard-1.38.apk",
       "size": 3417522,
-      "sha256": "9b61d302b4ab135f374ed85e8c686788cfcd7bbb34beb856864edf1917a149bc",
-      "changelog": "1.37: no app is closed with the quick settings panel, the relock time survives a restart, alerts and widgets follow the app language, and digits are 0-9",
-      "changelogAr": "إصلاحات بعد تدقيق كامل، فلا يغلق التطبيق الخلفي مع اللوحة على أندرويد 10 و11 ولا تبقى اللوحة مفتوحة على أندرويد 14، ووقت القفل التلقائي لا يبدأ من جديد إذا أعاد النظام تشغيل التطبيق، والتنبيهات والويدجت بلغة التطبيق، والأرقام 0-9 في الواجهة العربية",
-      "updatedAt": "2026-12-30T07:59:25Z",
-      "release": "xq55-guard-v1.37-38",
+      "sha256": "627f58ac9203313f99bf57b8d900001c4ad5c6cc66d030cfab825ad1fb981850",
+      "changelog": "1.38: device colors are the default from Android 12, and XQ55 colors are a choice in the menu",
+      "changelogAr": "ألوان التطبيق والويدجت من خلفية جهازك تلقائيا من أندرويد 12، وألوان XQ55 صارت خيارا في قائمة النقاط الثلاث، ومن اختار من قبل يبقى اختياره",
+      "updatedAt": "2026-12-30T19:29:25Z",
+      "release": "xq55-guard-v1.38-39",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -430,8 +430,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 132,
-      "versionName": "14.1",
+      "versionCode": 133,
+      "versionName": "14.2",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -440,14 +440,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 971003750,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.1-132/xq55-launcher-14.1.apk",
+      "assetId": 973638472,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.2-133/xq55-launcher-14.2.apk",
       "size": 1475043,
-      "sha256": "8c9aa2d117482ac173d270f5a2fee5056361be242bddc7f9a9b0a23d83ce102a",
-      "changelog": "14.1 The folder popup has a new look: more room between the apps, the folder name in the middle, one plain color, and a three dots button. The button adds apps, renames the folder, changes its icon style, sorts it or ungroups it.",
-      "changelogAr": "شكل جديد للمجلد المنبثق: مسافات أوسع بين التطبيقات، واسم المجلد في الوسط، ولون واحد، وزر ثلاث نقاط. من الزر تضيف التطبيقات، وتعيد تسمية المجلد، وتغير شكل أيقونته، وترتبه أو تفكه.",
-      "updatedAt": "2026-12-30T10:31:33Z",
-      "release": "xq55-launcher-v14.1-132",
+      "sha256": "9118b2a4da497ea3c5deefc51a7c3474049de82e2f4411216f49807dfe385c66",
+      "changelog": "14.2 Missed calls now show their number on the Phone icon on devices where Android itself sends the missed call notification. The notification test also lists apps that are not counted because their badge is off in Android's settings. Settings, menus and windows now take their colors from your device by default. The black and gold look is one tap away: Settings, Look, XQ55 colors. What you chose before stays, and your home screen does not change. The folder popup now leaves everything behind it in place, widgets and date included, with every folder color.",
+      "changelogAr": "يظهر الآن عدد المكالمات الفائتة على أيقونة الهاتف في الأجهزة التي يرسل فيها أندرويد نفسه إشعار المكالمة. ويعرض اختبار الإشعارات أيضا التطبيقات التي لا تعد لأن شارتها متوقفة في إعدادات أندرويد. وتأخذ الإعدادات والقوائم والنوافذ ألوانها الآن من جهازك تلقائيا. ولمظهر الأسود والذهبي افتح الإعدادات ثم الشكل وشغل ألوان XQ55. وما اخترته سابقا يبقى، وشاشتك الرئيسية لا تتغير. والمجلد المنبثق يبقي كل ما خلفه في مكانه، ومنه الودجت والتاريخ، مع كل ألوان المجلد.",
+      "updatedAt": "2026-12-30T19:29:23Z",
+      "release": "xq55-launcher-v14.2-133",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T19:18:55Z"
+  "generatedAt": "2026-12-30T19:29:31Z"
 }
