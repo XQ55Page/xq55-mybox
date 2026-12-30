@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
@@ -39,13 +40,14 @@ class ScreensTest {
             changelogAr = "الرجوع والتقدم والرئيسية والمسح في أول صف من القائمة العلوية"),
         StoreApp("com.xq55.keyboard", "XQ55 Keyboard", 7, "0.3.2", "", null, "", 34_000_000, "", 26,
             mapOf("ar" to "لوحة مفاتيح عربية وإنجليزية", "en" to "Arabic and English keyboard"), available = false),
-        StoreApp("com.xq55.docs", "XQ55 Docs", 31, "4.0", "", null, "4.0: menus follow the language", 230_000, "", 26,
+        StoreApp("com.xq55.docs", "XQ55 Docs", 31, "4.0", "", null, "4.0: menus follow the language", 230_000, "2026-12-30T12:00:00Z", 26,
             mapOf("ar" to "كل مستنداتك في مكان واحد", "en" to "All your documents in one place"), beta = true,
             page = StoreRepository.parse(File("../../repo/apps.json").readText()).first { it.packageName == "com.xq55.docs" }.page
                 .copy(pictures = listOf("ar", "en").associateWith { l -> (1..2).map { File("../../repo/pictures/com.xq55.docs-$l-$it.webp").toURI().toString() } })),
     )
 
-    private fun shot(name: String, appLanguage: String? = null, menu: Boolean = false, open: List<String> = emptyList(), xq55: Boolean = false, phone: ColorScheme? = null) {
+    private fun shot(name: String, appLanguage: String? = null, menu: Boolean = false, open: List<String> = emptyList(), xq55: Boolean = false, phone: ColorScheme? = null, icons: Boolean = false) {
+        Settings.setColorIcons(rule.activity, icons)
         Settings.setXq55Colors(rule.activity, xq55)
         Settings.setLanguage(rule.activity, appLanguage ?: rule.activity.resources.configuration.locales[0].language)
         // Pictures come from the repository's files, read at once.
@@ -76,10 +78,12 @@ class ScreensTest {
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun arabicLight() = shot("ar-light")
     @Test @Config(qualifiers = "ar-w400dp-h700dp-night") fun arabicDark() = shot("ar-dark")
 
-    // XQ55's own colours, chosen in the menu, and always before Android 12.
+    // XQ55's own colours: the store's from the start, and always before Android 12.
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun startLight() = shot("start-ar-light", open = listOf("XQ55 Docs"), xq55 = true, icons = true)
+    @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun startDark() = shot("start-en-dark", open = listOf("XQ55 Docs"), xq55 = true, icons = true)
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun xq55Light() = shot("xq55-ar-light", xq55 = true)
     @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun xq55Dark() = shot("xq55-en-dark", xq55 = true)
-    @Test @Config(sdk = [28], qualifiers = "ar-w400dp-h700dp-notnight") fun xq55BeforeAndroid12() = shot("xq55-android9")
+    @Test @Config(sdk = [29], qualifiers = "ar-w400dp-h700dp-notnight") fun xq55BeforeAndroid12() = shot("xq55-android10")
 
     // A grey wallpaper: a colour and its container are then close, so each needs its own pair.
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun greyLight() = shot("grey-ar-light", phone = greyScheme(false))
@@ -109,7 +113,7 @@ class ScreensTest {
                 s.onPrimary to s.primary, s.onSecondaryContainer to s.secondaryContainer, s.onPrimaryContainer to s.primaryContainer,
                 s.onSurface to s.surfaceContainerLow, s.onSurfaceVariant to s.surfaceContainerLow, s.onSurface to s.surfaceContainerHigh)
             text.mapIndexedNotNull { i, (a, b) -> "$name text $i ${ratio(a, b)}".takeIf { ratio(a, b) < 4.5f } } +
-                listOf(s.primary to card, s.primary to s.surface).mapIndexedNotNull { i, (a, b) -> "$name mark $i ${ratio(a, b)}".takeIf { ratio(a, b) < 3f } }
+                (listOf(s.primary to card, s.primary to s.surface) + IconHues.all.flatMap { listOf(it to s.surface, it to s.surfaceContainerLow, Color.White to it) }).mapIndexedNotNull { i, (a, b) -> "$name mark $i ${ratio(a, b)}".takeIf { ratio(a, b) < 3f } }
         }
         assertEquals(emptyList<String>(), bad)
     }
@@ -149,7 +153,25 @@ class ScreensTest {
     @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun pageEnglish() = shot("page-en", open = listOf("XQ55 Docs"))
     @Test @Config(qualifiers = "ar-w320dp-h1500dp-night") fun pageArabicSmallDark() = shot("page-ar-small", open = listOf("XQ55 Docs"))
     @Test @Config(qualifiers = "en-w400dp-h1500dp-notnight") fun pageEnglishWhole() = shot("page-en-whole", open = listOf("XQ55 Docs"))
+    private fun pageOfAnUpdate(name: String, language: String) {
+        Settings.setLanguage(rule.activity, language)
+        rule.setContent { AppLanguage { StoreTheme { AppPage(StoreEntry(apps[2], 30, AppStatus.UPDATE_AVAILABLE, "3.9"), null, {}, {}) } } }
+        rule.waitForIdle()
+        save(name)
+    }
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun pageUpdateArabic() = pageOfAnUpdate("page-update-ar", "ar")
+    @Test @Config(fontScale = 2f, qualifiers = "en-w320dp-h700dp-night") fun pageUpdateLargeText() = pageOfAnUpdate("page-update-font200", "en")
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun pageSoon() = shot("page-soon", open = listOf("XQ55 Keyboard"))
+
+    // Tablets and unfolded phones: the words stay in the middle, no wider than is easy to read.
+    @Test @Config(qualifiers = "ar-w840dp-h1000dp-notnight") fun listTablet() = shot("wide-840-ar")
+    @Test @Config(qualifiers = "en-w1280dp-h800dp-night") fun listWide() = shot("wide-1280-en")
+    @Test @Config(qualifiers = "ar-w1280dp-h800dp-notnight") fun pageWide() {
+        shot("wide-1280-page-ar", open = listOf("XQ55 Docs"))
+        val b = rule.onNodeWithText("ملاحظة سريعة").getUnclippedBoundsInRoot()
+        assertEquals(840 - 32, (b.right - b.left).value.toInt())
+        assertEquals(b.left.value, 1280 - b.right.value, 1f)
+    }
 
     // A download under way, one being installed and one that failed.
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun tasks() {
@@ -171,4 +193,14 @@ class ScreensTest {
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun menuArabic() = shot("menu-ar", menu = true)
     @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun menuEnglish() = shot("menu-en", menu = true)
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun menuXq55() = shot("menu-xq55", menu = true, xq55 = true)
+
+    // Coloured icons, chosen in the menu: every kind of background, and large text.
+    @Test @Config(qualifiers = "ar-w400dp-h800dp-notnight") fun iconsMenuLight() = shot("icons-menu-light", menu = true, icons = true)
+    @Test @Config(qualifiers = "ar-w400dp-h800dp-night") fun iconsMenuDark() = shot("icons-menu-dark", menu = true, icons = true)
+    @Test @Config(qualifiers = "ar-w400dp-h800dp-notnight") fun iconsMenuXq55Light() = shot("icons-menu-xq55-light", menu = true, xq55 = true, icons = true)
+    @Test @Config(qualifiers = "ar-w400dp-h800dp-night") fun iconsMenuXq55Dark() = shot("icons-menu-xq55-dark", menu = true, xq55 = true, icons = true)
+    @Test @Config(qualifiers = "en-w400dp-h800dp-night") fun iconsMenuGreyDark() = shot("icons-menu-grey-en-dark", menu = true, icons = true, phone = greyScheme(true))
+    @Test @Config(fontScale = 2f, qualifiers = "ar-w400dp-h1500dp-notnight") fun iconsMenuLargeText() = shot("icons-menu-font200", menu = true, icons = true)
+    @Test @Config(qualifiers = "ar-w400dp-h1500dp-notnight") fun iconsPageLight() = shot("icons-page-light", open = listOf("XQ55 Docs"), icons = true)
+    @Test @Config(qualifiers = "ar-w400dp-h1500dp-night") fun iconsPageDark() = shot("icons-page-dark", open = listOf("XQ55 Docs"), icons = true)
 }

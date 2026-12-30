@@ -17,11 +17,11 @@ val buildNumber: Int = (System.getenv("STORE_VERSION_CODE") ?: "1").toInt()
 
 android {
     namespace = "com.xq55.mybox"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         applicationId = "com.xq55.mybox"
-        minSdk = 26
+        minSdk = 29
         targetSdk = 37
         versionCode = buildNumber
         versionName = "1.0.$buildNumber"
@@ -68,6 +68,8 @@ android {
             it.systemProperty("shots.dir", layout.buildDirectory.dir("shots").get().asFile.absolutePath)
         }
     }
+    // From minSdk 28 on, code is stored uncompressed by default, which doubles the download.
+    packaging { dex { useLegacyPackaging = true } }
     buildFeatures {
         compose = true
         buildConfig = true
@@ -75,7 +77,7 @@ android {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
+    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
     implementation(composeBom)
     implementation("androidx.compose.material3:material3:1.5.0")
     implementation("androidx.compose.ui:ui")

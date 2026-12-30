@@ -17,6 +17,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -88,6 +89,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -112,12 +114,14 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(openingTheme(this))
         super.onCreate(savedInstanceState)
         // The full name outside the launcher icon: recent apps and screen readers.
         setTitle(R.string.app_name)
         @Suppress("DEPRECATION")
         setTaskDescription(android.app.ActivityManager.TaskDescription(getString(R.string.app_name)))
         tellSystemTheLook(this)
+        tellSystemTheColours(this)
         if (BuildConfig.DEBUG) {
             // Debug builds only: report disk and network work on the main thread in logcat.
             StrictMode.setThreadPolicy(
@@ -156,7 +160,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AppLanguage(content: @Composable () -> Unit) {
     val base = LocalContext.current
-    val lang by Settings.language(base).collectAsState()
+    val lang by Settings.language(base).collectAsStateWithLifecycle()
     val ctx = remember(base, lang) { Settings.localized(base, lang) }
     val conf = ctx.resources.configuration
     val dir = if (conf.layoutDirection == View.LAYOUT_DIRECTION_RTL) LayoutDirection.Rtl else LayoutDirection.Ltr
@@ -186,8 +190,8 @@ fun StoreScreen(
     var loading by remember { mutableStateOf(preview == null) }
     var error by remember { mutableStateOf<String?>(null) }
     var refreshTick by remember { mutableIntStateOf(0) }
-    val tasks by Installer.tasks.collectAsState()
-    val installEvents by Installer.installEvents.collectAsState()
+    val tasks by Installer.tasks.collectAsStateWithLifecycle()
+    val installEvents by Installer.installEvents.collectAsStateWithLifecycle()
     var loadJob by remember { mutableStateOf<Job?>(null) }
     var lastLoad by remember { mutableLongStateOf(0L) }
 
@@ -312,7 +316,7 @@ private fun StoreList(
                 // One item that is always there: the list holds on to its first item, so whatever
                 // appears here, or changes order below, stays in sight instead of above the edge.
                 item(key = "top") {
-                    Column(Modifier.fillMaxWidth().heightIn(min = 1.dp)) {
+                    Column(Modifier.readingWidth().heightIn(min = 1.dp)) {
                         if (updates.size > 1) {
                             Button(onClick = { onInstallAll(updates.map { it.app }) }, shapes = ButtonDefaults.shapes(),
                                 modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
@@ -344,20 +348,23 @@ private fun StoreList(
     }
 }
 
+/** The whole width of a phone; on a large screen no wider than is easy to read, in the middle. */
+internal fun Modifier.readingWidth() = fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 840.dp).fillMaxWidth()
+
 /** One app, number [index] of [count]: the list is one block, rounder at its first and last app. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AppCard(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, onDetails: () -> Unit, index: Int, count: Int) {
     val context = LocalContext.current
     val app = entry.app
-    val language = Settings.language(context).collectAsState().value
+    val language = Settings.language(context).collectAsStateWithLifecycle().value
     // With large text the button goes under the words, which then have the whole width.
     val large = LocalDensity.current.fontScale >= LARGE_TEXT
     val details = stringResource(R.string.details)
     SegmentedListItem(
         onClick = onDetails,
         shapes = ListItemDefaults.segmentedShapes(index, count),
-        modifier = Modifier.fillMaxWidth().semantics { onClick(details, null) },
+        modifier = Modifier.readingWidth().semantics { onClick(details, null) },
         colors = ListItemDefaults.segmentedColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest, contentColor = MaterialTheme.colorScheme.onSurface,
         ),
@@ -572,34 +579,50 @@ fun XQ55Header(title: String, onBack: (() -> Unit)? = null, actions: @Composable
     }
 }
 
-/** The ⋮ menu in three groups: auto-update on/off, the look and colours, and the app language. */
+/** The ⋮ menu in three groups: updates, the look and colours, and the app language. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SettingsMenuItems() {
     val context = LocalContext.current
     var autoUpdate by remember { mutableStateOf(Settings.autoUpdate(context)) }
-    val lang by Settings.language(context).collectAsState()
+    var wifiOnly by remember { mutableStateOf(Settings.wifiOnly(context)) }
+    var silent by remember { mutableStateOf(Settings.silentUpdate(context)) }
+    val lang by Settings.language(context).collectAsStateWithLifecycle()
     val activity = LocalActivity.current
-    val look by Settings.look(context).collectAsState()
-    val brand by Settings.xq55Colors(context).collectAsState()
+    val look by Settings.look(context).collectAsStateWithLifecycle()
+    val brand by Settings.xq55Colors(context).collectAsStateWithLifecycle()
+    val icons by Settings.colorIcons(context).collectAsStateWithLifecycle()
     MenuGroup(0) {
-        SwitchItem(stringResource(R.string.auto_update), autoUpdate, 0, 1) { autoUpdate = it; Settings.setAutoUpdate(context, it) }
+        // Before Android 12 every update asks first, so nothing is downloaded by itself or kept silent.
+        val rows = if (autoUpdate && Build.VERSION.SDK_INT >= 31) 3 else 1
+        SwitchItem(stringResource(R.string.auto_update), R.drawable.ic_color_update, autoUpdate, 0, rows) { autoUpdate = it; Settings.setAutoUpdate(context, it) }
+        if (rows == 3) {
+            SwitchItem(stringResource(R.string.wifi_only), R.drawable.ic_color_wifi, wifiOnly, 1, rows) { wifiOnly = it; Settings.setWifiOnly(context, it) }
+            SwitchItem(stringResource(R.string.silent_update), R.drawable.ic_color_bell, silent, 2, rows) { silent = it; Settings.setSilentUpdate(context, it) }
+        }
     }
     MenuGroup(1) {
         MenuTitle(stringResource(R.string.appearance))
         // Before Android 12 the phone has no colours of its own to offer: the store is always in XQ55's.
-        val looks = listOf(Look.PHONE to R.string.theme_phone, Look.LIGHT to R.string.theme_light, Look.DARK to R.string.theme_dark)
-        val rows = looks.size + if (hasPhoneColors) 1 else 0
-        looks.forEachIndexed { i, (value, name) ->
-            ChoiceItem(stringResource(name), chosen = look == value, i, rows) { chooseLook(activity, context, value) }
+        val looks = listOf(
+            Triple(Look.PHONE, R.string.theme_phone, R.drawable.ic_color_device), Triple(Look.LIGHT, R.string.theme_light, R.drawable.ic_color_light),
+            Triple(Look.DARK, R.string.theme_dark, R.drawable.ic_color_dark),
+        )
+        val rows = looks.size + if (hasPhoneColors) 2 else 1
+        looks.forEachIndexed { i, (value, name, icon) ->
+            ChoiceItem(stringResource(name), RowIcon.picture(icon), chosen = look == value, i, rows) { chooseLook(activity, context, value) }
         }
-        if (hasPhoneColors) SwitchItem(stringResource(R.string.xq55_colors), brand, rows - 1, rows) { Settings.setXq55Colors(context, it) }
+        if (hasPhoneColors) SwitchItem(stringResource(R.string.xq55_colors), R.drawable.ic_color_palette, brand, rows - 2, rows) {
+            Settings.setXq55Colors(context, it)
+            tellSystemTheColours(activity)
+        }
+        SwitchItem(stringResource(R.string.color_icons), R.drawable.ic_color_image, icons, rows - 1, rows) { Settings.setColorIcons(context, it) }
     }
     MenuGroup(2) {
         MenuTitle(stringResource(R.string.language))
         // Language names are written in their own language, so each is readable whatever is chosen.
-        listOf("ar" to "العربية", "en" to "English").forEachIndexed { i, (code, label) ->
-            ChoiceItem(label, chosen = lang == code, i, 2) { Settings.setLanguage(context, code) }
+        listOf(Triple("ar", "العربية", "ع"), Triple("en", "English", "A")).forEachIndexed { i, (code, label, letter) ->
+            ChoiceItem(label, RowIcon.letter(letter), chosen = lang == code, i, 2) { Settings.setLanguage(context, code) }
         }
     }
 }
@@ -619,15 +642,24 @@ private fun MenuTitle(text: String) {
     MenuDefaults.DropdownMenuGroupLabel(padding = PaddingValues(horizontal = 16.dp)) { Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant) }
 }
 
+/** The icon at the start of a menu row, or null while coloured icons are off: the row is then as it was without them. */
+@Composable
+private fun rowIcon(icon: RowIcon, onColour: Boolean = false): (@Composable () -> Unit)? =
+    if (Settings.colorIcons(LocalContext.current).collectAsStateWithLifecycle().value) {
+        // The piece under a chosen row's icon is 8dp from the row's edges, and 12dp from the text.
+        { Box(Modifier.padding(end = 8.dp)) { ColorIcon(icon, onColour) } }
+    } else null
+
 /** Something that is on or off, row [index] of [count] in its group. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun SwitchItem(label: String, on: Boolean, index: Int, count: Int, onChange: (Boolean) -> Unit) {
+private fun SwitchItem(label: String, @DrawableRes icon: Int, on: Boolean, index: Int, count: Int, onChange: (Boolean) -> Unit) {
     DropdownMenuItem(
         onClick = { onChange(!on) },
         text = { Text(label) },
         shape = MenuDefaults.itemShape(index, count).shape,
         modifier = Modifier.semantics { toggleableState = ToggleableState(on) },
+        leadingIcon = rowIcon(RowIcon.picture(icon)),
         trailingContent = { Checkbox(checked = on, onCheckedChange = null) }, // the whole row is tapped
     )
 }
@@ -635,7 +667,7 @@ private fun SwitchItem(label: String, on: Boolean, index: Int, count: Int, onCha
 /** One of several choices. The check mark is at the end, under the checkbox, so all rows start at one edge. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun ChoiceItem(label: String, chosen: Boolean, index: Int, count: Int, onClick: () -> Unit) {
+private fun ChoiceItem(label: String, icon: RowIcon, chosen: Boolean, index: Int, count: Int, onClick: () -> Unit) {
     SelectableDropdownMenuItem(
         selected = chosen,
         onClick = onClick,
@@ -646,6 +678,7 @@ private fun ChoiceItem(label: String, chosen: Boolean, index: Int, count: Int, o
             selectedTextColor = MaterialTheme.colorScheme.onPrimaryContainer,
             selectedTrailingContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ),
+        leadingIcon = rowIcon(icon, chosen),
         trailingContent = {
             Box(Modifier.size(24.dp)) { if (chosen) Icon(Icons.Default.Check, null) }
         },

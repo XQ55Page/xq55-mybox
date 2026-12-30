@@ -56,7 +56,7 @@ def choose_language(pkg, lang):
 def check(app):
     pkg, apk = app["package"], os.path.join(DIR, app["file"])
     adb("uninstall", pkg)
-    old = next((a for a in INDEX if a["packageName"] == pkg), None)
+    old = next((a for a in INDEX if a["packageName"] == pkg and a.get("assetId")), None)
     if old and old["versionCode"] < app["versionCode"]:
         path = os.path.join(DIR, "old.apk")
         urllib.request.urlretrieve(old["apkUrl"], path)
@@ -92,6 +92,8 @@ def check(app):
         why = crash_of(pkg)
         if not why and not adb("shell", "pidof", pkg):
             why = "closed by itself after opening"
+            log = adb("logcat", "-d", "-v", "time", "-b", "events,system,main").splitlines()
+            print("\n".join([l[:300] for l in log if pkg in l or "am_kill" in l or "lowmemorykiller" in l][-60:]), flush=True)
         with open(os.path.join(SHOTS, f"{pkg}-{lang}.png"), "wb") as f:
             f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
         ui = adb("exec-out", "uiautomator", "dump", "/dev/tty")

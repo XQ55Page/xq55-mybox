@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        apps: [a, b, c]
+        apps: ${{ fromJSON(inputs.only && format('["{0}"]', inputs.only) || '["com.xq55.click,com.xq55.docs","com.xq55.guard,com.xq55.calendar","com.xq55.launcher,com.xq55.website","com.xq55.keyboard,com.xq55.browser,com.xq55.mybox"]') }}
     steps:
       - uses: actions/checkout@v4
 

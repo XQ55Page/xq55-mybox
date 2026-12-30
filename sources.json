@@ -6,5 +6,8 @@
   {"repo": "XQ55Page/xq55-launcher", "build": "gradle"},
   {"repo": "XQ55Page/xq55-keyboard", "build": "gradle", "prep": "builders/xq55-keyboard-prep.sh"},
   {"repo": "XQ55Page/xq55-calendar", "build": "gradle"},
-  {"repo": "XQ55Page/xq55-guard", "build": "gradle"}
+  {"repo": "XQ55Page/xq55-guard", "build": "gradle"},
+  {"repo": "XQ55Page/xq55-system-info", "build": "gradle"},
+  {"repo": "XQ55Page/xq55-news", "build": "gradle"},
+  {"repo": "XQ55Page/xq55-file-manager", "build": "gradle"}
 ]

@@ -134,7 +134,8 @@ def published_versions():
     if not os.path.exists(INDEX):
         return {}
     with open(INDEX, encoding="utf-8") as f:
-        return {a["packageName"]: a["versionCode"] for a in json.load(f).get("apps", [])}
+        # Only what has a file: an app that was announced as "Soon" is listed with no release behind it.
+        return {a["packageName"]: a["versionCode"] for a in json.load(f).get("apps", []) if a.get("assetId")}
 
 
 def write_json(path, data, **kw):
@@ -165,8 +166,15 @@ def publish():
         if DRY:
             print("  would be published")
             continue
-        sh(["gh", "release", "create", p["tag"], os.path.join(PENDING_DIR, p["file"]),
-            "--repo", os.environ["GITHUB_REPOSITORY"], "--title", p["title"], "--notes", p["notes"]])
+        apk, store = os.path.join(PENDING_DIR, p["file"]), ["--repo", os.environ["GITHUB_REPOSITORY"]]
+        # An earlier run may have released it and then failed to save that: keep that release and go on.
+        found = sh(["gh", "release", "view", p["tag"], *store, "--json", "assets"], check=False)
+        if found.returncode != 0:
+            sh(["gh", "release", "create", p["tag"], apk, *store, "--title", p["title"], "--notes", p["notes"]])
+        elif any(a["name"] == p["file"] and a["state"] == "uploaded" for a in json.loads(found.stdout)["assets"]):
+            print(f"  {p['tag']} is already released")
+        else:
+            sh(["gh", "release", "upload", p["tag"], apk, *store, "--clobber"])
         icon = os.path.join(PENDING_DIR, p["package"] + ".png")
         if os.path.exists(icon):
             shutil.copy(icon, os.path.join(ROOT, "repo", "icons"))
@@ -213,7 +221,8 @@ def main():
         prev = state.get(repo, {})
         # A failed build is retried when the app or the store's build code changes.
         failed_same = prev.get("failedSha") == sha and prev.get("failedStoreRev") == STORE_REV
-        if not DRY and (sha == prev.get("sha") or failed_same):
+        released = sha == prev.get("sha") and prev.get("package") in published
+        if not DRY and (released or failed_same):
             print(f"{repo}: no new commits")
             continue
         print(f"== {repo} @ {sha[:7]}", flush=True)

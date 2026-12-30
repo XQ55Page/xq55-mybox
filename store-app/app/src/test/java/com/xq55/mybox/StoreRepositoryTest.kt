@@ -2,6 +2,7 @@ package com.xq55.mybox
 
 import android.content.pm.PackageInfo
 import android.content.pm.Signature
+import android.content.pm.SigningInfo
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
@@ -16,6 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadow.api.Shadow
 import java.io.File
 
 /** The store index parser, the https rule, and the checks on a downloaded APK. */
@@ -153,11 +155,22 @@ class StoreRepositoryTest {
         refused { Installer.checkArchive(app, PackageInfo().apply { packageName = app.packageName }) } // unsigned
     }
 
-    @Config(sdk = [27]) // signatures as Android 8 reports them
+    @Config(sdk = [29, 34])
     @Test fun apkSignedWithAnotherKeyIsRefused() {
         val app = StoreRepository.parse(index(entry())).single()
-        @Suppress("DEPRECATION")
-        val info = PackageInfo().apply { packageName = app.packageName; signatures = arrayOf(Signature(ByteArray(64) { it.toByte() })) }
-        refused { Installer.checkArchive(app, info) }
+        val signing = Shadow.newInstanceOf(SigningInfo::class.java)
+        shadowOf(signing).setSignatures(arrayOf(Signature(ByteArray(64) { it.toByte() })))
+        assertEquals(1, signing.signingCertificateHistory.size) // refused for the key, not for having none
+        refused { Installer.checkArchive(app, PackageInfo().apply { packageName = app.packageName; signingInfo = signing }) }
+    }
+
+    /** An app raised to a newer Android stays as it is on an older phone: no update is offered, by hand or in the background. */
+    @Config(sdk = [29])
+    @Test fun noUpdateThatThePhoneCannotInstall() {
+        val ctx = RuntimeEnvironment.getApplication()
+        val app = StoreRepository.parse(index(entry().put("minSdk", 30))).single()
+        shadowOf(ctx.packageManager).installPackage(PackageInfo().apply { packageName = app.packageName; longVersionCode = 1 })
+        assertEquals(AppStatus.INCOMPATIBLE, StoreRepository.withStatus(ctx, listOf(app)).single().status)
+        assertEquals(AppStatus.UPDATE_AVAILABLE, StoreRepository.withStatus(ctx, listOf(app.copy(minSdk = 29))).single().status)
     }
 }

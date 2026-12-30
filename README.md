@@ -4,6 +4,6 @@
 
 A store to install and update XQ55 apps.
 
-أندرويد 8 فأحدث. Android 8 or later.
+أندرويد 10 فأحدث. Android 10 or later.
 
 جميع الحقوق محفوظة © عبدالرحمن العنزي XQ55

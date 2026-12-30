@@ -8,6 +8,8 @@
     <string name="store_title" translatable="false">XQ55 My Box</string>
     <string name="refresh">Refresh</string>
     <string name="auto_update">Auto-update</string>
+    <string name="wifi_only">Over Wi-Fi only</string>
+    <string name="silent_update">Update silently</string>
     <string name="update_all">Update all: %d</string>
     <string name="load_error">Couldn\'t load the store: %s</string>
     <string name="no_apps">No apps yet.</string>
@@ -30,10 +32,11 @@
         <item quantity="other">%d new apps in the store</item>
     </plurals>
     <string name="notif_available">Updates available: %d</string>
-    <string name="list_separator">, </string>
+    <string name="list_separator">",\u0020"</string>
     <string name="appearance">Appearance</string>
     <string name="theme_phone">Same as device</string>
     <string name="xq55_colors">XQ55 colours</string>
+    <string name="color_icons">Coloured icons</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="language">Language</string>
@@ -49,8 +52,14 @@
     <string name="download_failed">Download failed. Check the connection and try again.</string>
     <string name="verify_failed">The downloaded file failed the safety check, so it was not installed.</string>
     <string name="install_error">Couldn\'t start the install. Try again.</string>
+    <string name="no_space">Not enough free space. Free some up and try again.</string>
+    <string name="install_blocked">The device blocked the install, usually by Google Play Protect.</string>
+    <string name="install_conflict">The copy on this device is signed differently. Uninstall it first, which erases its data, then install again.</string>
+    <string name="install_incompatible">This version does not work on this device.</string>
     <!-- An app's own page -->
     <string name="details">Details</string>
+    <string name="released">Released %s</string>
+    <string name="installed_now">You have version %s</string>
     <string name="back">Back</string>
     <string name="features">Features</string>
     <string name="pictures">Pictures</string>
@@ -58,9 +67,18 @@
     <string name="access">Permissions</string>
     <string name="access_none">Asks for no permissions.</string>
     <string name="article">Full guide on XQ55.com</string>
-    <string name="report">Report a problem</string>
-    <string name="report_how">The store copies these details and opens the contact page on XQ55.com. Paste them into the message and write what happened. The store sends nothing by itself.</string>
-    <string name="report_send">Copy and open contact page</string>
+    <string name="note">Quick note</string>
+    <string name="note_text">Your note</string>
+    <string name="note_email">Email for a reply, optional</string>
+    <string name="note_email_wrong">Check the address, or leave it empty</string>
+    <string name="note_with">These details go with it. Nothing is sent until you tap Send.</string>
+    <string name="note_send">Send</string>
+    <string name="note_sending">Sending…</string>
+    <string name="note_sent">Your note was sent. Thank you.</string>
+    <string name="note_failed">Couldn\'t send it. Your note is still here: try again, or copy it to the contact page.</string>
+    <string name="note_busy">Many notes arrived just now. Try again in an hour, or copy it to the contact page.</string>
+    <string name="note_copy">Copy and open contact page</string>
+    <string name="close">Close</string>
     <string name="report_app">App: %s</string>
     <string name="report_not_installed">%s, not installed</string>
     <string name="report_device">Device: %s</string>

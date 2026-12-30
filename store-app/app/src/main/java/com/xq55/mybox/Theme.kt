@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /** Light or dark as chosen in the store, or whatever the phone uses. */
 enum class Look { PHONE, LIGHT, DARK }
@@ -31,6 +32,15 @@ internal fun tellSystemTheLook(context: Context) {
             Look.PHONE -> UiModeManager.MODE_NIGHT_AUTO // for one app this means: as the phone
         }
     )
+}
+
+/** The window's colours before the store is drawn: the phone's, or XQ55's when chosen and before Android 12. */
+internal fun openingTheme(context: Context): Int =
+    if (Settings.xq55Colors(context).value) R.style.Theme_XQ55Apps_Brand else R.style.Theme_XQ55Apps_Phone
+
+/** Android 12+: the opening screen of the next start is in the chosen colours too. The system remembers it. */
+internal fun tellSystemTheColours(activity: Activity?) {
+    if (Build.VERSION.SDK_INT >= 31) activity?.splashScreen?.setSplashScreenTheme(openingTheme(activity))
 }
 
 /** Saves the look and redraws the store in it. Installs under way are not touched. */
@@ -111,7 +121,7 @@ private val StoreTypography = Typography().run {
 fun StoreTheme(phone: ColorScheme? = null, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val dark = isSystemInDarkTheme()
-    val brand = !hasPhoneColors || Settings.xq55Colors(context).collectAsState().value
+    val brand = !hasPhoneColors || Settings.xq55Colors(context).collectAsStateWithLifecycle().value
     val scheme = when {
         brand -> xq55ColorScheme(dark)
         phone != null -> phone

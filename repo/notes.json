@@ -10,5 +10,51 @@
   },
   "xq55-website-v2.4.1-32": {
     "ar": "لا قفز إلى الموضع القديم بعد البحث أو الضغط على العنوان، والمقالات المحفوظة تفتح من الروابط دون إنترنت، والتنبيهات المنتظرة تُدمج في تنبيه واحد"
+  },
+  "xq55-calendar-v3.5.4-59": {
+    "ar": "التقويم الذي اسمه مهمة أو Task يُعرف الآن تقويما للمهام دون اختياره من الإعدادات، والأولوية تبقى لتقويم المهام و Tasks. وتظهر الفجر والعشاء في لندن طوال الصيف",
+    "en": "A calendar named Task is found as the tasks calendar without choosing it in Settings; one named Tasks still comes first. London has Fajr and Isha all summer"
+  },
+  "xq55-news-v1.7.3-17": {
+    "ar": "أول إصدار في المتجر: أخبار التقنية من مواقعها، مع حجب الكلمات والمواضيع التي لا تريدها، وترجمة الأخبار وقراءتها بالصوت داخل جهازك",
+    "en": "First release in the store: tech news from its sites, with the words and topics you do not want hidden, and stories translated and read aloud on your device"
+  },
+  "xq55-news-v1.7.11-25": {
+    "ar": "ستة مظاهر جديدة في الإعدادات يتبعها الويدجت، والمقال العربي كله يبدأ من اليمين",
+    "en": "Six new looks in the settings, which the widget follows too, and an Arabic article starts from the right as a whole"
+  },
+  "xq55-docs-v9.6-79": {
+    "en": "When you set the edges of the page after a scan, you can drag any of the four sides as a whole"
+  },
+  "xq55-click-v5.10-46": {
+    "en": "The colours of your wallpaper come first on Android 12 and later, and XQ55 colours are an option in the settings. Your earlier choice stays"
+  },
+  "xq55-browser-v5.12-45": {
+    "en": "The colours follow your wallpaper from Android 12, and XQ55 colours are an option in the theme menu. If you chose your colours before, they stay"
+  },
+  "xq55-website-v3.3.0-40": {
+    "en": "The app has the colours of your wallpaper from the first start on Android 12 and later. XQ55 colours in black and gold are an option in the appearance settings. If you chose your colours before, they stay"
+  },
+  "xq55-system-info-v4.9-42": {
+    "en": "The battery is no longer shown as good with a green mark only because Android reports no fault, since Android does not measure its wear. It now says that no fault is reported, with a clearer explanation"
+  },
+  "xq55-news-v1.8-26": {
+    "en": "A new layout called Front page, with a main story, what is new from every source, then your folders. A clearer story page with the reading time and a line that shows how far you have read"
+  },
+  "xq55-docs-v9.7-80": {
+    "en": "The colours follow your wallpaper from the first start, and what you chose yourself stays. For XQ55 colours, open Appearance and choose them"
+  },
+  "xq55-calendar-v3.5.5-60": {
+    "en": "The colours of the app and the widgets follow your wallpaper from Android 12, and colours you chose yourself stay. XQ55 colours are an option in Settings, Colours, App colours. Today is clearer with the wallpaper colours"
+  },
+  "xq55-file-manager-v1.17.3-35": {
+    "en": "The app starts on its home screen, not in the last folder. Its colours follow your wallpaper from Android 12, and XQ55 colours and the other sets are options in the settings"
+  },
+  "xq55-news-v1.8.1-27": {
+    "en": "Choose a font for the articles from the files on your device, set the margin on both sides of an article, and Front page is now the layout you start with"
+  },
+  "xq55-system-info-v5.0-43": {
+    "en": "Measures the health of the battery while it charges: the capacity it has left and an estimated percentage. A battery log keeps the capacity, charge cycles and temperature on your device, and shows how they change over the months",
+    "ar": "قياس صحة البطارية أثناء الشحن، يحسب السعة التي بقيت لها ونسبتها التقديرية. وسجل البطارية يحفظ السعة ودورات الشحن والحرارة على جهازك، ويبين تغيرها مع الأشهر"
   }
 }

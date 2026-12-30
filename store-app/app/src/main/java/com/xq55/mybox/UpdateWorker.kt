@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -51,6 +52,14 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
         val autoInstall = Settings.autoUpdate(ctx) && Build.VERSION.SDK_INT >= 31 &&
             ctx.packageManager.canRequestPackageInstalls()
+        // Mobile data is the person's money: there the updates are only told about, once.
+        val held = autoInstall && Settings.wifiOnly(ctx) &&
+            ctx.getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered
+        if (held) {
+            XLog.i("update check: ${updates.size} waiting for Wi-Fi")
+            tell(ctx, emptyList(), updates.map { it.app }, once = true)
+            return Result.success()
+        }
         val (own, others) = updates.partition { it.app.packageName == ctx.packageName }
         if (autoInstall) {
             for (e in others) Installer.downloadAndInstall(ctx, e.app)
@@ -60,43 +69,10 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             (StoreRepository.installedVersion(ctx, e.app.packageName) ?: 0) >= e.app.versionCode
         }
         val waiting = (others - updated.toSet()) + if (autoInstall) emptyList() else own
-        notify(ctx, updated.map { it.app.name }, waiting.map { it.app.name })
+        tell(ctx, updated.map { it.app }, waiting.map { it.app })
         // The store's own update goes last: installing it restarts this process.
         if (autoInstall) own.forEach { Installer.downloadAndInstall(ctx, it.app) }
         return Result.success()
-    }
-
-    /** One notification: updates still waiting for the person first, else what was updated. */
-    private fun notify(ctx: Context, updated: List<String>, waiting: List<String>) {
-        if (updated.isEmpty() && waiting.isEmpty()) return
-        val title = if (waiting.isNotEmpty()) {
-            ctx.getString(R.string.notif_available, waiting.size)
-        } else {
-            ctx.resources.getQuantityString(R.plurals.notif_updated, updated.size, updated.size)
-        }
-        post(ctx, NOTIFICATION_ID, title, waiting.ifEmpty { updated })
-    }
-
-    private fun post(ctx: Context, id: Int, title: String, names: List<String>) {
-        if (Build.VERSION.SDK_INT >= 33 &&
-            ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-        ) return
-        val nm = ctx.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, ctx.getString(R.string.channel_updates), NotificationManager.IMPORTANCE_DEFAULT)
-        )
-        val open = PendingIntent.getActivity(
-            ctx, 0, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
-        )
-        val n = NotificationCompat.Builder(ctx, CHANNEL)
-            .setSmallIcon(R.drawable.ic_notification)
-            .setColor(ctx.getColor(R.color.brand_gold_dark))
-            .setContentTitle(title)
-            .setContentText(names.joinToString(ctx.getString(R.string.list_separator)))
-            .setContentIntent(open)
-            .setAutoCancel(true)
-            .build()
-        NotificationManagerCompat.from(ctx).notify(id, n)
     }
 
     companion object {
@@ -111,6 +87,49 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             WorkManager.getInstance(context)
                 .enqueueUniquePeriodicWork("update-check", ExistingPeriodicWorkPolicy.KEEP, req)
         }
+
+        /**
+         * One notification: updates still waiting for the person first, else what was updated.
+         * With silent updates only what waits is told, and once for each version, not at every check.
+         * [once]: what waits is told once for each version whatever is chosen.
+         */
+        internal fun tell(ctx: Context, updated: List<StoreApp>, waiting: List<StoreApp>, once: Boolean = false) {
+            val silent = Settings.autoUpdate(ctx) && Settings.silentUpdate(ctx)
+            if (waiting.isEmpty()) {
+                if (silent) NotificationManagerCompat.from(ctx).cancel(NOTIFICATION_ID) // what waited is done
+                if (silent || updated.isEmpty()) return
+            }
+            val untold = Settings.untold(ctx, waiting)
+            if ((silent || once) && !untold) return
+            val title = if (waiting.isNotEmpty()) {
+                ctx.getString(R.string.notif_available, waiting.size)
+            } else {
+                ctx.resources.getQuantityString(R.plurals.notif_updated, updated.size, updated.size)
+            }
+            post(ctx, NOTIFICATION_ID, title, waiting.ifEmpty { updated }.map { it.name })
+        }
+
+        private fun post(ctx: Context, id: Int, title: String, names: List<String>) {
+            if (Build.VERSION.SDK_INT >= 33 &&
+                ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+            ) return
+            val nm = ctx.getSystemService(NotificationManager::class.java)
+            nm.createNotificationChannel(
+                NotificationChannel(CHANNEL, ctx.getString(R.string.channel_updates), NotificationManager.IMPORTANCE_DEFAULT)
+            )
+            val open = PendingIntent.getActivity(
+                ctx, 0, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
+            )
+            val n = NotificationCompat.Builder(ctx, CHANNEL)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setColor(ctx.getColor(R.color.brand_gold_dark))
+                .setContentTitle(title)
+                .setContentText(names.joinToString(ctx.getString(R.string.list_separator)))
+                .setContentIntent(open)
+                .setAutoCancel(true)
+                .build()
+            NotificationManagerCompat.from(ctx).notify(id, n)
+        }
     }
 }
 
@@ -118,6 +137,23 @@ object Settings {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
     fun autoUpdate(ctx: Context) = prefs(ctx).getBoolean("auto_update", true)
     fun setAutoUpdate(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("auto_update", v).apply()
+
+    /** Automatic updates leave mobile data alone. On from the start, as in the big stores. */
+    fun wifiOnly(ctx: Context) = prefs(ctx).getBoolean("wifi_only", true)
+    fun setWifiOnly(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("wifi_only", v).apply()
+
+    /** Apps update without a notification. Off until chosen. */
+    fun silentUpdate(ctx: Context) = prefs(ctx).getBoolean("silent_update", false)
+    fun setSilentUpdate(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("silent_update", v).apply()
+
+    /** True when a version in [waiting] was not told about yet; remembers them all. */
+    @Synchronized
+    fun untold(ctx: Context, waiting: List<StoreApp>): Boolean {
+        val now = waiting.map { "${it.packageName}:${it.versionCode}" }.toSet()
+        val told = prefs(ctx).getStringSet("told_updates", null).orEmpty()
+        if (now != told) prefs(ctx).edit().putStringSet("told_updates", now).apply()
+        return !told.containsAll(now)
+    }
 
     /**
      * The apps of [apps] that were never seen in the store before, and remembers them all.
@@ -152,16 +188,32 @@ object Settings {
         (look(ctx) as MutableStateFlow).value = v
     }
 
-    /** XQ55's black and gold instead of the phone's colours. Off until chosen. */
+    /** XQ55's black and gold instead of the phone's colours. Off until chosen, as before 1.0.51; whoever chose keeps the choice. */
     private var xq55Colors: MutableStateFlow<Boolean>? = null
 
     @Synchronized
     fun xq55Colors(ctx: Context): StateFlow<Boolean> =
-        xq55Colors ?: MutableStateFlow(prefs(ctx).getBoolean("xq55_colors", false)).also { xq55Colors = it }
+        xq55Colors ?: MutableStateFlow(savedXq55Colors(ctx)).also { xq55Colors = it }
+
+    internal fun savedXq55Colors(ctx: Context) = prefs(ctx).getBoolean("xq55_colors", false)
 
     fun setXq55Colors(ctx: Context, v: Boolean) {
         prefs(ctx).edit().putBoolean("xq55_colors", v).apply()
         (xq55Colors(ctx) as MutableStateFlow).value = v
+    }
+
+    /** XQ55 Color Icons in the menu and on the apps' pages. On from the start since 1.0.51; whoever chose before it keeps the choice. */
+    private var colorIcons: MutableStateFlow<Boolean>? = null
+
+    @Synchronized
+    fun colorIcons(ctx: Context): StateFlow<Boolean> =
+        colorIcons ?: MutableStateFlow(savedColorIcons(ctx)).also { colorIcons = it }
+
+    internal fun savedColorIcons(ctx: Context) = prefs(ctx).getBoolean("color_icons", true)
+
+    fun setColorIcons(ctx: Context, v: Boolean) {
+        prefs(ctx).edit().putBoolean("color_icons", v).apply()
+        (colorIcons(ctx) as MutableStateFlow).value = v
     }
 
     /** App language: "ar" or "en". Starts as the phone's language when it is Arabic, else English. */

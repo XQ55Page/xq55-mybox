@@ -29,7 +29,7 @@
       },
       {
         "ar": "التاريخ الهجري وأوقات الصلاة وإمساكية رمضان",
-        "en": "Hijri date, prayer times and the Ramadan imsakiya"
+        "en": "Hijri date, prayer times and the Ramadan Imsakiya timetable"
       },
       {
         "ar": "ويدجت للشهر والمهام وأوقات الصلاة",
@@ -56,6 +56,10 @@
       {
         "ar": "مراسلة رقم غير محفوظ عبر واتساب أو الرسائل",
         "en": "Message an unsaved number by WhatsApp or SMS"
+      },
+      {
+        "ar": "تحويل الرقم إلى رابط واتساب ومشاركته",
+        "en": "Turns a number into a WhatsApp link to share"
       },
       {
         "ar": "يأخذ الرقم من نص تحدده في أي تطبيق",
@@ -99,18 +103,48 @@
   "com.xq55.filemanager": {
     "features": [
       {
-        "ar": "ينسخ الملفات وينقلها ويفتح الأرشيفات",
-        "en": "Copies and moves files, and opens archives"
+        "ar": "ينسخ الملفات وينقلها، ويفتح الأرشيفات، ويثبت ملفات APK",
+        "en": "Copies and moves files, opens archives and installs APK files"
       },
       {
         "ar": "خزنة مشفرة لملفاتك الخاصة",
         "en": "An encrypted vault for your private files"
       },
       {
-        "ar": "يتصل بخوادم شبكتك ويشارك الملفات معها",
-        "en": "Connects to the servers on your network and shares files"
+        "ar": "يعمل دون إنترنت، ولا إذن له للاتصال بالشبكة",
+        "en": "Works offline, with no permission for the network"
       }
-    ]
+    ],
+    "permissions": {
+      "android.permission.MANAGE_EXTERNAL_STORAGE": {
+        "ar": "الوصول إلى كل الملفات: لعرض ملفاتك وإدارتها",
+        "en": "All files access: to show and manage your files"
+      },
+      "android.permission.POST_NOTIFICATIONS": {
+        "ar": "الإشعارات: لمتابعة النسخ والنقل",
+        "en": "Notifications: to follow copies and moves"
+      },
+      "android.permission.REQUEST_INSTALL_PACKAGES": {
+        "ar": "تثبيت التطبيقات: لتسليم ملف APK تفتحه إلى مثبت أندرويد",
+        "en": "Install apps: to hand an APK file you open to the Android installer"
+      },
+      "android.permission.REQUEST_DELETE_PACKAGES": {
+        "ar": "طلب إلغاء التثبيت: لحذف تطبيق من قائمته",
+        "en": "Request uninstall: to remove an app from its list"
+      },
+      "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK": {
+        "ar": "تشغيل الصوت في الخلفية: لمتابعة الاستماع والشاشة مغلقة",
+        "en": "Background audio: to keep playing with the screen off"
+      },
+      "android.permission.RECEIVE_BOOT_COMPLETED": {
+        "ar": "العمل بعد تشغيل الجهاز: لتستمر الوصفات التي جدولتها",
+        "en": "Run after a restart: to keep the recipes you scheduled"
+      },
+      "android.permission.USE_BIOMETRIC": {
+        "ar": "البصمة: لفتح الخزنة",
+        "en": "Fingerprint: to open the vault"
+      }
+    }
   },
   "com.xq55.guard": {
     "features": [
@@ -200,7 +234,7 @@
     "features": [
       {
         "ar": "كل مقالات XQ55.com في تطبيق واحد",
-        "en": "Every XQ55.com article in one app"
+        "en": "Every XQ55.com article in one app, in Arabic"
       },
       {
         "ar": "حفظ المقالات وقراءتها دون إنترنت",
@@ -243,8 +277,8 @@
     ],
     "permissions": {
       "android.permission.INTERNET": {
-        "ar": "الإنترنت: لتنزيل التطبيقات",
-        "en": "Internet: to download apps"
+        "ar": "الإنترنت: لتنزيل التطبيقات، وإرسال ملاحظتك إن كتبتها",
+        "en": "Internet: to download apps, and to send a note if you write one"
       },
       "android.permission.REQUEST_INSTALL_PACKAGES": {
         "ar": "تثبيت التطبيقات: لتثبيت ما تختاره وتحديثه",
@@ -268,13 +302,78 @@
         "en": "Shows the processor, memory, screen, cameras and battery"
       },
       {
-        "ar": "يذكر شركة كل قطعة يعلنها الهاتف",
-        "en": "Names the company of each part the phone reveals"
+        "ar": "شهادة فحص للهاتف المستعمل في صورة واحدة",
+        "en": "An inspection certificate for a used phone, in one picture"
+      },
+      {
+        "ar": "يقارن جهازك بـ63 هاتفا",
+        "en": "Compares your phone with 63 others"
       },
       {
         "ar": "يعمل دون إنترنت ولا يجمع أي معلومات",
         "en": "Works without internet and collects nothing"
       }
-    ]
+    ],
+    "permissions": {
+      "android.permission.READ_BASIC_PHONE_STATE": {
+        "ar": "حالة الهاتف الأساسية: لعرض نوع الشبكة، ولا يرى رقمك ولا مكالماتك",
+        "en": "Basic phone state: to show the network type, never your number or calls"
+      },
+      "android.permission.NFC": {
+        "ar": "NFC: لمعرفة هل هو مشغل",
+        "en": "NFC: to tell whether it is on"
+      },
+      "android.permission.BLUETOOTH": {
+        "ar": "بلوتوث، حتى أندرويد 11 فقط: لمعرفة هل هو مشغل",
+        "en": "Bluetooth, up to Android 11 only: to tell whether it is on"
+      }
+    }
+  },
+  "com.xq55.news": {
+    "features": [
+      {
+        "ar": "يخفي كل خبر فيه كلمة لا تريدها، ويريك ما أخفاه",
+        "en": "Hides any story with a word you do not want, and shows what it hid"
+      },
+      {
+        "ar": "أخبار الشركات من مواقعها الرسمية، وتضيف أي موقع برابطه",
+        "en": "Company news from official sites, and any site by its link"
+      },
+      {
+        "ar": "بلا حساب ولا إعلانات، ومصادرك وكلماتك تبقى في جهازك",
+        "en": "No account, no ads, and your sources and words stay on your device"
+      }
+    ],
+    "permissions": {
+      "android.permission.INTERNET": {
+        "ar": "الإنترنت: لجلب الأخبار من مواقعها مباشرة",
+        "en": "Internet: to get the news directly from its sites"
+      },
+      "android.permission.RECEIVE_BOOT_COMPLETED": {
+        "ar": "العمل بعد تشغيل الجهاز: ليستمر التحديث التلقائي إن اخترته",
+        "en": "Run after a restart: to keep refreshing by itself, if you chose that"
+      },
+      "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK": {
+        "ar": "تشغيل الصوت في الخلفية: لمتابعة قراءة الخبر والشاشة مغلقة",
+        "en": "Background audio: to keep reading a story aloud with the screen off"
+      }
+    }
+  },
+  "com.xq55.keyboard": {
+    "features": [
+      {
+        "ar": "كتابة بالعربية والإنجليزية، وترتيب مفاتيح تختاره",
+        "en": "Typing in Arabic and English, with a key layout you choose"
+      },
+      {
+        "ar": "ترجمة ما تكتبه داخل جهازك",
+        "en": "Translates what you type, on your device"
+      },
+      {
+        "ar": "الحافظة والكلمات المتعلمة مشفرة في جهازك",
+        "en": "The clipboard and learned words are encrypted on your device"
+      }
+    ],
+    "permissions": {}
   }
 }

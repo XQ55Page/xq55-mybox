@@ -33,6 +33,7 @@ jobs:
           else
             curl -sSLo app.apk "${{ inputs.url }}"
           fi
+      - run: mv app.apk store.apk && curl -sSLfo old.apk "$(curl -s https://api.github.com/repos/XQ55Page/xq55-mybox/releases/tags/xq55-click-v5.9-45 | grep -o 'https://[^\"]*\.apk')" && ls -l *.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ inputs.api }}
@@ -40,8 +41,4 @@ jobs:
           target: google_apis
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: |
-            adb install app.apk
-            adb shell getprop ro.build.version.release
-            adb shell dumpsys package com.xq55.mybox | grep -iE "targetSdk|permission|granted=|NEARBY|LOCAL_NETWORK"
-            adb shell pm list permissions -g -d 2>/dev/null | grep -iE -A8 "NEARBY" | head -20
+          script: python3 scripts/auto_check.py
