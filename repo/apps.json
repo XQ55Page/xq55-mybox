@@ -558,8 +558,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 18,
-      "versionName": "1.7.4",
+      "versionCode": 19,
+      "versionName": "1.7.5",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -567,14 +567,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 970406192,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.4-18/xq55-news-1.7.4.apk",
-      "size": 6971485,
-      "sha256": "410a18d3d57588c7091beb062bb720600074885712257c42581a0c84233c2878",
-      "changelog": "1.7.4: a site whose connection breaks is asked again, and a ready source that moved is found",
-      "changelogAr": "إعادة طلب الموقع الذي ينقطع الاتصال به قبل عرض رسالة التعذر، وإصلاح روابط Intel و Landian و TMTPost",
-      "updatedAt": "2026-12-30T08:24:11Z",
-      "release": "xq55-news-v1.7.4-18",
+      "assetId": 970571567,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.5-19/xq55-news-1.7.5.apk",
+      "size": 6988149,
+      "sha256": "41b1c4bb310442d4981d6e74db55fb67dd1b3df6aa9c9b2dd6792fcc19374201",
+      "changelog": "1.7.5: four more ways to show the news, and titles that are never cut",
+      "changelogAr": "أربعة أشكال جديدة لعرض الأخبار، وخيار عناوين بلا انقطاع",
+      "updatedAt": "2026-12-30T08:59:49Z",
+      "release": "xq55-news-v1.7.5-19",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -756,5 +756,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T08:51:01Z"
+  "generatedAt": "2026-12-30T08:59:57Z"
 }
