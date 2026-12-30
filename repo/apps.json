@@ -417,8 +417,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 131,
-      "versionName": "14.0",
+      "versionCode": 132,
+      "versionName": "14.1",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -427,14 +427,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 970742707,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.0-131/xq55-launcher-14.0.apk",
+      "assetId": 971003750,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.1-132/xq55-launcher-14.1.apk",
       "size": 1475043,
-      "sha256": "849e5c3559262c19bb00ce8fe2a6a5a5d0e6459a5a80257c940350ca22d0122e",
-      "changelog": "14.0 Folders can open as a popup right over their icon: small, as wide as their apps, with the rest of the home screen in sight. Choose it in Settings, Folders, Open folder. It replaces Next to the folder, and the panel from the bottom is removed. If you used the panel, folders open in full screen.",
-      "changelogAr": "يمكن أن يفتح المجلد منبثقا فوق أيقونته نفسها: صغيرا بحجم تطبيقاته، وبقية الشاشة الرئيسية ظاهرة. اختره من الإعدادات ثم المجلدات ثم المجلد المفتوح. وهو بدل خيار بجانب المجلد، وحذفت اللوحة من الأسفل. إن كنت تستخدم اللوحة فستفتح المجلدات بملء الشاشة.",
-      "updatedAt": "2026-12-30T09:36:08Z",
-      "release": "xq55-launcher-v14.0-131",
+      "sha256": "8c9aa2d117482ac173d270f5a2fee5056361be242bddc7f9a9b0a23d83ce102a",
+      "changelog": "14.1 The folder popup has a new look: more room between the apps, the folder name in the middle, one plain color, and a three dots button. The button adds apps, renames the folder, changes its icon style, sorts it or ungroups it.",
+      "changelogAr": "شكل جديد للمجلد المنبثق: مسافات أوسع بين التطبيقات، واسم المجلد في الوسط، ولون واحد، وزر ثلاث نقاط. من الزر تضيف التطبيقات، وتعيد تسمية المجلد، وتغير شكل أيقونته، وترتبه أو تفكه.",
+      "updatedAt": "2026-12-30T10:31:33Z",
+      "release": "xq55-launcher-v14.1-132",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -756,5 +756,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T09:51:51Z"
+  "generatedAt": "2026-12-30T10:31:42Z"
 }
