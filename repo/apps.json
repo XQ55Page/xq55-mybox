@@ -500,8 +500,8 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 53,
-      "versionName": "1.0.53",
+      "versionCode": 54,
+      "versionName": "1.0.54",
       "name": "XQ55 My Box",
       "minSdk": 29,
       "permissions": [
@@ -510,14 +510,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 973405700,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.53/xq55-mybox.apk",
-      "size": 1911149,
-      "sha256": "0dd7134c1b708f0f36dc0bba7b5f77a20b99887b8d9da2d89c274b2cf71e5a09",
-      "changelog": "Your device's own colours from the start again. XQ55 colours are a choice: the menu, then XQ55 colours",
-      "changelogAr": "ألوان جهازك هي الأصل من جديد من أندرويد 12. وألوان XQ55 خيار في قائمة النقاط الثلاث، ومن اختار ألوانه بنفسه يبقى اختياره",
-      "updatedAt": "2026-12-30T18:37:44Z",
-      "release": "store-v1.0.53",
+      "assetId": 974014064,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.54/xq55-mybox.apk",
+      "size": 1915457,
+      "sha256": "f7c2256adbf692cabc59d7fbed8c895f346709e7d5b5e082d2f868c28d419987",
+      "changelog": "Auto-updates over Wi-Fi only and never while you use the app, clear install errors, and the release date on each app's page",
+      "changelogAr": "التحديث التلقائي عبر Wi-Fi فقط ولا يغلق تطبيقا تستخدمه، ورسائل واضحة عند تعذر التثبيت، وتاريخ الإصدار في صفحة كل تطبيق",
+      "updatedAt": "2026-12-30T20:51:04Z",
+      "release": "store-v1.0.54",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T20:31:13Z"
+  "generatedAt": "2026-12-30T20:51:40Z"
 }
