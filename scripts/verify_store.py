@@ -351,6 +351,29 @@ if installed_code(store) is not None:
     bad += not ok
     rows.append(("Light and dark", "", "OK" if ok else "FAIL", ", ".join(f"{k}: {v}" for k, v in looks.items())))
 
+    # From Android 12 the phone's colours are the store's own, also after an update; XQ55's are a choice that stays.
+    def header():
+        """Brightness 0-255 of the store's header at its edge: black in XQ55's colours, light in the phone's."""
+        raw = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True).stdout
+        w, h = struct.unpack("<II", raw[:8])
+        at = len(raw) - w * h * 4 + (int(h * 0.07) * w + 6) * 4
+        return sum(raw[at:at + 3]) // 3
+    def toggle(label):
+        choose(label)
+        if f'text="{label}"' in ui():
+            adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)  # the menu stays open: close it
+            time.sleep(2)
+    if int(adb("shell", "getprop", "ro.build.version.sdk").strip()) >= 31:
+        colours = {"start": header()}
+        toggle("XQ55 colours"); colours["XQ55 chosen"] = header()
+        adb("shell", "am", "force-stop", store, check=False)
+        adb("shell", "monkey", "-p", store, "-c", "android.intent.category.LAUNCHER", "1", check=False)
+        wait_for(lambda x: "XQ55 Browser" in x); colours["XQ55 after restart"] = header()
+        toggle("XQ55 colours"); colours["turned off"] = header()
+        ok = colours["start"] > 200 and colours["XQ55 chosen"] < 60 and colours["XQ55 after restart"] < 60 and colours["turned off"] > 200
+        bad += not ok
+        rows.append(("Phone colours and XQ55 colours", "", "OK" if ok else "FAIL", ", ".join(f"{k}: {v}" for k, v in colours.items())))
+
 # Fifth check: on a slow connection, cancel the largest app's download, start it again, and
 # see it continue from where it stopped and install.
 if installed_code(store) is not None:
