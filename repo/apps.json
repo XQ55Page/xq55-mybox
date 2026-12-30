@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 42,
-      "versionName": "5.9",
+      "versionCode": 43,
+      "versionName": "5.10",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 967243801,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.9-42/xq55-browser-5.9.apk",
+      "assetId": 970112991,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.10-43/xq55-browser-5.10.apk",
       "size": 1765671,
-      "sha256": "c07c2efd5e11aa606367d719fbf389998364217cb1c0d2d32b119aaad7079efc",
-      "changelog": "5.9: Clear all and exit now also removes the page engine's own files at once",
-      "changelogAr": "مسح الكل والخروج يحذف ملفات محرك الصفحات كلها فورا، فلا يبقى اسم أي موقع على جهازك",
-      "updatedAt": "2026-12-29T20:13:22Z",
-      "release": "xq55-browser-v5.9-42",
+      "sha256": "239f8696a5c308bb789f62636d4e4ffc463d1cacf2f68aef6170127348261df3",
+      "changelog": "5.10: Leaving the app now also removes the page engine's own files moments later",
+      "changelogAr": "عند الخروج من المتصفح تحذف ملفات محرك الصفحات كلها بعد لحظات، فلا يبقى اسم أي موقع على جهازك",
+      "updatedAt": "2026-12-30T07:20:40Z",
+      "release": "xq55-browser-v5.10-43",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -123,19 +123,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 44,
-      "versionName": "5.8",
+      "versionCode": 45,
+      "versionName": "5.9",
       "name": "XQ55 Click",
       "minSdk": 29,
       "permissions": [],
-      "assetId": 966419252,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.8-44/xq55-click-5.8.apk",
+      "assetId": 970112744,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.9-45/xq55-click-5.9.apk",
       "size": 1202996,
-      "sha256": "7d4f197b35b88bb0e7695a0de357d15ff4ef98eb197386d5743ccb7d471dfd30",
-      "changelog": "5.8: XQ55 colours and coloured icons from the first start",
-      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل، واختيارك السابق يبقى. للرجوع إلى ألوان خلفية جهازك أوقف ألوان XQ55 في الإعدادات.",
-      "updatedAt": "2026-12-29T17:18:31Z",
-      "release": "xq55-click-v5.8-44",
+      "sha256": "202d6e332e215569fa5e6b7cc5ea40e34c2344b659add2e49c76e64ea9753fb3",
+      "changelog": "5.9: a quick double press on settings opens one window",
+      "changelogAr": "إصلاح زر الإعدادات، فضغطتان سريعتان تفتحان نافذة واحدة.",
+      "updatedAt": "2026-12-30T07:20:36Z",
+      "release": "xq55-click-v5.9-45",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -335,22 +335,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 64,
-      "versionName": "0.15.0",
+      "versionCode": 65,
+      "versionName": "0.15.1",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 966419507,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.0-64/xq55-keyboard-0.15.0.apk",
+      "assetId": 970113217,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.1-65/xq55-keyboard-0.15.1.apk",
       "size": 33198925,
-      "sha256": "b8f2e4e784426659b42a7318dd66808d67dc445d3a924ad480148d3c6cd0ebd6",
-      "changelog": "0.15.0: XQ55 colours, colour icons and the XQ55 keyboard style by default; phone colours and line icons as options",
-      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل، ونمط XQ55 للوحة",
-      "updatedAt": "2026-12-29T17:18:35Z",
-      "release": "xq55-keyboard-v0.15.0-64",
+      "sha256": "d4b40f6068f7904f90c4c3b69d3976f2bb3a26e1a6ef33a583f7bf4b925ab109",
+      "changelog": "0.15.1: audit fixes: clip fingerprint, voice in password fields, stale translation, emoji search, long read-aloud, look export/import",
+      "changelogAr": "إصلاحات في الخصوصية والترجمة وتصدير المظهر",
+      "updatedAt": "2026-12-30T07:20:45Z",
+      "release": "xq55-keyboard-v0.15.1-65",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -712,5 +712,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T06:51:38Z"
+  "generatedAt": "2026-12-30T07:20:54Z"
 }
