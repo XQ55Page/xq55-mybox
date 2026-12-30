@@ -71,5 +71,8 @@
   },
   "xq55-launcher-v14.4-135": {
     "en": "A new choice for folders, off until you turn it on: a tap on a folder opens its first app, and a swipe up opens the folder. If the launcher ever stops, a crash report appears in About. It stays on your device, and you can read it, share it or delete it."
+  },
+  "xq55-news-v1.9-28": {
+    "en": "Repeated news from several sources is joined into one story, podcasts play inside the app with 14 technology podcasts ready on the Sources page, a button sums up a story on your device, and a crash report stays on your device and leaves it only if you share it"
   }
 }
