@@ -2,6 +2,7 @@
 <resources>
     <string name="refresh">تحديث</string>
     <string name="auto_update">التحديث التلقائي</string>
+    <string name="wifi_only">عبر Wi-Fi فقط</string>
     <string name="silent_update">التحديث بصمت</string>
     <string name="update_all">تحديث الكل: %d</string>
     <string name="load_error">تعذر تحميل المتجر: %s</string>
@@ -52,8 +53,14 @@
     <string name="download_failed">فشل التنزيل. تحقق من الاتصال وأعد المحاولة.</string>
     <string name="verify_failed">لم يجتز الملف المنزل فحص الأمان، فلم يثبت.</string>
     <string name="install_error">تعذر بدء التثبيت. أعد المحاولة.</string>
+    <string name="no_space">المساحة غير كافية. وفر مساحة وأعد المحاولة.</string>
+    <string name="install_blocked">منع الجهاز التثبيت، وغالبا من Google Play Protect.</string>
+    <string name="install_conflict">النسخة المثبتة موقعة بتوقيع مختلف. احذفها أولا، وحذفها يمسح بياناتها، ثم أعد التثبيت.</string>
+    <string name="install_incompatible">هذا الإصدار لا يعمل على هذا الجهاز.</string>
     <!-- An app's own page -->
     <string name="details">التفاصيل</string>
+    <string name="released">صدر في %s</string>
+    <string name="installed_now">المثبت لديك الإصدار %s</string>
     <string name="back">رجوع</string>
     <string name="features">المميزات</string>
     <string name="pictures">صور من التطبيق</string>

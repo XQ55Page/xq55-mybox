@@ -40,7 +40,7 @@ class ScreensTest {
             changelogAr = "الرجوع والتقدم والرئيسية والمسح في أول صف من القائمة العلوية"),
         StoreApp("com.xq55.keyboard", "XQ55 Keyboard", 7, "0.3.2", "", null, "", 34_000_000, "", 26,
             mapOf("ar" to "لوحة مفاتيح عربية وإنجليزية", "en" to "Arabic and English keyboard"), available = false),
-        StoreApp("com.xq55.docs", "XQ55 Docs", 31, "4.0", "", null, "4.0: menus follow the language", 230_000, "", 26,
+        StoreApp("com.xq55.docs", "XQ55 Docs", 31, "4.0", "", null, "4.0: menus follow the language", 230_000, "2026-12-30T12:00:00Z", 26,
             mapOf("ar" to "كل مستنداتك في مكان واحد", "en" to "All your documents in one place"), beta = true,
             page = StoreRepository.parse(File("../../repo/apps.json").readText()).first { it.packageName == "com.xq55.docs" }.page
                 .copy(pictures = listOf("ar", "en").associateWith { l -> (1..2).map { File("../../repo/pictures/com.xq55.docs-$l-$it.webp").toURI().toString() } })),
@@ -153,6 +153,14 @@ class ScreensTest {
     @Test @Config(qualifiers = "en-w400dp-h700dp-night") fun pageEnglish() = shot("page-en", open = listOf("XQ55 Docs"))
     @Test @Config(qualifiers = "ar-w320dp-h1500dp-night") fun pageArabicSmallDark() = shot("page-ar-small", open = listOf("XQ55 Docs"))
     @Test @Config(qualifiers = "en-w400dp-h1500dp-notnight") fun pageEnglishWhole() = shot("page-en-whole", open = listOf("XQ55 Docs"))
+    private fun pageOfAnUpdate(name: String, language: String) {
+        Settings.setLanguage(rule.activity, language)
+        rule.setContent { AppLanguage { StoreTheme { AppPage(StoreEntry(apps[2], 30, AppStatus.UPDATE_AVAILABLE, "3.9"), null, {}, {}) } } }
+        rule.waitForIdle()
+        save(name)
+    }
+    @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun pageUpdateArabic() = pageOfAnUpdate("page-update-ar", "ar")
+    @Test @Config(fontScale = 2f, qualifiers = "en-w320dp-h700dp-night") fun pageUpdateLargeText() = pageOfAnUpdate("page-update-font200", "en")
     @Test @Config(qualifiers = "ar-w400dp-h700dp-notnight") fun pageSoon() = shot("page-soon", open = listOf("XQ55 Keyboard"))
 
     // Tablets and unfolded phones: the words stay in the middle, no wider than is easy to read.

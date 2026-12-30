@@ -43,6 +43,14 @@ class UpdateNewsTest {
         }
     }
 
+    @Test fun whatWaitsForWifiIsToldOnce() {
+        UpdateWorker.tell(ctx, emptyList(), listOf(app("Docs")), once = true)
+        assertEquals("Updates available: 1: Docs", shown())
+        nm.cancelAll()
+        UpdateWorker.tell(ctx, emptyList(), listOf(app("Docs")), once = true)
+        assertEquals(null, shown())
+    }
+
     @Test fun silentSaysNothingAboutWhatWasUpdated() {
         Settings.setSilentUpdate(ctx, true)
         assertEquals(null, told(updated = listOf(app("Docs"), app("Click"))))

@@ -1,6 +1,7 @@
 package com.xq55.mybox
 
 import android.content.Context
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import android.util.AtomicFile
@@ -16,6 +17,11 @@ import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.time.DateTimeException
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /** One app as published in repo/apps.json. */
 data class StoreApp(
@@ -42,6 +48,13 @@ data class StoreApp(
     /** What the app's own page shows besides the card. */
     val page: AppPageInfo = AppPageInfo(),
 ) {
+    /** The day this version came out, e.g. "30 December 2026", in [language] and [zone]; null when the index does not say. */
+    fun releaseDay(language: String, zone: ZoneId = ZoneId.systemDefault()): String? = try {
+        DateTimeFormatter.ofPattern("d MMMM uuuu", Locale(language)).format(Instant.parse(updatedAt).atZone(zone))
+    } catch (_: DateTimeException) {
+        null
+    }
+
     /**
      * What changed, in [language] ("ar" or "en"), without the "XQ55 Docs 5.3:" in front: the card
      * already says both. Arabic falls back to English when a release has no Arabic text.
@@ -63,7 +76,8 @@ data class AppPageInfo(
 
 enum class AppStatus { NOT_INSTALLED, UPDATE_AVAILABLE, UP_TO_DATE, INCOMPATIBLE, COMING_SOON }
 
-data class StoreEntry(val app: StoreApp, val installedVersion: Long?, val status: AppStatus)
+/** [installedName]: the installed version as people know it, e.g. "6.5". */
+data class StoreEntry(val app: StoreApp, val installedVersion: Long?, val status: AppStatus, val installedName: String? = null)
 
 object StoreRepository {
 
@@ -234,8 +248,10 @@ object StoreRepository {
         )
     }
 
-    fun installedVersion(context: Context, pkg: String): Long? = try {
-        context.packageManager.getPackageInfo(pkg, 0).longVersionCode
+    fun installedVersion(context: Context, pkg: String): Long? = installed(context, pkg)?.longVersionCode
+
+    private fun installed(context: Context, pkg: String): PackageInfo? = try {
+        context.packageManager.getPackageInfo(pkg, 0)
     } catch (_: PackageManager.NameNotFoundException) {
         null
     }
@@ -245,7 +261,8 @@ object StoreRepository {
         withContext(Dispatchers.Default) { withStatus(context, apps) }
 
     fun withStatus(context: Context, apps: List<StoreApp>): List<StoreEntry> = apps.map { app ->
-        val installed = installedVersion(context, app.packageName)
+        val info = installed(context, app.packageName)
+        val installed = info?.longVersionCode
         val status = when {
             Build.VERSION.SDK_INT < app.minSdk -> AppStatus.INCOMPATIBLE
             !app.available -> if (installed == null) AppStatus.COMING_SOON else AppStatus.UP_TO_DATE
@@ -253,6 +270,6 @@ object StoreRepository {
             installed < app.versionCode -> AppStatus.UPDATE_AVAILABLE
             else -> AppStatus.UP_TO_DATE
         }
-        StoreEntry(app, installed, status)
+        StoreEntry(app, installed, status, info?.versionName)
     }
 }
