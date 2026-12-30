@@ -20,9 +20,9 @@
     "versionCode": 39
   },
   "XQ55Page/xq55-launcher": {
-    "sha": "0309cbd32730d003b2f0fdc2ec4def30c0e569bd",
+    "sha": "b8fcd9565a0342845bf254e1e16f5485ea809521",
     "package": "com.xq55.launcher",
-    "versionCode": 128
+    "versionCode": 129
   },
   "XQ55Page/xq55-keyboard": {
     "sha": "ae4cb62434af2fc11f15d1187d2f2a8d3e37b20d",

@@ -373,8 +373,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 128,
-      "versionName": "13.7",
+      "versionCode": 129,
+      "versionName": "13.8",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -383,14 +383,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 969852718,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.7-128/xq55-launcher-13.7.apk",
+      "assetId": 970180961,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.8-129/xq55-launcher-13.8.apk",
       "size": 1475043,
-      "sha256": "c9a4eab81361c55da358dc987d8a8280fbe9a58c434eafc43ca3579ee286057b",
-      "changelog": "13.7 The XQ55 icons for apps are removed for now. If you used them, your apps show their own icons again. Your layout, other icon packs and settings stay as they are.",
-      "changelogAr": "أزيلت أيقونات XQ55 للتطبيقات مؤقتا. إن كنت تستخدمها فستعود أيقونات التطبيقات الأصلية. ويبقى الترتيب وحزم الأيقونات الأخرى والإعدادات كما هي.",
-      "updatedAt": "2026-12-30T06:23:21Z",
-      "release": "xq55-launcher-v13.7-128",
+      "sha256": "d1abe078fe19faeb7be7209effbbbd4cffcf9bc0a7aa92f6a9cf6735ac348f03",
+      "changelog": "13.8 Fixes after a full check. A device without a file window now shows a message instead of closing the launcher. An image you pick for an icon is no longer lost if Android closes the launcher meanwhile. A shortcut without an icon of its own shows the new icon of its app after an update.",
+      "changelogAr": "إصلاحات بعد فحص شامل. إذا لم تتوفر نافذة اختيار الملفات في جهازك فستظهر رسالة بدل توقف اللانشر. ولا تضيع الصورة التي تختارها لأيقونة إذا أغلق النظام اللانشر أثناء الاختيار. والاختصار الذي ليس له أيقونة خاصة يعرض أيقونة تطبيقه الجديدة بعد تحديث التطبيق.",
+      "updatedAt": "2026-12-30T07:35:01Z",
+      "release": "xq55-launcher-v13.8-129",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -712,5 +712,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T07:28:09Z"
+  "generatedAt": "2026-12-30T07:35:06Z"
 }
