@@ -576,7 +576,6 @@
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
       },
-      "beta": true,
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.systeminfo.png?v=cf70018dc9",
       "page": {
         "features": [
