@@ -571,8 +571,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 25,
-      "versionName": "1.7.11",
+      "versionCode": 26,
+      "versionName": "1.8",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -580,14 +580,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 973466348,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.11-25/xq55-news-1.7.11.apk",
-      "size": 7021590,
-      "sha256": "3904445ac218981937df9704ad667128552c6267a71315c64ecaf7331cb26ca5",
-      "changelog": "Six new looks in the settings, which the widget follows too, and an Arabic article starts from the right as a whole",
-      "changelogAr": "ستة مظاهر جديدة في الإعدادات يتبعها الويدجت، والمقال العربي كله يبدأ من اليمين",
-      "updatedAt": "2026-12-30T18:51:28Z",
-      "release": "xq55-news-v1.7.11-25",
+      "assetId": 973592039,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.8-26/xq55-news-1.8.apk",
+      "size": 7038030,
+      "sha256": "872df922b41ef616110e53da2f4852e5be9c7fb07b0f10557c9d1de57f4be4ec",
+      "changelog": "1.8: a front page for the news, and a clearer story page",
+      "changelogAr": "شكل جديد باسم «الصفحة الأولى» فيه خبر رئيسي وجديد كل مصدر ثم مجلداتك، وصفحة خبر أوضح مع مدة القراءة وخط يبين كم قرأت",
+      "updatedAt": "2026-12-30T19:18:48Z",
+      "release": "xq55-news-v1.8-26",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T19:01:58Z"
+  "generatedAt": "2026-12-30T19:18:55Z"
 }
