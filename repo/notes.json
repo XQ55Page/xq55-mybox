@@ -56,5 +56,8 @@
   "xq55-system-info-v5.0-43": {
     "en": "Measures the health of the battery while it charges: the capacity it has left and an estimated percentage. A battery log keeps the capacity, charge cycles and temperature on your device, and shows how they change over the months",
     "ar": "قياس صحة البطارية أثناء الشحن، يحسب السعة التي بقيت لها ونسبتها التقديرية. وسجل البطارية يحفظ السعة ودورات الشحن والحرارة على جهازك، ويبين تغيرها مع الأشهر"
+  },
+  "xq55-launcher-v14.3-134": {
+    "en": "Apps can now offer to add their widgets to your home screen: the launcher shows the widget, asks you, then puts it in an empty place. The screen reader now says how many notifications each app has, tells folders apart, says the page number and turns pages."
   }
 }
