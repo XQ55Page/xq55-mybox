@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 60,
-      "versionName": "3.5.5",
+      "versionCode": 61,
+      "versionName": "3.6.0",
       "name": "XQ55 Calendar",
       "minSdk": 29,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 973696753,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.5.5-60/xq55-calendar-3.5.5.apk",
-      "size": 2919470,
-      "sha256": "f49e51f59bd3be925d0bda38c7cfee3035aaf02d728ef6d740f3777211982a81",
-      "changelog": "The colours of the app and the widgets follow your wallpaper from Android 12, and colours you chose yourself stay. XQ55 colours are an option in Settings, Colours, App colours. Today is clearer with the wallpaper colours",
-      "changelogAr": "ألوان التطبيق والويدجت تتبع خلفية جهازك تلقائيا من أندرويد 12، ومن اختار ألوانا بنفسه يبقى اختياره. ألوان XQ55 خيار في الإعدادات ثم الألوان ثم ألوان التطبيق. ويوم اليوم أوضح مع ألوان الجهاز.",
-      "updatedAt": "2026-12-30T19:42:03Z",
-      "release": "xq55-calendar-v3.5.5-60",
+      "assetId": 974295535,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.6.0-61/xq55-calendar-3.6.0.apk",
+      "size": 2940174,
+      "sha256": "f624e57f2b212f91115b04e4d0981760ac47e0d16ef62c91122c1518d8c6a417",
+      "changelog": "The place of an event opens in maps, links in its notes open with a tap, and a button joins the meeting. You can copy an event, add one from another app, and start with an event, a task or a search by holding the app's icon. The app asks before you leave without saving, and the next prayer is marked under the month.",
+      "changelogAr": "مكان الموعد يفتح الخرائط، وروابط الملاحظات تُفتح بلمسة، وزر للانضمام إلى الاجتماع. يمكنك نسخ الموعد، وإضافة موعد من تطبيق آخر، والبدء بموعد أو مهمة أو بحث بضغطة مطولة على الأيقونة. التطبيق يسأل قبل الخروج دون حفظ، والصلاة القادمة مميزة تحت الشهر.",
+      "updatedAt": "2026-12-30T21:56:12Z",
+      "release": "xq55-calendar-v3.6.0-61",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 80,
-      "versionName": "9.7",
+      "versionCode": 81,
+      "versionName": "9.8",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 973636948,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.7-80/xq55-docs-9.7.apk",
-      "size": 8145439,
-      "sha256": "676f73d9036ec4f44c65529bb2aadac1a40504c0a5fa52c8bf6c29dd954e0c15",
-      "changelog": "The colours follow your wallpaper from the first start, and what you chose yourself stays. For XQ55 colours, open Appearance and choose them",
-      "changelogAr": "ألوان التطبيق تتبع خلفية جهازك من أول تشغيل، ويبقى ما اخترته بنفسك. لألوان XQ55 افتح المظهر واخترها",
-      "updatedAt": "2026-12-30T19:29:20Z",
-      "release": "xq55-docs-v9.7-80",
+      "assetId": 974294650,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.8-81/xq55-docs-9.8.apk",
+      "size": 8149535,
+      "sha256": "85a78ceb8ef9e92e9aee39b26ae200af5d92eb2015b4072c3558259457db4cd2",
+      "changelog": "Saving a file from the browser asks you for its name, the Recent filter is back, a handle moves quickly through long files, and keyboard and mouse are supported",
+      "changelogAr": "حفظ ملف من المتصفح يسألك عن اسمه، وعاد مرشح الأخيرة، ومقبض للتنقل السريع في الملفات الطويلة، ودعم لوحة المفاتيح والفأرة",
+      "updatedAt": "2026-12-30T21:56:08Z",
+      "release": "xq55-docs-v9.8-81",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -224,11 +224,11 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-ar-1.webp?v=836ea97b19",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-ar-1.webp?v=5abd2e82f3",
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-ar-2.webp?v=580964d884"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-en-1.webp?v=6545341a36",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-en-1.webp?v=e02274c9ca",
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.docs-en-2.webp?v=c05777bc7d"
           ]
         },
@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 35,
-      "versionName": "1.17.3",
+      "versionCode": 36,
+      "versionName": "1.17.4",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -250,14 +250,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 973885103,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.3-35/xq55-file-manager-1.17.3.apk",
+      "assetId": 974253075,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.4-36/xq55-file-manager-1.17.4.apk",
       "size": 50006048,
-      "sha256": "24765ec81f6244bdb2f33a6d1fd676f3ee34ffe2dbe9ebdb8be4c10fece0f086",
-      "changelog": "The app starts on its home screen, not in the last folder. Its colours follow your wallpaper from Android 12, and XQ55 colours and the other sets are options in the settings",
-      "changelogAr": "يبدأ التطبيق من الشاشة الرئيسية بدل آخر مجلد، وأصبحت ألوانه من خلفية جهازك تلقائيا من أندرويد 12، وألوان XQ55 وبقية المجموعات خيارات في الإعدادات",
-      "updatedAt": "2026-12-30T20:22:33Z",
-      "release": "xq55-file-manager-v1.17.3-35",
+      "sha256": "6c5e6b43d64bc0b9b7e1aff028f2a87dd78e750b08bc7e759e7d03a76df3006a",
+      "changelog": "In the installed apps, those that came with the device and were never updated now say \"With the system\" instead of a wrong date such as 1970",
+      "changelogAr": "في التطبيقات المثبتة تظهر عبارة «مع النظام» للتطبيقات التي جاءت مع الجهاز ولم تُحدّث، بدل تاريخ خاطئ مثل 1970",
+      "updatedAt": "2026-12-30T21:45:57Z",
+      "release": "xq55-file-manager-v1.17.4-36",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -310,20 +310,20 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-ar-1.webp?v=763f12ef14",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-ar-2.webp?v=2f89ceb97a"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-ar-1.webp?v=6aae15c2d6",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-ar-2.webp?v=a6bc9d6d48"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-en-1.webp?v=18219eb9c3",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-en-2.webp?v=e5a174335f"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-en-1.webp?v=c49cc7b18a",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.filemanager-en-2.webp?v=9f2afde025"
           ]
         }
       }
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 39,
-      "versionName": "1.38",
+      "versionCode": 40,
+      "versionName": "1.39",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -336,14 +336,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 973638732,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.38-39/xq55-guard-1.38.apk",
-      "size": 3417522,
-      "sha256": "627f58ac9203313f99bf57b8d900001c4ad5c6cc66d030cfab825ad1fb981850",
-      "changelog": "1.38: device colors are the default from Android 12, and XQ55 colors are a choice in the menu",
-      "changelogAr": "ألوان التطبيق والويدجت من خلفية جهازك تلقائيا من أندرويد 12، وألوان XQ55 صارت خيارا في قائمة النقاط الثلاث، ومن اختار من قبل يبقى اختياره",
-      "updatedAt": "2026-12-30T19:29:25Z",
-      "release": "xq55-guard-v1.38-39",
+      "assetId": 974477124,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.39-40/xq55-guard-1.39.apk",
+      "size": 3401138,
+      "sha256": "6087e1ddc95d8867d42bdcb55a3330f7d02ad37ea3e4fa0dc7340703cb18dbaf",
+      "changelog": "1.39: the app is not closed on a slow device when its monitor service starts late",
+      "changelogAr": "إصلاح إغلاق التطبيق عند فتحه على جهاز بطيء إذا تأخرت خدمة المراقبة في البدء",
+      "updatedAt": "2026-12-30T22:38:31Z",
+      "release": "xq55-guard-v1.39-40",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -379,22 +379,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 70,
-      "versionName": "0.15.6",
+      "versionCode": 71,
+      "versionName": "0.16.0",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 973881784,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.6-70/xq55-keyboard-0.15.6.apk",
-      "size": 33215309,
-      "sha256": "4158c697d03368505a66f200f60b7aec425e94c4c3da65efb2d1d80584fea0b3",
-      "changelog": "0.15.6: Latin digits 0-9 in the Arabic interface",
-      "changelogAr": "الأرقام 0-9 في الواجهة العربية",
-      "updatedAt": "2026-12-30T20:22:14Z",
-      "release": "xq55-keyboard-v0.15.6-70",
+      "assetId": 974198775,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.0-71/xq55-keyboard-0.16.0.apk",
+      "size": 33219405,
+      "sha256": "61ce33bc5439cb3fe07789518a3d6ae7c6835f5cc4557c23556fd01e81a93432",
+      "changelog": "0.16.0: TalkBack keys, paste a recent copy from the suggestion bar, emoji skin tones",
+      "changelogAr": "قارئ الشاشة للمفاتيح، ولصق المنسوخ من الشريط، وألوان البشرة للرموز",
+      "updatedAt": "2026-12-30T21:33:13Z",
+      "release": "xq55-keyboard-v0.16.0-71",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -430,8 +430,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 133,
-      "versionName": "14.2",
+      "versionCode": 135,
+      "versionName": "14.4",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -440,14 +440,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 973638472,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.2-133/xq55-launcher-14.2.apk",
-      "size": 1475043,
-      "sha256": "9118b2a4da497ea3c5deefc51a7c3474049de82e2f4411216f49807dfe385c66",
-      "changelog": "14.2 Missed calls now show their number on the Phone icon on devices where Android itself sends the missed call notification. The notification test also lists apps that are not counted because their badge is off in Android's settings. Settings, menus and windows now take their colors from your device by default. The black and gold look is one tap away: Settings, Look, XQ55 colors. What you chose before stays, and your home screen does not change. The folder popup now leaves everything behind it in place, widgets and date included, with every folder color.",
-      "changelogAr": "يظهر الآن عدد المكالمات الفائتة على أيقونة الهاتف في الأجهزة التي يرسل فيها أندرويد نفسه إشعار المكالمة. ويعرض اختبار الإشعارات أيضا التطبيقات التي لا تعد لأن شارتها متوقفة في إعدادات أندرويد. وتأخذ الإعدادات والقوائم والنوافذ ألوانها الآن من جهازك تلقائيا. ولمظهر الأسود والذهبي افتح الإعدادات ثم الشكل وشغل ألوان XQ55. وما اخترته سابقا يبقى، وشاشتك الرئيسية لا تتغير. والمجلد المنبثق يبقي كل ما خلفه في مكانه، ومنه الودجت والتاريخ، مع كل ألوان المجلد.",
-      "updatedAt": "2026-12-30T19:29:23Z",
-      "release": "xq55-launcher-v14.2-133",
+      "assetId": 974562588,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.4-135/xq55-launcher-14.4.apk",
+      "size": 1479251,
+      "sha256": "84c37b71e41cc30fdab5f7e84c2bde6bf1fc221e7fda35171eab092b948fc7f7",
+      "changelog": "A new choice for folders, off until you turn it on: a tap on a folder opens its first app, and a swipe up opens the folder. If the launcher ever stops, a crash report appears in About. It stays on your device, and you can read it, share it or delete it.",
+      "changelogAr": "خيار جديد للمجلدات متوقف حتى تشغله، الضغط على المجلد يفتح أول تطبيق فيه والسحب لأعلى يفتح المجلد. وإذا توقف اللانشر يوما ظهر في حول التطبيق تقرير عن العطل يبقى في جهازك، تراه وتشاركه أو تحذفه.",
+      "updatedAt": "2026-12-30T22:59:44Z",
+      "release": "xq55-launcher-v14.4-135",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -500,8 +500,8 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 53,
-      "versionName": "1.0.53",
+      "versionCode": 54,
+      "versionName": "1.0.54",
       "name": "XQ55 My Box",
       "minSdk": 29,
       "permissions": [
@@ -510,14 +510,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 973405700,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.53/xq55-mybox.apk",
-      "size": 1911149,
-      "sha256": "0dd7134c1b708f0f36dc0bba7b5f77a20b99887b8d9da2d89c274b2cf71e5a09",
-      "changelog": "Your device's own colours from the start again. XQ55 colours are a choice: the menu, then XQ55 colours",
-      "changelogAr": "ألوان جهازك هي الأصل من جديد من أندرويد 12. وألوان XQ55 خيار في قائمة النقاط الثلاث، ومن اختار ألوانه بنفسه يبقى اختياره",
-      "updatedAt": "2026-12-30T18:37:44Z",
-      "release": "store-v1.0.53",
+      "assetId": 974014064,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.54/xq55-mybox.apk",
+      "size": 1915457,
+      "sha256": "f7c2256adbf692cabc59d7fbed8c895f346709e7d5b5e082d2f868c28d419987",
+      "changelog": "Auto-updates over Wi-Fi only and never while you use the app, clear install errors, and the release date on each app's page",
+      "changelogAr": "التحديث التلقائي عبر Wi-Fi فقط ولا يغلق تطبيقا تستخدمه، ورسائل واضحة عند تعذر التثبيت، وتاريخ الإصدار في صفحة كل تطبيق",
+      "updatedAt": "2026-12-30T20:51:04Z",
+      "release": "store-v1.0.54",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -558,12 +558,12 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-ar-1.webp?v=99d4932c85",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-ar-2.webp?v=858f274e06"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-ar-1.webp?v=8090cf9aae",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-ar-2.webp?v=18d0e5361e"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-en-1.webp?v=fa1ef208a2",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-en-2.webp?v=2d1b36e56d"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-en-1.webp?v=54aad8b3d4",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.mybox-en-2.webp?v=9afeb283a5"
           ]
         },
         "article": "https://xq55.com/xq55-my-box/"
@@ -571,8 +571,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 27,
-      "versionName": "1.8.1",
+      "versionCode": 28,
+      "versionName": "1.9",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -580,14 +580,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 973884137,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.8.1-27/xq55-news-1.8.1.apk",
-      "size": 7050374,
-      "sha256": "dd63fe8bd175d6eacffa508cffd42d0140e4684870fea5d6cf5bc79faa330fee",
-      "changelog": "Choose a font for the articles from the files on your device, set the margin on both sides of an article, and Front page is now the layout you start with",
-      "changelogAr": "اختيار خط للمقالات من ملفات جهازك، والتحكم بالهامش على جانبي المقال، و«الصفحة الأولى» هي الشكل التلقائي لعرض الأخبار",
-      "updatedAt": "2026-12-30T20:22:29Z",
-      "release": "xq55-news-v1.8.1-27",
+      "assetId": 974663367,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.9-28/xq55-news-1.9.apk",
+      "size": 7108054,
+      "sha256": "11618b8409ecad48425d0307286f9a04d2973c931d69fea2e264cbc21ee21b98",
+      "changelog": "Repeated news from several sources is joined into one story, podcasts play inside the app with 14 technology podcasts ready on the Sources page, a button sums up a story on your device, and a crash report stays on your device and leaves it only if you share it",
+      "changelogAr": "جمع الخبر المكرر من عدة مصادر في خبر واحد، والبودكاست داخل التطبيق مع 14 بودكاست تقني جاهز في صفحة المصادر، وزر لتلخيص الخبر في جهازك، وتقرير عطل يبقى في جهازك ولا يخرج إلا إذا شاركته.",
+      "updatedAt": "2026-12-30T23:24:23Z",
+      "release": "xq55-news-v1.9-28",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -610,8 +610,8 @@
         ],
         "access": [
           {
-            "ar": "تشغيل الصوت في الخلفية: لمتابعة قراءة الخبر والشاشة مغلقة",
-            "en": "Background audio: to keep reading a story aloud with the screen off"
+            "ar": "تشغيل الصوت في الخلفية: لتستمر القراءة والدبلجة والبودكاست عند الخروج من التطبيق أو إطفاء الشاشة",
+            "en": "Background audio: so reading, dubbing and podcasts go on when you leave the app or the screen is off"
           },
           {
             "ar": "الإنترنت: لجلب الأخبار من مواقعها مباشرة",
@@ -624,12 +624,12 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-1.webp?v=94b26ef236",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-2.webp?v=e55f651b2b"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-1.webp?v=b2f9fc51f2",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-2.webp?v=37df117c93"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-1.webp?v=abb051583b",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-2.webp?v=157f994b2e"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-1.webp?v=050bacb569",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-2.webp?v=41de9c2c5c"
           ]
         }
       }
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T20:25:40Z"
+  "generatedAt": "2026-12-30T23:27:48Z"
 }

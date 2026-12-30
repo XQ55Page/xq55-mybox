@@ -56,5 +56,23 @@
   "xq55-system-info-v5.0-43": {
     "en": "Measures the health of the battery while it charges: the capacity it has left and an estimated percentage. A battery log keeps the capacity, charge cycles and temperature on your device, and shows how they change over the months",
     "ar": "قياس صحة البطارية أثناء الشحن، يحسب السعة التي بقيت لها ونسبتها التقديرية. وسجل البطارية يحفظ السعة ودورات الشحن والحرارة على جهازك، ويبين تغيرها مع الأشهر"
+  },
+  "xq55-launcher-v14.3-134": {
+    "en": "Apps can now offer to add their widgets to your home screen: the launcher shows the widget, asks you, then puts it in an empty place. The screen reader now says how many notifications each app has, tells folders apart, says the page number and turns pages."
+  },
+  "xq55-file-manager-v1.17.4-36": {
+    "en": "In the installed apps, those that came with the device and were never updated now say \"With the system\" instead of a wrong date such as 1970"
+  },
+  "xq55-docs-v9.8-81": {
+    "en": "Saving a file from the browser asks you for its name, the Recent filter is back, a handle moves quickly through long files, and keyboard and mouse are supported"
+  },
+  "xq55-calendar-v3.6.0-61": {
+    "en": "The place of an event opens in maps, links in its notes open with a tap, and a button joins the meeting. You can copy an event, add one from another app, and start with an event, a task or a search by holding the app's icon. The app asks before you leave without saving, and the next prayer is marked under the month."
+  },
+  "xq55-launcher-v14.4-135": {
+    "en": "A new choice for folders, off until you turn it on: a tap on a folder opens its first app, and a swipe up opens the folder. If the launcher ever stops, a crash report appears in About. It stays on your device, and you can read it, share it or delete it."
+  },
+  "xq55-news-v1.9-28": {
+    "en": "Repeated news from several sources is joined into one story, podcasts play inside the app with 14 technology podcasts ready on the Sources page, a button sums up a story on your device, and a crash report stays on your device and leaves it only if you share it"
   }
 }
