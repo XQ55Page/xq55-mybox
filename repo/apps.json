@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 34,
-      "versionName": "1.17.2",
+      "versionCode": 35,
+      "versionName": "1.17.3",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -250,14 +250,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 970685730,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.2-34/xq55-file-manager-1.17.2.apk",
+      "assetId": 973885103,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.3-35/xq55-file-manager-1.17.3.apk",
       "size": 50006048,
-      "sha256": "bc7071372b9ae2fb6e5025cd717b051415a6e24cc5d01adec009f85dacbe956b",
-      "changelog": "1.17.2: a link to the privacy policy in the settings",
-      "changelogAr": "رابط سياسة الخصوصية في آخر الإعدادات. تفتح الصفحة في متصفح جهازك، ويبقى التطبيق دون إذن الإنترنت",
-      "updatedAt": "2026-12-30T09:24:15Z",
-      "release": "xq55-file-manager-v1.17.2-34",
+      "sha256": "24765ec81f6244bdb2f33a6d1fd676f3ee34ffe2dbe9ebdb8be4c10fece0f086",
+      "changelog": "1.17.3 Colours of the device first, and a start with the first screen",
+      "changelogAr": "يبدأ التطبيق من الشاشة الرئيسية بدل آخر مجلد، وأصبحت ألوانه من خلفية جهازك تلقائيا من أندرويد 12، وألوان XQ55 وبقية المجموعات خيارات في الإعدادات",
+      "updatedAt": "2026-12-30T20:22:33Z",
+      "release": "xq55-file-manager-v1.17.3-35",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -379,22 +379,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 69,
-      "versionName": "0.15.5",
+      "versionCode": 70,
+      "versionName": "0.15.6",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 973513806,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.5-69/xq55-keyboard-0.15.5.apk",
-      "size": 33198925,
-      "sha256": "00edd17407a1a058ac9091241eeeea09bbc837ecaaec3f05341c085f38945f68",
-      "changelog": "0.15.5: shortcuts go with a direct transfer to a new phone, never to the cloud backup",
-      "changelogAr": "الاختصارات تنتقل إلى جهازك الجديد، وتبقى خارج النسخ السحابي",
-      "updatedAt": "2026-12-30T19:01:39Z",
-      "release": "xq55-keyboard-v0.15.5-69",
+      "assetId": 973881784,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.6-70/xq55-keyboard-0.15.6.apk",
+      "size": 33215309,
+      "sha256": "4158c697d03368505a66f200f60b7aec425e94c4c3da65efb2d1d80584fea0b3",
+      "changelog": "0.15.6: Latin digits 0-9 in the Arabic interface",
+      "changelogAr": "الأرقام 0-9 في الواجهة العربية",
+      "updatedAt": "2026-12-30T20:22:14Z",
+      "release": "xq55-keyboard-v0.15.6-70",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -571,8 +571,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 26,
-      "versionName": "1.8",
+      "versionCode": 27,
+      "versionName": "1.8.1",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -580,14 +580,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 973592039,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.8-26/xq55-news-1.8.apk",
-      "size": 7038030,
-      "sha256": "872df922b41ef616110e53da2f4852e5be9c7fb07b0f10557c9d1de57f4be4ec",
-      "changelog": "A new layout called Front page, with a main story, what is new from every source, then your folders. A clearer story page with the reading time and a line that shows how far you have read",
-      "changelogAr": "شكل جديد باسم «الصفحة الأولى» فيه خبر رئيسي وجديد كل مصدر ثم مجلداتك، وصفحة خبر أوضح مع مدة القراءة وخط يبين كم قرأت",
-      "updatedAt": "2026-12-30T19:18:48Z",
-      "release": "xq55-news-v1.8-26",
+      "assetId": 973884137,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.8.1-27/xq55-news-1.8.1.apk",
+      "size": 7050374,
+      "sha256": "dd63fe8bd175d6eacffa508cffd42d0140e4684870fea5d6cf5bc79faa330fee",
+      "changelog": "1.8.1: a font from the device, wider or narrower margins, and the front page comes first",
+      "changelogAr": "اختيار خط للمقالات من ملفات جهازك، والتحكم بالهامش على جانبي المقال، و«الصفحة الأولى» هي الشكل التلقائي لعرض الأخبار",
+      "updatedAt": "2026-12-30T20:22:29Z",
+      "release": "xq55-news-v1.8.1-27",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -636,8 +636,8 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 42,
-      "versionName": "4.9",
+      "versionCode": 43,
+      "versionName": "5.0",
       "name": "XQ55 System Info",
       "minSdk": 29,
       "permissions": [
@@ -645,14 +645,14 @@
         "android.permission.NFC",
         "android.permission.READ_BASIC_PHONE_STATE"
       ],
-      "assetId": 973406670,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.9-42/xq55-system-info-4.9.apk",
-      "size": 4095605,
-      "sha256": "a2607c0a8939db6877e2d3dafb34e7b16bb442b7c39606acd90a3ddab6fa2b2b",
-      "changelog": "The battery is no longer shown as good with a green mark only because Android reports no fault, since Android does not measure its wear. It now says that no fault is reported, with a clearer explanation",
-      "changelogAr": "لا تظهر البطارية جيدة بعلامة خضراء لمجرد أن أندرويد لم يعلن عطلا، لأنه لا يقيس تراجعها. تظهر الآن عبارة لا عطل معلن مع شرح أوضح.",
-      "updatedAt": "2026-12-30T18:37:59Z",
-      "release": "xq55-system-info-v4.9-42",
+      "assetId": 973883907,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.0-43/xq55-system-info-5.0.apk",
+      "size": 4128373,
+      "sha256": "aa604c46a03a596d298b83623a750ec1e2243159def955ab3d561f260103417e",
+      "changelog": "5.0: measure the health of the battery while it charges, and log it over the months",
+      "changelogAr": "قياس صحة البطارية أثناء الشحن، يحسب السعة التي بقيت لها ونسبتها التقديرية. وسجل البطارية يحفظ السعة ودورات الشحن والحرارة على هاتفك، ويبين تغيرها مع الأشهر.",
+      "updatedAt": "2026-12-30T20:22:17Z",
+      "release": "xq55-system-info-v5.0-43",
       "about": {
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T19:57:21Z"
+  "generatedAt": "2026-12-30T20:22:40Z"
 }
