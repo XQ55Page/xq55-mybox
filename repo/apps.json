@@ -558,8 +558,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 24,
-      "versionName": "1.7.10",
+      "versionCode": 25,
+      "versionName": "1.7.11",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -567,14 +567,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 973319059,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.10-24/xq55-news-1.7.10.apk",
-      "size": 7004533,
-      "sha256": "84fc79f0aa133c27be1ac009a4388e4f7f6abf8550eea2fd18bcabce70ca49ce",
-      "changelog": "1.7.10: the colors of the device come first, those of XQ55 are a setting",
-      "changelogAr": "ألوان جهازك هي الأصل، وألوان XQ55 خيار في الإعدادات",
-      "updatedAt": "2026-12-30T18:20:03Z",
-      "release": "xq55-news-v1.7.10-24",
+      "assetId": 973466348,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.11-25/xq55-news-1.7.11.apk",
+      "size": 7021590,
+      "sha256": "3904445ac218981937df9704ad667128552c6267a71315c64ecaf7331cb26ca5",
+      "changelog": "1.7.11: six looks, and an Arabic article has one side",
+      "changelogAr": "",
+      "updatedAt": "2026-12-30T18:51:28Z",
+      "release": "xq55-news-v1.7.11-25",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -756,5 +756,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T18:38:22Z"
+  "generatedAt": "2026-12-30T18:51:36Z"
 }
