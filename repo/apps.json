@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 43,
-      "versionName": "5.10",
+      "versionCode": 44,
+      "versionName": "5.11",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 970112991,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.10-43/xq55-browser-5.10.apk",
+      "assetId": 970531066,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.11-44/xq55-browser-5.11.apk",
       "size": 1765671,
-      "sha256": "239f8696a5c308bb789f62636d4e4ffc463d1cacf2f68aef6170127348261df3",
-      "changelog": "5.10: Leaving the app now also removes the page engine's own files moments later",
-      "changelogAr": "عند الخروج من المتصفح تحذف ملفات محرك الصفحات كلها بعد لحظات، فلا يبقى اسم أي موقع على جهازك",
-      "updatedAt": "2026-12-30T07:20:40Z",
-      "release": "xq55-browser-v5.10-43",
+      "sha256": "eee3b1935631d89d1604998a4c52b8d016c18f07310070232226312d1297482b",
+      "changelog": "5.11: Coming back to the browser right after leaving it always opens it",
+      "changelogAr": "عند العودة إلى المتصفح بعد الخروج منه بلحظات يفتح دائما، وكان أندرويد يغلقه أحيانا",
+      "updatedAt": "2026-12-30T08:50:57Z",
+      "release": "xq55-browser-v5.11-44",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -756,5 +756,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T08:44:08Z"
+  "generatedAt": "2026-12-30T08:51:01Z"
 }
