@@ -145,12 +145,14 @@ jobs:
           git commit -m "Sync apps"
           for i in 1 2 3; do
             git fetch -q origin main
-            if ! git rebase --onto FETCH_HEAD HEAD~1; then
-              # Someone changed the store list meanwhile: keep this run's versions, and write the list again.
-              git rebase --abort
-              git rebase -X theirs --onto FETCH_HEAD HEAD~1 || { git rebase --abort; sleep 5; continue; }
-              git checkout -q FETCH_HEAD -- repo/apps.json
-              python3 scripts/build_index.py && git add repo && git commit -q --amend --no-edit || exit 1
+            if [ "$(git rev-parse FETCH_HEAD)" != "$(git rev-parse HEAD~1)" ]; then
+              # Something was pushed meanwhile, as a new announcement or pictures: write the list again with it.
+              if ! git rebase --onto FETCH_HEAD HEAD~1; then
+                git rebase --abort
+                git rebase -X theirs --onto FETCH_HEAD HEAD~1 || { git rebase --abort; sleep 5; continue; }
+                git checkout -q FETCH_HEAD -- repo/apps.json
+              fi
+              python3 scripts/build_index.py && git add repo && git commit -q --amend --no-edit --allow-empty || exit 1
             fi
             git push origin HEAD:main && exit 0
             sleep 5
