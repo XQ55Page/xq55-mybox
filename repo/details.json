@@ -103,8 +103,8 @@
   "com.xq55.filemanager": {
     "features": [
       {
-        "ar": "ينسخ الملفات وينقلها ويفتح الأرشيفات",
-        "en": "Copies and moves files, and opens archives"
+        "ar": "ينسخ الملفات وينقلها، ويفتح الأرشيفات، ويثبت ملفات APK",
+        "en": "Copies and moves files, opens archives and installs APK files"
       },
       {
         "ar": "خزنة مشفرة لملفاتك الخاصة",
