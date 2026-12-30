@@ -71,7 +71,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.6.0-61/xq55-calendar-3.6.0.apk",
       "size": 2940174,
       "sha256": "f624e57f2b212f91115b04e4d0981760ac47e0d16ef62c91122c1518d8c6a417",
-      "changelog": "3.6.0 Open what is in an event, copy it, and add from other apps",
+      "changelog": "The place of an event opens in maps, links in its notes open with a tap, and a button joins the meeting. You can copy an event, add one from another app, and start with an event, a task or a search by holding the app's icon. The app asks before you leave without saving, and the next prayer is marked under the month.",
       "changelogAr": "مكان الموعد يفتح الخرائط، وروابط الملاحظات تُفتح بلمسة، وزر للانضمام إلى الاجتماع. يمكنك نسخ الموعد، وإضافة موعد من تطبيق آخر، والبدء بموعد أو مهمة أو بحث بضغطة مطولة على الأيقونة. التطبيق يسأل قبل الخروج دون حفظ، والصلاة القادمة مميزة تحت الشهر.",
       "updatedAt": "2026-12-30T21:56:12Z",
       "release": "xq55-calendar-v3.6.0-61",
@@ -188,7 +188,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.8-81/xq55-docs-9.8.apk",
       "size": 8149535,
       "sha256": "85a78ceb8ef9e92e9aee39b26ae200af5d92eb2015b4072c3558259457db4cd2",
-      "changelog": "9.8 Ask for the name of files from other apps, recent files, fast scrolling, keyboard and mouse",
+      "changelog": "Saving a file from the browser asks you for its name, the Recent filter is back, a handle moves quickly through long files, and keyboard and mouse are supported",
       "changelogAr": "حفظ ملف من المتصفح يسألك عن اسمه، وعاد مرشح الأخيرة، ومقبض للتنقل السريع في الملفات الطويلة، ودعم لوحة المفاتيح والفأرة",
       "updatedAt": "2026-12-30T21:56:08Z",
       "release": "xq55-docs-v9.8-81",
@@ -254,7 +254,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.4-36/xq55-file-manager-1.17.4.apk",
       "size": 50006048,
       "sha256": "6c5e6b43d64bc0b9b7e1aff028f2a87dd78e750b08bc7e759e7d03a76df3006a",
-      "changelog": "1.17.4 Apps of the system without a real date say so",
+      "changelog": "In the installed apps, those that came with the device and were never updated now say \"With the system\" instead of a wrong date such as 1970",
       "changelogAr": "في التطبيقات المثبتة تظهر عبارة «مع النظام» للتطبيقات التي جاءت مع الجهاز ولم تُحدّث، بدل تاريخ خاطئ مثل 1970",
       "updatedAt": "2026-12-30T21:45:57Z",
       "release": "xq55-file-manager-v1.17.4-36",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T21:56:17Z"
+  "generatedAt": "2026-12-30T21:58:23Z"
 }
