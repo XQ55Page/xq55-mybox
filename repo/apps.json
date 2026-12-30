@@ -379,22 +379,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 70,
-      "versionName": "0.15.6",
+      "versionCode": 71,
+      "versionName": "0.16.0",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 973881784,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.15.6-70/xq55-keyboard-0.15.6.apk",
-      "size": 33215309,
-      "sha256": "4158c697d03368505a66f200f60b7aec425e94c4c3da65efb2d1d80584fea0b3",
-      "changelog": "0.15.6: Latin digits 0-9 in the Arabic interface",
-      "changelogAr": "الأرقام 0-9 في الواجهة العربية",
-      "updatedAt": "2026-12-30T20:22:14Z",
-      "release": "xq55-keyboard-v0.15.6-70",
+      "assetId": 974198775,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.0-71/xq55-keyboard-0.16.0.apk",
+      "size": 33219405,
+      "sha256": "61ce33bc5439cb3fe07789518a3d6ae7c6835f5cc4557c23556fd01e81a93432",
+      "changelog": "0.16.0: TalkBack keys, paste a recent copy from the suggestion bar, emoji skin tones",
+      "changelogAr": "قارئ الشاشة للمفاتيح، ولصق المنسوخ من الشريط، وألوان البشرة للرموز",
+      "updatedAt": "2026-12-30T21:33:13Z",
+      "release": "xq55-keyboard-v0.16.0-71",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -430,8 +430,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 133,
-      "versionName": "14.2",
+      "versionCode": 134,
+      "versionName": "14.3",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -440,14 +440,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 973638472,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.2-133/xq55-launcher-14.2.apk",
+      "assetId": 974198490,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.3-134/xq55-launcher-14.3.apk",
       "size": 1475043,
-      "sha256": "9118b2a4da497ea3c5deefc51a7c3474049de82e2f4411216f49807dfe385c66",
-      "changelog": "14.2 Missed calls now show their number on the Phone icon on devices where Android itself sends the missed call notification. The notification test also lists apps that are not counted because their badge is off in Android's settings. Settings, menus and windows now take their colors from your device by default. The black and gold look is one tap away: Settings, Look, XQ55 colors. What you chose before stays, and your home screen does not change. The folder popup now leaves everything behind it in place, widgets and date included, with every folder color.",
-      "changelogAr": "يظهر الآن عدد المكالمات الفائتة على أيقونة الهاتف في الأجهزة التي يرسل فيها أندرويد نفسه إشعار المكالمة. ويعرض اختبار الإشعارات أيضا التطبيقات التي لا تعد لأن شارتها متوقفة في إعدادات أندرويد. وتأخذ الإعدادات والقوائم والنوافذ ألوانها الآن من جهازك تلقائيا. ولمظهر الأسود والذهبي افتح الإعدادات ثم الشكل وشغل ألوان XQ55. وما اخترته سابقا يبقى، وشاشتك الرئيسية لا تتغير. والمجلد المنبثق يبقي كل ما خلفه في مكانه، ومنه الودجت والتاريخ، مع كل ألوان المجلد.",
-      "updatedAt": "2026-12-30T19:29:23Z",
-      "release": "xq55-launcher-v14.2-133",
+      "sha256": "30d91ce5801f5a0b95c0d0fd7e3398babaa8089052e8e18ab45300d80fdbcfae",
+      "changelog": "14.3 Add widgets that apps offer, and better screen reader support",
+      "changelogAr": "يمكن للتطبيقات الآن أن تعرض عليك إضافة الودجت الخاصة بها إلى الشاشة الرئيسية، فيعرضها اللانشر ويسألك ثم يضعها في مكان فارغ. ويقرأ قارئ الشاشة الآن عدد إشعارات كل تطبيق، ويميز المجلدات، ويذكر رقم الصفحة، ويقلب الصفحات.",
+      "updatedAt": "2026-12-30T21:33:08Z",
+      "release": "xq55-launcher-v14.3-134",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T21:02:00Z"
+  "generatedAt": "2026-12-30T21:33:25Z"
 }
