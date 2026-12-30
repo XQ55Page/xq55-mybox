@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 60,
-      "versionName": "3.5.5",
+      "versionCode": 61,
+      "versionName": "3.6.0",
       "name": "XQ55 Calendar",
       "minSdk": 29,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 973696753,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.5.5-60/xq55-calendar-3.5.5.apk",
-      "size": 2919470,
-      "sha256": "f49e51f59bd3be925d0bda38c7cfee3035aaf02d728ef6d740f3777211982a81",
-      "changelog": "The colours of the app and the widgets follow your wallpaper from Android 12, and colours you chose yourself stay. XQ55 colours are an option in Settings, Colours, App colours. Today is clearer with the wallpaper colours",
-      "changelogAr": "ألوان التطبيق والويدجت تتبع خلفية جهازك تلقائيا من أندرويد 12، ومن اختار ألوانا بنفسه يبقى اختياره. ألوان XQ55 خيار في الإعدادات ثم الألوان ثم ألوان التطبيق. ويوم اليوم أوضح مع ألوان الجهاز.",
-      "updatedAt": "2026-12-30T19:42:03Z",
-      "release": "xq55-calendar-v3.5.5-60",
+      "assetId": 974295535,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.6.0-61/xq55-calendar-3.6.0.apk",
+      "size": 2940174,
+      "sha256": "f624e57f2b212f91115b04e4d0981760ac47e0d16ef62c91122c1518d8c6a417",
+      "changelog": "3.6.0 Open what is in an event, copy it, and add from other apps",
+      "changelogAr": "مكان الموعد يفتح الخرائط، وروابط الملاحظات تُفتح بلمسة، وزر للانضمام إلى الاجتماع. يمكنك نسخ الموعد، وإضافة موعد من تطبيق آخر، والبدء بموعد أو مهمة أو بحث بضغطة مطولة على الأيقونة. التطبيق يسأل قبل الخروج دون حفظ، والصلاة القادمة مميزة تحت الشهر.",
+      "updatedAt": "2026-12-30T21:56:12Z",
+      "release": "xq55-calendar-v3.6.0-61",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 80,
-      "versionName": "9.7",
+      "versionCode": 81,
+      "versionName": "9.8",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 973636948,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.7-80/xq55-docs-9.7.apk",
-      "size": 8145439,
-      "sha256": "676f73d9036ec4f44c65529bb2aadac1a40504c0a5fa52c8bf6c29dd954e0c15",
-      "changelog": "The colours follow your wallpaper from the first start, and what you chose yourself stays. For XQ55 colours, open Appearance and choose them",
-      "changelogAr": "ألوان التطبيق تتبع خلفية جهازك من أول تشغيل، ويبقى ما اخترته بنفسك. لألوان XQ55 افتح المظهر واخترها",
-      "updatedAt": "2026-12-30T19:29:20Z",
-      "release": "xq55-docs-v9.7-80",
+      "assetId": 974294650,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.8-81/xq55-docs-9.8.apk",
+      "size": 8149535,
+      "sha256": "85a78ceb8ef9e92e9aee39b26ae200af5d92eb2015b4072c3558259457db4cd2",
+      "changelog": "9.8 Ask for the name of files from other apps, recent files, fast scrolling, keyboard and mouse",
+      "changelogAr": "حفظ ملف من المتصفح يسألك عن اسمه، وعاد مرشح الأخيرة، ومقبض للتنقل السريع في الملفات الطويلة، ودعم لوحة المفاتيح والفأرة",
+      "updatedAt": "2026-12-30T21:56:08Z",
+      "release": "xq55-docs-v9.8-81",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T21:46:13Z"
+  "generatedAt": "2026-12-30T21:56:17Z"
 }
