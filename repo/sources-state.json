@@ -43,10 +43,5 @@
     "sha": "823a95d43408aceb2ec8af6f6726800e062713b9",
     "package": "com.xq55.systeminfo",
     "versionCode": 40
-  },
-  "XQ55Page/xq55-news": {
-    "sha": "b161b548a2f681e3cd12835400deb9238c814a38",
-    "package": "com.xq55.news",
-    "versionCode": 17
   }
 }

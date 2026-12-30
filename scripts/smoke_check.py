@@ -56,7 +56,7 @@ def choose_language(pkg, lang):
 def check(app):
     pkg, apk = app["package"], os.path.join(DIR, app["file"])
     adb("uninstall", pkg)
-    old = next((a for a in INDEX if a["packageName"] == pkg), None)
+    old = next((a for a in INDEX if a["packageName"] == pkg and a.get("assetId")), None)
     if old and old["versionCode"] < app["versionCode"]:
         path = os.path.join(DIR, "old.apk")
         urllib.request.urlretrieve(old["apkUrl"], path)
