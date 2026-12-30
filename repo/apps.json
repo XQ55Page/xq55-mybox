@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 77,
-      "versionName": "9.4",
+      "versionCode": 78,
+      "versionName": "9.5",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 966670980,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.4-77/xq55-docs-9.4.apk",
+      "assetId": 970292048,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.5-78/xq55-docs-9.5.apk",
       "size": 8145439,
-      "sha256": "2425ef98e27b2dc25ae86c8d79e01aeba46c3ab6b088dda411b5455b83c00d95",
-      "changelog": "9.4: XQ55 colors and color icons from the start",
-      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل، ويبقى ما اخترته بنفسك. للرجوع افتح المظهر واختر ألوان خلفية الجهاز أو الأيقونات الخطية",
-      "updatedAt": "2026-12-29T18:09:41Z",
-      "release": "xq55-docs-v9.4-77",
+      "sha256": "7feb60377ec75444078d251759a27e5beaf942b5bb58532500a5a347d8e0940a",
+      "changelog": "9.5 Printing works again, nothing of the user's is lost",
+      "changelogAr": "الطباعة تعمل من جديد، ودمج الملفات يحفظ ما كتب في النماذج، والعمل المفتوح يبقى عند تحول الجهاز إلى الوضع الليلي، وسلة المحذوفات تقبل الأسماء الطويلة",
+      "updatedAt": "2026-12-30T07:59:17Z",
+      "release": "xq55-docs-v9.5-78",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -278,8 +278,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 37,
-      "versionName": "1.36",
+      "versionCode": 38,
+      "versionName": "1.37",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -292,14 +292,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 966671460,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.36-37/xq55-guard-1.36.apk",
-      "size": 3401138,
-      "sha256": "a5878e5934fc1fb078d9f44bc087638b4c3c192c28e61e2abd434353ce9c5a7c",
-      "changelog": "1.36: XQ55 colors and colored icons from the first start; wallpaper colors and line icons are choices in the menu",
-      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل من أول تشغيل ومعها الويدجت، وللرجوع إلى ألوان الخلفية افتح قائمة النقاط الثلاث واختر ألوان خلفية الجهاز، ومن اختار من قبل يبقى اختياره",
-      "updatedAt": "2026-12-29T18:09:49Z",
-      "release": "xq55-guard-v1.36-37",
+      "assetId": 970292264,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.37-38/xq55-guard-1.37.apk",
+      "size": 3417522,
+      "sha256": "9b61d302b4ab135f374ed85e8c686788cfcd7bbb34beb856864edf1917a149bc",
+      "changelog": "1.37: no app is closed with the quick settings panel, the relock time survives a restart, alerts and widgets follow the app language, and digits are 0-9",
+      "changelogAr": "إصلاحات بعد تدقيق كامل، فلا يغلق التطبيق الخلفي مع اللوحة على أندرويد 10 و11 ولا تبقى اللوحة مفتوحة على أندرويد 14، ووقت القفل التلقائي لا يبدأ من جديد إذا أعاد النظام تشغيل التطبيق، والتنبيهات والويدجت بلغة التطبيق، والأرقام 0-9 في الواجهة العربية",
+      "updatedAt": "2026-12-30T07:59:25Z",
+      "release": "xq55-guard-v1.37-38",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -712,5 +712,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T07:56:26Z"
+  "generatedAt": "2026-12-30T07:59:33Z"
 }
