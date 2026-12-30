@@ -373,8 +373,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 125,
-      "versionName": "13.4",
+      "versionCode": 126,
+      "versionName": "13.5",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -383,14 +383,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 968417833,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.4-125/xq55-launcher-13.4.apk",
-      "size": 1475043,
-      "sha256": "d2307d584801cb75f3f33a9208beadb3f90f47a855fdc21d4fda647a823f3190",
-      "changelog": "13.4 Folders: the small icons of a closed folder stand where they are when it opens, with 3 or 4 columns. Three columns are no longer far apart. A new choice opens folders in a window instead of the full screen. Shortcuts can go into folders too. Back leaves Settings in one press.",
-      "changelogAr": "أماكن الأيقونات المصغرة في المجلد المغلق تطابق أماكنها عند فتحه مع 3 أو 4 أعمدة، ولم تعد الأعمدة الثلاثة متباعدة. وخيار جديد يفتح المجلد في نافذة بدل ملء الشاشة. ويمكن وضع الاختصارات داخل المجلدات. وزر الرجوع يخرج من الإعدادات بضغطة واحدة.",
-      "updatedAt": "2026-12-30T00:35:19Z",
-      "release": "xq55-launcher-v13.4-125",
+      "assetId": 969428977,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v13.5-126/xq55-launcher-13.5.apk",
+      "size": 1659628,
+      "sha256": "aaef44260d8be0378accec65fbab828f1c3be097e064743aeb88615ebf62d4e6",
+      "changelog": "13.5 New choice under Icon pack: XQ55 icons, drawings for 588 phone apps that need no other app. Pick a light, dark or colored background. They follow your icon shape, and an app without a drawing keeps its own icon. You can also pick one XQ55 icon for a single app.",
+      "changelogAr": "خيار جديد في حزمة الأيقونات: أيقونات XQ55، وهي رسمات لـ 588 من تطبيقات الهاتف دون تثبيت أي شيء. اختر خلفية فاتحة أو داكنة أو ملونة. وتتبع الرسمات شكل الأيقونات الذي اخترته، والتطبيق الذي ليس له رسمة يبقى بأيقونته. ويمكنك أيضا اختيار رسمة منها لتطبيق واحد.",
+      "updatedAt": "2026-12-30T04:38:02Z",
+      "release": "xq55-launcher-v13.5-126",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T03:53:52Z"
+  "generatedAt": "2026-12-30T04:38:06Z"
 }
