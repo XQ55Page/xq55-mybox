@@ -313,6 +313,20 @@
         "ar": "بلا حساب ولا إعلانات، ومصادرك وكلماتك تبقى في جهازك",
         "en": "No account, no ads, and your sources and words stay on your device"
       }
-    ]
+    ],
+    "permissions": {
+      "android.permission.INTERNET": {
+        "ar": "الإنترنت: لجلب الأخبار من مواقعها مباشرة",
+        "en": "Internet: to get the news directly from its sites"
+      },
+      "android.permission.RECEIVE_BOOT_COMPLETED": {
+        "ar": "العمل بعد تشغيل الجهاز: ليستمر التحديث التلقائي إن اخترته",
+        "en": "Run after a restart: to keep refreshing by itself, if you chose that"
+      },
+      "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK": {
+        "ar": "تشغيل الصوت في الخلفية: لمتابعة قراءة الخبر والشاشة مغلقة",
+        "en": "Background audio: to keep reading a story aloud with the screen off"
+      }
+    }
   }
 }

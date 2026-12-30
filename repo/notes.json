@@ -14,5 +14,9 @@
   "xq55-calendar-v3.5.4-59": {
     "ar": "التقويم الذي اسمه مهمة أو Task يُعرف الآن تقويما للمهام دون اختياره من الإعدادات، والأولوية تبقى لتقويم المهام و Tasks. وتظهر الفجر والعشاء في لندن طوال الصيف",
     "en": "A calendar named Task is found as the tasks calendar without choosing it in Settings; one named Tasks still comes first. London has Fajr and Isha all summer"
+  },
+  "xq55-news-v1.7.3-17": {
+    "ar": "أول إصدار في المتجر: أخبار التقنية من مواقعها، مع حجب الكلمات والمواضيع التي لا تريدها، وترجمة الأخبار وقراءتها بالصوت داخل جهازك",
+    "en": "First release in the store: tech news from its sites, with the words and topics you do not want hidden, and stories translated and read aloud on your device"
   }
 }
