@@ -558,8 +558,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 22,
-      "versionName": "1.7.8",
+      "versionCode": 23,
+      "versionName": "1.7.9",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -567,14 +567,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 971043758,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.8-22/xq55-news-1.7.8.apk",
+      "assetId": 973169863,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.9-23/xq55-news-1.7.9.apk",
       "size": 7004533,
-      "sha256": "1e1b4183fe19afab5d930bc09a0270ef85af1a264514434c0083f999a5d691d3",
-      "changelog": "1.7.8: Chinese pictures sooner, Arabic lines from the right, full text for a whole source",
-      "changelogAr": "صور المصادر الصينية أسرع، والعناوين والفقرات العربية التي تبدأ بكلمة إنجليزية تبدأ من اليمين، وخيار النص الكامل لكل أخبار المصدر",
-      "updatedAt": "2026-12-30T10:39:51Z",
-      "release": "xq55-news-v1.7.8-22",
+      "sha256": "7dddb91adb6c5f062d28336baf24380fc611e9d7095b7aaa73747c20abd2a0f1",
+      "changelog": "1.7.9: titles keep the side of their language, steadier addresses for cnBeta and TMTPost",
+      "changelogAr": "العنوان العربي يمينا والإنجليزي يسارا مهما كانت لغة التطبيق، وعنوانان أثبت لمصدري cnBeta و TMTPost",
+      "updatedAt": "2026-12-30T17:50:45Z",
+      "release": "xq55-news-v1.7.9-23",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -756,5 +756,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T10:39:58Z"
+  "generatedAt": "2026-12-30T17:50:52Z"
 }
