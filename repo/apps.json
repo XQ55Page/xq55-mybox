@@ -514,8 +514,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 17,
-      "versionName": "1.7.3",
+      "versionCode": 18,
+      "versionName": "1.7.4",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -523,14 +523,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 969981797,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.3-17/xq55-news-1.7.3.apk",
+      "assetId": 970406192,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.7.4-18/xq55-news-1.7.4.apk",
       "size": 6971485,
-      "sha256": "fba559a76ba1e40008584fd70b1e05a63f6e4e9c86b7c8de1d2bb27393cc73a6",
-      "changelog": "First release in the store: tech news from its sites, with the words and topics you do not want hidden, and stories translated and read aloud on your device",
-      "changelogAr": "أول إصدار في المتجر: أخبار التقنية من مواقعها، مع حجب الكلمات والمواضيع التي لا تريدها، وترجمة الأخبار وقراءتها بالصوت داخل جهازك",
-      "updatedAt": "2026-12-30T06:51:35Z",
-      "release": "xq55-news-v1.7.3-17",
+      "sha256": "410a18d3d57588c7091beb062bb720600074885712257c42581a0c84233c2878",
+      "changelog": "1.7.4: a site whose connection breaks is asked again, and a ready source that moved is found",
+      "changelogAr": "إعادة طلب الموقع الذي ينقطع الاتصال به قبل عرض رسالة التعذر، وإصلاح روابط Intel و Landian و TMTPost",
+      "updatedAt": "2026-12-30T08:24:11Z",
+      "release": "xq55-news-v1.7.4-18",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -712,5 +712,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T08:17:24Z"
+  "generatedAt": "2026-12-30T08:24:19Z"
 }
