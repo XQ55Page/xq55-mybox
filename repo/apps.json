@@ -571,8 +571,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 27,
-      "versionName": "1.8.1",
+      "versionCode": 28,
+      "versionName": "1.9",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -580,14 +580,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 973884137,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.8.1-27/xq55-news-1.8.1.apk",
-      "size": 7050374,
-      "sha256": "dd63fe8bd175d6eacffa508cffd42d0140e4684870fea5d6cf5bc79faa330fee",
-      "changelog": "Choose a font for the articles from the files on your device, set the margin on both sides of an article, and Front page is now the layout you start with",
-      "changelogAr": "اختيار خط للمقالات من ملفات جهازك، والتحكم بالهامش على جانبي المقال، و«الصفحة الأولى» هي الشكل التلقائي لعرض الأخبار",
-      "updatedAt": "2026-12-30T20:22:29Z",
-      "release": "xq55-news-v1.8.1-27",
+      "assetId": 974663367,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.9-28/xq55-news-1.9.apk",
+      "size": 7108054,
+      "sha256": "11618b8409ecad48425d0307286f9a04d2973c931d69fea2e264cbc21ee21b98",
+      "changelog": "1.9: repeated news joined, podcasts, a summary of a story, and a crash report",
+      "changelogAr": "جمع الخبر المكرر من عدة مصادر في خبر واحد، والبودكاست داخل التطبيق مع 14 بودكاست تقني جاهز في صفحة المصادر، وزر لتلخيص الخبر في جهازك، وتقرير عطل يبقى في جهازك ولا يخرج إلا إذا شاركته.",
+      "updatedAt": "2026-12-30T23:24:23Z",
+      "release": "xq55-news-v1.9-28",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T23:01:41Z"
+  "generatedAt": "2026-12-30T23:24:29Z"
 }
