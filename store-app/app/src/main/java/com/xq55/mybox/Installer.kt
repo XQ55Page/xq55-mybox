@@ -5,10 +5,12 @@ import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentSender
 import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
+import androidx.annotation.StringRes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -40,6 +42,9 @@ import java.util.concurrent.ConcurrentHashMap
 /** The downloaded file is not the app the index promised: it is deleted and never installed. */
 class VerificationException(reason: String) : Exception(reason)
 
+/** The phone has no room for the download and its install. */
+class NoSpaceException : Exception("not enough free space")
+
 /** Download progress (0..1) or installing state, keyed by package name. */
 sealed interface TaskState {
     data class Downloading(val progress: Float) : TaskState
@@ -60,6 +65,8 @@ object Installer {
     private val RETRY_WAITS_MS = longArrayOf(2_000, 4_000, 8_000)
     private const val CONFIRM_TIMEOUT_MS = 5 * 60_000L
     private const val RESUME_SETTLE_MS = 10_000L
+    /** How long an automatic update waits for its app to be left, before the next check tries again. */
+    private const val UNUSED_TIMEOUT_MS = 60_000L
 
     /**
      * SHA-256 of the store's signing certificate. Every app in the store is re-signed with
@@ -172,6 +179,9 @@ object Installer {
         } catch (e: VerificationException) {
             XLog.w("install: $pkg refused, ${e.message}")
             fail(context, pkg, R.string.verify_failed)
+        } catch (e: NoSpaceException) {
+            XLog.w("install: $pkg not started, ${e.message}")
+            fail(context, pkg, R.string.no_space)
         } catch (e: IOException) {
             XLog.w("install: $pkg download failed", e)
             fail(context, pkg, R.string.download_failed)
@@ -257,6 +267,7 @@ object Installer {
         // Other versions of this app that were never installed, e.g. a confirmation left unanswered.
         dir.listFiles { f -> f.name.startsWith("${app.packageName}-") && f != out }?.forEach { it.delete() }
         set(app.packageName, TaskState.Downloading(fraction(out.length(), app.size)))
+        checkSpace(app.size, out.length(), dir.usableSpace)
         val continued = out.length() > 0
         try {
             verify(context, app, out, fetchPatiently(app, out))
@@ -273,6 +284,11 @@ object Installer {
             }
         }
         out
+    }
+
+    /** Room for what is left of the download, and for the copy the system makes to install it. */
+    internal fun checkSpace(size: Long, have: Long, free: Long) {
+        if (size > 0 && free < 2 * size - have.coerceAtMost(size)) throw NoSpaceException()
     }
 
     /** [fetch], tried again after each of [RETRY_WAITS_MS] when the connection is cut on the way. */
@@ -449,8 +465,31 @@ object Installer {
                 .putExtra(InstallReceiver.EXTRA_BY_USER, byUser)
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or
                 (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
-            val pi = PendingIntent.getBroadcast(context, sessionId, intent, flags)
-            session.commit(pi.intentSender)
+            val result = PendingIntent.getBroadcast(context, sessionId, intent, flags).intentSender
+            if (byUser || !commitOnceUnused(context, installer, sessionId, pkg, result)) session.commit(result)
+        }
+    }
+
+    /**
+     * Installing closes the app. An automatic update is therefore handed to the system to
+     * install only while the person is not using the app (Android 14+). False when this phone
+     * cannot do that, or the app came from elsewhere: only its own installer may ask.
+     */
+    private fun commitOnceUnused(
+        context: Context, installer: PackageInstaller, sessionId: Int, pkg: String, result: IntentSender,
+    ): Boolean {
+        if (Build.VERSION.SDK_INT < 34) return false
+        return try {
+            if (context.packageManager.getInstallSourceInfo(pkg).installingPackageName != context.packageName) return false
+            installer.commitSessionAfterInstallConstraintsAreMet(
+                sessionId, result, PackageInstaller.InstallConstraints.GENTLE_UPDATE, UNUSED_TIMEOUT_MS,
+            )
+            true
+        } catch (e: PackageManager.NameNotFoundException) {
+            false // not installed: nothing to disturb
+        } catch (e: SecurityException) {
+            XLog.w("install: $pkg cannot wait until it is unused", e)
+            false
         }
     }
 
@@ -478,6 +517,19 @@ object Installer {
         reshown.remove(pkg)
     }
 
+    /** Why an install failed, in the person's language; null when they cancelled it or it only has to wait. */
+    @StringRes
+    internal fun failureText(status: Int, message: String?): Int? = when (status) {
+        // The system reports a block by its own scan, as Play Protect's, like a cancelled install.
+        PackageInstaller.STATUS_FAILURE_ABORTED -> if (message?.contains("VERIFICATION_FAILURE") == true) R.string.install_blocked else null
+        PackageInstaller.STATUS_FAILURE_TIMEOUT -> null
+        PackageInstaller.STATUS_FAILURE_BLOCKED -> R.string.install_blocked
+        PackageInstaller.STATUS_FAILURE_STORAGE -> R.string.no_space
+        PackageInstaller.STATUS_FAILURE_CONFLICT -> R.string.install_conflict
+        PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> R.string.install_incompatible
+        else -> R.string.install_failed
+    }
+
     internal fun onResult(context: Context, pkg: String, apkPath: String?, status: Int, message: String?) {
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             awaitingUser += pkg // the confirmation is showing
@@ -494,8 +546,10 @@ object Installer {
                 set(pkg, null)
                 installEvents.update { it + 1 }
             }
-            PackageInstaller.STATUS_FAILURE_ABORTED -> set(pkg, null)
-            else -> set(pkg, TaskState.Failed(message ?: Settings.localized(context).getString(R.string.install_failed, status)))
+            else -> {
+                val reason = failureText(status, message)
+                set(pkg, reason?.let { TaskState.Failed(Settings.localized(context).getString(it, status)) })
+            }
         }
         finished[pkg]?.complete(Unit)
     }
@@ -523,6 +577,12 @@ class InstallReceiver : BroadcastReceiver() {
             }
             Installer.onConfirmationShown(pkg, confirm)
         } else {
+            if (status == PackageInstaller.STATUS_FAILURE_TIMEOUT) {
+                // In use all along: its file stays for the next check, or for the Update button.
+                XLog.i("$pkg is in use, updated later")
+                Installer.onResult(context, pkg, null, status, null)
+                return
+            }
             XLog.i("$pkg: install status $status ${intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
         }
         Installer.onResult(

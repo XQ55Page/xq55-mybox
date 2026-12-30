@@ -73,7 +73,12 @@ fun AppPage(entry: StoreEntry, task: TaskState?, onInstall: (StoreApp) -> Unit, 
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f)) {
                     Text(app.about[language].orEmpty(), style = MaterialTheme.typography.titleMediumEmphasized)
-                    Text(versionAndSize(app), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    val facts = listOfNotNull(
+                        versionAndSize(app),
+                        app.releaseDay(language)?.let { stringResource(R.string.released, it) },
+                        entry.installedName?.takeIf { entry.status == AppStatus.UPDATE_AVAILABLE }?.let { stringResource(R.string.installed_now, it) },
+                    )
+                    facts.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     if (app.beta) Badge(stringResource(R.string.beta))
                 }
             }

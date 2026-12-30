@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -51,6 +52,14 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
         val autoInstall = Settings.autoUpdate(ctx) && Build.VERSION.SDK_INT >= 31 &&
             ctx.packageManager.canRequestPackageInstalls()
+        // Mobile data is the person's money: there the updates are only told about, once.
+        val held = autoInstall && Settings.wifiOnly(ctx) &&
+            ctx.getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered
+        if (held) {
+            XLog.i("update check: ${updates.size} waiting for Wi-Fi")
+            tell(ctx, emptyList(), updates.map { it.app }, once = true)
+            return Result.success()
+        }
         val (own, others) = updates.partition { it.app.packageName == ctx.packageName }
         if (autoInstall) {
             for (e in others) Installer.downloadAndInstall(ctx, e.app)
@@ -82,15 +91,16 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         /**
          * One notification: updates still waiting for the person first, else what was updated.
          * With silent updates only what waits is told, and once for each version, not at every check.
+         * [once]: what waits is told once for each version whatever is chosen.
          */
-        internal fun tell(ctx: Context, updated: List<StoreApp>, waiting: List<StoreApp>) {
+        internal fun tell(ctx: Context, updated: List<StoreApp>, waiting: List<StoreApp>, once: Boolean = false) {
             val silent = Settings.autoUpdate(ctx) && Settings.silentUpdate(ctx)
             if (waiting.isEmpty()) {
                 if (silent) NotificationManagerCompat.from(ctx).cancel(NOTIFICATION_ID) // what waited is done
                 if (silent || updated.isEmpty()) return
             }
             val untold = Settings.untold(ctx, waiting)
-            if (silent && !untold) return
+            if ((silent || once) && !untold) return
             val title = if (waiting.isNotEmpty()) {
                 ctx.getString(R.string.notif_available, waiting.size)
             } else {
@@ -127,6 +137,10 @@ object Settings {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
     fun autoUpdate(ctx: Context) = prefs(ctx).getBoolean("auto_update", true)
     fun setAutoUpdate(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("auto_update", v).apply()
+
+    /** Automatic updates leave mobile data alone. On from the start, as in the big stores. */
+    fun wifiOnly(ctx: Context) = prefs(ctx).getBoolean("wifi_only", true)
+    fun setWifiOnly(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("wifi_only", v).apply()
 
     /** Apps update without a notification. Off until chosen. */
     fun silentUpdate(ctx: Context) = prefs(ctx).getBoolean("silent_update", false)

@@ -55,14 +55,14 @@ class MenuTest {
     private fun arabic(name: String) {
         open("ar", "خيارات أخرى")
         shot(name)
-        val rows = listOf("التحديث التلقائي", "التحديث بصمت", "المظهر", "مثل الجهاز", "فاتح", "داكن", "ألوان XQ55", "أيقونات ملونة", "اللغة", "العربية", "English")
+        val rows = listOf("التحديث التلقائي", "عبر Wi-Fi فقط", "التحديث بصمت", "المظهر", "مثل الجهاز", "فاتح", "داكن", "ألوان XQ55", "أيقونات ملونة", "اللغة", "العربية", "English")
         assertEquals(rows.associateWith { bounds(rows[0]).right.value.toInt() }, rows.associateWith { bounds(it).right.value.toInt() })
     }
 
     private fun english(name: String) {
         open("en", "More options")
         shot(name)
-        val rows = listOf("Auto-update", "Update silently", "Appearance", "Same as device", "Light", "Dark", "XQ55 colours", "Coloured icons", "Language", "العربية", "English")
+        val rows = listOf("Auto-update", "Over Wi-Fi only", "Update silently", "Appearance", "Same as device", "Light", "Dark", "XQ55 colours", "Coloured icons", "Language", "العربية", "English")
         assertEquals(rows.associateWith { bounds(rows[0]).left.value.toInt() }, rows.associateWith { bounds(it).left.value.toInt() })
     }
 
@@ -80,7 +80,7 @@ class MenuTest {
     /** Turned off and on: every row moves by the same step, its text after its icon. */
     @Test @Config(qualifiers = "ar-w400dp-h800dp-notnight") fun colouredIcons() {
         open("ar", "خيارات أخرى")
-        val rows = listOf("التحديث التلقائي", "التحديث بصمت", "مثل الجهاز", "فاتح", "داكن", "ألوان XQ55", "أيقونات ملونة", "العربية", "English")
+        val rows = listOf("التحديث التلقائي", "عبر Wi-Fi فقط", "التحديث بصمت", "مثل الجهاز", "فاتح", "داكن", "ألوان XQ55", "أيقونات ملونة", "العربية", "English")
         fun step() = (bounds("المظهر").right - bounds(rows[0]).right).value.toInt() // the titles stay at the edge
         assertEquals(0, step())
         rule.onNodeWithText("أيقونات ملونة").performClick()
@@ -109,6 +109,7 @@ class MenuTest {
         open("en", "More options")
         rule.onNodeWithText("Auto-update").assertExists()
         rule.onNodeWithText("Update silently").assertDoesNotExist()
+        rule.onNodeWithText("Over Wi-Fi only").assertDoesNotExist()
         rule.onNodeWithText("XQ55 colours").assertDoesNotExist() // they are the only ones there
     }
 

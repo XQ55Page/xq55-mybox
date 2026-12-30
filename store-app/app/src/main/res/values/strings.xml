@@ -8,6 +8,7 @@
     <string name="store_title" translatable="false">XQ55 My Box</string>
     <string name="refresh">Refresh</string>
     <string name="auto_update">Auto-update</string>
+    <string name="wifi_only">Over Wi-Fi only</string>
     <string name="silent_update">Update silently</string>
     <string name="update_all">Update all: %d</string>
     <string name="load_error">Couldn\'t load the store: %s</string>
@@ -51,8 +52,14 @@
     <string name="download_failed">Download failed. Check the connection and try again.</string>
     <string name="verify_failed">The downloaded file failed the safety check, so it was not installed.</string>
     <string name="install_error">Couldn\'t start the install. Try again.</string>
+    <string name="no_space">Not enough free space. Free some up and try again.</string>
+    <string name="install_blocked">The device blocked the install, usually by Google Play Protect.</string>
+    <string name="install_conflict">The copy on this device is signed differently. Uninstall it first, which erases its data, then install again.</string>
+    <string name="install_incompatible">This version does not work on this device.</string>
     <!-- An app's own page -->
     <string name="details">Details</string>
+    <string name="released">Released %s</string>
+    <string name="installed_now">You have version %s</string>
     <string name="back">Back</string>
     <string name="features">Features</string>
     <string name="pictures">Pictures</string>

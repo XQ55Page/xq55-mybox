@@ -585,6 +585,7 @@ fun XQ55Header(title: String, onBack: (() -> Unit)? = null, actions: @Composable
 fun SettingsMenuItems() {
     val context = LocalContext.current
     var autoUpdate by remember { mutableStateOf(Settings.autoUpdate(context)) }
+    var wifiOnly by remember { mutableStateOf(Settings.wifiOnly(context)) }
     var silent by remember { mutableStateOf(Settings.silentUpdate(context)) }
     val lang by Settings.language(context).collectAsStateWithLifecycle()
     val activity = LocalActivity.current
@@ -592,10 +593,13 @@ fun SettingsMenuItems() {
     val brand by Settings.xq55Colors(context).collectAsStateWithLifecycle()
     val icons by Settings.colorIcons(context).collectAsStateWithLifecycle()
     MenuGroup(0) {
-        // Before Android 12 every update asks first, so there is nothing to keep silent.
-        val rows = if (autoUpdate && Build.VERSION.SDK_INT >= 31) 2 else 1
+        // Before Android 12 every update asks first, so nothing is downloaded by itself or kept silent.
+        val rows = if (autoUpdate && Build.VERSION.SDK_INT >= 31) 3 else 1
         SwitchItem(stringResource(R.string.auto_update), R.drawable.ic_color_update, autoUpdate, 0, rows) { autoUpdate = it; Settings.setAutoUpdate(context, it) }
-        if (rows == 2) SwitchItem(stringResource(R.string.silent_update), R.drawable.ic_color_bell, silent, 1, rows) { silent = it; Settings.setSilentUpdate(context, it) }
+        if (rows == 3) {
+            SwitchItem(stringResource(R.string.wifi_only), R.drawable.ic_color_wifi, wifiOnly, 1, rows) { wifiOnly = it; Settings.setWifiOnly(context, it) }
+            SwitchItem(stringResource(R.string.silent_update), R.drawable.ic_color_bell, silent, 2, rows) { silent = it; Settings.setSilentUpdate(context, it) }
+        }
     }
     MenuGroup(1) {
         MenuTitle(stringResource(R.string.appearance))
