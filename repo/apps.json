@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 56,
-      "versionName": "3.5.1",
+      "versionCode": 57,
+      "versionName": "3.5.2",
       "name": "XQ55 Calendar",
       "minSdk": 29,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 966708610,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.5.1-56/xq55-calendar-3.5.1.apk",
+      "assetId": 969901352,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.5.2-57/xq55-calendar-3.5.2.apk",
       "size": 2911278,
-      "sha256": "427140c5fa664693c39cd2caecdf3e0d3d411f87a0e34c0d403ea2e5baba34ad",
-      "changelog": "3.5.1 Today stands out from the weekend",
-      "changelogAr": "يوم اليوم أوضح من أيام العطلة في الشهر والويدجت مع ألوان XQ55 وبقية الألوان الثابتة، والصلاة القادمة أوضح في ويدجت الصلاة.",
-      "updatedAt": "2026-12-29T18:17:05Z",
-      "release": "xq55-calendar-v3.5.1-56",
+      "sha256": "a784ecc3ed30339a15fe44ad8f1462913be2f589a428da6868d7103528158085",
+      "changelog": "3.5.2 Correct dates and times from an audit",
+      "changelogAr": "الموعد الممتد لأيام يعرض تاريخ بدايته ونهايته، وصلاة العشاء تظهر قادمة ولو كانت بعد منتصف الليل، وتبقى إعدادات الويدجت عند نقل التطبيق إلى جهاز آخر، وعدد المواعيد المخفية يظهر بشكل صحيح في ويدجت الشهر.",
+      "updatedAt": "2026-12-30T06:33:44Z",
+      "release": "xq55-calendar-v3.5.2-57",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -443,8 +443,8 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 51,
-      "versionName": "1.0.51",
+      "versionCode": 52,
+      "versionName": "1.0.52",
       "name": "XQ55 My Box",
       "minSdk": 29,
       "permissions": [
@@ -453,14 +453,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 966349853,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.51/xq55-mybox.apk",
+      "assetId": 969875295,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.52/xq55-mybox.apk",
       "size": 1910957,
-      "sha256": "4c3b9d85fa1633ad1de1f27f666238876b9bd143c37c74f8c7d026a659c90391",
-      "changelog": "XQ55 colours and coloured icons from the start. For your wallpaper's colours: the menu, then Wallpaper colours",
-      "changelogAr": "ألوان XQ55 والأيقونات الملونة من البداية. للرجوع إلى ألوان خلفية جهازك افتح قائمة النقاط الثلاث ثم «ألوان خلفية الجهاز»",
-      "updatedAt": "2026-12-29T17:04:25Z",
-      "release": "store-v1.0.51",
+      "sha256": "04bb8e683e2dc68d09416d8b5f334394f5ff2815ba8434fceea5ac728f8dc878",
+      "changelog": "Automatic updates that need your approval no longer download again at every check, and leave nothing open behind them",
+      "changelogAr": "التحديث التلقائي الذي ينتظر موافقتك لا يُنزّل من جديد في كل فحص، ولا يترك عملية تثبيت مفتوحة تشغل مساحة جهازك",
+      "updatedAt": "2026-12-30T06:28:29Z",
+      "release": "store-v1.0.52",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -514,8 +514,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 16,
-      "versionName": "1.7.2",
+      "versionCode": 17,
+      "versionName": "1.7.3",
       "minSdk": 29,
       "name": "XQ55 News",
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
@@ -555,8 +555,8 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 39,
-      "versionName": "4.6",
+      "versionCode": 40,
+      "versionName": "4.7",
       "name": "XQ55 System Info",
       "minSdk": 29,
       "permissions": [
@@ -564,14 +564,14 @@
         "android.permission.NFC",
         "android.permission.READ_BASIC_PHONE_STATE"
       ],
-      "assetId": 966419864,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.6-39/xq55-system-info-4.6.apk",
-      "size": 4091509,
-      "sha256": "966615ffbd13916ac90243e35d0fcc88b076419899c315bca8d078b12f36b70a",
-      "changelog": "4.6 The colors of XQ55 and colored icons from the first start",
-      "changelogAr": "ألوان XQ55 والأيقونات الملونة هي الأصل من أول تشغيل. للرجوع إلى ألوان خلفية الجهاز أو الأيقونات الخطية: الإعدادات، ثم الألوان أو الأيقونات. من اختار بنفسه يبقى اختياره.",
-      "updatedAt": "2026-12-29T17:18:45Z",
-      "release": "xq55-system-info-v4.6-39",
+      "assetId": 969901620,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v4.7-40/xq55-system-info-4.7.apk",
+      "size": 4095605,
+      "sha256": "5606dae4c22119ddbe4e755712d435606b278ec85fb91b2e49a207ac2bf9195c",
+      "changelog": "4.7: fix a crash without a file picker and protect the history of measurements",
+      "changelogAr": "لا يغلق التطبيق عند الحفظ على أجهزة بلا تطبيق لاختيار الملفات، وسجل القياسات محمي إذا تعذرت قراءته، ومستشعر بلا حد معلن لا يخفي قسم المستشعرات، ولا تظهر القيمة -0.",
+      "updatedAt": "2026-12-30T06:33:47Z",
+      "release": "xq55-system-info-v4.7-40",
       "about": {
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
@@ -689,5 +689,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T06:23:26Z"
+  "generatedAt": "2026-12-30T06:33:59Z"
 }
