@@ -92,6 +92,8 @@ def check(app):
         why = crash_of(pkg)
         if not why and not adb("shell", "pidof", pkg):
             why = "closed by itself after opening"
+            log = adb("logcat", "-d", "-v", "time", "-b", "events,system,main").splitlines()
+            print("\n".join([l[:300] for l in log if pkg in l or "am_kill" in l or "lowmemorykiller" in l][-60:]), flush=True)
         with open(os.path.join(SHOTS, f"{pkg}-{lang}.png"), "wb") as f:
             f.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
         ui = adb("exec-out", "uiautomator", "dump", "/dev/tty")
