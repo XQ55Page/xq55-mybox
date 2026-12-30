@@ -134,7 +134,8 @@ def published_versions():
     if not os.path.exists(INDEX):
         return {}
     with open(INDEX, encoding="utf-8") as f:
-        return {a["packageName"]: a["versionCode"] for a in json.load(f).get("apps", [])}
+        # Only what has a file: an app that was announced as "Soon" is listed with no release behind it.
+        return {a["packageName"]: a["versionCode"] for a in json.load(f).get("apps", []) if a.get("assetId")}
 
 
 def write_json(path, data, **kw):
@@ -220,7 +221,8 @@ def main():
         prev = state.get(repo, {})
         # A failed build is retried when the app or the store's build code changes.
         failed_same = prev.get("failedSha") == sha and prev.get("failedStoreRev") == STORE_REV
-        if not DRY and (sha == prev.get("sha") or failed_same):
+        released = sha == prev.get("sha") and prev.get("package") in published
+        if not DRY and (released or failed_same):
             print(f"{repo}: no new commits")
             continue
         print(f"== {repo} @ {sha[:7]}", flush=True)
