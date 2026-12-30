@@ -10,5 +10,9 @@
   },
   "xq55-website-v2.4.1-32": {
     "ar": "لا قفز إلى الموضع القديم بعد البحث أو الضغط على العنوان، والمقالات المحفوظة تفتح من الروابط دون إنترنت، والتنبيهات المنتظرة تُدمج في تنبيه واحد"
+  },
+  "xq55-calendar-v3.5.4-59": {
+    "ar": "التقويم الذي اسمه مهمة أو Task يُعرف الآن تقويما للمهام دون اختياره من الإعدادات، والأولوية تبقى لتقويم المهام و Tasks. وتظهر الفجر والعشاء في لندن طوال الصيف",
+    "en": "A calendar named Task is found as the tasks calendar without choosing it in Settings; one named Tasks still comes first. London has Fajr and Isha all summer"
   }
 }
