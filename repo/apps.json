@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 35,
-      "versionName": "1.17.3",
+      "versionCode": 36,
+      "versionName": "1.17.4",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -250,14 +250,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 973885103,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.3-35/xq55-file-manager-1.17.3.apk",
+      "assetId": 974253075,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.4-36/xq55-file-manager-1.17.4.apk",
       "size": 50006048,
-      "sha256": "24765ec81f6244bdb2f33a6d1fd676f3ee34ffe2dbe9ebdb8be4c10fece0f086",
-      "changelog": "The app starts on its home screen, not in the last folder. Its colours follow your wallpaper from Android 12, and XQ55 colours and the other sets are options in the settings",
-      "changelogAr": "يبدأ التطبيق من الشاشة الرئيسية بدل آخر مجلد، وأصبحت ألوانه من خلفية جهازك تلقائيا من أندرويد 12، وألوان XQ55 وبقية المجموعات خيارات في الإعدادات",
-      "updatedAt": "2026-12-30T20:22:33Z",
-      "release": "xq55-file-manager-v1.17.3-35",
+      "sha256": "6c5e6b43d64bc0b9b7e1aff028f2a87dd78e750b08bc7e759e7d03a76df3006a",
+      "changelog": "1.17.4 Apps of the system without a real date say so",
+      "changelogAr": "في التطبيقات المثبتة تظهر عبارة «مع النظام» للتطبيقات التي جاءت مع الجهاز ولم تُحدّث، بدل تاريخ خاطئ مثل 1970",
+      "updatedAt": "2026-12-30T21:45:57Z",
+      "release": "xq55-file-manager-v1.17.4-36",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -444,7 +444,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.3-134/xq55-launcher-14.3.apk",
       "size": 1475043,
       "sha256": "30d91ce5801f5a0b95c0d0fd7e3398babaa8089052e8e18ab45300d80fdbcfae",
-      "changelog": "14.3 Add widgets that apps offer, and better screen reader support",
+      "changelog": "Apps can now offer to add their widgets to your home screen: the launcher shows the widget, asks you, then puts it in an empty place. The screen reader now says how many notifications each app has, tells folders apart, says the page number and turns pages.",
       "changelogAr": "يمكن للتطبيقات الآن أن تعرض عليك إضافة الودجت الخاصة بها إلى الشاشة الرئيسية، فيعرضها اللانشر ويسألك ثم يضعها في مكان فارغ. ويقرأ قارئ الشاشة الآن عدد إشعارات كل تطبيق، ويميز المجلدات، ويذكر رقم الصفحة، ويقلب الصفحات.",
       "updatedAt": "2026-12-30T21:33:08Z",
       "release": "xq55-launcher-v14.3-134",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T21:33:25Z"
+  "generatedAt": "2026-12-30T21:46:13Z"
 }
