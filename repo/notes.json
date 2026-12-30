@@ -20,6 +20,22 @@
     "en": "First release in the store: tech news from its sites, with the words and topics you do not want hidden, and stories translated and read aloud on your device"
   },
   "xq55-news-v1.7.11-25": {
-    "ar": "ستة مظاهر تختار منها، والمقال العربي بمحاذاة واحدة"
+    "ar": "ستة مظاهر تختار منها، وكل فقرات المقال العربي تبدأ من اليمين",
+    "en": "Six looks to choose from, and every paragraph of an Arabic article starts from the right"
+  },
+  "xq55-docs-v9.6-79": {
+    "en": "When you set the edges of the page after a scan, you can drag any of the four sides as a whole"
+  },
+  "xq55-click-v5.10-46": {
+    "en": "The colours of your wallpaper come first on Android 12 and later, and XQ55 colours are an option in the settings. Your earlier choice stays"
+  },
+  "xq55-browser-v5.12-45": {
+    "en": "The colours follow your wallpaper from Android 12, and XQ55 colours are an option in the theme menu. If you chose your colours before, they stay"
+  },
+  "xq55-website-v3.3.0-40": {
+    "en": "The app has the colours of your wallpaper from the first start on Android 12 and later. XQ55 colours in black and gold are an option in the appearance settings. If you chose your colours before, they stay"
+  },
+  "xq55-system-info-v4.9-42": {
+    "en": "The battery is no longer shown as good with a green mark only because Android reports no fault, since Android does not measure its wear. It now says that no fault is reported, with a clearer explanation"
   }
 }

@@ -29,7 +29,7 @@
       },
       {
         "ar": "التاريخ الهجري وأوقات الصلاة وإمساكية رمضان",
-        "en": "Hijri date, prayer times and the Ramadan imsakiya"
+        "en": "Hijri date, prayer times and the Ramadan Imsakiya timetable"
       },
       {
         "ar": "ويدجت للشهر والمهام وأوقات الصلاة",
@@ -234,7 +234,7 @@
     "features": [
       {
         "ar": "كل مقالات XQ55.com في تطبيق واحد",
-        "en": "Every XQ55.com article in one app"
+        "en": "Every XQ55.com article in one app, in Arabic"
       },
       {
         "ar": "حفظ المقالات وقراءتها دون إنترنت",
@@ -303,10 +303,10 @@
       },
       {
         "ar": "شهادة فحص للهاتف المستعمل في صورة واحدة",
-        "en": "A used phone certificate in one picture"
+        "en": "An inspection certificate for a used phone, in one picture"
       },
       {
-        "ar": "يقارن هاتفك بـ63 هاتفا",
+        "ar": "يقارن جهازك بـ63 هاتفا",
         "en": "Compares your phone with 63 others"
       },
       {
@@ -358,5 +358,22 @@
         "en": "Background audio: to keep reading a story aloud with the screen off"
       }
     }
+  },
+  "com.xq55.keyboard": {
+    "features": [
+      {
+        "ar": "كتابة بالعربية والإنجليزية، وترتيب مفاتيح تختاره",
+        "en": "Typing in Arabic and English, with a key layout you choose"
+      },
+      {
+        "ar": "ترجمة ما تكتبه داخل جهازك",
+        "en": "Translates what you type, on your device"
+      },
+      {
+        "ar": "الحافظة والكلمات المتعلمة مشفرة في جهازك",
+        "en": "The clipboard and learned words are encrypted on your device"
+      }
+    ],
+    "permissions": {}
   }
 }
