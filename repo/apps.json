@@ -188,7 +188,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.7-80/xq55-docs-9.7.apk",
       "size": 8145439,
       "sha256": "676f73d9036ec4f44c65529bb2aadac1a40504c0a5fa52c8bf6c29dd954e0c15",
-      "changelog": "9.7 Colors of the device from the start, XQ55 colors as a setting",
+      "changelog": "The colours follow your wallpaper from the first start, and what you chose yourself stays. For XQ55 colours, open Appearance and choose them",
       "changelogAr": "ألوان التطبيق تتبع خلفية جهازك من أول تشغيل، ويبقى ما اخترته بنفسك. لألوان XQ55 افتح المظهر واخترها",
       "updatedAt": "2026-12-30T19:29:20Z",
       "release": "xq55-docs-v9.7-80",
@@ -584,7 +584,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.8-26/xq55-news-1.8.apk",
       "size": 7038030,
       "sha256": "872df922b41ef616110e53da2f4852e5be9c7fb07b0f10557c9d1de57f4be4ec",
-      "changelog": "1.8: a front page for the news, and a clearer story page",
+      "changelog": "A new layout called Front page, with a main story, what is new from every source, then your folders. A clearer story page with the reading time and a line that shows how far you have read",
       "changelogAr": "شكل جديد باسم «الصفحة الأولى» فيه خبر رئيسي وجديد كل مصدر ثم مجلداتك، وصفحة خبر أوضح مع مدة القراءة وخط يبين كم قرأت",
       "updatedAt": "2026-12-30T19:18:48Z",
       "release": "xq55-news-v1.8-26",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T19:29:31Z"
+  "generatedAt": "2026-12-30T19:30:53Z"
 }
