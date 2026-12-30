@@ -179,7 +179,7 @@ elif installed_code(store) is not None:
             break
         adb("shell", "input", "swipe", str(w // 2), str(h * 4 // 5), str(w // 2), str(h // 4), "600", check=False)
         time.sleep(1)
-    start, confirms, retaps = time.time(), 0, 0
+    start, confirms, retaps, looks = time.time(), 0, 0, 0
     while time.time() - start < 300:
         left = [p for p in others if installed_code(p) is None]
         if not left:
@@ -201,7 +201,8 @@ elif installed_code(store) is not None:
             elif tap_texts(xml, {"Install"}):
                 retaps += 1
             else:
-                down = int(time.time()) // 6 % 2  # look up and down the list in turn
+                down = looks // 4 % 2  # four screens up to the top, then four down, and again
+                looks += 1
                 y1, y2 = (h * 4 // 5, h // 4) if down else (h // 4, h * 4 // 5)
                 adb("shell", "input", "swipe", str(w // 2), str(y1), str(w // 2), str(y2), "600", check=False)
         else:
