@@ -525,7 +525,7 @@
         "en": "Tech news from its sites, minus what you hide"
       },
       "available": false,
-      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.news.png?v=1f709cffe6",
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.news.png?v=854338a331",
       "page": {
         "features": [
           {
@@ -688,5 +688,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T06:42:43Z"
+  "generatedAt": "2026-12-30T06:46:44Z"
 }
