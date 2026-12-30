@@ -59,5 +59,14 @@
   },
   "xq55-launcher-v14.3-134": {
     "en": "Apps can now offer to add their widgets to your home screen: the launcher shows the widget, asks you, then puts it in an empty place. The screen reader now says how many notifications each app has, tells folders apart, says the page number and turns pages."
+  },
+  "xq55-file-manager-v1.17.4-36": {
+    "en": "In the installed apps, those that came with the device and were never updated now say \"With the system\" instead of a wrong date such as 1970"
+  },
+  "xq55-docs-v9.8-81": {
+    "en": "Saving a file from the browser asks you for its name, the Recent filter is back, a handle moves quickly through long files, and keyboard and mouse are supported"
+  },
+  "xq55-calendar-v3.6.0-61": {
+    "en": "The place of an event opens in maps, links in its notes open with a tap, and a button joins the meeting. You can copy an event, add one from another app, and start with an event, a task or a search by holding the app's icon. The app asks before you leave without saving, and the next prayer is marked under the month."
   }
 }
