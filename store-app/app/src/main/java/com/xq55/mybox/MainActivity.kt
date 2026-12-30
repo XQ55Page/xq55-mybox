@@ -608,8 +608,8 @@ fun SettingsMenuItems() {
         looks.forEachIndexed { i, (value, name, icon) ->
             ChoiceItem(stringResource(name), RowIcon.picture(icon), chosen = look == value, i, rows) { chooseLook(activity, context, value) }
         }
-        if (hasPhoneColors) SwitchItem(stringResource(R.string.phone_colors), R.drawable.ic_color_palette, !brand, rows - 2, rows) {
-            Settings.setXq55Colors(context, !it)
+        if (hasPhoneColors) SwitchItem(stringResource(R.string.xq55_colors), R.drawable.ic_color_palette, brand, rows - 2, rows) {
+            Settings.setXq55Colors(context, it)
             tellSystemTheColours(activity)
         }
         SwitchItem(stringResource(R.string.color_icons), R.drawable.ic_color_image, icons, rows - 1, rows) { Settings.setColorIcons(context, it) }

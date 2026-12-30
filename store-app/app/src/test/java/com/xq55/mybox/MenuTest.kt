@@ -55,14 +55,14 @@ class MenuTest {
     private fun arabic(name: String) {
         open("ar", "خيارات أخرى")
         shot(name)
-        val rows = listOf("التحديث التلقائي", "التحديث بصمت", "المظهر", "مثل الجهاز", "فاتح", "داكن", "ألوان خلفية الجهاز", "أيقونات ملونة", "اللغة", "العربية", "English")
+        val rows = listOf("التحديث التلقائي", "التحديث بصمت", "المظهر", "مثل الجهاز", "فاتح", "داكن", "ألوان XQ55", "أيقونات ملونة", "اللغة", "العربية", "English")
         assertEquals(rows.associateWith { bounds(rows[0]).right.value.toInt() }, rows.associateWith { bounds(it).right.value.toInt() })
     }
 
     private fun english(name: String) {
         open("en", "More options")
         shot(name)
-        val rows = listOf("Auto-update", "Update silently", "Appearance", "Same as device", "Light", "Dark", "Wallpaper colours", "Coloured icons", "Language", "العربية", "English")
+        val rows = listOf("Auto-update", "Update silently", "Appearance", "Same as device", "Light", "Dark", "XQ55 colours", "Coloured icons", "Language", "العربية", "English")
         assertEquals(rows.associateWith { bounds(rows[0]).left.value.toInt() }, rows.associateWith { bounds(it).left.value.toInt() })
     }
 
@@ -80,7 +80,7 @@ class MenuTest {
     /** Turned off and on: every row moves by the same step, its text after its icon. */
     @Test @Config(qualifiers = "ar-w400dp-h800dp-notnight") fun colouredIcons() {
         open("ar", "خيارات أخرى")
-        val rows = listOf("التحديث التلقائي", "التحديث بصمت", "مثل الجهاز", "فاتح", "داكن", "ألوان خلفية الجهاز", "أيقونات ملونة", "العربية", "English")
+        val rows = listOf("التحديث التلقائي", "التحديث بصمت", "مثل الجهاز", "فاتح", "داكن", "ألوان XQ55", "أيقونات ملونة", "العربية", "English")
         fun step() = (bounds("المظهر").right - bounds(rows[0]).right).value.toInt() // the titles stay at the edge
         assertEquals(0, step())
         rule.onNodeWithText("أيقونات ملونة").performClick()
@@ -94,21 +94,22 @@ class MenuTest {
         assertEquals(0, step())
     }
 
-    /** The phone's colours are one tap away, and the coloured icons stay as they are. */
-    @Test @Config(qualifiers = "ar-w400dp-h800dp-notnight") fun wallpaperColours() {
-        Settings.setXq55Colors(rule.activity, true)
+    /** The phone's colours from the start; XQ55's are one tap away, and the coloured icons stay as they are. */
+    @Test @Config(qualifiers = "ar-w400dp-h800dp-notnight") fun xq55Colours() {
+        Settings.setXq55Colors(rule.activity, false) // another test may have left them on
         open("ar", "خيارات أخرى")
-        rule.onNodeWithText("ألوان خلفية الجهاز").assertIsOff().performClick()
-        assertEquals(false, Settings.xq55Colors(rule.activity).value)
-        assertEquals(false, Settings.colorIcons(rule.activity).value)
-        rule.onNodeWithText("ألوان خلفية الجهاز").assertIsOn().performClick()
+        rule.onNodeWithText("ألوان XQ55").assertIsOff().performClick()
         assertEquals(true, Settings.xq55Colors(rule.activity).value)
+        assertEquals(false, Settings.colorIcons(rule.activity).value)
+        rule.onNodeWithText("ألوان XQ55").assertIsOn().performClick()
+        assertEquals(false, Settings.xq55Colors(rule.activity).value)
     }
 
     @Test @Config(sdk = [30], qualifiers = "en-w400dp-h700dp-notnight") fun noSilentUpdatesBeforeAndroid12() {
         open("en", "More options")
         rule.onNodeWithText("Auto-update").assertExists()
         rule.onNodeWithText("Update silently").assertDoesNotExist()
+        rule.onNodeWithText("XQ55 colours").assertDoesNotExist() // they are the only ones there
     }
 
     @Test @Config(qualifiers = "en-w400dp-h700dp-notnight") fun arabicOnAnEnglishPhone() = arabic("popup-ar-on-en")

@@ -174,14 +174,14 @@ object Settings {
         (look(ctx) as MutableStateFlow).value = v
     }
 
-    /** XQ55's black and gold instead of the phone's colours. On from the start since 1.0.51; whoever chose before it keeps the choice. */
+    /** XQ55's black and gold instead of the phone's colours. Off until chosen, as before 1.0.51; whoever chose keeps the choice. */
     private var xq55Colors: MutableStateFlow<Boolean>? = null
 
     @Synchronized
     fun xq55Colors(ctx: Context): StateFlow<Boolean> =
         xq55Colors ?: MutableStateFlow(savedXq55Colors(ctx)).also { xq55Colors = it }
 
-    internal fun savedXq55Colors(ctx: Context) = prefs(ctx).getBoolean("xq55_colors", true)
+    internal fun savedXq55Colors(ctx: Context) = prefs(ctx).getBoolean("xq55_colors", false)
 
     fun setXq55Colors(ctx: Context, v: Boolean) {
         prefs(ctx).edit().putBoolean("xq55_colors", v).apply()

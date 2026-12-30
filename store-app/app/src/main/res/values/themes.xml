@@ -7,6 +7,7 @@
         <item name="android:statusBarColor">@color/bar_status</item>
         <item name="android:navigationBarColor">@color/bar_status</item>
     </style>
-    <!-- The phone's colours exist from Android 12: values-v31 and values-night-v31. -->
+    <!-- The phone's colours exist from Android 12: values-v31 and values-night-v31. Before it all three are XQ55's. -->
     <style name="Theme.XQ55Apps.Phone" />
+    <style name="Theme.XQ55Apps.Brand" />
 </resources>

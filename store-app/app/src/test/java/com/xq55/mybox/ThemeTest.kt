@@ -46,20 +46,33 @@ class ThemeTest {
 
     private fun colours() = Settings.savedXq55Colors(app) to Settings.savedColorIcons(app)
 
-    @Test fun newInstallIsXq55() = assertEquals(true to true, colours())
-    @Test fun updateWithoutAChoiceIsXq55() { saved("auto_update" to false, "silent_update" to true); assertEquals(true to true, colours()) }
+    @Test fun newInstallHasPhoneColours() = assertEquals(false to true, colours())
+    @Test fun updateWithoutAChoiceHasPhoneColours() { saved("auto_update" to false, "silent_update" to true); assertEquals(false to true, colours()) }
     @Test fun phoneColoursChosenBeforeAreKept() { saved("xq55_colors" to false); assertEquals(false to true, colours()) }
-    @Test fun plainRowsChosenBeforeAreKept() { saved("color_icons" to false); assertEquals(true to false, colours()) }
+    @Test fun xq55ColoursChosenBeforeAreKept() { saved("xq55_colors" to true); assertEquals(true to true, colours()) }
+    @Test fun plainRowsChosenBeforeAreKept() { saved("color_icons" to false); assertEquals(false to false, colours()) }
+
+    private fun background(style: Int): Int {
+        val a = android.view.ContextThemeWrapper(app, style).obtainStyledAttributes(intArrayOf(android.R.attr.windowBackground))
+        try { return a.getColor(0, 0) } finally { a.recycle() }
+    }
+
+    private val xq55 get() = app.getColor(R.color.bg_surface)
+    private val phone get() = if (hasPhoneColors) app.getColor(android.R.color.system_neutral1_10) else xq55
 
     /** The window has the chosen colours before the store is drawn. */
     @Test fun openingWindow() {
         try {
             Settings.setXq55Colors(app, true)
-            assertEquals(R.style.Theme_XQ55Apps, openingTheme(app))
+            assertEquals(R.style.Theme_XQ55Apps_Brand, openingTheme(app))
+            assertEquals(xq55, background(openingTheme(app)))
             Settings.setXq55Colors(app, false)
-            assertEquals(if (hasPhoneColors) R.style.Theme_XQ55Apps_Phone else R.style.Theme_XQ55Apps, openingTheme(app))
+            assertEquals(R.style.Theme_XQ55Apps_Phone, openingTheme(app))
+            assertEquals(phone, background(openingTheme(app)))
+            // The manifest's, for a new install, and what the phone kept from 1.0.52 for whoever had not chosen.
+            assertEquals(phone, background(R.style.Theme_XQ55Apps))
         } finally {
-            Settings.setXq55Colors(app, true)
+            Settings.setXq55Colors(app, false)
         }
     }
 
