@@ -322,8 +322,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 39,
-      "versionName": "1.38",
+      "versionCode": 40,
+      "versionName": "1.39",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -336,14 +336,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 973638732,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.38-39/xq55-guard-1.38.apk",
-      "size": 3417522,
-      "sha256": "627f58ac9203313f99bf57b8d900001c4ad5c6cc66d030cfab825ad1fb981850",
-      "changelog": "1.38: device colors are the default from Android 12, and XQ55 colors are a choice in the menu",
-      "changelogAr": "ألوان التطبيق والويدجت من خلفية جهازك تلقائيا من أندرويد 12، وألوان XQ55 صارت خيارا في قائمة النقاط الثلاث، ومن اختار من قبل يبقى اختياره",
-      "updatedAt": "2026-12-30T19:29:25Z",
-      "release": "xq55-guard-v1.38-39",
+      "assetId": 974477124,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.39-40/xq55-guard-1.39.apk",
+      "size": 3401138,
+      "sha256": "6087e1ddc95d8867d42bdcb55a3330f7d02ad37ea3e4fa0dc7340703cb18dbaf",
+      "changelog": "1.39: the app is not closed on a slow device when its monitor service starts late",
+      "changelogAr": "إصلاح إغلاق التطبيق عند فتحه على جهاز بطيء إذا تأخرت خدمة المراقبة في البدء",
+      "updatedAt": "2026-12-30T22:38:31Z",
+      "release": "xq55-guard-v1.39-40",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T22:04:20Z"
+  "generatedAt": "2026-12-30T22:38:36Z"
 }
