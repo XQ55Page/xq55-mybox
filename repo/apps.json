@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 48,
-      "versionName": "5.15",
+      "versionCode": 49,
+      "versionName": "5.16",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 976618233,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.15-48/xq55-browser-5.15.apk",
-      "size": 1782055,
-      "sha256": "9ea2c63f22f2d9e62e7ea24406afae5253351349a49770ea387713401d21babc",
-      "changelog": "A new choice under Theme makes sites dark along with the dark theme",
-      "changelogAr": "خيار جديد في الثيم يجعل المواقع داكنة مع الثيم الداكن",
-      "updatedAt": "2026-12-31T07:24:03Z",
-      "release": "xq55-browser-v5.15-48",
+      "assetId": 977130484,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.16-49/xq55-browser-5.16.apk",
+      "size": 1819255,
+      "sha256": "df7aaadd008c83e30f35239614f5de38a6b39d486def9c25f297b0654d578956",
+      "changelog": "5.16: Settings on a screen of their own, with the present value under each one and switches that work in place",
+      "changelogAr": "شاشة إعدادات جديدة تبقى مفتوحة وتعرض قيمة كل إعداد تحت اسمه",
+      "updatedAt": "2026-12-31T09:28:25Z",
+      "release": "xq55-browser-v5.16-49",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 84,
-      "versionName": "10.1",
+      "versionCode": 85,
+      "versionName": "10.2",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 976147990,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.1-84/xq55-docs-10.1.apk",
-      "size": 8211143,
-      "sha256": "c6329b7178d5ae58b1ded4dbcb14833aa654121506ec0f43eb4fa25650be2a7a",
-      "changelog": "A page you take out of most files no longer carries the pictures of the other pages, and the same when you split a file or delete pages",
-      "changelogAr": "الصفحة المستخرجة لا تحمل في معظم الملفات صور الصفحات الأخرى، وكذلك عند التقسيم وحذف الصفحات",
-      "updatedAt": "2026-12-31T05:25:40Z",
-      "release": "xq55-docs-v10.1-84",
+      "assetId": 977130667,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.2-85/xq55-docs-10.2.apk",
+      "size": 8215239,
+      "sha256": "f66e2a6ff21a4c74564db2b11e9086da15791dda8f9c87dc07378773045ae205",
+      "changelog": "10.2 Sharing by mail does not wait for a copy to a folder",
+      "changelogAr": "المشاركة المخصصة تظهر عند الضغط على مشاركة، وتحفظ تطبيق البريد مع العنوان والرسالة، ولا تعرض إلا تطبيقات البريد",
+      "updatedAt": "2026-12-31T09:28:28Z",
+      "release": "xq55-docs-v10.2-85",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T08:37:26Z"
+  "generatedAt": "2026-12-31T09:28:33Z"
 }

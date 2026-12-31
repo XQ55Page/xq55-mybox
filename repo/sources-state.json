@@ -5,14 +5,14 @@
     "versionCode": 47
   },
   "XQ55Page/xq55-browser": {
-    "sha": "ac53f54708b775da3dda9807ac2b1a252a287081",
+    "sha": "7b26c314259ab5aef9d828b6cb68874764097030",
     "package": "com.xq55.browser",
-    "versionCode": 48
+    "versionCode": 49
   },
   "XQ55Page/xq55-docs": {
-    "sha": "2de067dbc9dffdf2a57c37972bd1a38c30eb8997",
+    "sha": "641017b44f2f7489d244e64c91f2e0f34d56999e",
     "package": "com.xq55.docs",
-    "versionCode": 84
+    "versionCode": 85
   },
   "XQ55Page/xq55-website": {
     "sha": "fa95fb6189a29c073cca79e5c815fedea6b1dccd",
