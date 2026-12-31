@@ -322,8 +322,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 41,
-      "versionName": "1.40",
+      "versionCode": 42,
+      "versionName": "1.41",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -336,14 +336,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 975838877,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.40-41/xq55-guard-1.40.apk",
+      "assetId": 975943327,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.41-42/xq55-guard-1.41.apk",
       "size": 3450290,
-      "sha256": "8bf6d50fc0740c03ec6216cc7a6a32d399002f790f03bb81feb4b1e1740b5258",
-      "changelog": "The microphone is muted at once if you turn off the accessibility service inside an app you allowed, the failure message appears when you come back to the app, and no file of the app moves to a new device, with fixes in the apps page, the log and the crash report",
-      "changelogAr": "يكتم المايك فورا إذا أوقفت خدمة إمكانية الوصول داخل تطبيق مسموح له، وتظهر رسالة الفشل عند الرجوع إلى التطبيق، ولا ينتقل أي ملف من التطبيق إلى جهاز جديد، مع إصلاحات في صفحة التطبيقات والسجل وتقرير التعطل",
-      "updatedAt": "2026-12-31T04:06:13Z",
-      "release": "xq55-guard-v1.40-41",
+      "sha256": "b657874a765d0fd49f91c75f81175100d6172f48d7d82c3514728e8c1ca5cf13",
+      "changelog": "1.41: clearing the log also clears the last use of each app",
+      "changelogAr": "مسح السجل يمسح أيضا آخر استخدام للكاميرا والمايك من صفحة التطبيقات",
+      "updatedAt": "2026-12-31T04:32:32Z",
+      "release": "xq55-guard-v1.41-42",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -379,22 +379,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 72,
-      "versionName": "0.16.1",
+      "versionCode": 74,
+      "versionName": "0.16.3",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 975102292,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.1-72/xq55-keyboard-0.16.1.apk",
+      "assetId": 975942955,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.3-74/xq55-keyboard-0.16.3.apk",
       "size": 33219405,
-      "sha256": "1b71ec77f9e0afe8d29eaa7d0ab7c41630bc08f7e64690d6234778eb0fa57fd2",
-      "changelog": "A password is not changed by two spaces, what is copied in a password field is not offered, and deleting a word removes all of it.",
-      "changelogAr": "كلمة المرور لا تتغير بالمسافتين، وما يُنسخ في خانة كلمة المرور لا يُعرض، وحذف الكلمة يحذفها كلها",
-      "updatedAt": "2026-12-31T01:01:20Z",
-      "release": "xq55-keyboard-v0.16.1-72",
+      "sha256": "9b162fb2053f313f4460d45b240574890cf9097ac496c5a4f776f51ed412c894",
+      "changelog": "0.16.3: a very narrow keyboard no longer stops when a key is pressed",
+      "changelogAr": "اللوحة لا تتوقف حين تكون ضيقة جدا، مثل تقسيم الشاشة",
+      "updatedAt": "2026-12-31T04:32:29Z",
+      "release": "xq55-keyboard-v0.16.3-74",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T04:14:47Z"
+  "generatedAt": "2026-12-31T04:32:41Z"
 }
