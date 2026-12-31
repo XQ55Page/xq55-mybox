@@ -571,8 +571,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 32,
-      "versionName": "1.12",
+      "versionCode": 33,
+      "versionName": "1.12.1",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -581,14 +581,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 980069744,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.12-32/xq55-news-1.12.apk",
+      "assetId": 980419271,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.12.1-33/xq55-news-1.12.1.apk",
       "size": 7165342,
-      "sha256": "ac68a5a908db9f0e3a3821f4774b43f8e7716908f162cdd5729060058a2d8284",
-      "changelog": "Optional notifications of news from the sources and words you follow, and the Look section in Settings is now one card with a small picture for each color",
-      "changelogAr": "إشعارات اختيارية بأخبار المصادر والكلمات التي تتابعها، وقسم الشكل في الإعدادات أصبح بطاقة واحدة فيها صورة مصغرة لكل لون.",
-      "updatedAt": "2026-12-31T20:28:07Z",
-      "release": "xq55-news-v1.12-32",
+      "sha256": "7a27d95f11364953cd99ba3c889e1986d19fef5c785e57070e2f3ad88443a0a3",
+      "changelog": "The podcast player no longer shakes when an episode starts or waits for its sound, and its place no longer jumps back",
+      "changelogAr": "شريط تشغيل البودكاست ثابت عند بدء الحلقة وانتظار صوتها، ولا يقفز موضع الحلقة إلى الخلف.",
+      "updatedAt": "2026-12-31T21:57:57Z",
+      "release": "xq55-news-v1.12.1-33",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -774,5 +774,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T20:30:25Z"
+  "generatedAt": "2026-12-31T21:58:01Z"
 }
