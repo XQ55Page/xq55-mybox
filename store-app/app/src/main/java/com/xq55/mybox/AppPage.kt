@@ -181,11 +181,12 @@ private fun Pictures(addresses: List<String>) {
 @Composable
 private fun NoteDialog(app: StoreApp, onClose: () -> Unit) {
     val state by QuickNote.state.collectAsStateWithLifecycle()
-    val note = rememberTextFieldState()
-    val email = rememberTextFieldState()
+    val draft = remember(app.name) { QuickNote.open(app.name) }
+    val note = rememberTextFieldState(draft?.note.orEmpty())
+    val email = rememberTextFieldState(draft?.email.orEmpty())
     var wrongEmail by rememberSaveable { mutableStateOf(false) }
     val sending = state == NoteState.SENDING
-    val close = { QuickNote.writeAgain(); onClose() }
+    val close = { QuickNote.close(); onClose() }
     LaunchedEffect(Unit) { QuickNote.prepare() }
     // A tap beside the dialog must not lose what was written.
     Dialog(onDismissRequest = close, properties = DialogProperties(dismissOnClickOutside = false)) {
