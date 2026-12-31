@@ -585,7 +585,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.12-32/xq55-news-1.12.apk",
       "size": 7165342,
       "sha256": "ac68a5a908db9f0e3a3821f4774b43f8e7716908f162cdd5729060058a2d8284",
-      "changelog": "Optional notifications of new stories from the sources and words you follow, and a shorter Look section in the settings",
+      "changelog": "Optional notifications of news from the sources and words you follow, and the Look section in Settings is now one card with a small picture for each color",
       "changelogAr": "إشعارات اختيارية بأخبار المصادر والكلمات التي تتابعها، وقسم الشكل في الإعدادات أصبح بطاقة واحدة فيها صورة مصغرة لكل لون.",
       "updatedAt": "2026-12-31T20:28:07Z",
       "release": "xq55-news-v1.12-32",
@@ -774,5 +774,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T20:28:14Z"
+  "generatedAt": "2026-12-31T20:30:25Z"
 }
