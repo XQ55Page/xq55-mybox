@@ -430,8 +430,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 142,
-      "versionName": "15.1",
+      "versionCode": 143,
+      "versionName": "15.2",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -440,14 +440,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 979783132,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.1-142/xq55-launcher-15.1.apk",
+      "assetId": 980033437,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.2-143/xq55-launcher-15.2.apk",
       "size": 1479251,
-      "sha256": "0fb1f185f8cbe144923d0b1c87b1c605fccd9a0817a2ae1299e4de727357fd7b",
-      "changelog": "The number of missed calls also shows on the Phone icon when the phone app sends them as messages. The long-press menu now keeps one width, with or without a notification.",
-      "changelogAr": "يظهر عدد المكالمات الفائتة على أيقونة الهاتف أيضا عندما يرسلها تطبيق الهاتف في شكل رسائل. وأصبح عرض قائمة الضغط المطول ثابتا، بإشعار أو بدونه.",
-      "updatedAt": "2026-12-31T19:16:37Z",
-      "release": "xq55-launcher-v15.1-142",
+      "sha256": "4455b2f3970f0713de6518ba9c7b106f97de00dc0a08f508797ff758f204e759",
+      "changelog": "15.2 The number on an app goes up with every new message, also in Google Messages",
+      "changelogAr": "يزيد الرقم على الأيقونة الآن مع كل رسالة جديدة، حتى في التطبيقات التي يعرض إشعارها آخر رسالة فقط، مثل رسائل قوقل. ويبدأ العد من جديد عند فتح الرسائل أو مسح الإشعار.",
+      "updatedAt": "2026-12-31T20:19:08Z",
+      "release": "xq55-launcher-v15.2-143",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T20:11:39Z"
+  "generatedAt": "2026-12-31T20:19:15Z"
 }
