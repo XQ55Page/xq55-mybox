@@ -107,5 +107,14 @@
   },
   "xq55-file-manager-v1.17.7-39": {
     "en": "Fixes the app closing when files are compressed on Android 11, 12 and 13, and also when a file is turned into a folder of files"
+  },
+  "xq55-docs-v10.0-83": {
+    "en": "Work you have not saved comes back if Android closes the app, what you remove from forms does not stay in the file, and there is a button to share the crash report"
+  },
+  "xq55-launcher-v14.6-137": {
+    "en": "Fixes a shortcut or widget being lost when an app is deleted while you add to a folder or group widgets. The backup no longer holds pictures of apps that are gone. When storage is full, your current icons stay."
+  },
+  "xq55-guard-v1.40-41": {
+    "en": "The microphone is muted at once if you turn off the accessibility service inside an app you allowed, the failure message appears when you come back to the app, and no file of the app moves to a new device, with fixes in the apps page, the log and the crash report"
   }
 }
