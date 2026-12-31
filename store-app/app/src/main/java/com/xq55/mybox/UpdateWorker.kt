@@ -62,7 +62,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         }
         val (own, others) = updates.partition { it.app.packageName == ctx.packageName }
         if (autoInstall) {
-            for (e in others) Installer.downloadAndInstall(ctx, e.app)
+            for (e in others) if (Installer.updatesAlone(ctx, e.app)) Installer.downloadAndInstall(ctx, e.app)
         }
         // Tell what really happened: an update that needed a confirmation is still waiting.
         val updated = others.filter { e ->
@@ -71,7 +71,7 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         val waiting = (others - updated.toSet()) + if (autoInstall) emptyList() else own
         tell(ctx, updated.map { it.app }, waiting.map { it.app })
         // The store's own update goes last: installing it restarts this process.
-        if (autoInstall) own.forEach { Installer.downloadAndInstall(ctx, it.app) }
+        if (autoInstall) own.filter { Installer.updatesAlone(ctx, it.app) }.forEach { Installer.downloadAndInstall(ctx, it.app) }
         return Result.success()
     }
 
@@ -145,6 +145,15 @@ object Settings {
     /** Apps update without a notification. Off until chosen. */
     fun silentUpdate(ctx: Context) = prefs(ctx).getBoolean("silent_update", false)
     fun setSilentUpdate(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("silent_update", v).apply()
+
+    /** Versions the phone would not install without a confirmation: they wait for the person's tap. */
+    fun needsTap(ctx: Context, pkg: String, version: Long) = "$pkg:$version" in prefs(ctx).getStringSet("needs_tap", null).orEmpty()
+
+    @Synchronized
+    fun setNeedsTap(ctx: Context, pkg: String, version: Long) {
+        val others = prefs(ctx).getStringSet("needs_tap", null).orEmpty().filterNot { it.startsWith("$pkg:") }
+        prefs(ctx).edit().putStringSet("needs_tap", others.toSet() + "$pkg:$version").apply()
+    }
 
     /** True when a version in [waiting] was not told about yet; remembers them all. */
     @Synchronized
