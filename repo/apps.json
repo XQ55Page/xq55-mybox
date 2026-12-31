@@ -379,22 +379,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 74,
-      "versionName": "0.16.3",
+      "versionCode": 75,
+      "versionName": "0.16.4",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 975942955,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.3-74/xq55-keyboard-0.16.3.apk",
+      "assetId": 976111889,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.4-75/xq55-keyboard-0.16.4.apk",
       "size": 33219405,
-      "sha256": "9b162fb2053f313f4460d45b240574890cf9097ac496c5a4f776f51ed412c894",
-      "changelog": "The keyboard no longer stops when it is very narrow, as in split screen",
-      "changelogAr": "اللوحة لا تتوقف حين تكون ضيقة جدا، مثل تقسيم الشاشة",
-      "updatedAt": "2026-12-31T04:32:29Z",
-      "release": "xq55-keyboard-v0.16.3-74",
+      "sha256": "8ce5ce9c1b53e43767cf1583a3a79f39ace1dc8370db97f101b8758d99b53932",
+      "changelog": "0.16.4: fixes from a full check of the keyboard",
+      "changelogAr": "إصلاحات من فحص كامل للوحة، منها الكتابة بإصبعين بسرعة ورمز التحقق في الخانات المنفصلة",
+      "updatedAt": "2026-12-31T05:15:37Z",
+      "release": "xq55-keyboard-v0.16.4-75",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -571,8 +571,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 29,
-      "versionName": "1.9.1",
+      "versionCode": 30,
+      "versionName": "1.10",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -580,14 +580,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 976020074,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.9.1-29/xq55-news-1.9.1.apk",
-      "size": 7108054,
-      "sha256": "33c2d7064509050c8393f6c172740f43130ac98ba6f2e3fc391e4edad8e74eba",
-      "changelog": "Fixes the player in the notifications stopping when you move to another podcast, exporting sources over an old file, the app closing when the files app fails, late search answers, returning to your place when you open the app from its icon, and how fast the widget appears",
-      "changelogAr": "إصلاح توقف مشغل الإشعارات عند الانتقال إلى بودكاست آخر، وتصدير المصادر فوق ملف قديم، وإغلاق التطبيق عند تعطل تطبيق الملفات، ورد البحث المتأخر، والعودة إلى مكانك عند الفتح من الأيقونة، وسرعة ظهور الويدجت.",
-      "updatedAt": "2026-12-31T04:52:24Z",
-      "release": "xq55-news-v1.9.1-29",
+      "assetId": 976112133,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.10-30/xq55-news-1.10.apk",
+      "size": 7132630,
+      "sha256": "273a1443367e53baa5cfaea41a8b663ea2244db89690968ae9280d85873e8dff",
+      "changelog": "1.10: podcasts have a tab of their own, with continue listening, a page for each show and a search for episodes",
+      "changelogAr": "تبويب مستقل للبودكاست فيه «أكمل الاستماع» وبرامجك والحلقات الجديدة، وبحث خاص بالحلقات، وصار البحث في الأخبار زرا في أعلى صفحتها. ومن لا يريد التبويب يوقفه من الإعدادات.",
+      "updatedAt": "2026-12-31T05:15:50Z",
+      "release": "xq55-news-v1.10-30",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T05:08:20Z"
+  "generatedAt": "2026-12-31T05:16:01Z"
 }
