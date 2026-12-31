@@ -50,8 +50,8 @@
     "versionCode": 30
   },
   "XQ55Page/xq55-file-manager": {
-    "sha": "409e6d030be458d2a5cfa7c8e9592f3022afc2bb",
+    "sha": "21a706e8ddcb0b03017dad3075ca60c4126c8dbe",
     "package": "com.xq55.filemanager",
-    "versionCode": 40
+    "versionCode": 41
   }
 }

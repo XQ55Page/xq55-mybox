@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 40,
-      "versionName": "1.18.0",
+      "versionCode": 41,
+      "versionName": "1.18.1",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -250,14 +250,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 976020311,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.18.0-40/xq55-file-manager-1.18.0.apk",
-      "size": 50108448,
-      "sha256": "5169d3aa3d39a5e60c1f27bbf71ecb873991b99f94325e86b02517d914f767a1",
-      "changelog": "A clear message when any part of an archive is missing, a fix for the app closing when you take long to choose the folder to extract to, and the app's data moves to a new device only through the backup",
-      "changelogAr": "تنبيه واضح عند نقص أي جزء من الأرشيف، وإصلاح توقف التطبيق عند تأخر اختيار مجلد الاستخراج، ولا تنتقل بيانات التطبيق إلى جهاز جديد إلا بالنسخة الاحتياطية",
-      "updatedAt": "2026-12-31T04:52:42Z",
-      "release": "xq55-file-manager-v1.18.0-40",
+      "assetId": 976201832,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.18.1-41/xq55-file-manager-1.18.1.apk",
+      "size": 50124832,
+      "sha256": "f07bee370851ba363e2f4949bff9da24993d6bec758b96ac637c8f901dec78cf",
+      "changelog": "1.18.1 Fixes after a round of checks: cancelling, bad files, unsaved text, duplicates and photos",
+      "changelogAr": "إصلاحات بعد فحص شامل: إلغاء العمليات لا يترك ملفا فارغا ولا ناقصا، وملف تالف واحد لا يوقف نسخ الباقي، ونص المحرر يعود إذا أغلق أندرويد التطبيق في الخلفية، ونسخة عدلتها لا تحذف مع المكرر، وحذف تفاصيل الصورة يشمل الفيديو المرفق بها",
+      "updatedAt": "2026-12-31T05:40:07Z",
+      "release": "xq55-file-manager-v1.18.1-41",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T05:27:29Z"
+  "generatedAt": "2026-12-31T05:40:13Z"
 }
