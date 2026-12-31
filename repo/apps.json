@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 36,
-      "versionName": "1.17.4",
+      "versionCode": 37,
+      "versionName": "1.17.5",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -250,14 +250,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 974253075,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.4-36/xq55-file-manager-1.17.4.apk",
-      "size": 50006048,
-      "sha256": "6c5e6b43d64bc0b9b7e1aff028f2a87dd78e750b08bc7e759e7d03a76df3006a",
-      "changelog": "In the installed apps, those that came with the device and were never updated now say \"With the system\" instead of a wrong date such as 1970",
-      "changelogAr": "في التطبيقات المثبتة تظهر عبارة «مع النظام» للتطبيقات التي جاءت مع الجهاز ولم تُحدّث، بدل تاريخ خاطئ مثل 1970",
-      "updatedAt": "2026-12-30T21:45:57Z",
-      "release": "xq55-file-manager-v1.17.4-36",
+      "assetId": 975201709,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.5-37/xq55-file-manager-1.17.5.apk",
+      "size": 50022432,
+      "sha256": "cbd01e4fa12f416b7194ad6749b75f9c73efd80f2f2c69a507e73ea5c833b040",
+      "changelog": "1.17.5: similar pictures compared by colour, a preview for each file, and the way back to the suggestions",
+      "changelogAr": "مقارنة أدق للصور المتشابهة، ولا يحدد التطبيق شيئا منها تلقائيا، ومعاينة الملف قبل حذفه، وإظهار مكان الملف يحدده في مجلده، والرجوع يعيدك إلى الاقتراحات دون فحص جديد، ومساحة أوسع للقوائم",
+      "updatedAt": "2026-12-31T01:26:13Z",
+      "release": "xq55-file-manager-v1.17.5-37",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T01:14:34Z"
+  "generatedAt": "2026-12-31T01:26:18Z"
 }
