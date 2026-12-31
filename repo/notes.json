@@ -95,5 +95,11 @@
   },
   "xq55-system-info-v5.2-45": {
     "en": "Fixes after a check of the whole app, among them Wi-Fi 7 support, which was shown as \"No\" while Wi-Fi was off, the results of the parts check, which were lost in the background, and the USB speed test file, which was left behind."
+  },
+  "xq55-website-v3.3.2-42": {
+    "en": "Every alert and every link opens its own article; the second one sometimes showed the article before it. The search word and the open page stay after you change the text size or come back to the app. If your device is full, pictures still show, and the app tells you when an article could not be saved."
+  },
+  "xq55-file-manager-v1.17.6-38": {
+    "en": "A RAR archive of several parts shows and extracts all of its files; it used to show only those of the part you opened, without a warning. The app tells you when a part is missing, and checking the password of a large archive is faster."
   }
 }
