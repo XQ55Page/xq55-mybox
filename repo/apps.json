@@ -132,7 +132,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.12-48/xq55-click-5.12.apk",
       "size": 1223644,
       "sha256": "7f7eda358104d15079dc4a51a85ff0ffc7b6a8828f17016035df0c76469e4e85",
-      "changelog": "5.12: whole numbers pasted into the box are no longer refused without a word",
+      "changelog": "A pasted local number of another country stays in the box until you change the country code, a pasted number replaces the one before it, and from a text with more than one number the first valid one is taken",
       "changelogAr": "لصق رقم محلي لدولة أخرى يبقى في المربع حتى تغير رمز الدولة، والرقم الملصق يحل محل السابق، والنص الذي فيه أكثر من رقم يؤخذ أول رقم صحيح منه.",
       "updatedAt": "2026-12-31T20:09:43Z",
       "release": "xq55-click-v5.12-48",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T20:09:53Z"
+  "generatedAt": "2026-12-31T20:11:39Z"
 }
