@@ -430,8 +430,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 140,
-      "versionName": "14.9",
+      "versionCode": 141,
+      "versionName": "15.0",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -440,14 +440,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 976645182,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.9-140/xq55-launcher-14.9.apk",
+      "assetId": 976875520,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.0-141/xq55-launcher-15.0.apk",
       "size": 1479251,
-      "sha256": "b002a4e808951777c1d0b604d1744d29729b187fe1653bfb0371232f8302a4fd",
-      "changelog": "An option in Settings to loop the home pages: after the last page comes the first, and before the first comes the last. It is off until you turn it on.",
-      "changelogAr": "خيار دوران الصفحات الرئيسية في الإعدادات. بعد آخر صفحة تعود الأولى، وقبل الأولى تأتي الأخيرة. الخيار متوقف حتى تفعّله.",
-      "updatedAt": "2026-12-31T07:30:58Z",
-      "release": "xq55-launcher-v14.9-140",
+      "sha256": "38ad2f94ed603f194315211cb1327ff9a762b976878f13cbf37edb490ae3f8f3",
+      "changelog": "15.0 Touching the screen while the home pages go around no longer sends you back",
+      "changelogAr": "إصلاح في دوران الصفحات الرئيسية. لمس الشاشة أثناء الدوران لم يعد يعيدك إلى الصفحة التي جئت منها.",
+      "updatedAt": "2026-12-31T08:28:32Z",
+      "release": "xq55-launcher-v15.0-141",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -571,8 +571,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 30,
-      "versionName": "1.10",
+      "versionCode": 31,
+      "versionName": "1.11",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -580,14 +580,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 976112133,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.10-30/xq55-news-1.10.apk",
-      "size": 7132630,
-      "sha256": "273a1443367e53baa5cfaea41a8b663ea2244db89690968ae9280d85873e8dff",
-      "changelog": "Podcasts have their own tab with Continue listening, your shows and the new episodes, and a search just for episodes. Search in the news is now a button at the top of its page. If you do not want the tab, turn it off in Settings.",
-      "changelogAr": "تبويب مستقل للبودكاست فيه «أكمل الاستماع» وبرامجك والحلقات الجديدة، وبحث خاص بالحلقات، وصار البحث في الأخبار زرا في أعلى صفحتها. ومن لا يريد التبويب يوقفه من الإعدادات.",
-      "updatedAt": "2026-12-31T05:15:50Z",
-      "release": "xq55-news-v1.10-30",
+      "assetId": 976875728,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.11-31/xq55-news-1.11.apk",
+      "size": 7149014,
+      "sha256": "4ef6200fa1e991fcac425177123cae02a6e3089c9898a940103bd66b98818dc2",
+      "changelog": "1.11: 100% Arabic is one switch in Settings: the app and all English and Chinese news in Arabic, and Listen always reads in Arabic. Podcasts that publish a transcript can be heard in Arabic with the voice of your device. A new option starts reading when you open a story.",
+      "changelogAr": "«عربي 100%» مفتاح واحد في الإعدادات: التطبيق وكل الأخبار الإنجليزية والصينية بالعربية، وزر الاستماع يقرأ بالعربية دائما. والبودكاست الذي ينشر نص حلقاته تسمعه بالعربية بصوت جهازك. وخيار جديد يبدأ القراءة عند فتح الخبر.",
+      "updatedAt": "2026-12-31T08:28:35Z",
+      "release": "xq55-news-v1.11-31",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T07:33:02Z"
+  "generatedAt": "2026-12-31T08:28:44Z"
 }
