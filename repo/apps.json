@@ -14,7 +14,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.15-48/xq55-browser-5.15.apk",
       "size": 1782055,
       "sha256": "9ea2c63f22f2d9e62e7ea24406afae5253351349a49770ea387713401d21babc",
-      "changelog": "5.15: Sites can be dark too, a new choice under Theme, off until you turn it on",
+      "changelog": "A new choice under Theme makes sites dark along with the dark theme",
       "changelogAr": "خيار جديد في الثيم يجعل المواقع داكنة مع الثيم الداكن",
       "updatedAt": "2026-12-31T07:24:03Z",
       "release": "xq55-browser-v5.15-48",
@@ -391,7 +391,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.6-77/xq55-keyboard-0.16.6.apk",
       "size": 33219405,
       "sha256": "638ee8df60e9be5fba6f41d03327b88ff45c41d26c3f15ff1c29463ee0f91c62",
-      "changelog": "0.16.6: tap suggestions offer English contractions such as don't",
+      "changelog": "Suggestions offer English short forms such as don't when you type by touch",
       "changelogAr": "الاقتراحات تكتب الاختصارات الإنجليزية مثل don't عند الكتابة باللمس",
       "updatedAt": "2026-12-31T07:24:07Z",
       "release": "xq55-keyboard-v0.16.6-77",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T07:24:12Z"
+  "generatedAt": "2026-12-31T07:25:58Z"
 }
