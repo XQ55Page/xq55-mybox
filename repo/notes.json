@@ -209,5 +209,8 @@
   },
   "xq55-news-v1.12.1-33": {
     "en": "The podcast player no longer shakes when an episode starts or waits for its sound, and its place no longer jumps back"
+  },
+  "xq55-news-v1.12.2-34": {
+    "en": "Podcasts now show their own pictures instead of colored letters, in the Podcasts tab and on the page of each episode"
   }
 }
