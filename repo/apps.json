@@ -14,7 +14,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.14-47/xq55-browser-5.14.apk",
       "size": 1782055,
       "sha256": "1113d8c5414e72146862628126a396300a41493481b5272a485f190b74a19bb4",
-      "changelog": "5.14: A page left after sharing its link is cleared within minutes, even when Android pauses the app in the background",
+      "changelog": "A page left after sharing its link is cleared within minutes, even if Android pauses the app in the background",
       "changelogAr": "الصفحة المتروكة بعد مشاركة رابطها تمسح خلال دقائق حتى إن أوقف أندرويد التطبيق في الخلفية",
       "updatedAt": "2026-12-31T05:58:43Z",
       "release": "xq55-browser-v5.14-47",
@@ -254,7 +254,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.18.1-41/xq55-file-manager-1.18.1.apk",
       "size": 50124832,
       "sha256": "f07bee370851ba363e2f4949bff9da24993d6bec758b96ac637c8f901dec78cf",
-      "changelog": "1.18.1 Fixes after a round of checks: cancelling, bad files, unsaved text, duplicates and photos",
+      "changelog": "Fixes after a full check: cancelling leaves no empty or partial file, one damaged file no longer stops copying the rest, the editor's text comes back if Android closes the app in the background, a copy you edited is not deleted with the duplicates, and deleting a picture's details includes the video attached to it",
       "changelogAr": "إصلاحات بعد فحص شامل: إلغاء العمليات لا يترك ملفا فارغا ولا ناقصا، وملف تالف واحد لا يوقف نسخ الباقي، ونص المحرر يعود إذا أغلق أندرويد التطبيق في الخلفية، ونسخة عدلتها لا تحذف مع المكرر، وحذف تفاصيل الصورة يشمل الفيديو المرفق بها",
       "updatedAt": "2026-12-31T05:40:07Z",
       "release": "xq55-file-manager-v1.18.1-41",
@@ -444,7 +444,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.8-139/xq55-launcher-14.8.apk",
       "size": 1479251,
       "sha256": "5156b7a7bdfcab4d951f535a40a8cf376c1d994a0dc49e8cb5edb45a1cbaf2d3",
-      "changelog": "14.8 Turning the device keeps what is open in Settings",
+      "changelog": "Turning the device no longer closes a question or list that is open in Settings",
       "changelogAr": "تدوير الجهاز لا يغلق سؤالا أو قائمة مفتوحة في الإعدادات.",
       "updatedAt": "2026-12-31T05:58:46Z",
       "release": "xq55-launcher-v14.8-139",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T05:58:54Z"
+  "generatedAt": "2026-12-31T06:00:23Z"
 }
