@@ -571,23 +571,24 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 31,
-      "versionName": "1.11",
+      "versionCode": 32,
+      "versionName": "1.12",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
         "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 976875728,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.11-31/xq55-news-1.11.apk",
-      "size": 7149014,
-      "sha256": "4ef6200fa1e991fcac425177123cae02a6e3089c9898a940103bd66b98818dc2",
-      "changelog": "100% Arabic is one switch in Settings: the app and all English and Chinese news in Arabic, and Listen always reads in Arabic. Podcasts that publish a transcript can be heard in Arabic with the voice of your device. A new option starts reading when you open a story.",
-      "changelogAr": "«عربي 100%» مفتاح واحد في الإعدادات: التطبيق وكل الأخبار الإنجليزية والصينية بالعربية، وزر الاستماع يقرأ بالعربية دائما. والبودكاست الذي ينشر نص حلقاته تسمعه بالعربية بصوت جهازك. وخيار جديد يبدأ القراءة عند فتح الخبر.",
-      "updatedAt": "2026-12-31T08:28:35Z",
-      "release": "xq55-news-v1.11-31",
+      "assetId": 980069744,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.12-32/xq55-news-1.12.apk",
+      "size": 7165342,
+      "sha256": "ac68a5a908db9f0e3a3821f4774b43f8e7716908f162cdd5729060058a2d8284",
+      "changelog": "Optional notifications of new stories from the sources and words you follow, and a shorter Look section in the settings",
+      "changelogAr": "إشعارات اختيارية بأخبار المصادر والكلمات التي تتابعها، وقسم الشكل في الإعدادات أصبح بطاقة واحدة فيها صورة مصغرة لكل لون.",
+      "updatedAt": "2026-12-31T20:28:07Z",
+      "release": "xq55-news-v1.12-32",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -616,6 +617,10 @@
           {
             "ar": "الإنترنت: لجلب الأخبار من مواقعها مباشرة",
             "en": "Internet: to get the news directly from its sites"
+          },
+          {
+            "ar": "الإشعارات: لتنبيهك بأخبار المصادر والكلمات التي تتابعها، ولا يُطلب إلا إذا شغلتها",
+            "en": "Notifications: to tell you of news from the sources and words you follow, asked for only if you turn them on"
           },
           {
             "ar": "العمل بعد تشغيل الجهاز: ليستمر التحديث التلقائي إن اخترته",
@@ -769,5 +774,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T20:20:45Z"
+  "generatedAt": "2026-12-31T20:28:14Z"
 }
