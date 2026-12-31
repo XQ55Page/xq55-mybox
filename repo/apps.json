@@ -444,7 +444,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.9-140/xq55-launcher-14.9.apk",
       "size": 1479251,
       "sha256": "b002a4e808951777c1d0b604d1744d29729b187fe1653bfb0371232f8302a4fd",
-      "changelog": "14.9 Loop the home pages, an option in Settings",
+      "changelog": "An option in Settings to loop the home pages: after the last page comes the first, and before the first comes the last. It is off until you turn it on.",
       "changelogAr": "خيار دوران الصفحات الرئيسية في الإعدادات. بعد آخر صفحة تعود الأولى، وقبل الأولى تأتي الأخيرة. الخيار متوقف حتى تفعّله.",
       "updatedAt": "2026-12-31T07:30:58Z",
       "release": "xq55-launcher-v14.9-140",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T07:31:05Z"
+  "generatedAt": "2026-12-31T07:33:02Z"
 }
