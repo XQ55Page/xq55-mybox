@@ -164,5 +164,11 @@
   },
   "xq55-browser-v5.14-47": {
     "en": "A page left after sharing its link is cleared within minutes, even if Android pauses the app in the background"
+  },
+  "xq55-system-info-v5.4-47": {
+    "en": "Fixes the app saying that the phone cannot record 8K when its camera can, and the same for 4K, slow motion and RAW pictures"
+  },
+  "xq55-file-manager-v1.19.0-42": {
+    "en": "A report of the last crash that stays on your device, a question before locking the vault when it holds a file with unsaved changes, and a question before removing all the details of a picture"
   }
 }
