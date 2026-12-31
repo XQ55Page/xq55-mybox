@@ -391,7 +391,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.1-72/xq55-keyboard-0.16.1.apk",
       "size": 33219405,
       "sha256": "1b71ec77f9e0afe8d29eaa7d0ab7c41630bc08f7e64690d6234778eb0fa57fd2",
-      "changelog": "0.16.1: passwords keep two spaces, copies on a password are not offered, deleting a word removes it all",
+      "changelog": "A password is not changed by two spaces, what is copied in a password field is not offered, and deleting a word removes all of it.",
       "changelogAr": "كلمة المرور لا تتغير بالمسافتين، وما يُنسخ في خانة كلمة المرور لا يُعرض، وحذف الكلمة يحذفها كلها",
       "updatedAt": "2026-12-31T01:01:20Z",
       "release": "xq55-keyboard-v0.16.1-72",
@@ -430,8 +430,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 135,
-      "versionName": "14.4",
+      "versionCode": 136,
+      "versionName": "14.5",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -440,14 +440,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 974562588,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.4-135/xq55-launcher-14.4.apk",
+      "assetId": 975146596,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.5-136/xq55-launcher-14.5.apk",
       "size": 1479251,
-      "sha256": "84c37b71e41cc30fdab5f7e84c2bde6bf1fc221e7fda35171eab092b948fc7f7",
-      "changelog": "A new choice for folders, off until you turn it on: a tap on a folder opens its first app, and a swipe up opens the folder. If the launcher ever stops, a crash report appears in About. It stays on your device, and you can read it, share it or delete it.",
-      "changelogAr": "خيار جديد للمجلدات متوقف حتى تشغله، الضغط على المجلد يفتح أول تطبيق فيه والسحب لأعلى يفتح المجلد. وإذا توقف اللانشر يوما ظهر في حول التطبيق تقرير عن العطل يبقى في جهازك، تراه وتشاركه أو تحذفه.",
-      "updatedAt": "2026-12-30T22:59:44Z",
-      "release": "xq55-launcher-v14.4-135",
+      "sha256": "3a0846b2d57bdaca1c94ecdf66cec7595d8206855c6f03b6d692919b008af668",
+      "changelog": "14.5 Remove the folder tap choice",
+      "changelogAr": "حذف خيار الضغط يفتح أول تطبيق. الضغط على المجلد يفتح المجلد دائما كما كان.",
+      "updatedAt": "2026-12-31T01:12:18Z",
+      "release": "xq55-launcher-v14.5-136",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -636,8 +636,8 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 44,
-      "versionName": "5.1",
+      "versionCode": 45,
+      "versionName": "5.2",
       "name": "XQ55 System Info",
       "minSdk": 29,
       "permissions": [
@@ -645,14 +645,14 @@
         "android.permission.NFC",
         "android.permission.READ_BASIC_PHONE_STATE"
       ],
-      "assetId": 974867498,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.1-44/xq55-system-info-5.1.apk",
+      "assetId": 975146775,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.2-45/xq55-system-info-5.2.apk",
       "size": 4132469,
-      "sha256": "9786a8707af4d8395e5c010234d197c78280c5b4d43c569747aec682a6affd13",
-      "changelog": "Fixes the 5G answer on phones that were said not to support it although they do, such as HONOR 200 Pro, and the network type now names 5G that runs over a 4G tower. A crash report stays on your phone, and you can share it from Settings if you want.",
-      "changelogAr": "إصلاح جواب 5G في هواتف كان يقول إنها لا تدعمها وهي تدعمها، مثل HONOR 200 Pro، ونوع الشبكة يذكر 5G التي تعمل عبر برج 4G. وتقرير العطل يبقى على هاتفك، وتشاركه من الإعدادات إن أردت.",
-      "updatedAt": "2026-12-31T00:06:51Z",
-      "release": "xq55-system-info-v5.1-44",
+      "sha256": "7d413e35c71a2bee2519e6b7e24296d597c7086c87413a808590995219202449",
+      "changelog": "5.2: What the phone does not tell is no longer shown as a no",
+      "changelogAr": "إصلاحات بعد فحص التطبيق كله، منها دعم Wi-Fi 7 الذي كان يظهر «لا» وWi-Fi مطفأ، ونتائج فحص القطع التي كانت تضيع في الخلفية، وملف قياس USB الذي كان يبقى.",
+      "updatedAt": "2026-12-31T01:12:27Z",
+      "release": "xq55-system-info-v5.2-45",
       "about": {
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
@@ -718,7 +718,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.3.1-41/xq55-website-3.3.1.apk",
       "size": 1644959,
       "sha256": "52edf8a023359b6f3199e4df10636cbf442c2a88ffc65a4f1d7b2f878c01fcb8",
-      "changelog": "3.3.1: the app's icon brings back the article you were reading, and a crash report you can share",
+      "changelog": "A tap on the app's icon takes you back to the article you were reading instead of the home page. If the app ever stops, you find a report of it under More: review it, then share it or delete it. Nothing is sent by itself.",
       "changelogAr": "الضغط على أيقونة التطبيق يعيدك إلى المقالة التي كنت تقرؤها بدل الرئيسية. وإذا توقف التطبيق تجد في المزيد تقريرا بالعطل تراجعه ثم تشاركه أو تحذفه، ولا يرسل شيء تلقائيا",
       "updatedAt": "2026-12-31T01:01:16Z",
       "release": "xq55-website-v3.3.1-41",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T01:01:27Z"
+  "generatedAt": "2026-12-31T01:12:32Z"
 }
