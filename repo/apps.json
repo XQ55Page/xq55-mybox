@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 38,
-      "versionName": "1.17.6",
+      "versionCode": 39,
+      "versionName": "1.17.7",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -250,14 +250,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 975271451,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.6-38/xq55-file-manager-1.17.6.apk",
+      "assetId": 975427447,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.7-39/xq55-file-manager-1.17.7.apk",
       "size": 50022432,
-      "sha256": "85157dc80822a08d48c330d06995aef9633a57e345f423c416b9ab3b6ebc14f8",
-      "changelog": "A RAR archive of several parts shows and extracts all of its files; it used to show only those of the part you opened, without a warning. The app tells you when a part is missing, and checking the password of a large archive is faster.",
-      "changelogAr": "أرشيف RAR المجزأ يعرض كل ملفاته ويستخرجها، وكان يعرض ملفات الجزء المفتوح وحده دون تنبيه. ويخبرك التطبيق إذا كان جزء منه ناقصا، والتحقق من كلمة مرور الأرشيف الكبير أسرع",
-      "updatedAt": "2026-12-31T01:43:04Z",
-      "release": "xq55-file-manager-v1.17.6-38",
+      "sha256": "706eea1d33400dc870e1b36bd66a0429fe446f26e4dbf2d4e28632fb84d49096",
+      "changelog": "1.17.7: making an archive no longer closes the app on Android 11 to 13",
+      "changelogAr": "إصلاح توقف التطبيق عند ضغط الملفات في أندرويد 11 و12 و13، وكذلك عند تحويل ملف إلى مجلد من الملفات",
+      "updatedAt": "2026-12-31T02:22:29Z",
+      "release": "xq55-file-manager-v1.17.7-39",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T01:44:43Z"
+  "generatedAt": "2026-12-31T02:22:36Z"
 }
