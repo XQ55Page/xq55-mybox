@@ -205,6 +205,6 @@
     "en": "The number on an icon now goes up with every new message, even in apps whose notification shows only the last message, such as Google Messages. The count starts again when you open the messages or clear the notification."
   },
   "xq55-news-v1.12-32": {
-    "en": "Optional notifications of new stories from the sources and words you follow, and a shorter Look section in the settings"
+    "en": "Optional notifications of news from the sources and words you follow, and the Look section in Settings is now one card with a small picture for each color"
   }
 }
