@@ -182,5 +182,11 @@
   },
   "xq55-news-v1.11-31": {
     "en": "100% Arabic is one switch in Settings: the app and all English and Chinese news in Arabic, and Listen always reads in Arabic. Podcasts that publish a transcript can be heard in Arabic with the voice of your device. A new option starts reading when you open a story."
+  },
+  "xq55-launcher-v15.0-141": {
+    "en": "A fix for looping the home pages: touching the screen while they go around no longer sends you back to the page you came from"
+  },
+  "xq55-keyboard-v0.16.7-78": {
+    "en": "Space corrects dont to don't, and deleting after the correction brings back the word as you typed it"
   }
 }
