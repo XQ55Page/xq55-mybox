@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 63,
-      "versionName": "3.7.1",
+      "versionCode": 64,
+      "versionName": "3.7.2",
       "name": "XQ55 Calendar",
       "minSdk": 29,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 975838645,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.7.1-63/xq55-calendar-3.7.1.apk",
+      "assetId": 976019533,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.7.2-64/xq55-calendar-3.7.2.apk",
       "size": 2944383,
-      "sha256": "c19ccab264a4788046727780b15659eb7b4bc31ff9ee975c1660a89f6a873a62",
-      "changelog": "Nothing changes in the app.",
-      "changelogAr": "لا شيء يتغير في التطبيق.",
-      "updatedAt": "2026-12-31T04:06:10Z",
-      "release": "xq55-calendar-v3.7.1-63",
+      "sha256": "9717b84a53ef5ffadff596cbe33c9a9033589f969b5d5f5394b64f1a3bc524c7",
+      "changelog": "3.7.2 The chosen tasks calendar stays chosen when its name changes",
+      "changelogAr": "يبقى تقويم المهام الذي اخترته في الإعدادات كما هو إذا غيرت اسمه في تقويم قوقل أو انتقلت إلى جهاز آخر. وتبقى المهمة التي كتبتها ولم تضفها في مكانها عند فتح المهام من جديد.",
+      "updatedAt": "2026-12-31T04:52:21Z",
+      "release": "xq55-calendar-v3.7.2-64",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 39,
-      "versionName": "1.17.7",
+      "versionCode": 40,
+      "versionName": "1.18.0",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -250,14 +250,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 975427447,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.7-39/xq55-file-manager-1.17.7.apk",
-      "size": 50022432,
-      "sha256": "706eea1d33400dc870e1b36bd66a0429fe446f26e4dbf2d4e28632fb84d49096",
-      "changelog": "Fixes the app closing when files are compressed on Android 11, 12 and 13, and also when a file is turned into a folder of files",
-      "changelogAr": "إصلاح توقف التطبيق عند ضغط الملفات في أندرويد 11 و12 و13، وكذلك عند تحويل ملف إلى مجلد من الملفات",
-      "updatedAt": "2026-12-31T02:22:29Z",
-      "release": "xq55-file-manager-v1.17.7-39",
+      "assetId": 976020311,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.18.0-40/xq55-file-manager-1.18.0.apk",
+      "size": 50108448,
+      "sha256": "5169d3aa3d39a5e60c1f27bbf71ecb873991b99f94325e86b02517d914f767a1",
+      "changelog": "1.18.0: missing pieces are always told, waiting archives open again, nothing moves to a new device",
+      "changelogAr": "تنبيه واضح عند نقص أي جزء من الأرشيف، وإصلاح توقف التطبيق عند تأخر اختيار مجلد الاستخراج، ولا تنتقل بيانات التطبيق إلى جهاز جديد إلا بالنسخة الاحتياطية",
+      "updatedAt": "2026-12-31T04:52:42Z",
+      "release": "xq55-file-manager-v1.18.0-40",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -430,8 +430,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 137,
-      "versionName": "14.6",
+      "versionCode": 138,
+      "versionName": "14.7",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -440,14 +440,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 975838415,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.6-137/xq55-launcher-14.6.apk",
+      "assetId": 976019265,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.7-138/xq55-launcher-14.7.apk",
       "size": 1479251,
-      "sha256": "48e79ce13a9b0b9c4ac8a536ac16f22d63725c4a5d1c985b070b34bf3b92ce02",
-      "changelog": "Fixes a shortcut or widget being lost when an app is deleted while you add to a folder or group widgets. The backup no longer holds pictures of apps that are gone. When storage is full, your current icons stay.",
-      "changelogAr": "إصلاح ضياع اختصار أو ودجت عند حذف تطبيق أثناء الإضافة إلى مجلد أو جمع الودجتات. لم تعد النسخة الاحتياطية تحوي صورا لتطبيقات لم تعد موجودة. عند امتلاء التخزين تبقى أيقوناتك الحالية.",
-      "updatedAt": "2026-12-31T04:06:07Z",
-      "release": "xq55-launcher-v14.6-137",
+      "sha256": "18640afc12f105d891882cdc53d16022ebe4c77cddbfac08ea135cfb97a6e62f",
+      "changelog": "14.7 Fixes for folders with disabled apps, widgets and uninstall",
+      "changelogAr": "المجلد الذي فيه تطبيق معطل يبقى باسمه ومكانه إذا أخرجت تطبيقاته الأخرى، ويعود إليه التطبيق عند تفعيله. لا يبقى مربع فارغ مكان الودجت إذا حُذف تطبيقها وأنت تنقل أيقونة. لا يتوقف اللانشر عند إلغاء تثبيت تطبيق في جهاز لا يتيح ذلك.",
+      "updatedAt": "2026-12-31T04:52:13Z",
+      "release": "xq55-launcher-v14.7-138",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -571,8 +571,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 28,
-      "versionName": "1.9",
+      "versionCode": 29,
+      "versionName": "1.9.1",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -580,14 +580,14 @@
         "android.permission.INTERNET",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 974663367,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.9-28/xq55-news-1.9.apk",
+      "assetId": 976020074,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.9.1-29/xq55-news-1.9.1.apk",
       "size": 7108054,
-      "sha256": "11618b8409ecad48425d0307286f9a04d2973c931d69fea2e264cbc21ee21b98",
-      "changelog": "Repeated news from several sources is joined into one story, podcasts play inside the app with 14 technology podcasts ready on the Sources page, a button sums up a story on your device, and a crash report stays on your device and leaves it only if you share it",
-      "changelogAr": "جمع الخبر المكرر من عدة مصادر في خبر واحد، والبودكاست داخل التطبيق مع 14 بودكاست تقني جاهز في صفحة المصادر، وزر لتلخيص الخبر في جهازك، وتقرير عطل يبقى في جهازك ولا يخرج إلا إذا شاركته.",
-      "updatedAt": "2026-12-30T23:24:23Z",
-      "release": "xq55-news-v1.9-28",
+      "sha256": "33c2d7064509050c8393f6c172740f43130ac98ba6f2e3fc391e4edad8e74eba",
+      "changelog": "1.9.1: fixes for the player service, the export of sources, file apps, late answers, the widget and the icon",
+      "changelogAr": "إصلاح توقف مشغل الإشعارات عند الانتقال إلى بودكاست آخر، وتصدير المصادر فوق ملف قديم، وإغلاق التطبيق عند تعطل تطبيق الملفات، ورد البحث المتأخر، والعودة إلى مكانك عند الفتح من الأيقونة، وسرعة ظهور الويدجت.",
+      "updatedAt": "2026-12-31T04:52:24Z",
+      "release": "xq55-news-v1.9.1-29",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T04:32:41Z"
+  "generatedAt": "2026-12-31T04:52:51Z"
 }
