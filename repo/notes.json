@@ -194,5 +194,8 @@
   },
   "xq55-browser-v5.16-49": {
     "en": "A new settings screen that stays open and shows the value of each setting under its name"
+  },
+  "xq55-launcher-v15.1-142": {
+    "en": "The number of missed calls also shows on the Phone icon when the phone app sends them as messages. The long-press menu now keeps one width, with or without a notification."
   }
 }
