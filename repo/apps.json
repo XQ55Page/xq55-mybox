@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 41,
-      "versionName": "1.18.1",
+      "versionCode": 42,
+      "versionName": "1.19.0",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -250,14 +250,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 976201832,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.18.1-41/xq55-file-manager-1.18.1.apk",
-      "size": 50124832,
-      "sha256": "f07bee370851ba363e2f4949bff9da24993d6bec758b96ac637c8f901dec78cf",
-      "changelog": "Fixes after a full check: cancelling leaves no empty or partial file, one damaged file no longer stops copying the rest, the editor's text comes back if Android closes the app in the background, a copy you edited is not deleted with the duplicates, and deleting a picture's details includes the video attached to it",
-      "changelogAr": "إصلاحات بعد فحص شامل: إلغاء العمليات لا يترك ملفا فارغا ولا ناقصا، وملف تالف واحد لا يوقف نسخ الباقي، ونص المحرر يعود إذا أغلق أندرويد التطبيق في الخلفية، ونسخة عدلتها لا تحذف مع المكرر، وحذف تفاصيل الصورة يشمل الفيديو المرفق بها",
-      "updatedAt": "2026-12-31T05:40:07Z",
-      "release": "xq55-file-manager-v1.18.1-41",
+      "assetId": 976448670,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.19.0-42/xq55-file-manager-1.19.0.apk",
+      "size": 50128928,
+      "sha256": "6d3ec995bc79bc6a54715378f3a1126c951616081a05002fd4cd6db6e4df40f0",
+      "changelog": "1.19.0: removing all details of a picture asks first",
+      "changelogAr": "تقرير عن آخر عطل يبقى على جهازك، وسؤال قبل قفل الخزنة إذا كان فيها ملف لم تحفظ تعديلاته، وسؤال قبل إزالة كل بيانات الصورة",
+      "updatedAt": "2026-12-31T06:41:19Z",
+      "release": "xq55-file-manager-v1.19.0-42",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T06:00:23Z"
+  "generatedAt": "2026-12-31T06:41:25Z"
 }
