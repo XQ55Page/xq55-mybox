@@ -14,7 +14,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.16-49/xq55-browser-5.16.apk",
       "size": 1819255,
       "sha256": "df7aaadd008c83e30f35239614f5de38a6b39d486def9c25f297b0654d578956",
-      "changelog": "5.16: Settings on a screen of their own, with the present value under each one and switches that work in place",
+      "changelog": "A new settings screen that stays open and shows the value of each setting under its name",
       "changelogAr": "شاشة إعدادات جديدة تبقى مفتوحة وتعرض قيمة كل إعداد تحت اسمه",
       "updatedAt": "2026-12-31T09:28:25Z",
       "release": "xq55-browser-v5.16-49",
@@ -188,7 +188,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.2-85/xq55-docs-10.2.apk",
       "size": 8215239,
       "sha256": "f66e2a6ff21a4c74564db2b11e9086da15791dda8f9c87dc07378773045ae205",
-      "changelog": "10.2 Sharing by mail does not wait for a copy to a folder",
+      "changelog": "Custom sharing opens when you tap Share, saves your mail app along with the address and message, and lists only mail apps",
       "changelogAr": "المشاركة المخصصة تظهر عند الضغط على مشاركة، وتحفظ تطبيق البريد مع العنوان والرسالة، ولا تعرض إلا تطبيقات البريد",
       "updatedAt": "2026-12-31T09:28:28Z",
       "release": "xq55-docs-v10.2-85",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T09:28:33Z"
+  "generatedAt": "2026-12-31T09:30:45Z"
 }
