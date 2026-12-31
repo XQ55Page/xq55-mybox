@@ -123,19 +123,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 46,
-      "versionName": "5.10",
+      "versionCode": 47,
+      "versionName": "5.11",
       "name": "XQ55 Click",
       "minSdk": 29,
       "permissions": [],
-      "assetId": 973405239,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.10-46/xq55-click-5.10.apk",
-      "size": 1202996,
-      "sha256": "a512f9e66bc989bd5914ceb254c4a02504935f3d1d0328d806d69d3a0348b7c8",
-      "changelog": "The colours of your wallpaper come first on Android 12 and later, and XQ55 colours are an option in the settings. Your earlier choice stays",
-      "changelogAr": "الألوان من خلفية جهازك هي الأصل على أندرويد 12 فأحدث، وألوان XQ55 خيار في الإعدادات. اختيارك السابق يبقى.",
-      "updatedAt": "2026-12-30T18:37:38Z",
-      "release": "xq55-click-v5.10-46",
+      "assetId": 975864001,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.11-47/xq55-click-5.11.apk",
+      "size": 1223644,
+      "sha256": "116735a16c7e6275e1bcc167f562ed495d2d0fb6de22a884a1be79277eaa3500",
+      "changelog": "5.11: a crash report in the user's hands, and quick opening with long selected text",
+      "changelogAr": "تقرير العطل محفوظ في جهازك فقط، تراه في الإعدادات وتشاركه أو تحذفه. وتحديد صف طويل من الأرقام لا يؤخر فتح النافذة.",
+      "updatedAt": "2026-12-31T04:12:34Z",
+      "release": "xq55-click-v5.11-47",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -188,7 +188,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.0-83/xq55-docs-10.0.apk",
       "size": 8207047,
       "sha256": "2e35062ff134bffaccb2b4734c4b65ca0a1364e026a3b329bc18179fcfbb9a5f",
-      "changelog": "10.0 Unsaved work comes back after Android closes the app, and nothing taken out stays in a saved file",
+      "changelog": "Work you have not saved comes back if Android closes the app, what you remove from forms does not stay in the file, and there is a button to share the crash report",
       "changelogAr": "العمل الذي لم يُحفظ يعود إن أغلق أندرويد التطبيق، وما تحذفه من النماذج لا يبقى في الملف، وزر لمشاركة تقرير العطل",
       "updatedAt": "2026-12-31T04:06:03Z",
       "release": "xq55-docs-v10.0-83",
@@ -340,7 +340,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.40-41/xq55-guard-1.40.apk",
       "size": 3450290,
       "sha256": "8bf6d50fc0740c03ec6216cc7a6a32d399002f790f03bb81feb4b1e1740b5258",
-      "changelog": "1.40: the mic is muted when the accessibility service ends, failures are not lost, and nothing moves to another device",
+      "changelog": "The microphone is muted at once if you turn off the accessibility service inside an app you allowed, the failure message appears when you come back to the app, and no file of the app moves to a new device, with fixes in the apps page, the log and the crash report",
       "changelogAr": "يكتم المايك فورا إذا أوقفت خدمة إمكانية الوصول داخل تطبيق مسموح له، وتظهر رسالة الفشل عند الرجوع إلى التطبيق، ولا ينتقل أي ملف من التطبيق إلى جهاز جديد، مع إصلاحات في صفحة التطبيقات والسجل وتقرير التعطل",
       "updatedAt": "2026-12-31T04:06:13Z",
       "release": "xq55-guard-v1.40-41",
@@ -444,7 +444,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.6-137/xq55-launcher-14.6.apk",
       "size": 1479251,
       "sha256": "48e79ce13a9b0b9c4ac8a536ac16f22d63725c4a5d1c985b070b34bf3b92ce02",
-      "changelog": "14.6 Fixes for folders, widgets, backups and icon pictures",
+      "changelog": "Fixes a shortcut or widget being lost when an app is deleted while you add to a folder or group widgets. The backup no longer holds pictures of apps that are gone. When storage is full, your current icons stay.",
       "changelogAr": "إصلاح ضياع اختصار أو ودجت عند حذف تطبيق أثناء الإضافة إلى مجلد أو جمع الودجتات. لم تعد النسخة الاحتياطية تحوي صورا لتطبيقات لم تعد موجودة. عند امتلاء التخزين تبقى أيقوناتك الحالية.",
       "updatedAt": "2026-12-31T04:06:07Z",
       "release": "xq55-launcher-v14.6-137",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T04:06:25Z"
+  "generatedAt": "2026-12-31T04:12:51Z"
 }
