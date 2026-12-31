@@ -155,5 +155,14 @@
   },
   "xq55-keyboard-v0.16.5-76": {
     "en": "Swipe typing writes English short forms such as don't and I'm"
+  },
+  "xq55-file-manager-v1.18.1-41": {
+    "en": "Fixes after a full check: cancelling leaves no empty or partial file, one damaged file no longer stops copying the rest, the editor's text comes back if Android closes the app in the background, a copy you edited is not deleted with the duplicates, and deleting a picture's details includes the video attached to it"
+  },
+  "xq55-launcher-v14.8-139": {
+    "en": "Turning the device no longer closes a question or list that is open in Settings"
+  },
+  "xq55-browser-v5.14-47": {
+    "en": "A page left after sharing its link is cleared within minutes, even if Android pauses the app in the background"
   }
 }
