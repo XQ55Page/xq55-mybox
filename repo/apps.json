@@ -188,7 +188,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.1-84/xq55-docs-10.1.apk",
       "size": 8211143,
       "sha256": "c6329b7178d5ae58b1ded4dbcb14833aa654121506ec0f43eb4fa25650be2a7a",
-      "changelog": "10.1 A page taken out of most files no longer carries the pictures of the other pages",
+      "changelog": "A page you take out of most files no longer carries the pictures of the other pages, and the same when you split a file or delete pages",
       "changelogAr": "الصفحة المستخرجة لا تحمل في معظم الملفات صور الصفحات الأخرى، وكذلك عند التقسيم وحذف الصفحات",
       "updatedAt": "2026-12-31T05:25:40Z",
       "release": "xq55-docs-v10.1-84",
@@ -391,7 +391,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.5-76/xq55-keyboard-0.16.5.apk",
       "size": 33219405,
       "sha256": "21fb56e4ab4e6717cde75e2cda6e62b23fa7f463c4ad14b25820afc76387b6e5",
-      "changelog": "0.16.5: swipe typing writes English contractions such as don't",
+      "changelog": "Swipe typing writes English short forms such as don't and I'm",
       "changelogAr": "الكتابة بالسحب تكتب الاختصارات الإنجليزية مثل don't و I'm",
       "updatedAt": "2026-12-31T05:25:47Z",
       "release": "xq55-keyboard-v0.16.5-76",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T05:25:58Z"
+  "generatedAt": "2026-12-31T05:27:29Z"
 }
