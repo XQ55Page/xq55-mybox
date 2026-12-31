@@ -123,19 +123,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 47,
-      "versionName": "5.11",
+      "versionCode": 48,
+      "versionName": "5.12",
       "name": "XQ55 Click",
       "minSdk": 29,
       "permissions": [],
-      "assetId": 975864001,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.11-47/xq55-click-5.11.apk",
+      "assetId": 979998410,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.12-48/xq55-click-5.12.apk",
       "size": 1223644,
-      "sha256": "116735a16c7e6275e1bcc167f562ed495d2d0fb6de22a884a1be79277eaa3500",
-      "changelog": "The crash report is kept on your device only; you see it in Settings and share it or delete it. Selecting a long row of digits no longer delays the window from opening.",
-      "changelogAr": "تقرير العطل محفوظ في جهازك فقط، تراه في الإعدادات وتشاركه أو تحذفه. وتحديد صف طويل من الأرقام لا يؤخر فتح النافذة.",
-      "updatedAt": "2026-12-31T04:12:34Z",
-      "release": "xq55-click-v5.11-47",
+      "sha256": "7f7eda358104d15079dc4a51a85ff0ffc7b6a8828f17016035df0c76469e4e85",
+      "changelog": "5.12: whole numbers pasted into the box are no longer refused without a word",
+      "changelogAr": "لصق رقم محلي لدولة أخرى يبقى في المربع حتى تغير رمز الدولة، والرقم الملصق يحل محل السابق، والنص الذي فيه أكثر من رقم يؤخذ أول رقم صحيح منه.",
+      "updatedAt": "2026-12-31T20:09:43Z",
+      "release": "xq55-click-v5.12-48",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T19:18:03Z"
+  "generatedAt": "2026-12-31T20:09:53Z"
 }
