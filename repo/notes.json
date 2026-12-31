@@ -179,5 +179,8 @@
   },
   "xq55-launcher-v14.9-140": {
     "en": "An option in Settings to loop the home pages: after the last page comes the first, and before the first comes the last. It is off until you turn it on."
+  },
+  "xq55-news-v1.11-31": {
+    "en": "100% Arabic is one switch in Settings: the app and all English and Chinese news in Arabic, and Listen always reads in Arabic. Podcasts that publish a transcript can be heard in Arabic with the voice of your device. A new option starts reading when you open a story."
   }
 }
