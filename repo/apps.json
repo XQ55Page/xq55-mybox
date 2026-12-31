@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 83,
-      "versionName": "10.0",
+      "versionCode": 84,
+      "versionName": "10.1",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 975838168,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.0-83/xq55-docs-10.0.apk",
-      "size": 8207047,
-      "sha256": "2e35062ff134bffaccb2b4734c4b65ca0a1364e026a3b329bc18179fcfbb9a5f",
-      "changelog": "Work you have not saved comes back if Android closes the app, what you remove from forms does not stay in the file, and there is a button to share the crash report",
-      "changelogAr": "العمل الذي لم يُحفظ يعود إن أغلق أندرويد التطبيق، وما تحذفه من النماذج لا يبقى في الملف، وزر لمشاركة تقرير العطل",
-      "updatedAt": "2026-12-31T04:06:03Z",
-      "release": "xq55-docs-v10.0-83",
+      "assetId": 976147990,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.1-84/xq55-docs-10.1.apk",
+      "size": 8211143,
+      "sha256": "c6329b7178d5ae58b1ded4dbcb14833aa654121506ec0f43eb4fa25650be2a7a",
+      "changelog": "10.1 A page taken out of most files no longer carries the pictures of the other pages",
+      "changelogAr": "الصفحة المستخرجة لا تحمل في معظم الملفات صور الصفحات الأخرى، وكذلك عند التقسيم وحذف الصفحات",
+      "updatedAt": "2026-12-31T05:25:40Z",
+      "release": "xq55-docs-v10.1-84",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -379,22 +379,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 75,
-      "versionName": "0.16.4",
+      "versionCode": 76,
+      "versionName": "0.16.5",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 976111889,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.4-75/xq55-keyboard-0.16.4.apk",
+      "assetId": 976149047,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.5-76/xq55-keyboard-0.16.5.apk",
       "size": 33219405,
-      "sha256": "8ce5ce9c1b53e43767cf1583a3a79f39ace1dc8370db97f101b8758d99b53932",
-      "changelog": "0.16.4: fixes from a full check of the keyboard",
-      "changelogAr": "إصلاحات من فحص كامل للوحة، منها الكتابة بإصبعين بسرعة ورمز التحقق في الخانات المنفصلة",
-      "updatedAt": "2026-12-31T05:15:37Z",
-      "release": "xq55-keyboard-v0.16.4-75",
+      "sha256": "21fb56e4ab4e6717cde75e2cda6e62b23fa7f463c4ad14b25820afc76387b6e5",
+      "changelog": "0.16.5: swipe typing writes English contractions such as don't",
+      "changelogAr": "الكتابة بالسحب تكتب الاختصارات الإنجليزية مثل don't و I'm",
+      "updatedAt": "2026-12-31T05:25:47Z",
+      "release": "xq55-keyboard-v0.16.5-76",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -584,7 +584,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.10-30/xq55-news-1.10.apk",
       "size": 7132630,
       "sha256": "273a1443367e53baa5cfaea41a8b663ea2244db89690968ae9280d85873e8dff",
-      "changelog": "1.10: podcasts have a tab of their own, with continue listening, a page for each show and a search for episodes",
+      "changelog": "Podcasts have their own tab with Continue listening, your shows and the new episodes, and a search just for episodes. Search in the news is now a button at the top of its page. If you do not want the tab, turn it off in Settings.",
       "changelogAr": "تبويب مستقل للبودكاست فيه «أكمل الاستماع» وبرامجك والحلقات الجديدة، وبحث خاص بالحلقات، وصار البحث في الأخبار زرا في أعلى صفحتها. ومن لا يريد التبويب يوقفه من الإعدادات.",
       "updatedAt": "2026-12-31T05:15:50Z",
       "release": "xq55-news-v1.10-30",
@@ -624,12 +624,12 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-1.webp?v=b2f9fc51f2",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-2.webp?v=a3af712760"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-1.webp?v=91a3d399e7",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-2.webp?v=af20de161d"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-1.webp?v=050bacb569",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-2.webp?v=0d0480c478"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-1.webp?v=b51e40c007",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-2.webp?v=9d31e97e71"
           ]
         }
       }
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T05:16:01Z"
+  "generatedAt": "2026-12-31T05:25:58Z"
 }
