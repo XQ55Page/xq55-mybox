@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 47,
-      "versionName": "5.14",
+      "versionCode": 48,
+      "versionName": "5.15",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 976274492,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.14-47/xq55-browser-5.14.apk",
+      "assetId": 976618233,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.15-48/xq55-browser-5.15.apk",
       "size": 1782055,
-      "sha256": "1113d8c5414e72146862628126a396300a41493481b5272a485f190b74a19bb4",
-      "changelog": "A page left after sharing its link is cleared within minutes, even if Android pauses the app in the background",
-      "changelogAr": "الصفحة المتروكة بعد مشاركة رابطها تمسح خلال دقائق حتى إن أوقف أندرويد التطبيق في الخلفية",
-      "updatedAt": "2026-12-31T05:58:43Z",
-      "release": "xq55-browser-v5.14-47",
+      "sha256": "9ea2c63f22f2d9e62e7ea24406afae5253351349a49770ea387713401d21babc",
+      "changelog": "5.15: Sites can be dark too, a new choice under Theme, off until you turn it on",
+      "changelogAr": "خيار جديد في الثيم يجعل المواقع داكنة مع الثيم الداكن",
+      "updatedAt": "2026-12-31T07:24:03Z",
+      "release": "xq55-browser-v5.15-48",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -379,22 +379,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 76,
-      "versionName": "0.16.5",
+      "versionCode": 77,
+      "versionName": "0.16.6",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 976149047,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.5-76/xq55-keyboard-0.16.5.apk",
+      "assetId": 976618407,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.6-77/xq55-keyboard-0.16.6.apk",
       "size": 33219405,
-      "sha256": "21fb56e4ab4e6717cde75e2cda6e62b23fa7f463c4ad14b25820afc76387b6e5",
-      "changelog": "Swipe typing writes English short forms such as don't and I'm",
-      "changelogAr": "الكتابة بالسحب تكتب الاختصارات الإنجليزية مثل don't و I'm",
-      "updatedAt": "2026-12-31T05:25:47Z",
-      "release": "xq55-keyboard-v0.16.5-76",
+      "sha256": "638ee8df60e9be5fba6f41d03327b88ff45c41d26c3f15ff1c29463ee0f91c62",
+      "changelog": "0.16.6: tap suggestions offer English contractions such as don't",
+      "changelogAr": "الاقتراحات تكتب الاختصارات الإنجليزية مثل don't عند الكتابة باللمس",
+      "updatedAt": "2026-12-31T07:24:07Z",
+      "release": "xq55-keyboard-v0.16.6-77",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T06:50:10Z"
+  "generatedAt": "2026-12-31T07:24:12Z"
 }
