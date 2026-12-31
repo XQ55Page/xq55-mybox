@@ -649,7 +649,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.3-46/xq55-system-info-5.3.apk",
       "size": 4211133,
       "sha256": "288bee5f38f3e95d0c4a219d86d7985139decaf84512ab92bbef750c079c0a65",
-      "changelog": "5.3: Guided check of a used phone, camera and microphone tests, backup file and home screen widget",
+      "changelog": "Guided check of a used phone, step by step, tests of the camera and microphone without a permission, a comparison of any two phones, a backup in a file, and a home screen widget",
       "changelogAr": "فحص هاتف مستعمل خطوة بخطوة، واختبار الكاميرا والميكروفون بلا صلاحية، ومقارنة أي هاتفين، ونسخة احتياطية في ملف، وودجت للشاشة الرئيسية.",
       "updatedAt": "2026-12-31T05:03:45Z",
       "release": "xq55-system-info-v5.3-46",
@@ -665,12 +665,12 @@
             "en": "Shows the processor, memory, screen, cameras and battery"
           },
           {
-            "ar": "شهادة فحص للهاتف المستعمل في صورة واحدة",
-            "en": "An inspection certificate for a used phone, in one picture"
+            "ar": "فحص هاتف مستعمل خطوة بخطوة وشهادة فحصه في صورة",
+            "en": "A guided check of a used phone, and its certificate in one picture"
           },
           {
-            "ar": "يقارن جهازك بـ63 هاتفا",
-            "en": "Compares your phone with 63 others"
+            "ar": "يقارن جهازك بـ63 هاتفا، ويقارن أي هاتفين",
+            "en": "Compares your phone with 63 others, or any two phones"
           },
           {
             "ar": "يعمل دون إنترنت ولا يجمع أي معلومات",
@@ -693,12 +693,12 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-1.webp?v=64d03978ac",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-2.webp?v=cc3be25236"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-1.webp?v=a508268773",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-2.webp?v=74f2ddc135"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-1.webp?v=d07ce58600",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-2.webp?v=266c72c5a8"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-1.webp?v=a9e981b895",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-2.webp?v=2aab760bec"
           ]
         }
       }
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T05:03:50Z"
+  "generatedAt": "2026-12-31T05:08:20Z"
 }
