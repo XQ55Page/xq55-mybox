@@ -254,7 +254,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.6-38/xq55-file-manager-1.17.6.apk",
       "size": 50022432,
       "sha256": "85157dc80822a08d48c330d06995aef9633a57e345f423c416b9ab3b6ebc14f8",
-      "changelog": "1.17.6: a RAR of several parts shows and extracts all of its files",
+      "changelog": "A RAR archive of several parts shows and extracts all of its files; it used to show only those of the part you opened, without a warning. The app tells you when a part is missing, and checking the password of a large archive is faster.",
       "changelogAr": "أرشيف RAR المجزأ يعرض كل ملفاته ويستخرجها، وكان يعرض ملفات الجزء المفتوح وحده دون تنبيه. ويخبرك التطبيق إذا كان جزء منه ناقصا، والتحقق من كلمة مرور الأرشيف الكبير أسرع",
       "updatedAt": "2026-12-31T01:43:04Z",
       "release": "xq55-file-manager-v1.17.6-38",
@@ -718,7 +718,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.3.2-42/xq55-website-3.3.2.apk",
       "size": 1644959,
       "sha256": "f9d6e933f6eba17df7d74be88e05645d7e9b665ddd036c763a2b9f6fbfeee8a1",
-      "changelog": "3.3.2: every alert and link opens its own article, and search and site pages come back as you left them",
+      "changelog": "Every alert and every link opens its own article; the second one sometimes showed the article before it. The search word and the open page stay after you change the text size or come back to the app. If your device is full, pictures still show, and the app tells you when an article could not be saved.",
       "changelogAr": "كل تنبيه وكل رابط يفتح مقالته، وكان الثاني يعرض المقالة السابقة أحيانا. وتبقى كلمة البحث والصفحة المفتوحة بعد تغيير حجم الخط أو العودة إلى التطبيق. وإذا امتلأ جهازك تظهر الصور، ويخبرك التطبيق إن لم تحفظ المقالة",
       "updatedAt": "2026-12-31T01:42:59Z",
       "release": "xq55-website-v3.3.2-42",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T01:43:13Z"
+  "generatedAt": "2026-12-31T01:44:43Z"
 }
