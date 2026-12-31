@@ -444,7 +444,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.5-136/xq55-launcher-14.5.apk",
       "size": 1479251,
       "sha256": "3a0846b2d57bdaca1c94ecdf66cec7595d8206855c6f03b6d692919b008af668",
-      "changelog": "14.5 Remove the folder tap choice",
+      "changelog": "Removes the choice where a tap opens the first app of a folder. A tap on a folder always opens the folder, as before.",
       "changelogAr": "حذف خيار الضغط يفتح أول تطبيق. الضغط على المجلد يفتح المجلد دائما كما كان.",
       "updatedAt": "2026-12-31T01:12:18Z",
       "release": "xq55-launcher-v14.5-136",
@@ -649,7 +649,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.2-45/xq55-system-info-5.2.apk",
       "size": 4132469,
       "sha256": "7d413e35c71a2bee2519e6b7e24296d597c7086c87413a808590995219202449",
-      "changelog": "5.2: What the phone does not tell is no longer shown as a no",
+      "changelog": "Fixes after a check of the whole app, among them Wi-Fi 7 support, which was shown as \"No\" while Wi-Fi was off, the results of the parts check, which were lost in the background, and the USB speed test file, which was left behind.",
       "changelogAr": "إصلاحات بعد فحص التطبيق كله، منها دعم Wi-Fi 7 الذي كان يظهر «لا» وWi-Fi مطفأ، ونتائج فحص القطع التي كانت تضيع في الخلفية، وملف قياس USB الذي كان يبقى.",
       "updatedAt": "2026-12-31T01:12:27Z",
       "release": "xq55-system-info-v5.2-45",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T01:12:32Z"
+  "generatedAt": "2026-12-31T01:14:34Z"
 }
