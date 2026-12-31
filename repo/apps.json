@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 62,
-      "versionName": "3.7.0",
+      "versionCode": 63,
+      "versionName": "3.7.1",
       "name": "XQ55 Calendar",
       "minSdk": 29,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 975064486,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.7.0-62/xq55-calendar-3.7.0.apk",
+      "assetId": 975838645,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.7.1-63/xq55-calendar-3.7.1.apk",
       "size": 2944383,
-      "sha256": "ba48d6f0c829fee17b7103c7db3227e527c8b49604cb4b9679e237363381c72e",
-      "changelog": "You can set up to five reminders for one event, and choose the date when a repeating event ends. If the app ever stops, it keeps a report on your device only: read it, share it or delete it from Settings, then About.",
-      "changelogAr": "يمكنك وضع حتى خمسة تذكيرات للموعد الواحد، واختيار تاريخ ينتهي فيه تكرار الموعد. وإذا توقف التطبيق يحفظ تقريرا في جهازك فقط، تقرؤه وتشاركه أو تحذفه من الإعدادات ثم حول.",
-      "updatedAt": "2026-12-31T00:52:09Z",
-      "release": "xq55-calendar-v3.7.0-62",
+      "sha256": "c19ccab264a4788046727780b15659eb7b4bc31ff9ee975c1660a89f6a873a62",
+      "changelog": "3.7.1 Leave the build files of Kotlin out",
+      "changelogAr": "لا شيء يتغير في التطبيق.",
+      "updatedAt": "2026-12-31T04:06:10Z",
+      "release": "xq55-calendar-v3.7.1-63",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 82,
-      "versionName": "9.9",
+      "versionCode": 83,
+      "versionName": "10.0",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 975064256,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.9-82/xq55-docs-9.9.apk",
-      "size": 8174279,
-      "sha256": "af7e7524061b57cd92802e11a0787856bc3f264c2a8585647a51f0a77dff746c",
-      "changelog": "A highlighter and pen screen for PDF pages, with an eraser and undo, and the app icon takes you back to the open file without losing your work",
-      "changelogAr": "شاشة تظليل وقلم على صفحات PDF مع ممحاة وتراجع، وأيقونة التطبيق تعيدك إلى الملف المفتوح دون ضياع عملك",
-      "updatedAt": "2026-12-31T00:52:02Z",
-      "release": "xq55-docs-v9.9-82",
+      "assetId": 975838168,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.0-83/xq55-docs-10.0.apk",
+      "size": 8207047,
+      "sha256": "2e35062ff134bffaccb2b4734c4b65ca0a1364e026a3b329bc18179fcfbb9a5f",
+      "changelog": "10.0 Unsaved work comes back after Android closes the app, and nothing taken out stays in a saved file",
+      "changelogAr": "العمل الذي لم يُحفظ يعود إن أغلق أندرويد التطبيق، وما تحذفه من النماذج لا يبقى في الملف، وزر لمشاركة تقرير العطل",
+      "updatedAt": "2026-12-31T04:06:03Z",
+      "release": "xq55-docs-v10.0-83",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -322,8 +322,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 40,
-      "versionName": "1.39",
+      "versionCode": 41,
+      "versionName": "1.40",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -336,14 +336,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 974477124,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.39-40/xq55-guard-1.39.apk",
-      "size": 3401138,
-      "sha256": "6087e1ddc95d8867d42bdcb55a3330f7d02ad37ea3e4fa0dc7340703cb18dbaf",
-      "changelog": "1.39: the app is not closed on a slow device when its monitor service starts late",
-      "changelogAr": "إصلاح إغلاق التطبيق عند فتحه على جهاز بطيء إذا تأخرت خدمة المراقبة في البدء",
-      "updatedAt": "2026-12-30T22:38:31Z",
-      "release": "xq55-guard-v1.39-40",
+      "assetId": 975838877,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.40-41/xq55-guard-1.40.apk",
+      "size": 3450290,
+      "sha256": "8bf6d50fc0740c03ec6216cc7a6a32d399002f790f03bb81feb4b1e1740b5258",
+      "changelog": "1.40: the mic is muted when the accessibility service ends, failures are not lost, and nothing moves to another device",
+      "changelogAr": "يكتم المايك فورا إذا أوقفت خدمة إمكانية الوصول داخل تطبيق مسموح له، وتظهر رسالة الفشل عند الرجوع إلى التطبيق، ولا ينتقل أي ملف من التطبيق إلى جهاز جديد، مع إصلاحات في صفحة التطبيقات والسجل وتقرير التعطل",
+      "updatedAt": "2026-12-31T04:06:13Z",
+      "release": "xq55-guard-v1.40-41",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -430,8 +430,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 136,
-      "versionName": "14.5",
+      "versionCode": 137,
+      "versionName": "14.6",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -440,14 +440,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 975146596,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.5-136/xq55-launcher-14.5.apk",
+      "assetId": 975838415,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.6-137/xq55-launcher-14.6.apk",
       "size": 1479251,
-      "sha256": "3a0846b2d57bdaca1c94ecdf66cec7595d8206855c6f03b6d692919b008af668",
-      "changelog": "Removes the choice where a tap opens the first app of a folder. A tap on a folder always opens the folder, as before.",
-      "changelogAr": "حذف خيار الضغط يفتح أول تطبيق. الضغط على المجلد يفتح المجلد دائما كما كان.",
-      "updatedAt": "2026-12-31T01:12:18Z",
-      "release": "xq55-launcher-v14.5-136",
+      "sha256": "48e79ce13a9b0b9c4ac8a536ac16f22d63725c4a5d1c985b070b34bf3b92ce02",
+      "changelog": "14.6 Fixes for folders, widgets, backups and icon pictures",
+      "changelogAr": "إصلاح ضياع اختصار أو ودجت عند حذف تطبيق أثناء الإضافة إلى مجلد أو جمع الودجتات. لم تعد النسخة الاحتياطية تحوي صورا لتطبيقات لم تعد موجودة. عند امتلاء التخزين تبقى أيقوناتك الحالية.",
+      "updatedAt": "2026-12-31T04:06:07Z",
+      "release": "xq55-launcher-v14.6-137",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -500,8 +500,8 @@
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 54,
-      "versionName": "1.0.54",
+      "versionCode": 55,
+      "versionName": "1.0.55",
       "name": "XQ55 My Box",
       "minSdk": 29,
       "permissions": [
@@ -510,14 +510,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 974014064,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.54/xq55-mybox.apk",
-      "size": 1915457,
-      "sha256": "f7c2256adbf692cabc59d7fbed8c895f346709e7d5b5e082d2f868c28d419987",
-      "changelog": "Auto-updates over Wi-Fi only and never while you use the app, clear install errors, and the release date on each app's page",
-      "changelogAr": "التحديث التلقائي عبر Wi-Fi فقط ولا يغلق تطبيقا تستخدمه، ورسائل واضحة عند تعذر التثبيت، وتاريخ الإصدار في صفحة كل تطبيق",
-      "updatedAt": "2026-12-30T20:51:04Z",
-      "release": "store-v1.0.54",
+      "assetId": 975808988,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.55/xq55-mybox.apk",
+      "size": 1915453,
+      "sha256": "b87715457db9967b0538156c26ea7f10cceeb768dfa8481d070463e28a39a424",
+      "changelog": "One tap on Update is enough, Update all updates the store last so it no longer stops the others, installing goes on by itself once you allow it, a quick note that fails after you close it is kept, and Arabic lines and numbers read correctly",
+      "changelogAr": "ضغطة واحدة على تحديث تكفي، وتحديث الكل يؤخر تحديث المتجر إلى النهاية فلا يقطع بقية التطبيقات، ويكمل التثبيت وحده بعد أن تسمح به، والملاحظة السريعة التي تفشل بعد إغلاقها تبقى محفوظة، والأسطر والأرقام العربية تظهر بشكل صحيح",
+      "updatedAt": "2026-12-31T03:59:08Z",
+      "release": "store-v1.0.55",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T02:30:50Z"
+  "generatedAt": "2026-12-31T04:06:25Z"
 }
