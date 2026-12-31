@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 61,
-      "versionName": "3.6.0",
+      "versionCode": 62,
+      "versionName": "3.7.0",
       "name": "XQ55 Calendar",
       "minSdk": 29,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 974295535,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.6.0-61/xq55-calendar-3.6.0.apk",
-      "size": 2940174,
-      "sha256": "f624e57f2b212f91115b04e4d0981760ac47e0d16ef62c91122c1518d8c6a417",
-      "changelog": "The place of an event opens in maps, links in its notes open with a tap, and a button joins the meeting. You can copy an event, add one from another app, and start with an event, a task or a search by holding the app's icon. The app asks before you leave without saving, and the next prayer is marked under the month.",
-      "changelogAr": "مكان الموعد يفتح الخرائط، وروابط الملاحظات تُفتح بلمسة، وزر للانضمام إلى الاجتماع. يمكنك نسخ الموعد، وإضافة موعد من تطبيق آخر، والبدء بموعد أو مهمة أو بحث بضغطة مطولة على الأيقونة. التطبيق يسأل قبل الخروج دون حفظ، والصلاة القادمة مميزة تحت الشهر.",
-      "updatedAt": "2026-12-30T21:56:12Z",
-      "release": "xq55-calendar-v3.6.0-61",
+      "assetId": 975064486,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.7.0-62/xq55-calendar-3.7.0.apk",
+      "size": 2944383,
+      "sha256": "ba48d6f0c829fee17b7103c7db3227e527c8b49604cb4b9679e237363381c72e",
+      "changelog": "3.7.0 Several reminders, repeats that end on a date, and a crash report you can share",
+      "changelogAr": "يمكنك وضع حتى خمسة تذكيرات للموعد الواحد، واختيار تاريخ ينتهي فيه تكرار الموعد. وإذا توقف التطبيق يحفظ تقريرا في جهازك فقط، تقرؤه وتشاركه أو تحذفه من الإعدادات ثم حول.",
+      "updatedAt": "2026-12-31T00:52:09Z",
+      "release": "xq55-calendar-v3.7.0-62",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -175,8 +175,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 81,
-      "versionName": "9.8",
+      "versionCode": 82,
+      "versionName": "9.9",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -184,14 +184,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 974294650,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.8-81/xq55-docs-9.8.apk",
-      "size": 8149535,
-      "sha256": "85a78ceb8ef9e92e9aee39b26ae200af5d92eb2015b4072c3558259457db4cd2",
-      "changelog": "Saving a file from the browser asks you for its name, the Recent filter is back, a handle moves quickly through long files, and keyboard and mouse are supported",
-      "changelogAr": "حفظ ملف من المتصفح يسألك عن اسمه، وعاد مرشح الأخيرة، ومقبض للتنقل السريع في الملفات الطويلة، ودعم لوحة المفاتيح والفأرة",
-      "updatedAt": "2026-12-30T21:56:08Z",
-      "release": "xq55-docs-v9.8-81",
+      "assetId": 975064256,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.9-82/xq55-docs-9.9.apk",
+      "size": 8174279,
+      "sha256": "af7e7524061b57cd92802e11a0787856bc3f264c2a8585647a51f0a77dff746c",
+      "changelog": "9.9 Keep unsaved drawings, leave nothing erased in the file, and the app icon returns to the open screen",
+      "changelogAr": "شاشة تظليل وقلم على صفحات PDF مع ممحاة وتراجع، وأيقونة التطبيق تعيدك إلى الملف المفتوح دون ضياع عملك",
+      "updatedAt": "2026-12-31T00:52:02Z",
+      "release": "xq55-docs-v9.9-82",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T00:25:03Z"
+  "generatedAt": "2026-12-31T00:52:18Z"
 }
