@@ -320,7 +320,7 @@
         "en": "Basic phone state: to show the network type, never your number or calls"
       },
       "android.permission.NFC": {
-        "ar": "NFC: لمعرفة هل هو مشغل",
+        "ar": "تقنية NFC: لمعرفة هل هي مشغلة",
         "en": "NFC: to tell whether it is on"
       },
       "android.permission.BLUETOOTH": {
