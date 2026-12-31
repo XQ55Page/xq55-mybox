@@ -77,5 +77,11 @@
   },
   "xq55-system-info-v5.1-44": {
     "en": "Fixes the 5G answer on phones that were said not to support it although they do, such as HONOR 200 Pro, and the network type now names 5G that runs over a 4G tower. A crash report stays on your phone, and you can share it from Settings if you want."
+  },
+  "xq55-docs-v9.9-82": {
+    "en": "A highlighter and pen screen for PDF pages, with an eraser and undo, and the app icon takes you back to the open file without losing your work"
+  },
+  "xq55-calendar-v3.7.0-62": {
+    "en": "You can set up to five reminders for one event, and choose the date when a repeating event ends. If the app ever stops, it keeps a report on your device only: read it, share it or delete it from Settings, then About."
   }
 }
