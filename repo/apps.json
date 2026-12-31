@@ -444,7 +444,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.1-142/xq55-launcher-15.1.apk",
       "size": 1479251,
       "sha256": "0fb1f185f8cbe144923d0b1c87b1c605fccd9a0817a2ae1299e4de727357fd7b",
-      "changelog": "15.1 Missed calls sent as messages show their number, and the long-press menu keeps its width",
+      "changelog": "The number of missed calls also shows on the Phone icon when the phone app sends them as messages. The long-press menu now keeps one width, with or without a notification.",
       "changelogAr": "يظهر عدد المكالمات الفائتة على أيقونة الهاتف أيضا عندما يرسلها تطبيق الهاتف في شكل رسائل. وأصبح عرض قائمة الضغط المطول ثابتا، بإشعار أو بدونه.",
       "updatedAt": "2026-12-31T19:16:37Z",
       "release": "xq55-launcher-v15.1-142",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T19:16:43Z"
+  "generatedAt": "2026-12-31T19:18:03Z"
 }
