@@ -683,7 +683,7 @@
             "en": "Bluetooth, up to Android 11 only: to tell whether it is on"
           },
           {
-            "ar": "NFC: لمعرفة هل هو مشغل",
+            "ar": "تقنية NFC: لمعرفة هل هي مشغلة",
             "en": "NFC: to tell whether it is on"
           },
           {
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T00:08:43Z"
+  "generatedAt": "2026-12-31T00:25:03Z"
 }
