@@ -140,5 +140,8 @@
   },
   "xq55-news-v1.9.1-29": {
     "en": "Fixes the player in the notifications stopping when you move to another podcast, exporting sources over an old file, the app closing when the files app fails, late search answers, returning to your place when you open the app from its icon, and how fast the widget appears"
+  },
+  "xq55-system-info-v5.3-46": {
+    "en": "Guided check of a used phone, step by step, tests of the camera and microphone without a permission, a comparison of any two phones, a backup in a file, and a home screen widget"
   }
 }
