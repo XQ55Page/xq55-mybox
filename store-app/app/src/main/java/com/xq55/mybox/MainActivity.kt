@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.lifecycleScope
 import coil.Coil
 import coil.ImageLoader
 import coil.compose.AsyncImage
@@ -101,6 +102,29 @@ class MainActivity : ComponentActivity() {
     private val notifPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
+    /** Tapped before the store was allowed to install apps; they go on once it is. */
+    private var held = emptyList<StoreApp>()
+    /** Their package names, kept with the screen: Android 11 closes the store when this permission changes. */
+    private var heldNames = emptyList<String>()
+    private val installPermission = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        val apps = held
+        val names = heldNames
+        held = emptyList()
+        heldNames = emptyList()
+        when {
+            !packageManager.canRequestPackageInstalls() -> Unit
+            apps.isNotEmpty() -> install(apps)
+            names.isNotEmpty() -> lifecycleScope.launch {
+                install(StoreRepository.savedIndex(applicationContext).filter { it.packageName in names })
+            }
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putStringArrayList(HELD, ArrayList(heldNames))
+    }
+
     /** Light or dark chosen in the store wins over the phone's from the first frame. */
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
@@ -116,6 +140,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(openingTheme(this))
         super.onCreate(savedInstanceState)
+        heldNames = savedInstanceState?.getStringArrayList(HELD).orEmpty()
         // The full name outside the launcher icon: recent apps and screen readers.
         setTitle(R.string.app_name)
         @Suppress("DEPRECATION")
@@ -139,12 +164,14 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** Installs or updates [apps]. Without the install permission it opens its settings screen once. */
-    private fun install(apps: List<StoreApp>) {
+    /** Installs or updates [apps]. Without the install permission it opens its settings screen once, and goes on after it. */
+    internal fun install(apps: List<StoreApp>) {
         if (!packageManager.canRequestPackageInstalls()) {
             // Ask the user (once) to allow this store to install apps.
             try {
-                startActivity(
+                held = apps
+                heldNames = apps.map { it.packageName }
+                installPermission.launch(
                     Intent(SysSettings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))
                 )
             } catch (e: ActivityNotFoundException) {
@@ -152,7 +179,11 @@ class MainActivity : ComponentActivity() {
             }
             return
         }
-        apps.forEach { Installer.start(applicationContext, it) }
+        Installer.start(applicationContext, apps)
+    }
+
+    private companion object {
+        const val HELD = "held_apps"
     }
 }
 
