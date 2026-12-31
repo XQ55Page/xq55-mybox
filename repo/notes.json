@@ -116,5 +116,11 @@
   },
   "xq55-guard-v1.40-41": {
     "en": "The microphone is muted at once if you turn off the accessibility service inside an app you allowed, the failure message appears when you come back to the app, and no file of the app moves to a new device, with fixes in the apps page, the log and the crash report"
+  },
+  "xq55-click-v5.11-47": {
+    "en": "The crash report is kept on your device only; you see it in Settings and share it or delete it. Selecting a long row of digits no longer delays the window from opening."
+  },
+  "xq55-calendar-v3.7.1-63": {
+    "en": "Nothing changes in the app."
   }
 }
