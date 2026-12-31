@@ -130,7 +130,7 @@ def ui():
         return ""
     return xml
 
-def tap_texts(xml, texts):
+def tap_texts(xml, texts, most=99):
     n = 0
     for node in re.findall(r"<node [^>]*>", xml):
         t = re.search(r'text="([^"]*)"', node)
@@ -139,6 +139,8 @@ def tap_texts(xml, texts):
             x1, y1, x2, y2 = map(int, b.groups())
             adb("shell", "input", "tap", str((x1 + x2) // 2), str((y1 + y2) // 2), check=False)
             n += 1
+            if n == most:
+                break
             time.sleep(0.3)
     return n
 
@@ -224,7 +226,9 @@ elif installed_code(store) is not None:
                 pass  # an install is under way: leave the screen alone, as a person would
             elif 'content-desc="Back"' in xml:
                 adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)  # a tap opened an app's page: back to the list
-            elif tap_texts(xml, {"Install"}):
+            # One at a time: its file may be here already, and a second tap would land beside the
+            # confirmation that opens at once, which turns the install down.
+            elif tap_texts(xml, {"Install"}, 1):
                 retaps += 1
             else:
                 down = looks // 4 % 2  # four screens up to the top, then four down, and again
