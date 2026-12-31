@@ -188,5 +188,8 @@
   },
   "xq55-keyboard-v0.16.7-78": {
     "en": "Space corrects dont to don't, and deleting after the correction brings back the word as you typed it"
+  },
+  "xq55-docs-v10.2-85": {
+    "en": "Custom sharing opens when you tap Share, saves your mail app along with the address and message, and lists only mail apps"
   }
 }
