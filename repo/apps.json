@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 46,
-      "versionName": "5.13",
+      "versionCode": 47,
+      "versionName": "5.14",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 975454635,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.13-46/xq55-browser-5.13.apk",
+      "assetId": 976274492,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.14-47/xq55-browser-5.14.apk",
       "size": 1782055,
-      "sha256": "5eda9583022e4c2433bef1d9afe78756dd74b325b045308f54393fab6723e889",
-      "changelog": "Links opened from other apps leave no trace in the recent apps, and leaving or clearing removes every site name at once",
-      "changelogAr": "الروابط المفتوحة من تطبيقات أخرى لا تترك أثرا في التطبيقات الأخيرة، والخروج والمسح يزيلان كل اسم موقع فورا",
-      "updatedAt": "2026-12-31T02:28:41Z",
-      "release": "xq55-browser-v5.13-46",
+      "sha256": "1113d8c5414e72146862628126a396300a41493481b5272a485f190b74a19bb4",
+      "changelog": "5.14: A page left after sharing its link is cleared within minutes, even when Android pauses the app in the background",
+      "changelogAr": "الصفحة المتروكة بعد مشاركة رابطها تمسح خلال دقائق حتى إن أوقف أندرويد التطبيق في الخلفية",
+      "updatedAt": "2026-12-31T05:58:43Z",
+      "release": "xq55-browser-v5.14-47",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -430,8 +430,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 138,
-      "versionName": "14.7",
+      "versionCode": 139,
+      "versionName": "14.8",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -440,14 +440,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 976019265,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.7-138/xq55-launcher-14.7.apk",
+      "assetId": 976274709,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.8-139/xq55-launcher-14.8.apk",
       "size": 1479251,
-      "sha256": "18640afc12f105d891882cdc53d16022ebe4c77cddbfac08ea135cfb97a6e62f",
-      "changelog": "A folder with a disabled app keeps its name and place when you take its other apps out, and the app returns to it once enabled. No empty square is left in place of a widget if its app is deleted while you move an icon. The launcher no longer stops when you cancel uninstalling an app on a device that does not allow it.",
-      "changelogAr": "المجلد الذي فيه تطبيق معطل يبقى باسمه ومكانه إذا أخرجت تطبيقاته الأخرى، ويعود إليه التطبيق عند تفعيله. لا يبقى مربع فارغ مكان الودجت إذا حُذف تطبيقها وأنت تنقل أيقونة. لا يتوقف اللانشر عند إلغاء تثبيت تطبيق في جهاز لا يتيح ذلك.",
-      "updatedAt": "2026-12-31T04:52:13Z",
-      "release": "xq55-launcher-v14.7-138",
+      "sha256": "5156b7a7bdfcab4d951f535a40a8cf376c1d994a0dc49e8cb5edb45a1cbaf2d3",
+      "changelog": "14.8 Turning the device keeps what is open in Settings",
+      "changelogAr": "تدوير الجهاز لا يغلق سؤالا أو قائمة مفتوحة في الإعدادات.",
+      "updatedAt": "2026-12-31T05:58:46Z",
+      "release": "xq55-launcher-v14.8-139",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T05:40:13Z"
+  "generatedAt": "2026-12-31T05:58:54Z"
 }
