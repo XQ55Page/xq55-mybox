@@ -379,22 +379,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 77,
-      "versionName": "0.16.6",
+      "versionCode": 78,
+      "versionName": "0.16.7",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 976618407,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.6-77/xq55-keyboard-0.16.6.apk",
+      "assetId": 976903479,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.7-78/xq55-keyboard-0.16.7.apk",
       "size": 33219405,
-      "sha256": "638ee8df60e9be5fba6f41d03327b88ff45c41d26c3f15ff1c29463ee0f91c62",
-      "changelog": "Suggestions offer English short forms such as don't when you type by touch",
-      "changelogAr": "الاقتراحات تكتب الاختصارات الإنجليزية مثل don't عند الكتابة باللمس",
-      "updatedAt": "2026-12-31T07:24:07Z",
-      "release": "xq55-keyboard-v0.16.6-77",
+      "sha256": "6ff07b45227fc1723c82e9d8909c2e2cfeb21215573a7723e5630cbb02445b77",
+      "changelog": "0.16.7: space turns dont into don't; backspace keeps the word as typed",
+      "changelogAr": "المسافة تصحح dont إلى don't، والحذف بعد التصحيح يعيد الكلمة كما كُتبت",
+      "updatedAt": "2026-12-31T08:35:15Z",
+      "release": "xq55-keyboard-v0.16.7-78",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -584,7 +584,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.11-31/xq55-news-1.11.apk",
       "size": 7149014,
       "sha256": "4ef6200fa1e991fcac425177123cae02a6e3089c9898a940103bd66b98818dc2",
-      "changelog": "1.11: 100% Arabic is one switch in Settings: the app and all English and Chinese news in Arabic, and Listen always reads in Arabic. Podcasts that publish a transcript can be heard in Arabic with the voice of your device. A new option starts reading when you open a story.",
+      "changelog": "100% Arabic is one switch in Settings: the app and all English and Chinese news in Arabic, and Listen always reads in Arabic. Podcasts that publish a transcript can be heard in Arabic with the voice of your device. A new option starts reading when you open a story.",
       "changelogAr": "«عربي 100%» مفتاح واحد في الإعدادات: التطبيق وكل الأخبار الإنجليزية والصينية بالعربية، وزر الاستماع يقرأ بالعربية دائما. والبودكاست الذي ينشر نص حلقاته تسمعه بالعربية بصوت جهازك. وخيار جديد يبدأ القراءة عند فتح الخبر.",
       "updatedAt": "2026-12-31T08:28:35Z",
       "release": "xq55-news-v1.11-31",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T08:28:44Z"
+  "generatedAt": "2026-12-31T08:35:31Z"
 }
