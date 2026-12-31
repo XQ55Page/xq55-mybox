@@ -356,6 +356,10 @@
       "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK": {
         "ar": "تشغيل الصوت في الخلفية: لتستمر القراءة والدبلجة والبودكاست عند الخروج من التطبيق أو إطفاء الشاشة",
         "en": "Background audio: so reading, dubbing and podcasts go on when you leave the app or the screen is off"
+      },
+      "android.permission.POST_NOTIFICATIONS": {
+        "ar": "الإشعارات: لتنبيهك بأخبار المصادر والكلمات التي تتابعها، ولا يُطلب إلا إذا شغلتها",
+        "en": "Notifications: to tell you of news from the sources and words you follow, asked for only if you turn them on"
       }
     }
   },
