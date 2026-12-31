@@ -430,8 +430,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 139,
-      "versionName": "14.8",
+      "versionCode": 140,
+      "versionName": "14.9",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -440,14 +440,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 976274709,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.8-139/xq55-launcher-14.8.apk",
+      "assetId": 976645182,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v14.9-140/xq55-launcher-14.9.apk",
       "size": 1479251,
-      "sha256": "5156b7a7bdfcab4d951f535a40a8cf376c1d994a0dc49e8cb5edb45a1cbaf2d3",
-      "changelog": "Turning the device no longer closes a question or list that is open in Settings",
-      "changelogAr": "تدوير الجهاز لا يغلق سؤالا أو قائمة مفتوحة في الإعدادات.",
-      "updatedAt": "2026-12-31T05:58:46Z",
-      "release": "xq55-launcher-v14.8-139",
+      "sha256": "b002a4e808951777c1d0b604d1744d29729b187fe1653bfb0371232f8302a4fd",
+      "changelog": "14.9 Loop the home pages, an option in Settings",
+      "changelogAr": "خيار دوران الصفحات الرئيسية في الإعدادات. بعد آخر صفحة تعود الأولى، وقبل الأولى تأتي الأخيرة. الخيار متوقف حتى تفعّله.",
+      "updatedAt": "2026-12-31T07:30:58Z",
+      "release": "xq55-launcher-v14.9-140",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T07:25:58Z"
+  "generatedAt": "2026-12-31T07:31:05Z"
 }
