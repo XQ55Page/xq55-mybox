@@ -143,5 +143,11 @@
   },
   "xq55-system-info-v5.3-46": {
     "en": "Guided check of a used phone, step by step, tests of the camera and microphone without a permission, a comparison of any two phones, a backup in a file, and a home screen widget"
+  },
+  "xq55-news-v1.10-30": {
+    "en": "Podcasts have their own tab with Continue listening, your shows and the new episodes, and a search just for episodes. Search in the news is now a button at the top of its page. If you do not want the tab, turn it off in Settings."
+  },
+  "xq55-keyboard-v0.16.4-75": {
+    "en": "Fixes from a full check of the keyboard, among them fast typing with two fingers and verification codes in separate boxes"
   }
 }
