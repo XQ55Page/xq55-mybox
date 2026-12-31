@@ -71,7 +71,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.7.0-62/xq55-calendar-3.7.0.apk",
       "size": 2944383,
       "sha256": "ba48d6f0c829fee17b7103c7db3227e527c8b49604cb4b9679e237363381c72e",
-      "changelog": "3.7.0 Several reminders, repeats that end on a date, and a crash report you can share",
+      "changelog": "You can set up to five reminders for one event, and choose the date when a repeating event ends. If the app ever stops, it keeps a report on your device only: read it, share it or delete it from Settings, then About.",
       "changelogAr": "يمكنك وضع حتى خمسة تذكيرات للموعد الواحد، واختيار تاريخ ينتهي فيه تكرار الموعد. وإذا توقف التطبيق يحفظ تقريرا في جهازك فقط، تقرؤه وتشاركه أو تحذفه من الإعدادات ثم حول.",
       "updatedAt": "2026-12-31T00:52:09Z",
       "release": "xq55-calendar-v3.7.0-62",
@@ -188,7 +188,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v9.9-82/xq55-docs-9.9.apk",
       "size": 8174279,
       "sha256": "af7e7524061b57cd92802e11a0787856bc3f264c2a8585647a51f0a77dff746c",
-      "changelog": "9.9 Keep unsaved drawings, leave nothing erased in the file, and the app icon returns to the open screen",
+      "changelog": "A highlighter and pen screen for PDF pages, with an eraser and undo, and the app icon takes you back to the open file without losing your work",
       "changelogAr": "شاشة تظليل وقلم على صفحات PDF مع ممحاة وتراجع، وأيقونة التطبيق تعيدك إلى الملف المفتوح دون ضياع عملك",
       "updatedAt": "2026-12-31T00:52:02Z",
       "release": "xq55-docs-v9.9-82",
@@ -379,22 +379,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 71,
-      "versionName": "0.16.0",
+      "versionCode": 72,
+      "versionName": "0.16.1",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 974198775,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.0-71/xq55-keyboard-0.16.0.apk",
+      "assetId": 975102292,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.1-72/xq55-keyboard-0.16.1.apk",
       "size": 33219405,
-      "sha256": "61ce33bc5439cb3fe07789518a3d6ae7c6835f5cc4557c23556fd01e81a93432",
-      "changelog": "0.16.0: TalkBack keys, paste a recent copy from the suggestion bar, emoji skin tones",
-      "changelogAr": "قارئ الشاشة للمفاتيح، ولصق المنسوخ من الشريط، وألوان البشرة للرموز",
-      "updatedAt": "2026-12-30T21:33:13Z",
-      "release": "xq55-keyboard-v0.16.0-71",
+      "sha256": "1b71ec77f9e0afe8d29eaa7d0ab7c41630bc08f7e64690d6234778eb0fa57fd2",
+      "changelog": "0.16.1: passwords keep two spaces, copies on a password are not offered, deleting a word removes it all",
+      "changelogAr": "كلمة المرور لا تتغير بالمسافتين، وما يُنسخ في خانة كلمة المرور لا يُعرض، وحذف الكلمة يحذفها كلها",
+      "updatedAt": "2026-12-31T01:01:20Z",
+      "release": "xq55-keyboard-v0.16.1-72",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -705,8 +705,8 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 40,
-      "versionName": "3.3.0",
+      "versionCode": 41,
+      "versionName": "3.3.1",
       "name": "XQ55 Website",
       "minSdk": 29,
       "permissions": [
@@ -714,14 +714,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 973406296,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.3.0-40/xq55-website-3.3.0.apk",
+      "assetId": 975102131,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.3.1-41/xq55-website-3.3.1.apk",
       "size": 1644959,
-      "sha256": "6def6b9301bf68b91dfc792aa9f1e25e81381392ff12c32ae55f0ba1758835ba",
-      "changelog": "The app has the colours of your wallpaper from the first start on Android 12 and later. XQ55 colours in black and gold are an option in the appearance settings. If you chose your colours before, they stay",
-      "changelogAr": "التطبيق بألوان خلفية جهازك من أول تشغيل على أندرويد 12 فأحدث. لألوان XQ55 بالأسود والذهبي افتح المزيد ثم المظهر وفعل ألوان XQ55، ومن اختار ألوانه من قبل تبقى كما هي",
-      "updatedAt": "2026-12-30T18:37:55Z",
-      "release": "xq55-website-v3.3.0-40",
+      "sha256": "52edf8a023359b6f3199e4df10636cbf442c2a88ffc65a4f1d7b2f878c01fcb8",
+      "changelog": "3.3.1: the app's icon brings back the article you were reading, and a crash report you can share",
+      "changelogAr": "الضغط على أيقونة التطبيق يعيدك إلى المقالة التي كنت تقرؤها بدل الرئيسية. وإذا توقف التطبيق تجد في المزيد تقريرا بالعطل تراجعه ثم تشاركه أو تحذفه، ولا يرسل شيء تلقائيا",
+      "updatedAt": "2026-12-31T01:01:16Z",
+      "release": "xq55-website-v3.3.1-41",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app, in Arabic"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T00:52:18Z"
+  "generatedAt": "2026-12-31T01:01:27Z"
 }
