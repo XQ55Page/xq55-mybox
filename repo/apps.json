@@ -625,19 +625,19 @@
         "pictures": {
           "ar": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-1.webp?v=b2f9fc51f2",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-2.webp?v=37df117c93"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-ar-2.webp?v=a3af712760"
           ],
           "en": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-1.webp?v=050bacb569",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-2.webp?v=41de9c2c5c"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.news-en-2.webp?v=0d0480c478"
           ]
         }
       }
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 43,
-      "versionName": "5.0",
+      "versionCode": 44,
+      "versionName": "5.1",
       "name": "XQ55 System Info",
       "minSdk": 29,
       "permissions": [
@@ -645,14 +645,14 @@
         "android.permission.NFC",
         "android.permission.READ_BASIC_PHONE_STATE"
       ],
-      "assetId": 973883907,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.0-43/xq55-system-info-5.0.apk",
-      "size": 4128373,
-      "sha256": "aa604c46a03a596d298b83623a750ec1e2243159def955ab3d561f260103417e",
-      "changelog": "Measures the health of the battery while it charges: the capacity it has left and an estimated percentage. A battery log keeps the capacity, charge cycles and temperature on your device, and shows how they change over the months",
-      "changelogAr": "قياس صحة البطارية أثناء الشحن، يحسب السعة التي بقيت لها ونسبتها التقديرية. وسجل البطارية يحفظ السعة ودورات الشحن والحرارة على جهازك، ويبين تغيرها مع الأشهر",
-      "updatedAt": "2026-12-30T20:22:17Z",
-      "release": "xq55-system-info-v5.0-43",
+      "assetId": 974867498,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.1-44/xq55-system-info-5.1.apk",
+      "size": 4132469,
+      "sha256": "9786a8707af4d8395e5c010234d197c78280c5b4d43c569747aec682a6affd13",
+      "changelog": "Fixes the 5G answer on phones that were said not to support it although they do, such as HONOR 200 Pro, and the network type now names 5G that runs over a 4G tower. A crash report stays on your phone, and you can share it from Settings if you want.",
+      "changelogAr": "إصلاح جواب 5G في هواتف كان يقول إنها لا تدعمها وهي تدعمها، مثل HONOR 200 Pro، ونوع الشبكة يذكر 5G التي تعمل عبر برج 4G. وتقرير العطل يبقى على هاتفك، وتشاركه من الإعدادات إن أردت.",
+      "updatedAt": "2026-12-31T00:06:51Z",
+      "release": "xq55-system-info-v5.1-44",
       "about": {
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-30T23:27:48Z"
+  "generatedAt": "2026-12-31T00:08:43Z"
 }

@@ -4,6 +4,8 @@ import android.app.Application
 import android.app.PendingIntent
 import android.content.Intent
 import android.content.pm.PackageInstaller
+import android.os.Bundle
+import android.os.Looper
 import android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES
 import androidx.work.Configuration
 import androidx.work.WorkManager
@@ -50,6 +52,8 @@ class OneTapTest {
     )
 
     @Before fun fakeDownload() {
+        // The screen plans the update check. WorkManager is one for all the tests.
+        if (!WorkManager.isInitialized()) WorkManager.initialize(context, Configuration.Builder().build())
         Installer.fetchApk = { _, app ->
             Installer.set(app.packageName, TaskState.Downloading(0f))
             download.await()
@@ -127,8 +131,27 @@ class OneTapTest {
         assertEquals(TaskState.Downloading(0f), Installer.tasks.value[pkg])
     }
 
+    /** Android 11 closes the store when the permission changes: its screen comes back anew. */
+    @Test fun allowingInstallsGoesOnEvenWhenTheStoreWasClosed() {
+        StoreRepository.saveIndex(
+            context, """{"apps":[{"packageName":"$pkg","name":"One","versionCode":2,"versionName":"2.0","apkUrl":"https://example.com/a.apk","size":3,"minSdk":29}]}""",
+        )
+        val pm = shadowOf(context.packageManager)
+        pm.setCanRequestPackageInstalls(false)
+        val before = Robolectric.buildActivity(MainActivity::class.java).create().start().resume()
+        before.get().install(listOf(app))
+        val asked = generateSequence { shadowOf(before.get()).nextStartedActivityForResult }
+            .first { it.intent.action == ACTION_MANAGE_UNKNOWN_APP_SOURCES }
+        val state = Bundle()
+        before.pause().saveInstanceState(state).stop().destroy()
+        pm.setCanRequestPackageInstalls(true)
+        val after = Robolectric.buildActivity(MainActivity::class.java).create(state).start()
+        after.get().activityResultRegistry.dispatchResult(asked.requestCode, 0, null)
+        after.resume()
+        waitFor("downloading") { shadowOf(Looper.getMainLooper()).idle(); Installer.tasks.value[pkg] is TaskState.Downloading }
+    }
+
     @Test fun allowingInstallsGoesOnWithWhatWasTapped() {
-        WorkManager.initialize(context, Configuration.Builder().build()) // the screen plans the update check
         val pm = shadowOf(context.packageManager)
         pm.setCanRequestPackageInstalls(false)
         val controller = Robolectric.buildActivity(MainActivity::class.java).create()
