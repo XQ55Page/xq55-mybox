@@ -101,5 +101,11 @@
   },
   "xq55-file-manager-v1.17.6-38": {
     "en": "A RAR archive of several parts shows and extracts all of its files; it used to show only those of the part you opened, without a warning. The app tells you when a part is missing, and checking the password of a large archive is faster."
+  },
+  "xq55-browser-v5.13-46": {
+    "en": "Links opened from other apps leave no trace in the recent apps, and leaving or clearing removes every site name at once"
+  },
+  "xq55-file-manager-v1.17.7-39": {
+    "en": "Fixes the app closing when files are compressed on Android 11, 12 and 13, and also when a file is turned into a folder of files"
   }
 }
