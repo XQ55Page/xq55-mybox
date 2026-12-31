@@ -254,7 +254,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.19.0-42/xq55-file-manager-1.19.0.apk",
       "size": 50128928,
       "sha256": "6d3ec995bc79bc6a54715378f3a1126c951616081a05002fd4cd6db6e4df40f0",
-      "changelog": "1.19.0: removing all details of a picture asks first",
+      "changelog": "A report of the last crash that stays on your device, a question before locking the vault when it holds a file with unsaved changes, and a question before removing all the details of a picture",
       "changelogAr": "تقرير عن آخر عطل يبقى على جهازك، وسؤال قبل قفل الخزنة إذا كان فيها ملف لم تحفظ تعديلاته، وسؤال قبل إزالة كل بيانات الصورة",
       "updatedAt": "2026-12-31T06:41:19Z",
       "release": "xq55-file-manager-v1.19.0-42",
@@ -649,7 +649,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.4-47/xq55-system-info-5.4.apk",
       "size": 4211133,
       "sha256": "b041e2f00996efb39820d8a53dd35ead7181db2ea4e905c19af58c1aa509ab71",
-      "changelog": "5.4: What only the camera app of the maker can do is no longer shown as a no",
+      "changelog": "Fixes the app saying that the phone cannot record 8K when its camera can, and the same for 4K, slow motion and RAW pictures",
       "changelogAr": "إصلاح قول التطبيق إن الهاتف لا يصور 8K وكاميرته تصوره، ومثله 4K والتصوير البطيء وصور RAW.",
       "updatedAt": "2026-12-31T06:48:29Z",
       "release": "xq55-system-info-v5.4-47",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T06:48:36Z"
+  "generatedAt": "2026-12-31T06:50:10Z"
 }
