@@ -430,8 +430,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 141,
-      "versionName": "15.0",
+      "versionCode": 142,
+      "versionName": "15.1",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -440,14 +440,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 976875520,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.0-141/xq55-launcher-15.0.apk",
+      "assetId": 979783132,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.1-142/xq55-launcher-15.1.apk",
       "size": 1479251,
-      "sha256": "38ad2f94ed603f194315211cb1327ff9a762b976878f13cbf37edb490ae3f8f3",
-      "changelog": "A fix for looping the home pages: touching the screen while they go around no longer sends you back to the page you came from",
-      "changelogAr": "إصلاح في دوران الصفحات الرئيسية. لمس الشاشة أثناء الدوران لم يعد يعيدك إلى الصفحة التي جئت منها.",
-      "updatedAt": "2026-12-31T08:28:32Z",
-      "release": "xq55-launcher-v15.0-141",
+      "sha256": "0fb1f185f8cbe144923d0b1c87b1c605fccd9a0817a2ae1299e4de727357fd7b",
+      "changelog": "15.1 Missed calls sent as messages show their number, and the long-press menu keeps its width",
+      "changelogAr": "يظهر عدد المكالمات الفائتة على أيقونة الهاتف أيضا عندما يرسلها تطبيق الهاتف في شكل رسائل. وأصبح عرض قائمة الضغط المطول ثابتا، بإشعار أو بدونه.",
+      "updatedAt": "2026-12-31T19:16:37Z",
+      "release": "xq55-launcher-v15.1-142",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T09:30:45Z"
+  "generatedAt": "2026-12-31T19:16:43Z"
 }
