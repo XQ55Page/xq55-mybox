@@ -649,7 +649,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.1-44/xq55-system-info-5.1.apk",
       "size": 4132469,
       "sha256": "9786a8707af4d8395e5c010234d197c78280c5b4d43c569747aec682a6affd13",
-      "changelog": "5.1: do not deny 5G on phones that have it, and keep a crash report on the phone",
+      "changelog": "Fixes the 5G answer on phones that were said not to support it although they do, such as HONOR 200 Pro, and the network type now names 5G that runs over a 4G tower. A crash report stays on your phone, and you can share it from Settings if you want.",
       "changelogAr": "إصلاح جواب 5G في هواتف كان يقول إنها لا تدعمها وهي تدعمها، مثل HONOR 200 Pro، ونوع الشبكة يذكر 5G التي تعمل عبر برج 4G. وتقرير العطل يبقى على هاتفك، وتشاركه من الإعدادات إن أردت.",
       "updatedAt": "2026-12-31T00:06:51Z",
       "release": "xq55-system-info-v5.1-44",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T00:06:58Z"
+  "generatedAt": "2026-12-31T00:08:43Z"
 }
