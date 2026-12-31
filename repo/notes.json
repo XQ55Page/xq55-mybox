@@ -170,5 +170,11 @@
   },
   "xq55-file-manager-v1.19.0-42": {
     "en": "A report of the last crash that stays on your device, a question before locking the vault when it holds a file with unsaved changes, and a question before removing all the details of a picture"
+  },
+  "xq55-browser-v5.15-48": {
+    "en": "A new choice under Theme makes sites dark along with the dark theme"
+  },
+  "xq55-keyboard-v0.16.6-77": {
+    "en": "Suggestions offer English short forms such as don't when you type by touch"
   }
 }
