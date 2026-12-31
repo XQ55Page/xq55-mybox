@@ -129,11 +129,15 @@ private fun PartTitle(title: String, @DrawableRes icon: Int, onCard: Boolean = f
     }
 }
 
+/** Arabic reads right to left even when its first word is Latin, as in "NFC: ..."; the rest goes by its first letter. */
+internal fun directionOf(text: String): TextDirection =
+    if (text.any { it in '\u0600'..'\u06FF' }) TextDirection.Rtl else TextDirection.Content
+
 @Composable
 private fun Point(text: String) {
     Text(
         text, Modifier.fillMaxWidth(), MaterialTheme.colorScheme.onSurface,
-        style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
+        style = MaterialTheme.typography.bodyMedium.copy(textDirection = directionOf(text)),
     )
 }
 
