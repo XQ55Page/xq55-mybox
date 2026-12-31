@@ -14,7 +14,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.13-46/xq55-browser-5.13.apk",
       "size": 1782055,
       "sha256": "5eda9583022e4c2433bef1d9afe78756dd74b325b045308f54393fab6723e889",
-      "changelog": "5.13: Links opened from other apps leave no trace in recent apps, and leaving or clearing removes every site name at once",
+      "changelog": "Links opened from other apps leave no trace in the recent apps, and leaving or clearing removes every site name at once",
       "changelogAr": "الروابط المفتوحة من تطبيقات أخرى لا تترك أثرا في التطبيقات الأخيرة، والخروج والمسح يزيلان كل اسم موقع فورا",
       "updatedAt": "2026-12-31T02:28:41Z",
       "release": "xq55-browser-v5.13-46",
@@ -254,7 +254,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.17.7-39/xq55-file-manager-1.17.7.apk",
       "size": 50022432,
       "sha256": "706eea1d33400dc870e1b36bd66a0429fe446f26e4dbf2d4e28632fb84d49096",
-      "changelog": "1.17.7: making an archive no longer closes the app on Android 11 to 13",
+      "changelog": "Fixes the app closing when files are compressed on Android 11, 12 and 13, and also when a file is turned into a folder of files",
       "changelogAr": "إصلاح توقف التطبيق عند ضغط الملفات في أندرويد 11 و12 و13، وكذلك عند تحويل ملف إلى مجلد من الملفات",
       "updatedAt": "2026-12-31T02:22:29Z",
       "release": "xq55-file-manager-v1.17.7-39",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T02:28:48Z"
+  "generatedAt": "2026-12-31T02:30:50Z"
 }
