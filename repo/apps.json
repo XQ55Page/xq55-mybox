@@ -391,7 +391,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.7-78/xq55-keyboard-0.16.7.apk",
       "size": 33219405,
       "sha256": "6ff07b45227fc1723c82e9d8909c2e2cfeb21215573a7723e5630cbb02445b77",
-      "changelog": "0.16.7: space turns dont into don't; backspace keeps the word as typed",
+      "changelog": "Space corrects dont to don't, and deleting after the correction brings back the word as you typed it",
       "changelogAr": "المسافة تصحح dont إلى don't، والحذف بعد التصحيح يعيد الكلمة كما كُتبت",
       "updatedAt": "2026-12-31T08:35:15Z",
       "release": "xq55-keyboard-v0.16.7-78",
@@ -444,7 +444,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.0-141/xq55-launcher-15.0.apk",
       "size": 1479251,
       "sha256": "38ad2f94ed603f194315211cb1327ff9a762b976878f13cbf37edb490ae3f8f3",
-      "changelog": "15.0 Touching the screen while the home pages go around no longer sends you back",
+      "changelog": "A fix for looping the home pages: touching the screen while they go around no longer sends you back to the page you came from",
       "changelogAr": "إصلاح في دوران الصفحات الرئيسية. لمس الشاشة أثناء الدوران لم يعد يعيدك إلى الصفحة التي جئت منها.",
       "updatedAt": "2026-12-31T08:28:32Z",
       "release": "xq55-launcher-v15.0-141",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T08:35:31Z"
+  "generatedAt": "2026-12-31T08:37:26Z"
 }
