@@ -197,5 +197,8 @@
   },
   "xq55-launcher-v15.1-142": {
     "en": "The number of missed calls also shows on the Phone icon when the phone app sends them as messages. The long-press menu now keeps one width, with or without a notification."
+  },
+  "xq55-click-v5.12-48": {
+    "en": "A pasted local number of another country stays in the box until you change the country code, a pasted number replaces the one before it, and from a text with more than one number the first valid one is taken"
   }
 }
