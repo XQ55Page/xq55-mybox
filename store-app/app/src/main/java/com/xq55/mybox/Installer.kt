@@ -526,6 +526,27 @@ object Installer {
     }
 
     /**
+     * False when an automatic update of [app] would only end at a confirmation: the phone asks for
+     * one unless this store installed the app, and some phones always ask. Trying at every check
+     * would take the app's Update button away for a moment, just when the person may tap it.
+     */
+    internal fun updatesAlone(context: Context, app: StoreApp): Boolean {
+        if (Build.VERSION.SDK_INT < 31 || Settings.needsTap(context, app.packageName, app.versionCode)) return false
+        if (app.packageName == context.packageName) return true // an app may always update itself
+        return try {
+            context.packageManager.getInstallSourceInfo(app.packageName).installingPackageName == context.packageName
+        } catch (e: PackageManager.NameNotFoundException) {
+            XLog.d("install: ${app.packageName} is gone (${e.javaClass.simpleName})")
+            false
+        }
+    }
+
+    /** The phone wants a confirmation for the version of [pkg] that was updating by itself. */
+    internal fun onNeedsTap(context: Context, pkg: String) {
+        targets[pkg]?.let { Settings.setNeedsTap(context, pkg, it) }
+    }
+
+    /**
      * Installing closes the app. An automatic update is therefore handed to the system to
      * install only while the person is not using the app (Android 14+). False when this phone
      * cannot do that, or the app came from elsewhere: only its own installer may ask.
@@ -640,6 +661,7 @@ class InstallReceiver : BroadcastReceiver() {
                 // An automatic update can't show a confirmation: leave the app with its
                 // Update button and the update notification instead. Its file stays, so neither
                 // that button nor the next check downloads it again.
+                Installer.onNeedsTap(context, pkg)
                 Installer.onResult(context, pkg, null, PackageInstaller.STATUS_FAILURE_ABORTED, null)
                 return
             }

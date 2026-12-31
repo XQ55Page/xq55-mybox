@@ -91,6 +91,23 @@ class OneTapTest {
         context, session()!!, Intent(context, InstallReceiver::class.java), PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_MUTABLE,
     )?.let { shadowOf(it).savedIntent }
 
+    @Test fun anUpdateThatNeedsAConfirmationIsNotTriedByItselfAgain() {
+        val pm = shadowOf(context.packageManager)
+        pm.installPackage(android.content.pm.PackageInfo().apply { packageName = pkg })
+        assertEquals(false, Installer.updatesAlone(context, app)) // installed from elsewhere
+        pm.setInstallSourceInfo(pkg, context.packageName, context.packageName)
+        assertEquals(true, Installer.updatesAlone(context, app))
+        pm.setInstallSourceInfo(pkg, null, null) // the test phone cannot wait until an app is unused
+        download.complete(Unit)
+        CoroutineScope(Dispatchers.Default).launch { Installer.downloadAndInstall(context, app, byUser = false) }
+        waitFor("installing") { session() != null }
+        waitFor("sent") { sent() != null }
+        result(PackageInstaller.STATUS_PENDING_USER_ACTION, byUser = false)
+        pm.setInstallSourceInfo(pkg, context.packageName, context.packageName)
+        assertEquals(false, Installer.updatesAlone(context, app))
+        assertEquals(true, Installer.updatesAlone(context, app.copy(versionCode = 3)))
+    }
+
     @Test fun theEndOfAnEarlierSessionDoesNotEndTheNewOne() {
         download.complete(Unit)
         Installer.start(context, app)
