@@ -74,5 +74,8 @@
   },
   "xq55-news-v1.9-28": {
     "en": "Repeated news from several sources is joined into one story, podcasts play inside the app with 14 technology podcasts ready on the Sources page, a button sums up a story on your device, and a crash report stays on your device and leaves it only if you share it"
+  },
+  "xq55-system-info-v5.1-44": {
+    "en": "Fixes the 5G answer on phones that were said not to support it although they do, such as HONOR 200 Pro, and the network type now names 5G that runs over a 4G tower. A crash report stays on your phone, and you can share it from Settings if you want."
   }
 }
