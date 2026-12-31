@@ -71,7 +71,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.7.1-63/xq55-calendar-3.7.1.apk",
       "size": 2944383,
       "sha256": "c19ccab264a4788046727780b15659eb7b4bc31ff9ee975c1660a89f6a873a62",
-      "changelog": "3.7.1 Leave the build files of Kotlin out",
+      "changelog": "Nothing changes in the app.",
       "changelogAr": "لا شيء يتغير في التطبيق.",
       "updatedAt": "2026-12-31T04:06:10Z",
       "release": "xq55-calendar-v3.7.1-63",
@@ -132,7 +132,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.11-47/xq55-click-5.11.apk",
       "size": 1223644,
       "sha256": "116735a16c7e6275e1bcc167f562ed495d2d0fb6de22a884a1be79277eaa3500",
-      "changelog": "5.11: a crash report in the user's hands, and quick opening with long selected text",
+      "changelog": "The crash report is kept on your device only; you see it in Settings and share it or delete it. Selecting a long row of digits no longer delays the window from opening.",
       "changelogAr": "تقرير العطل محفوظ في جهازك فقط، تراه في الإعدادات وتشاركه أو تحذفه. وتحديد صف طويل من الأرقام لا يؤخر فتح النافذة.",
       "updatedAt": "2026-12-31T04:12:34Z",
       "release": "xq55-click-v5.11-47",
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T04:12:51Z"
+  "generatedAt": "2026-12-31T04:14:47Z"
 }
