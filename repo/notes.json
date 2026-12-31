@@ -206,5 +206,8 @@
   },
   "xq55-news-v1.12-32": {
     "en": "Optional notifications of news from the sources and words you follow, and the Look section in Settings is now one card with a small picture for each color"
+  },
+  "xq55-news-v1.12.1-33": {
+    "en": "The podcast player no longer shakes when an episode starts or waits for its sound, and its place no longer jumps back"
   }
 }
