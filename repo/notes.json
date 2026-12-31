@@ -122,5 +122,23 @@
   },
   "xq55-calendar-v3.7.1-63": {
     "en": "Nothing changes in the app."
+  },
+  "xq55-calendar-v3.7.2-64": {
+    "en": "The tasks calendar you chose in Settings stays chosen if you change its name in Google Calendar or move to another device. A task you wrote but did not add is still there when you open Tasks again."
+  },
+  "xq55-file-manager-v1.18.0-40": {
+    "en": "A clear message when any part of an archive is missing, a fix for the app closing when you take long to choose the folder to extract to, and the app's data moves to a new device only through the backup"
+  },
+  "xq55-guard-v1.41-42": {
+    "en": "Clearing the log also clears the last use of the camera and microphone from the apps page"
+  },
+  "xq55-keyboard-v0.16.3-74": {
+    "en": "The keyboard no longer stops when it is very narrow, as in split screen"
+  },
+  "xq55-launcher-v14.7-138": {
+    "en": "A folder with a disabled app keeps its name and place when you take its other apps out, and the app returns to it once enabled. No empty square is left in place of a widget if its app is deleted while you move an icon. The launcher no longer stops when you cancel uninstalling an app on a device that does not allow it."
+  },
+  "xq55-news-v1.9.1-29": {
+    "en": "Fixes the player in the notifications stopping when you move to another podcast, exporting sources over an old file, the app closing when the files app fails, late search answers, returning to your place when you open the app from its icon, and how fast the widget appears"
   }
 }
