@@ -89,5 +89,11 @@
   },
   "xq55-keyboard-v0.16.1-72": {
     "en": "A password is not changed by two spaces, what is copied in a password field is not offered, and deleting a word removes all of it."
+  },
+  "xq55-launcher-v14.5-136": {
+    "en": "Removes the choice where a tap opens the first app of a folder. A tap on a folder always opens the folder, as before."
+  },
+  "xq55-system-info-v5.2-45": {
+    "en": "Fixes after a check of the whole app, among them Wi-Fi 7 support, which was shown as \"No\" while Wi-Fi was off, the results of the parts check, which were lost in the background, and the USB speed test file, which was left behind."
   }
 }
