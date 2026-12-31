@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 45,
-      "versionName": "5.12",
+      "versionCode": 46,
+      "versionName": "5.13",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 973405525,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.12-45/xq55-browser-5.12.apk",
-      "size": 1765671,
-      "sha256": "18d44c1008724fc93be2b58187c53518723c71f8c93ef1631642734e15123b6e",
-      "changelog": "The colours follow your wallpaper from Android 12, and XQ55 colours are an option in the theme menu. If you chose your colours before, they stay",
-      "changelogAr": "ألوان المتصفح تتبع خلفية جهازك من أندرويد 12، وألوان XQ55 خيار في قائمة الثيم، ومن اختار ألوانه من قبل يبقى اختياره",
-      "updatedAt": "2026-12-30T18:37:45Z",
-      "release": "xq55-browser-v5.12-45",
+      "assetId": 975454635,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.13-46/xq55-browser-5.13.apk",
+      "size": 1782055,
+      "sha256": "5eda9583022e4c2433bef1d9afe78756dd74b325b045308f54393fab6723e889",
+      "changelog": "5.13: Links opened from other apps leave no trace in recent apps, and leaving or clearing removes every site name at once",
+      "changelogAr": "الروابط المفتوحة من تطبيقات أخرى لا تترك أثرا في التطبيقات الأخيرة، والخروج والمسح يزيلان كل اسم موقع فورا",
+      "updatedAt": "2026-12-31T02:28:41Z",
+      "release": "xq55-browser-v5.13-46",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T02:22:36Z"
+  "generatedAt": "2026-12-31T02:28:48Z"
 }

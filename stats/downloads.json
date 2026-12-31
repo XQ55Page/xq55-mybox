@@ -718,7 +718,7 @@
   },
   "xq55-browser-v5.12-45": {
    "app": "xq55-browser",
-   "count": 161
+   "count": 162
   },
   "store-v1.0.53": {
    "app": "store",
@@ -826,7 +826,7 @@
   },
   "xq55-system-info-v5.2-45": {
    "app": "xq55-system-info",
-   "count": 18
+   "count": 19
   },
   "xq55-launcher-v14.5-136": {
    "app": "xq55-launcher",
@@ -846,6 +846,10 @@
   },
   "xq55-file-manager-v1.17.7-39": {
    "app": "xq55-file-manager",
+   "count": 0
+  },
+  "xq55-browser-v5.13-46": {
+   "app": "xq55-browser",
    "count": 0
   }
  },
@@ -900,7 +904,7 @@
   },
   "2026-12-31": {
    "store": 4288,
-   "xq55-browser": 1792,
+   "xq55-browser": 1793,
    "xq55-calendar": 1340,
    "xq55-click": 1521,
    "xq55-docs": 5095,
@@ -909,7 +913,7 @@
    "xq55-keyboard": 533,
    "xq55-launcher": 1292,
    "xq55-news": 713,
-   "xq55-system-info": 692,
+   "xq55-system-info": 693,
    "xq55-website": 1194
   }
  }
