@@ -636,8 +636,8 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 46,
-      "versionName": "5.3",
+      "versionCode": 47,
+      "versionName": "5.4",
       "name": "XQ55 System Info",
       "minSdk": 29,
       "permissions": [
@@ -645,14 +645,14 @@
         "android.permission.NFC",
         "android.permission.READ_BASIC_PHONE_STATE"
       ],
-      "assetId": 976063117,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.3-46/xq55-system-info-5.3.apk",
+      "assetId": 976476958,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.4-47/xq55-system-info-5.4.apk",
       "size": 4211133,
-      "sha256": "288bee5f38f3e95d0c4a219d86d7985139decaf84512ab92bbef750c079c0a65",
-      "changelog": "Guided check of a used phone, step by step, tests of the camera and microphone without a permission, a comparison of any two phones, a backup in a file, and a home screen widget",
-      "changelogAr": "فحص هاتف مستعمل خطوة بخطوة، واختبار الكاميرا والميكروفون بلا صلاحية، ومقارنة أي هاتفين، ونسخة احتياطية في ملف، وودجت للشاشة الرئيسية.",
-      "updatedAt": "2026-12-31T05:03:45Z",
-      "release": "xq55-system-info-v5.3-46",
+      "sha256": "b041e2f00996efb39820d8a53dd35ead7181db2ea4e905c19af58c1aa509ab71",
+      "changelog": "5.4: What only the camera app of the maker can do is no longer shown as a no",
+      "changelogAr": "إصلاح قول التطبيق إن الهاتف لا يصور 8K وكاميرته تصوره، ومثله 4K والتصوير البطيء وصور RAW.",
+      "updatedAt": "2026-12-31T06:48:29Z",
+      "release": "xq55-system-info-v5.4-47",
       "about": {
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
@@ -769,5 +769,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T06:41:25Z"
+  "generatedAt": "2026-12-31T06:48:36Z"
 }
