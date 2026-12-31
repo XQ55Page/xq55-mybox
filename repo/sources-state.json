@@ -15,9 +15,9 @@
     "versionCode": 82
   },
   "XQ55Page/xq55-website": {
-    "sha": "f764e2fd62b17232f3774e3a6760f01362acee1f",
+    "sha": "585088808bee0faa35b029b0d32f265c86939f8d",
     "package": "com.xq55.website",
-    "versionCode": 41
+    "versionCode": 42
   },
   "XQ55Page/xq55-launcher": {
     "sha": "9d4ccfa35b16448a4ba3f662611b3ef6ce7807a5",
@@ -50,8 +50,8 @@
     "versionCode": 28
   },
   "XQ55Page/xq55-file-manager": {
-    "sha": "d195452af2c7a3ba4cc6cc1eee8d28a6efb19bed",
+    "sha": "d055dbd0b789dc9d90808367260e865d7491f978",
     "package": "com.xq55.filemanager",
-    "versionCode": 37
+    "versionCode": 38
   }
 }
