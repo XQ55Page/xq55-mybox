@@ -149,5 +149,11 @@
   },
   "xq55-keyboard-v0.16.4-75": {
     "en": "Fixes from a full check of the keyboard, among them fast typing with two fingers and verification codes in separate boxes"
+  },
+  "xq55-docs-v10.1-84": {
+    "en": "A page you take out of most files no longer carries the pictures of the other pages, and the same when you split a file or delete pages"
+  },
+  "xq55-keyboard-v0.16.5-76": {
+    "en": "Swipe typing writes English short forms such as don't and I'm"
   }
 }
