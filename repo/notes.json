@@ -191,5 +191,8 @@
   },
   "xq55-docs-v10.2-85": {
     "en": "Custom sharing opens when you tap Share, saves your mail app along with the address and message, and lists only mail apps"
+  },
+  "xq55-browser-v5.16-49": {
+    "en": "A new settings screen that stays open and shows the value of each setting under its name"
   }
 }
