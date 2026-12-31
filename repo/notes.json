@@ -83,5 +83,11 @@
   },
   "xq55-calendar-v3.7.0-62": {
     "en": "You can set up to five reminders for one event, and choose the date when a repeating event ends. If the app ever stops, it keeps a report on your device only: read it, share it or delete it from Settings, then About."
+  },
+  "xq55-website-v3.3.1-41": {
+    "en": "A tap on the app's icon takes you back to the article you were reading instead of the home page. If the app ever stops, you find a report of it under More: review it, then share it or delete it. Nothing is sent by itself."
+  },
+  "xq55-keyboard-v0.16.1-72": {
+    "en": "A password is not changed by two spaces, what is copied in a password field is not offered, and deleting a word removes all of it."
   }
 }
