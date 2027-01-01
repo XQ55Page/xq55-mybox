@@ -261,5 +261,8 @@
   },
   "xq55-file-manager-v1.21.0-46": {
     "en": "If there is not enough space to move a file to the recycle bin, the app asks whether to delete it forever, and deletes nothing without your approval"
+  },
+  "xq55-guard-v1.43-44": {
+    "en": "After the device restarts, the microphone is muted before the first unlock. It always opens for calls, so that an emergency call is never blocked"
   }
 }
