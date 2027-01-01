@@ -285,8 +285,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 45,
-      "versionName": "1.20.1",
+      "versionCode": 46,
+      "versionName": "1.21.0",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -298,14 +298,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 985304902,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.20.1-45/xq55-file-manager-1.20.1.apk",
-      "size": 50145312,
-      "sha256": "1aa37ca23b60a39c1d99d7a7276c1bbee48f3822f924b187c313080e380c9980",
-      "changelog": "Works when the device is completely full and tells you when there is no space, shows the recycle bin with its contents at once, and leaves no empty file behind when a copy is cut off",
-      "changelogAr": "يعمل التطبيق والجهاز ممتلئ تماما ويخبرك إذا لم تكف المساحة، وتظهر محتويات سلة المحذوفات مباشرة، ولا يبقى ملف فارغ إذا انقطع النسخ",
-      "updatedAt": "2027-01-01T18:46:50Z",
-      "release": "xq55-file-manager-v1.20.1-45",
+      "assetId": 985515599,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.21.0-46/xq55-file-manager-1.21.0.apk",
+      "size": 50161696,
+      "sha256": "24bc62ff8789315ba7078de4c02ec01f02c736cafec790bb1620484acf8d944a",
+      "changelog": "1.21.0 Asks whether to delete forever when a full device has no space for the recycle bin",
+      "changelogAr": "إذا لم تكف المساحة لنقل الملف إلى سلة المحذوفات، يسألك التطبيق عن حذفه نهائيا، ولا يحذف شيئا دون موافقتك",
+      "updatedAt": "2027-01-01T19:36:15Z",
+      "release": "xq55-file-manager-v1.21.0-46",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -619,8 +619,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 36,
-      "versionName": "1.13.1",
+      "versionCode": 37,
+      "versionName": "1.13.2",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -629,14 +629,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 983129396,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.13.1-36/xq55-news-1.13.1.apk",
-      "size": 7181726,
-      "sha256": "aa8e08b2a0b5e324bc88c7dbe71b1e6b34ab0d04ce43ed9481c948e94f0e2688",
-      "changelog": "With a refresh every few hours, opening the app no longer fetches the news. They come at their time only",
-      "changelogAr": "من اختار تحديث الأخبار كل مدة لا تتحدث أخباره عند فتح التطبيق، بل في موعدها فقط.",
-      "updatedAt": "2027-01-01T10:25:37Z",
-      "release": "xq55-news-v1.13.1-36",
+      "assetId": 985514838,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.13.2-37/xq55-news-1.13.2.apk",
+      "size": 7177630,
+      "sha256": "4fa895f83a036b9c0f4cd87c6ea4cbcf4ac1e89528f915fe2289ffac1262f89a",
+      "changelog": "Podcasts go on by themselves after a call or a lost connection, and the news of sites with a wrong encoding or wrong dates now show correctly",
+      "changelogAr": "البودكاست يكمل وحده بعد المكالمات وانقطاع الشبكة، والمصادر ذات الترميز أو التاريخ الخاطئ تظهر أخبارها صحيحة",
+      "updatedAt": "2027-01-01T19:36:11Z",
+      "release": "xq55-news-v1.13.2-37",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -822,5 +822,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T19:19:00Z"
+  "generatedAt": "2027-01-01T19:36:22Z"
 }

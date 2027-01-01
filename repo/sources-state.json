@@ -45,14 +45,14 @@
     "versionCode": 48
   },
   "XQ55Page/xq55-news": {
-    "sha": "b70b772387d1875c2f46ecbc850c919343c47641",
+    "sha": "cfd9eee30e9fd96e63040971da41413eacef47ca",
     "package": "com.xq55.news",
-    "versionCode": 36
+    "versionCode": 37
   },
   "XQ55Page/xq55-file-manager": {
-    "sha": "7cb141984c62a594df3948c1b453263a733b6ac1",
+    "sha": "ab10b07457ef2ab24f37c14dc6f02a9ef992e986",
     "package": "com.xq55.filemanager",
-    "versionCode": 45
+    "versionCode": 46
   },
   "XQ55Page/xq55-cleanlink": {
     "sha": "dad99fbbe82e4fed20c66bcd4de718228ffa98ee",
