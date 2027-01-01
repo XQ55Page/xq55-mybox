@@ -218,5 +218,8 @@
   },
   "xq55-news-v1.13.1-36": {
     "en": "With a refresh every few hours, opening the app no longer fetches the news. They come at their time only"
+  },
+  "xq55-file-manager-v1.20.0-44": {
+    "en": "Duplicates keeps your files apart from the files of apps such as WhatsApp, and selects those only when you ask, with a warning. Each file shows its full path, and the preview works for pictures and videos whose names have no ending"
   }
 }
