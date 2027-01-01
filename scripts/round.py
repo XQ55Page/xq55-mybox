@@ -128,16 +128,26 @@ def turned():
     return ok
 def unnamed():
     "every place to tap has a name for a screen reader"
-    assert fresh(); import xml.etree.ElementTree as E; x=ui(); bad=[]
-    for n in E.fromstring(x[x.index("<?xml"):]).iter("node"):
-        if n.get("clickable")=="true" and not any(m.get("text") or m.get("content-desc") for m in n.iter("node")): bad.append(n.get("bounds"))
-    print("  without a name:",bad); return not bad
+    import xml.etree.ElementTree as E; assert fresh(); seen=[]
+    for k in range(6):
+        x=ui(); bad=[n for n in E.fromstring(x[x.index("<?xml"):x.rindex(">")+1]).iter("node") if n.get("clickable")=="true" and n.get("package")==S and not any(m.get("text") or m.get("content-desc") for m in n.iter("node"))]
+        seen.append([(n.get("bounds"),n.get("class"),[m.get("class") for m in n.iter("node")]) for n in bad]); print("  look",k,seen[-1])
+        if bad: print("  around:",[(t,p) for t,p,_ in nodes(x)][:14])
+        if k: swipe(.75,.6,500)
+        time.sleep(1.5)
+    return not any(seen)
 def refused():
     "permission to install refused, later allowed, later taken away"
-    assert fresh(); sh(f"appops set {S} REQUEST_INSTALL_PACKAGES deny"); assert tap("XQ55 Click"); time.sleep(4)
+    assert fresh(); sh(f"appops set {S} REQUEST_INSTALL_PACKAGES deny"); time.sleep(2); launch(); time.sleep(5); assert tap("XQ55 Click"); time.sleep(4)
     pk=set(re.findall(r'package="([^"]+)"',ui())); print("  opened",pk); sh("input keyevent KEYCODE_BACK"); time.sleep(2); back=bool(card("XQ55 Click","Install"))
     sh(f"appops set {S} REQUEST_INSTALL_PACKAGES allow"); launch(); time.sleep(3); top(); ok=tap("XQ55 Click") and confirm_until(lambda:code(C)==apps[C]["versionCode"],90)
     return back and ok and S not in pk
+def behind():
+    "an app the store installed is open and updates by itself, and the person taps Install on another"
+    assert fresh(); sh(f"am force-stop {S}"); print(" ",adb("install","-i",S,"-g","old-click.apk").strip(),"click",code(C)); adb("logcat","-c")
+    sh(f"monkey -p {C} -c android.intent.category.LAUNCHER 1"); time.sleep(3); launch(); wait(40,lambda:"Install" in texts(ui()) or None); t=time.time()
+    assert tap("XQ55 News"); ok=confirm_until(lambda:code(N)==apps[N]["versionCode"],90); print(f"  News after {time.time()-t:.0f}s, Click now",code(C))
+    top(); own=code(C)==apps[C]["versionCode"] or (tap("XQ55 Click","Update") and confirm_until(lambda:code(C)==apps[C]["versionCode"],60)); return bool(ok and own)
 def rebooted():
     "the check for updates is still planned after a restart"
     jobs=lambda:len(re.findall(r"JOB .*"+re.escape(S),sh("dumpsys jobscheduler")))
@@ -148,5 +158,5 @@ def itself():
     gone=wait(90,lambda:sh(f"pidof {S}").strip()!=pid or None); time.sleep(3); print("  code",code(S),"pid",pid,"->",sh(f"pidof {S}").strip(),"screen",texts(ui())[:6]); return "closed in front" if gone else "stayed"
 print(sh("getprop ro.build.version.release"),adb("install","-g","store.apk"),"index click",apps[C]["versionCode"],apps[C]["apkUrl"])
 sh("settings put global window_animation_scale 0")
-for f in (gone_list,cut_network,stopped,killed,damaged,full,turned,refused,unnamed,rebooted,itself): scene(f)
+for f in (refused,unnamed,behind): scene(f)
 slow(None); print("RESULT",json.dumps(res,indent=1))
