@@ -302,7 +302,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.21.0-46/xq55-file-manager-1.21.0.apk",
       "size": 50161696,
       "sha256": "24bc62ff8789315ba7078de4c02ec01f02c736cafec790bb1620484acf8d944a",
-      "changelog": "1.21.0 Asks whether to delete forever when a full device has no space for the recycle bin",
+      "changelog": "If there is not enough space to move a file to the recycle bin, the app asks whether to delete it forever, and deletes nothing without your approval",
       "changelogAr": "إذا لم تكف المساحة لنقل الملف إلى سلة المحذوفات، يسألك التطبيق عن حذفه نهائيا، ولا يحذف شيئا دون موافقتك",
       "updatedAt": "2027-01-01T19:36:15Z",
       "release": "xq55-file-manager-v1.21.0-46",
@@ -822,5 +822,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T19:36:22Z"
+  "generatedAt": "2027-01-01T19:38:33Z"
 }
