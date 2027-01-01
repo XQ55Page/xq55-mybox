@@ -213,6 +213,11 @@ object Installer {
             if (pkg == context.packageName) waitForOthers(pkg)
             installLock.withLock {
                 currentCoroutineContext().ensureActive()
+                if (pkg == context.packageName && storeVisible && !isWanted(pkg)) {
+                    XLog.i("$pkg is in front, updated later")
+                    set(pkg, null) // its file stays for the next check, or for the Update button
+                    return
+                }
                 set(pkg, TaskState.Installing)
                 targets[pkg] = app.versionCode
                 val done = CompletableDeferred<Unit>().also { finished[pkg] = it }
@@ -320,6 +325,9 @@ object Installer {
 
     /** True when the person asked for [pkg], even if its update had begun by itself. */
     internal fun isWanted(pkg: String): Boolean = running[pkg]?.byUser == true
+
+    /** The store is on the screen. Its own update closes it, so one that runs by itself waits for another time. */
+    @Volatile internal var storeVisible = false
 
     /** The store went to the back, usually because a confirmation opened over it. */
     fun onStorePaused() { visits++ }

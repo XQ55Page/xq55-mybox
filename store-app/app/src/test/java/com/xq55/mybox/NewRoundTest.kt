@@ -8,6 +8,8 @@ import android.system.OsConstants
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -126,6 +128,27 @@ class NewRoundTest {
         assertEquals(1, sessions(pkg).size)
         installed(pkg)
         waitFor("over") { pkg !in Installer.tasks.value }
+    }
+
+    /** Installing the store closes it: not while the person is looking at it, unless they ask. */
+    @Test fun theStoreDoesNotCloseItselfInFront() {
+        val own = context.packageName
+        Installer.storeVisible = true
+        try {
+            runBlocking { withTimeout(8_000) { Installer.downloadAndInstall(context, app(own), byUser = false) } }
+            assertEquals(emptyList<Int>(), sessions(own))
+            assertEquals(null, Installer.tasks.value[own])
+            assertTrue(File(context.cacheDir, "$own.apk").exists())
+            Installer.start(context, app(own))
+            waitFor("installing when asked") { sessions(own).isNotEmpty() }
+            installed(own)
+            waitFor("over") { own !in Installer.tasks.value }
+        } finally {
+            Installer.storeVisible = false
+        }
+        automatic(own)
+        installed(own)
+        waitFor("over") { own !in Installer.tasks.value }
     }
 
     @Test fun anAutomaticUpdateIsLeftAloneWhenNobodyWaits() {

@@ -25,6 +25,7 @@ jobs:
         run: |
           mkdir -p ~/.gradle/init.d && cp builders/maven-mirror.gradle ~/.gradle/init.d/
           cd ${{ matrix.code }} && chmod +x gradlew && STORE_BRANCH=main ./gradlew assembleDebug --no-daemon -q && cp app/build/outputs/apk/debug/app-debug.apk ../store.apk
+      - run: curl -sSLfo old-store.apk https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.54/xq55-mybox.apk && ls -l *.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}

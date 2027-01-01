@@ -120,6 +120,16 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        Installer.storeVisible = true
+    }
+
+    override fun onStop() {
+        Installer.storeVisible = false
+        super.onStop()
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putStringArrayList(HELD, ArrayList(heldNames))

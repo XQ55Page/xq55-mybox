@@ -29,20 +29,22 @@ def net(on):
     time.sleep(6 if on else 2)
 def slow(rate):
     dev=host("ip route show default | awk '{print $5}' | head -1")
-    host(f"sudo tc qdisc del dev {dev} ingress")
-    if rate: print("slow",host(f"sudo tc qdisc add dev {dev} handle ffff: ingress && sudo tc filter add dev {dev} parent ffff: protocol ip prio 1 u32 match ip src 0.0.0.0/0 police rate {rate} burst 200k drop flowid :1"))
+    host(f"sudo tc qdisc add dev {dev} clsact; sudo tc filter del dev {dev} ingress")
+    if rate: print("  slow",rate,host(f"sudo tc filter add dev {dev} ingress protocol ip prio 1 u32 match u32 0 0 police rate {rate} burst 200k drop flowid :1"))
+def swipe(a,b,ms):
+    w,h=map(int,re.findall(r"(\d+)x(\d+)",sh("wm size"))[-1]); sh(f"input swipe {w//2} {int(h*a)} {w//2} {int(h*b)} {ms}")
 def card(name,button):
     """The place of [button] on the card of [name], scrolling down to find it."""
-    for _ in range(6):
+    for _ in range(9):
         on=False; x=ui()
         for t,p,_ in nodes(x):
             if t==name: on=True
             elif t.startswith("XQ55 "): on=False
             elif on and t==button: return p
         if "packageinstaller" in x: return None
-        sh("input swipe 500 1500 500 700 500"); time.sleep(1)
+        swipe(.75,.35,500); time.sleep(1)
 def top():
-    for _ in range(4): sh("input swipe 500 700 500 1700 200")
+    for _ in range(5): swipe(.35,.85,200)
 def fresh():
     slow(None); net(True)
     for p in (C,N,F): adb("uninstall",p)
@@ -138,9 +140,13 @@ def refused():
     return back and ok and S not in pk
 def rebooted():
     "the check for updates is still planned after a restart"
-    jobs=lambda:len(re.findall(r"JOB #\S*.*"+re.escape(S),sh("dumpsys jobscheduler")))
+    jobs=lambda:len(re.findall(r"JOB .*"+re.escape(S),sh("dumpsys jobscheduler")))
     a=jobs(); adb("reboot"); time.sleep(5); adb("wait-for-device",t=180); wait(180,lambda:sh("getprop sys.boot_completed").strip()=="1" or None); time.sleep(20); b=jobs(); print("  planned",a,"->",b); return a>0 and b>0
+def itself():
+    "the store 1.0.54 as published, open in front: does its own update close it?"
+    adb("uninstall",S); print(" ",adb("install","-g","old-store.apk").strip()); sh(f"appops set {S} REQUEST_INSTALL_PACKAGES allow"); adb("logcat","-c"); launch(); time.sleep(5); pid=sh(f"pidof {S}").strip()
+    gone=wait(90,lambda:sh(f"pidof {S}").strip()!=pid or None); time.sleep(3); print("  code",code(S),"pid",pid,"->",sh(f"pidof {S}").strip(),"screen",texts(ui())[:6]); return "closed in front" if gone else "stayed"
 print(sh("getprop ro.build.version.release"),adb("install","-g","store.apk"),"index click",apps[C]["versionCode"],apps[C]["apkUrl"])
 sh("settings put global window_animation_scale 0")
-for f in (gone_list,cut_network,stopped,killed,damaged,full,turned,refused,unnamed,rebooted): scene(f)
+for f in (gone_list,cut_network,stopped,killed,damaged,full,turned,refused,unnamed,rebooted,itself): scene(f)
 slow(None); print("RESULT",json.dumps(res,indent=1))
