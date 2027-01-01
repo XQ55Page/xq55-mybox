@@ -278,8 +278,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 44,
-      "versionName": "1.20.0",
+      "versionCode": 45,
+      "versionName": "1.20.1",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -291,14 +291,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 984751983,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.20.0-44/xq55-file-manager-1.20.0.apk",
+      "assetId": 985304902,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.20.1-45/xq55-file-manager-1.20.1.apk",
       "size": 50145312,
-      "sha256": "40c0f9db4ad8d4dd45cb9925301cd6208ec0191b43bfb18740a50d27e43cc66f",
-      "changelog": "Duplicates keeps your files apart from the files of apps such as WhatsApp, and selects those only when you ask, with a warning. Each file shows its full path, and the preview works for pictures and videos whose names have no ending",
-      "changelogAr": "المكررات تفصل ملفاتك عن ملفات التطبيقات مثل واتساب ولا تحددها إلا بطلبك ومع تنبيه، ويظهر مسار كل ملف كاملا، وتعمل معاينة الصور والمقاطع التي لا امتداد لها",
-      "updatedAt": "2027-01-01T16:40:38Z",
-      "release": "xq55-file-manager-v1.20.0-44",
+      "sha256": "1aa37ca23b60a39c1d99d7a7276c1bbee48f3822f924b187c313080e380c9980",
+      "changelog": "1.20.1 Marks wait for space without stopping the next ones, and a clear answer when settings are restored",
+      "changelogAr": "تنتقل العلامات مع ملفاتها بعد توفر المساحة، وتظهر رسالة واضحة إذا امتلأ الجهاز أثناء استعادة الإعدادات",
+      "updatedAt": "2027-01-01T18:46:50Z",
+      "release": "xq55-file-manager-v1.20.1-45",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -815,5 +815,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T18:37:31Z"
+  "generatedAt": "2027-01-01T18:47:05Z"
 }
