@@ -215,5 +215,8 @@
   },
   "xq55-news-v1.13-35": {
     "en": "Swipe between your sources, each list keeps its own place, the bars make room for the news while you scroll, and the large Arabic sites are now in the ready list, with Al-Ain, Al Bayan and Youm7"
+  },
+  "xq55-news-v1.13.1-36": {
+    "en": "With a refresh every few hours, opening the app no longer fetches the news. They come at their time only"
   }
 }
