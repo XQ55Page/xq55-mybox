@@ -238,5 +238,9 @@
   },
   "xq55-keyboard-v0.16.8-80": {
     "en": "Restarting the same field no longer corrects again a word you had undone, and a change of the device clock does not reveal a copied password"
+  },
+  "xq55-file-manager-v1.20.1-45": {
+    "en": "Works when the device is completely full and tells you when there is no space, shows the recycle bin with its contents at once, and leaves no empty file behind when a copy is cut off",
+    "ar": "يعمل التطبيق والجهاز ممتلئ تماما ويخبرك إذا لم تكف المساحة، وتظهر محتويات سلة المحذوفات مباشرة، ولا يبقى ملف فارغ إذا انقطع النسخ"
   }
 }
