@@ -295,7 +295,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.20.0-44/xq55-file-manager-1.20.0.apk",
       "size": 50145312,
       "sha256": "40c0f9db4ad8d4dd45cb9925301cd6208ec0191b43bfb18740a50d27e43cc66f",
-      "changelog": "1.20.0 Duplicates: files of apps apart, whole paths, and pictures without an ending",
+      "changelog": "Duplicates keeps your files apart from the files of apps such as WhatsApp, and selects those only when you ask, with a warning. Each file shows its full path, and the preview works for pictures and videos whose names have no ending",
       "changelogAr": "المكررات تفصل ملفاتك عن ملفات التطبيقات مثل واتساب ولا تحددها إلا بطلبك ومع تنبيه، ويظهر مسار كل ملف كاملا، وتعمل معاينة الصور والمقاطع التي لا امتداد لها",
       "updatedAt": "2027-01-01T16:40:38Z",
       "release": "xq55-file-manager-v1.20.0-44",
@@ -815,5 +815,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T16:40:43Z"
+  "generatedAt": "2027-01-01T16:58:03Z"
 }
