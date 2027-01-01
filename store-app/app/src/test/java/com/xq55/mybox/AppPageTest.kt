@@ -173,6 +173,22 @@ class AppPageTest {
         rule.onNodeWithText("Small text").assertDoesNotExist()
     }
 
+    /** Back is pressed by mistake: to hide the keyboard, for one. Cancel is the way to drop a note. */
+    @Test fun backKeepsWhatWasWrittenAndCancelDropsIt() {
+        open(null)
+        fun start() { rule.onNodeWithText("Quick note").performScrollTo().performClick(); rule.waitForIdle() }
+        start()
+        rule.onNodeWithText("Your note").performTextInput("Half a note 🙂")
+        rule.runOnUiThread { @Suppress("DEPRECATION") ShadowDialog.getLatestDialog().onBackPressed() }
+        rule.waitForIdle()
+        rule.onNodeWithText("Half a note 🙂").assertDoesNotExist()
+        start()
+        rule.onNodeWithText("Half a note 🙂").assertIsDisplayed()
+        rule.onNodeWithText("Cancel").performScrollTo().performClick()
+        start()
+        rule.onNodeWithText("Half a note 🙂").assertDoesNotExist()
+    }
+
     @Test fun aNoteThatFailedAfterClosingIsStillThere() {
         val site = FakeSite(500, """{"code":"xq55x_send"}""")
         answered(site, "en", "Quick note")

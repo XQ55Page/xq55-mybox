@@ -45,7 +45,7 @@ object QuickNote {
 
     internal var connect: (URL) -> HttpURLConnection = { it.openConnection() as HttpURLConnection }
 
-    /** What was sent last and has not arrived yet, to give it back if it fails after its dialog was closed. */
+    /** What was written and has not arrived: sent and on its way, or left with Back. The next dialog about [app] starts with it. */
     class Draft(val app: String, val note: String, val email: String)
     private var draft: Draft? = null
     private var closed = false
@@ -60,6 +60,15 @@ object QuickNote {
         closed = current.value == NoteState.SENDING
         if (!closed) draft = null
         writeAgain()
+    }
+
+    /** Back was pressed, which is easily done by mistake: what was written stays for the next time, while the store runs. */
+    @Synchronized
+    fun leave(app: String, note: String, email: String) {
+        if (current.value != NoteState.SENDING && current.value != NoteState.SENT && note.isNotBlank()) {
+            draft = Draft(app, note, email)
+            writeAgain()
+        } else close()
     }
 
     @Synchronized

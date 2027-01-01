@@ -11,6 +11,8 @@ import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.SystemClock
+import android.system.ErrnoException
+import android.system.OsConstants
 import androidx.annotation.StringRes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -46,6 +48,9 @@ class VerificationException(reason: String) : Exception(reason)
 /** The phone has no room for the download and its install. */
 class NoSpaceException : Exception("not enough free space")
 
+/** The file is no longer at its address: the store has released a newer one since its list was read. */
+class GoneException(code: Int) : IOException("HTTP $code")
+
 /** Download progress (0..1) or installing state, keyed by package name. */
 sealed interface TaskState {
     data class Downloading(val progress: Float) : TaskState
@@ -59,6 +64,9 @@ object Installer {
     private const val CONNECT_TIMEOUT_MS = 20_000
     private const val READ_TIMEOUT_MS = 60_000
     private const val MAX_REDIRECTS = 5
+    private const val MAX_CAUSES = 10
+    /** How Android words a full phone when it gives no error number. */
+    private val FULL_WORDS = listOf("ENOSPC", "No space left", "Failed to allocate", "not enough space")
     private const val HTTP_OK = 200
     private val HTTP_REDIRECT = 300..399
     private const val BUFFER_BYTES = 64 * 1024
@@ -70,6 +78,8 @@ object Installer {
     private const val RESUME_SETTLE_MS = 10_000L
     /** How long an automatic update waits for its app to be left, before the next check tries again. */
     private const val UNUSED_TIMEOUT_MS = 60_000L
+    /** An automatic update that is not waiting for its app is over by then. */
+    private const val INSTALL_GRACE_MS = 3_000L
 
     /**
      * SHA-256 of the store's signing certificate. Every app in the store is re-signed with
@@ -138,6 +148,9 @@ object Installer {
     /** [download], replaced in tests, which have no signed APK. */
     internal var fetchApk: suspend (Context, StoreApp) -> File = ::download
 
+    /** What the store lists for an app now, when that is another file. Replaced in tests. */
+    internal var relist: suspend (Context, StoreApp) -> StoreApp? = StoreRepository::relisted
+
     internal fun set(pkg: String, state: TaskState?) = _tasks.update {
         if (state == null) it - pkg else it + (pkg to state)
     }
@@ -184,18 +197,36 @@ object Installer {
         }
     }
 
-    private suspend fun run(context: Context, app: StoreApp) {
-        val pkg = app.packageName
+    private suspend fun run(context: Context, listed: StoreApp) {
+        val pkg = listed.packageName
+        var app = listed
         try {
-            val apk = fetchApk(context, app)
+            val apk = try {
+                fetchApk(context, app)
+            } catch (e: GoneException) {
+                // The list on the screen is older than the last releases: take the file of now.
+                app = relist(context, app) ?: throw e
+                XLog.i("$pkg: ${listed.versionName} is gone, ${app.versionName} instead")
+                fetchApk(context, app)
+            }
             set(pkg, TaskState.Waiting)
             if (pkg == context.packageName) waitForOthers(pkg)
             installLock.withLock {
                 currentCoroutineContext().ensureActive()
+                if (pkg == context.packageName && storeVisible && !isWanted(pkg)) {
+                    XLog.i("$pkg is in front, updated later")
+                    set(pkg, null) // its file stays for the next check, or for the Update button
+                    return
+                }
                 set(pkg, TaskState.Installing)
                 targets[pkg] = app.versionCode
                 val done = CompletableDeferred<Unit>().also { finished[pkg] = it }
-                install(context, apk, pkg, running[pkg]?.byUser == true)
+                val byUser = isWanted(pkg)
+                install(context, apk, pkg, byUser)
+                if (!byUser && personWaitsFor(pkg, done)) {
+                    if (isWanted(pkg)) install(context, apk, pkg, byUser = true) // in place of the one that waits
+                    else release(context, pkg) // its file stays for the next check
+                }
                 // A confirmation can close without ever reporting back; don't hold the queue for it.
                 if (withTimeoutOrNull(CONFIRM_TIMEOUT_MS) { done.await() } == null) release(context, pkg)
                 finished.remove(pkg)
@@ -213,7 +244,7 @@ object Installer {
             fail(context, pkg, R.string.no_space)
         } catch (e: IOException) {
             XLog.w("install: $pkg download failed", e)
-            fail(context, pkg, R.string.download_failed)
+            fail(context, pkg, if (isFull(e)) R.string.no_space else R.string.download_failed)
         } catch (e: SecurityException) {
             XLog.w("install: $pkg session refused by the system", e)
             fail(context, pkg, R.string.install_error)
@@ -222,6 +253,21 @@ object Installer {
             XLog.w("install: $pkg failed (${e.javaClass.simpleName})", e)
             fail(context, pkg, R.string.install_error)
         }
+    }
+
+    /**
+     * True when the automatic update of [pkg] still waits for its app to be left, and the person
+     * has tapped Update, on it or on another app. People do not wait for what runs by itself.
+     */
+    private suspend fun personWaitsFor(pkg: String, done: CompletableDeferred<Unit>): Boolean {
+        if (Build.VERSION.SDK_INT < 34) return false // nothing waits there, see commitOnceUnused
+        if (withTimeoutOrNull(INSTALL_GRACE_MS) { done.await() } != null) return false
+        val end = SystemClock.elapsedRealtime() + UNUSED_TIMEOUT_MS
+        while (pkg !in awaitingUser && SystemClock.elapsedRealtime() < end) {
+            if (isWanted(pkg) || requested.values.any { it != pkg && _tasks.value[it] == TaskState.Waiting }) return true
+            if (withTimeoutOrNull(OTHERS_CHECK_MS) { done.await() } != null) return false
+        }
+        return false
     }
 
     /** Updating the store closes it, and with it every other download and install: its own turn is the last. */
@@ -279,6 +325,9 @@ object Installer {
 
     /** True when the person asked for [pkg], even if its update had begun by itself. */
     internal fun isWanted(pkg: String): Boolean = running[pkg]?.byUser == true
+
+    /** The store is on the screen. Its own update closes it, so one that runs by itself waits for another time. */
+    @Volatile internal var storeVisible = false
 
     /** The store went to the back, usually because a confirmation opened over it. */
     fun onStorePaused() { visits++ }
@@ -346,6 +395,12 @@ object Installer {
         if (size > 0 && free < 2 * size - have.coerceAtMost(size)) throw NoSpaceException()
     }
 
+    /** True when [e] says that the phone is full: while writing the download, or the system's copy of it. */
+    internal fun isFull(e: IOException): Boolean = generateSequence<Throwable>(e) { it.cause }.take(MAX_CAUSES).any {
+        (it is ErrnoException && it.errno == OsConstants.ENOSPC) ||
+            FULL_WORDS.any { words -> it.message?.contains(words, ignoreCase = true) == true }
+    }
+
     /** [fetch], tried again after each of [RETRY_WAITS_MS] when the connection is cut on the way. */
     private suspend fun fetchPatiently(app: StoreApp, out: File): String {
         for (wait in RETRY_WAITS_MS) {
@@ -354,6 +409,7 @@ object Installer {
             } catch (e: IOException) {
                 currentCoroutineContext().ensureActive() // cancelled, not cut
                 if (out.length() == 0L) throw e // nothing came at all: no connection
+                if (e is GoneException || isFull(e)) throw e // waiting does not help
                 XLog.w("install: ${app.packageName} download cut at ${out.length()}, continuing", e)
                 delay(wait)
             }
@@ -390,6 +446,7 @@ object Installer {
             }
             if (code != HTTP_OK && !(from > 0 && code == HttpURLConnection.HTTP_PARTIAL)) {
                 conn.disconnect()
+                if (code == HttpURLConnection.HTTP_NOT_FOUND || code == HttpURLConnection.HTTP_GONE) throw GoneException(code)
                 throw IOException("HTTP $code")
             }
             return conn

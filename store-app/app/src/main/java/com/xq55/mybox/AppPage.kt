@@ -187,9 +187,10 @@ private fun NoteDialog(app: StoreApp, onClose: () -> Unit) {
     var wrongEmail by rememberSaveable { mutableStateOf(false) }
     val sending = state == NoteState.SENDING
     val close = { QuickNote.close(); onClose() }
+    val leave = { QuickNote.leave(app.name, note.text.toString(), email.text.toString()); onClose() }
     LaunchedEffect(Unit) { QuickNote.prepare() }
     // A tap beside the dialog must not lose what was written.
-    Dialog(onDismissRequest = close, properties = DialogProperties(dismissOnClickOutside = false)) {
+    Dialog(onDismissRequest = leave, properties = DialogProperties(dismissOnClickOutside = false)) {
         // A dialog is a window of its own, which starts from the phone's language again.
         AppLanguage {
             val context = LocalContext.current
