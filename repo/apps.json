@@ -122,6 +122,47 @@
       }
     },
     {
+      "packageName": "com.xq55.cleanlink",
+      "versionCode": 3,
+      "versionName": "1.2",
+      "minSdk": 29,
+      "name": "XQ55 Clean Link",
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
+      "size": 0,
+      "about": {
+        "ar": "ينظف الروابط من علامات التتبع",
+        "en": "Removes tracking marks from links"
+      },
+      "available": false,
+      "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.cleanlink.png?v=789d6d25b2",
+      "page": {
+        "features": [
+          {
+            "ar": "ينظف روابط إنستقرام و X ويوتيوب وغيرها من علامات التتبع التي قد تدل على حسابك",
+            "en": "Cleans links of Instagram, X, YouTube and more from tracking marks that can point to your account"
+          },
+          {
+            "ar": "شارك الرابط إليه من أي تطبيق، فينسخه نظيفا لتلصقه",
+            "en": "Share a link to it from any app, and it copies the clean link for you to paste"
+          },
+          {
+            "ar": "يعمل دون إنترنت ودون أي صلاحية",
+            "en": "Works without internet and without any permission"
+          }
+        ],
+        "pictures": {
+          "ar": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.cleanlink-ar-1.webp?v=ed53e24187",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.cleanlink-ar-2.webp?v=0f7ea92306"
+          ],
+          "en": [
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.cleanlink-en-1.webp?v=594cd648ea",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.cleanlink-en-2.webp?v=f47247b976"
+          ]
+        }
+      }
+    },
+    {
       "packageName": "com.xq55.click",
       "versionCode": 48,
       "versionName": "5.12",
@@ -774,5 +815,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T10:52:12Z"
+  "generatedAt": "2027-01-01T15:14:54Z"
 }
