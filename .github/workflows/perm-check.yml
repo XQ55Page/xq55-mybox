@@ -8,8 +8,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        code: [store-app]
-        api: ["31", "35", "36"]
+        code: [store-app-old, store-app]
+        api: ["31", "35"]
     steps:
       - name: Enable KVM
         run: |

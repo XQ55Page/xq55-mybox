@@ -50,7 +50,11 @@ def fresh():
     for p in (C,N,F): adb("uninstall",p)
     sh(f"am force-stop {S}; pm clear {S}; appops set {S} REQUEST_INSTALL_PACKAGES allow"); sh(f"pm grant {S} android.permission.POST_NOTIFICATIONS")
     adb("logcat","-c"); launch()
-    return wait(60,lambda:"Install" in texts(ui()) or None)
+    ok=wait(60,lambda:"Install" in texts(ui()) or None)
+    if not ok:
+        x=ui(); print("  NOT READY",sorted(set(re.findall(r'package="([^"]+)"',x))),texts(x),"\n  dump:",sh("uiautomator dump /sdcard/u.xml").strip()[-200:],"\n  focus:",re.findall(r"mCurrentFocus=.*",sh("dumpsys window")),"\n  anr:",[l[:200] for l in adb("logcat","-d").splitlines() if "ANR in" in l][:4])
+        sh("input keyevent KEYCODE_HOME"); time.sleep(3); launch(); ok=wait(60,lambda:"Install" in texts(ui()) or None); print("  second try",ok)
+    return ok
 def confirm_until(done,t):
     end=time.time()+t
     while time.time()<end:
@@ -62,6 +66,10 @@ def confirm_until(done,t):
     print("  not done; screen",texts(ui())); return False
 def tap(name,button="Install"):
     p=card(name,button)
+    for _ in range(5): # the list may still be moving
+        q=card(name,button)
+        if q==p: break
+        p=q
     if not p: print("  no",button,"for",name,texts(ui())); return False
     sh(f"input tap {p[0]} {p[1]}"); return True
 def part(p): # bytes of the download so far
@@ -158,5 +166,5 @@ def itself():
     gone=wait(90,lambda:sh(f"pidof {S}").strip()!=pid or None); time.sleep(3); print("  code",code(S),"pid",pid,"->",sh(f"pidof {S}").strip(),"screen",texts(ui())[:6]); return "closed in front" if gone else "stayed"
 print(sh("getprop ro.build.version.release"),adb("install","-g","store.apk"),"index click",apps[C]["versionCode"],apps[C]["apkUrl"])
 sh("settings put global window_animation_scale 0")
-for f in (refused,unnamed,behind): scene(f)
+for f in (refused,behind,turned): scene(f)
 slow(None); print("RESULT",json.dumps(res,indent=1))
