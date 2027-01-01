@@ -388,7 +388,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.43-44/xq55-guard-1.43.apk",
       "size": 3450290,
       "sha256": "103200d7c69747bccb07ce3f1b0e8a64daa6fd3ef867ae96e1e72a0c22f211c5",
-      "changelog": "1.43: the mic is muted after a reboot, before the first unlock",
+      "changelog": "After the device restarts, the microphone is muted before the first unlock. It always opens for calls, so that an emergency call is never blocked",
       "changelogAr": "بعد إعادة تشغيل الجهاز يكتم المايك قبل أول فتح للقفل، ويفتح للمكالمات دائما حتى لا تمنع مكالمة الطوارئ",
       "updatedAt": "2027-01-01T22:30:39Z",
       "release": "xq55-guard-v1.43-44",
@@ -822,5 +822,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T22:30:50Z"
+  "generatedAt": "2027-01-01T22:31:51Z"
 }
