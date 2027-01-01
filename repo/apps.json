@@ -237,8 +237,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 42,
-      "versionName": "1.19.0",
+      "versionCode": 43,
+      "versionName": "1.19.1",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -250,14 +250,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 976448670,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.19.0-42/xq55-file-manager-1.19.0.apk",
+      "assetId": 983233809,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.19.1-43/xq55-file-manager-1.19.1.apk",
       "size": 50128928,
-      "sha256": "6d3ec995bc79bc6a54715378f3a1126c951616081a05002fd4cd6db6e4df40f0",
-      "changelog": "A report of the last crash that stays on your device, a question before locking the vault when it holds a file with unsaved changes, and a question before removing all the details of a picture",
-      "changelogAr": "تقرير عن آخر عطل يبقى على جهازك، وسؤال قبل قفل الخزنة إذا كان فيها ملف لم تحفظ تعديلاته، وسؤال قبل إزالة كل بيانات الصورة",
-      "updatedAt": "2026-12-31T06:41:19Z",
-      "release": "xq55-file-manager-v1.19.0-42",
+      "sha256": "b948522a79e21f55c3a7e5db0d6c827e8b5a0218e30938bc4cc007f59afc41b2",
+      "changelog": "1.19.1 Duplicates: no empty downloads, and compared once more before they are deleted",
+      "changelogAr": "لا تظهر التنزيلات غير المكتملة مكررات بعد الآن، وتقارن المكررات مرة أخرى قبل حذفها، ويظهر حجم الصورة الصحيح بعد تعديل بياناتها",
+      "updatedAt": "2027-01-01T10:52:05Z",
+      "release": "xq55-file-manager-v1.19.1-43",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -774,5 +774,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T10:25:44Z"
+  "generatedAt": "2027-01-01T10:52:12Z"
 }
