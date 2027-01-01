@@ -123,17 +123,23 @@
     },
     {
       "packageName": "com.xq55.cleanlink",
-      "versionCode": 3,
-      "versionName": "1.2",
-      "minSdk": 29,
+      "versionCode": 6,
+      "versionName": "1.2.3",
       "name": "XQ55 Clean Link",
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
-      "size": 0,
+      "minSdk": 29,
+      "permissions": [],
+      "assetId": 985438643,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-cleanlink-v1.2.3-6/xq55-cleanlink-1.2.3.apk",
+      "size": 1923462,
+      "sha256": "033d71d52c0d9bae1ce2335a237af40c9484a1b178484d3e5957bb456ea50867",
+      "changelog": "First release: share a link to the app from any app, and it copies the link without tracking marks. Works offline and without any permission",
+      "changelogAr": "الإصدار الأول: شارك الرابط إلى التطبيق من أي تطبيق، فينسخه دون علامات التتبع. يعمل دون إنترنت ودون أي صلاحية",
+      "updatedAt": "2027-01-01T19:18:52Z",
+      "release": "xq55-cleanlink-v1.2.3-6",
       "about": {
         "ar": "ينظف الروابط من علامات التتبع",
         "en": "Removes tracking marks from links"
       },
-      "available": false,
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.cleanlink.png?v=789d6d25b2",
       "page": {
         "features": [
@@ -150,6 +156,7 @@
             "en": "Works without internet and without any permission"
           }
         ],
+        "access": [],
         "pictures": {
           "ar": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.cleanlink-ar-1.webp?v=ed53e24187",
@@ -815,5 +822,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T18:55:23Z"
+  "generatedAt": "2027-01-01T19:19:00Z"
 }

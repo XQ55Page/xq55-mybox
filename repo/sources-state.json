@@ -53,5 +53,10 @@
     "sha": "7cb141984c62a594df3948c1b453263a733b6ac1",
     "package": "com.xq55.filemanager",
     "versionCode": 45
+  },
+  "XQ55Page/xq55-cleanlink": {
+    "sha": "dad99fbbe82e4fed20c66bcd4de718228ffa98ee",
+    "package": "com.xq55.cleanlink",
+    "versionCode": 6
   }
 }
