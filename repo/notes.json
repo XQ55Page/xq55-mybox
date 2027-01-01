@@ -225,5 +225,18 @@
   "xq55-cleanlink-v1.2.2-5": {
     "en": "First release: share a link to the app from any app, and it copies the link without tracking marks. Works offline and without any permission",
     "ar": "الإصدار الأول: شارك الرابط إلى التطبيق من أي تطبيق، فينسخه دون علامات التتبع. يعمل دون إنترنت ودون أي صلاحية"
+  },
+  "xq55-browser-v5.17-50": {
+    "en": "Links to sign in, reset a password or pay open as they were sent, and other fixes"
+  },
+  "xq55-click-v5.13-49": {
+    "en": "A building number, time or date in a text no longer mixes with the phone number when you paste or select it. A number with a 0 after the country code is accepted, and so are several numbers with a line or a comma between them",
+    "ar": "رقم المبنى والوقت والتاريخ في النص لا تختلط برقم الهاتف عند اللصق أو التحديد، ويقبل لصق رقم فيه 0 بعد رمز الدولة، وأكثر من رقم بينها سطر أو فاصلة"
+  },
+  "xq55-docs-v10.3-86": {
+    "en": "Hidden layers stay hidden and the chapter list stays after you edit pages or merge files, and pictures of other pages no longer stay in a page taken out of an old file"
+  },
+  "xq55-keyboard-v0.16.8-80": {
+    "en": "Restarting the same field no longer corrects again a word you had undone, and a change of the device clock does not reveal a copied password"
   }
 }
