@@ -571,8 +571,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 34,
-      "versionName": "1.12.2",
+      "versionCode": 35,
+      "versionName": "1.13",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -581,14 +581,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 980753708,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.12.2-34/xq55-news-1.12.2.apk",
-      "size": 7169438,
-      "sha256": "772fdece79608c63f68a65633e1cd9587620395258e427b6488f46346f971f41",
-      "changelog": "Podcasts now show their own pictures instead of colored letters, in the Podcasts tab and on the page of each episode",
-      "changelogAr": "صور برامج البودكاست تظهر بدل الحروف الملونة، في التبويب وفي صفحة الحلقة.",
-      "updatedAt": "2026-12-31T23:31:51Z",
-      "release": "xq55-news-v1.12.2-34",
+      "assetId": 982659274,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.13-35/xq55-news-1.13.apk",
+      "size": 7181726,
+      "sha256": "5b94460b29c0b7058835b3d9453f124464af7f831920bd815834dbef2a67dab3",
+      "changelog": "Swipe between your sources, each list keeps its own place, the bars make room for the news while you scroll, and the large Arabic sites are now in the ready list, with Al-Ain, Al Bayan and Youm7",
+      "changelogAr": "السحب يمينا ويسارا بين المصادر، ولكل قائمة مكانها، ومساحة أكبر للأخبار، والمواقع العربية الكبيرة ظاهرة في القائمة الجاهزة ومعها العين الإخبارية والبيان واليوم السابع.",
+      "updatedAt": "2027-01-01T08:24:33Z",
+      "release": "xq55-news-v1.13-35",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -774,5 +774,5 @@
       }
     }
   ],
-  "generatedAt": "2026-12-31T23:31:59Z"
+  "generatedAt": "2027-01-01T08:24:37Z"
 }
