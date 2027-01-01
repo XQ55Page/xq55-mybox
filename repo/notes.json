@@ -254,5 +254,9 @@
   },
   "xq55-website-v3.3.3-43": {
     "en": "Search finds a word pasted from another app, one written with diacritics, and one joined to a number. Two quick taps open an article once. Related topics and tags always show at the end of an article when you are online"
+  },
+  "xq55-news-v1.13.2-37": {
+    "ar": "البودكاست يكمل وحده بعد المكالمات وانقطاع الشبكة، والمصادر ذات الترميز أو التاريخ الخاطئ تظهر أخبارها صحيحة",
+    "en": "Podcasts go on by themselves after a call or a lost connection, and the news of sites with a wrong encoding or wrong dates now show correctly"
   }
 }
