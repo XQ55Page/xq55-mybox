@@ -42,6 +42,7 @@ class BetterUpdatesTest {
         assertEquals(R.string.no_space, why(PackageInstaller.STATUS_FAILURE_STORAGE))
         assertEquals(R.string.install_conflict, why(PackageInstaller.STATUS_FAILURE_CONFLICT))
         assertEquals(R.string.install_failed, why(PackageInstaller.STATUS_FAILURE))
+        Settings.setLanguage(ctx, "en") // another test may have left Arabic
         Installer.onResult(ctx, "com.xq55.a", null, PackageInstaller.STATUS_FAILURE, "INSTALL_FAILED_X")
         assertEquals(TaskState.Failed("Install failed, code 1"), Installer.tasks.value["com.xq55.a"])
     }

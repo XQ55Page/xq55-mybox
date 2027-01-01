@@ -77,5 +77,149 @@
   },
   "xq55-system-info-v5.1-44": {
     "en": "Fixes the 5G answer on phones that were said not to support it although they do, such as HONOR 200 Pro, and the network type now names 5G that runs over a 4G tower. A crash report stays on your phone, and you can share it from Settings if you want."
+  },
+  "xq55-docs-v9.9-82": {
+    "en": "A highlighter and pen screen for PDF pages, with an eraser and undo, and the app icon takes you back to the open file without losing your work"
+  },
+  "xq55-calendar-v3.7.0-62": {
+    "en": "You can set up to five reminders for one event, and choose the date when a repeating event ends. If the app ever stops, it keeps a report on your device only: read it, share it or delete it from Settings, then About."
+  },
+  "xq55-website-v3.3.1-41": {
+    "en": "A tap on the app's icon takes you back to the article you were reading instead of the home page. If the app ever stops, you find a report of it under More: review it, then share it or delete it. Nothing is sent by itself."
+  },
+  "xq55-keyboard-v0.16.1-72": {
+    "en": "A password is not changed by two spaces, what is copied in a password field is not offered, and deleting a word removes all of it."
+  },
+  "xq55-launcher-v14.5-136": {
+    "en": "Removes the choice where a tap opens the first app of a folder. A tap on a folder always opens the folder, as before."
+  },
+  "xq55-system-info-v5.2-45": {
+    "en": "Fixes after a check of the whole app, among them Wi-Fi 7 support, which was shown as \"No\" while Wi-Fi was off, the results of the parts check, which were lost in the background, and the USB speed test file, which was left behind."
+  },
+  "xq55-website-v3.3.2-42": {
+    "en": "Every alert and every link opens its own article; the second one sometimes showed the article before it. The search word and the open page stay after you change the text size or come back to the app. If your device is full, pictures still show, and the app tells you when an article could not be saved."
+  },
+  "xq55-file-manager-v1.17.6-38": {
+    "en": "A RAR archive of several parts shows and extracts all of its files; it used to show only those of the part you opened, without a warning. The app tells you when a part is missing, and checking the password of a large archive is faster."
+  },
+  "xq55-browser-v5.13-46": {
+    "en": "Links opened from other apps leave no trace in the recent apps, and leaving or clearing removes every site name at once"
+  },
+  "xq55-file-manager-v1.17.7-39": {
+    "en": "Fixes the app closing when files are compressed on Android 11, 12 and 13, and also when a file is turned into a folder of files"
+  },
+  "xq55-docs-v10.0-83": {
+    "en": "Work you have not saved comes back if Android closes the app, what you remove from forms does not stay in the file, and there is a button to share the crash report"
+  },
+  "xq55-launcher-v14.6-137": {
+    "en": "Fixes a shortcut or widget being lost when an app is deleted while you add to a folder or group widgets. The backup no longer holds pictures of apps that are gone. When storage is full, your current icons stay."
+  },
+  "xq55-guard-v1.40-41": {
+    "en": "The microphone is muted at once if you turn off the accessibility service inside an app you allowed, the failure message appears when you come back to the app, and no file of the app moves to a new device, with fixes in the apps page, the log and the crash report"
+  },
+  "xq55-click-v5.11-47": {
+    "en": "The crash report is kept on your device only; you see it in Settings and share it or delete it. Selecting a long row of digits no longer delays the window from opening."
+  },
+  "xq55-calendar-v3.7.1-63": {
+    "en": "Nothing changes in the app."
+  },
+  "xq55-calendar-v3.7.2-64": {
+    "en": "The tasks calendar you chose in Settings stays chosen if you change its name in Google Calendar or move to another device. A task you wrote but did not add is still there when you open Tasks again."
+  },
+  "xq55-file-manager-v1.18.0-40": {
+    "en": "A clear message when any part of an archive is missing, a fix for the app closing when you take long to choose the folder to extract to, and the app's data moves to a new device only through the backup"
+  },
+  "xq55-guard-v1.41-42": {
+    "en": "Clearing the log also clears the last use of the camera and microphone from the apps page"
+  },
+  "xq55-keyboard-v0.16.3-74": {
+    "en": "The keyboard no longer stops when it is very narrow, as in split screen"
+  },
+  "xq55-launcher-v14.7-138": {
+    "en": "A folder with a disabled app keeps its name and place when you take its other apps out, and the app returns to it once enabled. No empty square is left in place of a widget if its app is deleted while you move an icon. The launcher no longer stops when you cancel uninstalling an app on a device that does not allow it."
+  },
+  "xq55-news-v1.9.1-29": {
+    "en": "Fixes the player in the notifications stopping when you move to another podcast, exporting sources over an old file, the app closing when the files app fails, late search answers, returning to your place when you open the app from its icon, and how fast the widget appears"
+  },
+  "xq55-system-info-v5.3-46": {
+    "en": "Guided check of a used phone, step by step, tests of the camera and microphone without a permission, a comparison of any two phones, a backup in a file, and a home screen widget"
+  },
+  "xq55-news-v1.10-30": {
+    "en": "Podcasts have their own tab with Continue listening, your shows and the new episodes, and a search just for episodes. Search in the news is now a button at the top of its page. If you do not want the tab, turn it off in Settings."
+  },
+  "xq55-keyboard-v0.16.4-75": {
+    "en": "Fixes from a full check of the keyboard, among them fast typing with two fingers and verification codes in separate boxes"
+  },
+  "xq55-docs-v10.1-84": {
+    "en": "A page you take out of most files no longer carries the pictures of the other pages, and the same when you split a file or delete pages"
+  },
+  "xq55-keyboard-v0.16.5-76": {
+    "en": "Swipe typing writes English short forms such as don't and I'm"
+  },
+  "xq55-file-manager-v1.18.1-41": {
+    "en": "Fixes after a full check: cancelling leaves no empty or partial file, one damaged file no longer stops copying the rest, the editor's text comes back if Android closes the app in the background, a copy you edited is not deleted with the duplicates, and deleting a picture's details includes the video attached to it"
+  },
+  "xq55-launcher-v14.8-139": {
+    "en": "Turning the device no longer closes a question or list that is open in Settings"
+  },
+  "xq55-browser-v5.14-47": {
+    "en": "A page left after sharing its link is cleared within minutes, even if Android pauses the app in the background"
+  },
+  "xq55-system-info-v5.4-47": {
+    "en": "Fixes the app saying that the phone cannot record 8K when its camera can, and the same for 4K, slow motion and RAW pictures"
+  },
+  "xq55-file-manager-v1.19.0-42": {
+    "en": "A report of the last crash that stays on your device, a question before locking the vault when it holds a file with unsaved changes, and a question before removing all the details of a picture"
+  },
+  "xq55-browser-v5.15-48": {
+    "en": "A new choice under Theme makes sites dark along with the dark theme"
+  },
+  "xq55-keyboard-v0.16.6-77": {
+    "en": "Suggestions offer English short forms such as don't when you type by touch"
+  },
+  "xq55-launcher-v14.9-140": {
+    "en": "An option in Settings to loop the home pages: after the last page comes the first, and before the first comes the last. It is off until you turn it on."
+  },
+  "xq55-news-v1.11-31": {
+    "en": "100% Arabic is one switch in Settings: the app and all English and Chinese news in Arabic, and Listen always reads in Arabic. Podcasts that publish a transcript can be heard in Arabic with the voice of your device. A new option starts reading when you open a story."
+  },
+  "xq55-launcher-v15.0-141": {
+    "en": "A fix for looping the home pages: touching the screen while they go around no longer sends you back to the page you came from"
+  },
+  "xq55-keyboard-v0.16.7-78": {
+    "en": "Space corrects dont to don't, and deleting after the correction brings back the word as you typed it"
+  },
+  "xq55-docs-v10.2-85": {
+    "en": "Custom sharing opens when you tap Share, saves your mail app along with the address and message, and lists only mail apps"
+  },
+  "xq55-browser-v5.16-49": {
+    "en": "A new settings screen that stays open and shows the value of each setting under its name"
+  },
+  "xq55-launcher-v15.1-142": {
+    "en": "The number of missed calls also shows on the Phone icon when the phone app sends them as messages. The long-press menu now keeps one width, with or without a notification."
+  },
+  "xq55-click-v5.12-48": {
+    "en": "A pasted local number of another country stays in the box until you change the country code, a pasted number replaces the one before it, and from a text with more than one number the first valid one is taken"
+  },
+  "xq55-launcher-v15.2-143": {
+    "en": "The number on an icon now goes up with every new message, even in apps whose notification shows only the last message, such as Google Messages. The count starts again when you open the messages or clear the notification."
+  },
+  "xq55-news-v1.12-32": {
+    "en": "Optional notifications of news from the sources and words you follow, and the Look section in Settings is now one card with a small picture for each color"
+  },
+  "xq55-news-v1.12.1-33": {
+    "en": "The podcast player no longer shakes when an episode starts or waits for its sound, and its place no longer jumps back"
+  },
+  "xq55-news-v1.12.2-34": {
+    "en": "Podcasts now show their own pictures instead of colored letters, in the Podcasts tab and on the page of each episode"
+  },
+  "xq55-news-v1.13-35": {
+    "en": "Swipe between your sources, each list keeps its own place, the bars make room for the news while you scroll, and the large Arabic sites are now in the ready list, with Al-Ain, Al Bayan and Youm7"
+  },
+  "xq55-news-v1.13.1-36": {
+    "en": "With a refresh every few hours, opening the app no longer fetches the news. They come at their time only"
+  },
+  "xq55-file-manager-v1.20.0-44": {
+    "en": "Duplicates keeps your files apart from the files of apps such as WhatsApp, and selects those only when you ask, with a warning. Each file shows its full path, and the preview works for pictures and videos whose names have no ending"
   }
 }

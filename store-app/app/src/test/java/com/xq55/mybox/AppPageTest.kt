@@ -160,6 +160,46 @@ class AppPageTest {
         waitFor(NoteState.SENT)
     }
 
+    /** Sending takes seconds, and the dialog can be closed meanwhile: its answer is not for the next note. */
+    @Test fun anAnswerAfterClosingIsNotForTheNextNote() {
+        val site = FakeSite()
+        answered(site, "en", "Quick note")
+        rule.onNodeWithText("Your note").performTextInput("Small text")
+        rule.onNodeWithText("Send").performScrollTo().performClick()
+        rule.onNodeWithText("Close").performScrollTo().performClick()
+        rule.waitUntil(15_000) { ShadowSystemClock.advanceBy(Duration.ofSeconds(1)); site.sent.size == 1 && QuickNote.state.value != NoteState.SENDING }
+        rule.onNodeWithText("Quick note").performScrollTo().performClick()
+        rule.onNodeWithText("Your note").assertIsDisplayed()
+        rule.onNodeWithText("Small text").assertDoesNotExist()
+    }
+
+    /** Back is pressed by mistake: to hide the keyboard, for one. Cancel is the way to drop a note. */
+    @Test fun backKeepsWhatWasWrittenAndCancelDropsIt() {
+        open(null)
+        fun start() { rule.onNodeWithText("Quick note").performScrollTo().performClick(); rule.waitForIdle() }
+        start()
+        rule.onNodeWithText("Your note").performTextInput("Half a note 🙂")
+        rule.runOnUiThread { @Suppress("DEPRECATION") ShadowDialog.getLatestDialog().onBackPressed() }
+        rule.waitForIdle()
+        rule.onNodeWithText("Half a note 🙂").assertDoesNotExist()
+        start()
+        rule.onNodeWithText("Half a note 🙂").assertIsDisplayed()
+        rule.onNodeWithText("Cancel").performScrollTo().performClick()
+        start()
+        rule.onNodeWithText("Half a note 🙂").assertDoesNotExist()
+    }
+
+    @Test fun aNoteThatFailedAfterClosingIsStillThere() {
+        val site = FakeSite(500, """{"code":"xq55x_send"}""")
+        answered(site, "en", "Quick note")
+        rule.onNodeWithText("Your note").performTextInput("Small text")
+        rule.onNodeWithText("Send").performScrollTo().performClick()
+        rule.onNodeWithText("Close").performScrollTo().performClick()
+        rule.waitUntil(15_000) { ShadowSystemClock.advanceBy(Duration.ofSeconds(1)); site.sent.size == 1 && QuickNote.state.value != NoteState.SENDING }
+        rule.onNodeWithText("Quick note").performScrollTo().performClick()
+        rule.onNodeWithText("Small text").assertExists()
+    }
+
     @Test fun otherAnswersAreNotTakenForSent() {
         for ((code, answer, state) in listOf(
             Triple(429, """{"code":"xq55x_limit"}""", NoteState.BUSY),

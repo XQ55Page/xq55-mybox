@@ -243,7 +243,7 @@ object Settings {
 
     /** [ctx] with its resources in the chosen language (Activity features still work through it). */
     fun localized(ctx: Context, lang: String = language(ctx).value): Context {
-        val locale = Locale(lang)
+        val locale = Locale.forLanguageTag("$lang-u-nu-latn") // numbers are 0-9 in Arabic too
         val conf = Configuration(ctx.resources.configuration).apply {
             setLocale(locale)
             setLayoutDirection(locale)

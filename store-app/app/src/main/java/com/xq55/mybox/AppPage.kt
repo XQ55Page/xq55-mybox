@@ -129,11 +129,15 @@ private fun PartTitle(title: String, @DrawableRes icon: Int, onCard: Boolean = f
     }
 }
 
+/** Arabic reads right to left even when its first word is Latin, as in "NFC: ..."; the rest goes by its first letter. */
+internal fun directionOf(text: String): TextDirection =
+    if (text.any { it in '\u0600'..'\u06FF' }) TextDirection.Rtl else TextDirection.Content
+
 @Composable
 private fun Point(text: String) {
     Text(
         text, Modifier.fillMaxWidth(), MaterialTheme.colorScheme.onSurface,
-        style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
+        style = MaterialTheme.typography.bodyMedium.copy(textDirection = directionOf(text)),
     )
 }
 
@@ -177,14 +181,16 @@ private fun Pictures(addresses: List<String>) {
 @Composable
 private fun NoteDialog(app: StoreApp, onClose: () -> Unit) {
     val state by QuickNote.state.collectAsStateWithLifecycle()
-    val note = rememberTextFieldState()
-    val email = rememberTextFieldState()
+    val draft = remember(app.name) { QuickNote.open(app.name) }
+    val note = rememberTextFieldState(draft?.note.orEmpty())
+    val email = rememberTextFieldState(draft?.email.orEmpty())
     var wrongEmail by rememberSaveable { mutableStateOf(false) }
     val sending = state == NoteState.SENDING
-    val close = { QuickNote.writeAgain(); onClose() }
+    val close = { QuickNote.close(); onClose() }
+    val leave = { QuickNote.leave(app.name, note.text.toString(), email.text.toString()); onClose() }
     LaunchedEffect(Unit) { QuickNote.prepare() }
     // A tap beside the dialog must not lose what was written.
-    Dialog(onDismissRequest = close, properties = DialogProperties(dismissOnClickOutside = false)) {
+    Dialog(onDismissRequest = leave, properties = DialogProperties(dismissOnClickOutside = false)) {
         // A dialog is a window of its own, which starts from the phone's language again.
         AppLanguage {
             val context = LocalContext.current

@@ -125,6 +125,26 @@ object StoreRepository {
         }
     }
 
+    /** What the store lists for [app] now, when its file is no longer the one [app] names; null when nothing newer is found. */
+    suspend fun relisted(context: Context, app: StoreApp): StoreApp? = withContext(Dispatchers.IO) {
+        for (address in listOf(BuildConfig.INDEX_URL, BuildConfig.FALLBACK_INDEX_URL)) {
+            try {
+                inPlaceOf(app, load(context, address))?.let { return@withContext it }
+            } catch (e: IOException) {
+                XLog.w("index: not reachable while looking for a newer ${app.packageName}", e)
+            } catch (e: JSONException) {
+                XLog.w("index: damaged while looking for a newer ${app.packageName}", e)
+            }
+        }
+        null
+    }
+
+    /** The entry of [now] to install in place of [app], whose file is gone. Never an older version. */
+    internal fun inPlaceOf(app: StoreApp, now: List<StoreApp>): StoreApp? = now.find {
+        it.packageName == app.packageName && it.available && it.apkUrl != app.apkUrl &&
+            it.versionCode >= app.versionCode && Build.VERSION.SDK_INT >= it.minSdk
+    }
+
     private suspend fun load(context: Context, address: String): List<StoreApp> {
         val json = withDeadline(LOAD_DEADLINE_MS) { download(address) }
         return parse(json).also { if (it.isNotEmpty()) saveIndex(context, json) }

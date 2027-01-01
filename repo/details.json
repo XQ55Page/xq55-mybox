@@ -302,12 +302,12 @@
         "en": "Shows the processor, memory, screen, cameras and battery"
       },
       {
-        "ar": "شهادة فحص للهاتف المستعمل في صورة واحدة",
-        "en": "An inspection certificate for a used phone, in one picture"
+        "ar": "فحص هاتف مستعمل خطوة بخطوة وشهادة فحصه في صورة",
+        "en": "A guided check of a used phone, and its certificate in one picture"
       },
       {
-        "ar": "يقارن جهازك بـ63 هاتفا",
-        "en": "Compares your phone with 63 others"
+        "ar": "يقارن جهازك بـ63 هاتفا، ويقارن أي هاتفين",
+        "en": "Compares your phone with 63 others, or any two phones"
       },
       {
         "ar": "يعمل دون إنترنت ولا يجمع أي معلومات",
@@ -320,7 +320,7 @@
         "en": "Basic phone state: to show the network type, never your number or calls"
       },
       "android.permission.NFC": {
-        "ar": "NFC: لمعرفة هل هو مشغل",
+        "ar": "تقنية NFC: لمعرفة هل هي مشغلة",
         "en": "NFC: to tell whether it is on"
       },
       "android.permission.BLUETOOTH": {
@@ -356,6 +356,10 @@
       "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK": {
         "ar": "تشغيل الصوت في الخلفية: لتستمر القراءة والدبلجة والبودكاست عند الخروج من التطبيق أو إطفاء الشاشة",
         "en": "Background audio: so reading, dubbing and podcasts go on when you leave the app or the screen is off"
+      },
+      "android.permission.POST_NOTIFICATIONS": {
+        "ar": "الإشعارات: لتنبيهك بأخبار المصادر والكلمات التي تتابعها، ولا يُطلب إلا إذا شغلتها",
+        "en": "Notifications: to tell you of news from the sources and words you follow, asked for only if you turn them on"
       }
     }
   },
@@ -372,6 +376,23 @@
       {
         "ar": "الحافظة والكلمات المتعلمة مشفرة في جهازك",
         "en": "The clipboard and learned words are encrypted on your device"
+      }
+    ],
+    "permissions": {}
+  },
+  "com.xq55.cleanlink": {
+    "features": [
+      {
+        "ar": "ينظف روابط إنستقرام و X ويوتيوب وغيرها من علامات التتبع التي قد تدل على حسابك",
+        "en": "Cleans links of Instagram, X, YouTube and more from tracking marks that can point to your account"
+      },
+      {
+        "ar": "شارك الرابط إليه من أي تطبيق، فينسخه نظيفا لتلصقه",
+        "en": "Share a link to it from any app, and it copies the clean link for you to paste"
+      },
+      {
+        "ar": "يعمل دون إنترنت ودون أي صلاحية",
+        "en": "Works without internet and without any permission"
       }
     ],
     "permissions": {}

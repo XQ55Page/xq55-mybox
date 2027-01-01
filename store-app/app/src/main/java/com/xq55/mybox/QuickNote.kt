@@ -45,8 +45,40 @@ object QuickNote {
 
     internal var connect: (URL) -> HttpURLConnection = { it.openConnection() as HttpURLConnection }
 
-    /** The dialog was closed or the note is being changed after a failure. */
-    fun writeAgain() {
+    /** What was written and has not arrived: sent and on its way, or left with Back. The next dialog about [app] starts with it. */
+    class Draft(val app: String, val note: String, val email: String)
+    private var draft: Draft? = null
+    private var closed = false
+
+    /** The dialog about [app] is open: what it starts with, when an earlier note about it did not arrive. */
+    @Synchronized
+    fun open(app: String): Draft? = draft?.takeIf { it.app == app }?.also { closed = false }
+
+    /** The dialog was closed. An answer that comes later is not for the next one. */
+    @Synchronized
+    fun close() {
+        closed = current.value == NoteState.SENDING
+        if (!closed) draft = null
+        writeAgain()
+    }
+
+    /** Back was pressed, which is easily done by mistake: what was written stays for the next time, while the store runs. */
+    @Synchronized
+    fun leave(app: String, note: String, email: String) {
+        if (current.value != NoteState.SENDING && current.value != NoteState.SENT && note.isNotBlank()) {
+            draft = Draft(app, note, email)
+            writeAgain()
+        } else close()
+    }
+
+    @Synchronized
+    private fun finish(result: NoteState) {
+        if (result == NoteState.SENT) draft = null
+        current.value = if (closed) NoteState.WRITING else result
+        closed = false
+    }
+
+    private fun writeAgain() {
         current.compareAndSet(NoteState.SENT, NoteState.WRITING)
         current.compareAndSet(NoteState.FAILED, NoteState.WRITING)
         current.compareAndSet(NoteState.BUSY, NoteState.WRITING)
@@ -67,8 +99,12 @@ object QuickNote {
     fun send(app: String, note: String, email: String, report: String): Job? {
         val before = current.value
         if (before == NoteState.SENDING || !current.compareAndSet(before, NoteState.SENDING)) return null
+        synchronized(this) {
+            draft = Draft(app, note, email)
+            closed = false
+        }
         return scope.launch {
-            current.value = try {
+            val result = try {
                 deliver(app, note, email, report)
             } catch (e: IOException) {
                 XLog.w("note: not sent, network", e)
@@ -77,6 +113,7 @@ object QuickNote {
                 XLog.w("note: not sent, unexpected answer", e)
                 NoteState.FAILED
             }
+            finish(result)
         }
     }
 
@@ -127,6 +164,8 @@ object QuickNote {
 
     internal fun resetForTest() {
         pass = null
+        draft = null
+        closed = false
         current.value = NoteState.WRITING
     }
 }
