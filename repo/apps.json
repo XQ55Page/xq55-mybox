@@ -370,8 +370,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 43,
-      "versionName": "1.42",
+      "versionCode": 44,
+      "versionName": "1.43",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -384,14 +384,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 985214725,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.42-43/xq55-guard-1.42.apk",
+      "assetId": 986241611,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.43-44/xq55-guard-1.43.apk",
       "size": 3450290,
-      "sha256": "611ec99034216f96f93954c328773d50bc5b20ce93c6a2f4525a82a520340b42",
-      "changelog": "An app allowed to use the microphone loses it behind the lock screen and when XQ55 Guard opens. Muting the microphone with the screen off works while constant protection is off, and the notification takes you back to the screen you left",
-      "changelogAr": "التطبيق المسموح له بالمايك يفقده خلف شاشة القفل وعند فتح XQ55 Guard، وكتم المايك مع إطفاء الشاشة يعمل والحماية الدائمة متوقفة، والإشعار يعيدك إلى الشاشة التي تركتها",
-      "updatedAt": "2027-01-01T18:26:01Z",
-      "release": "xq55-guard-v1.42-43",
+      "sha256": "103200d7c69747bccb07ce3f1b0e8a64daa6fd3ef867ae96e1e72a0c22f211c5",
+      "changelog": "1.43: the mic is muted after a reboot, before the first unlock",
+      "changelogAr": "بعد إعادة تشغيل الجهاز يكتم المايك قبل أول فتح للقفل، ويفتح للمكالمات دائما حتى لا تمنع مكالمة الطوارئ",
+      "updatedAt": "2027-01-01T22:30:39Z",
+      "release": "xq55-guard-v1.43-44",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -478,8 +478,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 144,
-      "versionName": "15.3",
+      "versionCode": 145,
+      "versionName": "15.4",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -488,14 +488,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 985342386,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.3-144/xq55-launcher-15.3.apk",
-      "size": 1479251,
-      "sha256": "c07c51d93207661e3b00d212f0a93384cd43d8a09155bc9359ce1660e96cca42",
-      "changelog": "15.3: Apps kept on a storage card return to their own place and folder when the card is taken out and put back. Search also finds names typed with Arabic digits. A name made only of hidden characters is no longer saved as an empty name.",
-      "changelogAr": "التطبيقات المحفوظة على بطاقة التخزين تعود إلى مكانها ومجلدها نفسه عند إخراج البطاقة وإرجاعها. والبحث يجد الأسماء المكتوبة بالأرقام العربية أيضا. والاسم المكون من رموز مخفية فقط لم يعد يُحفظ اسما فارغا.",
-      "updatedAt": "2027-01-01T18:55:14Z",
-      "release": "xq55-launcher-v15.3-144",
+      "assetId": 986241421,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.4-145/xq55-launcher-15.4.apk",
+      "size": 1495635,
+      "sha256": "256dd5305d423bec67d891b393a105870d64a1bb5ca0f397ad3bc3d10b5403b0",
+      "changelog": "15.4: The number of messages on an icon no longer starts again from one when Android stops the launcher in the background.",
+      "changelogAr": "عدد الرسائل على الأيقونة لم يعد يبدأ من جديد عندما يوقف أندرويد اللانشر في الخلفية.",
+      "updatedAt": "2027-01-01T22:30:34Z",
+      "release": "xq55-launcher-v15.4-145",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -822,5 +822,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T19:38:33Z"
+  "generatedAt": "2027-01-01T22:30:50Z"
 }
