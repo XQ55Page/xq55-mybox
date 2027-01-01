@@ -778,7 +778,7 @@
   },
   "store-v1.0.54": {
    "app": "store",
-   "count": 477
+   "count": 490
   },
   "xq55-file-manager-v1.17.4-36": {
    "app": "xq55-file-manager",
@@ -818,7 +818,7 @@
   },
   "xq55-website-v3.3.1-41": {
    "app": "xq55-website",
-   "count": 74
+   "count": 77
   },
   "xq55-keyboard-v0.16.1-72": {
    "app": "xq55-keyboard",
@@ -838,7 +838,7 @@
   },
   "xq55-website-v3.3.2-42": {
    "app": "xq55-website",
-   "count": 197
+   "count": 206
   },
   "xq55-file-manager-v1.17.6-38": {
    "app": "xq55-file-manager",
@@ -858,7 +858,7 @@
   },
   "xq55-guard-v1.40-41": {
    "app": "xq55-guard",
-   "count": 59
+   "count": 62
   },
   "xq55-docs-v10.0-83": {
    "app": "xq55-docs",
@@ -866,15 +866,15 @@
   },
   "xq55-calendar-v3.7.1-63": {
    "app": "xq55-calendar",
-   "count": 73
+   "count": 76
   },
   "store-v1.0.55": {
    "app": "store",
-   "count": 916
+   "count": 975
   },
   "xq55-click-v5.11-47": {
    "app": "xq55-click",
-   "count": 170
+   "count": 180
   },
   "xq55-keyboard-v0.16.3-74": {
    "app": "xq55-keyboard",
@@ -898,11 +898,11 @@
   },
   "xq55-calendar-v3.7.2-64": {
    "app": "xq55-calendar",
-   "count": 204
+   "count": 210
   },
   "xq55-system-info-v5.3-46": {
    "app": "xq55-system-info",
-   "count": 63
+   "count": 66
   },
   "xq55-news-v1.10-30": {
    "app": "xq55-news",
@@ -918,7 +918,7 @@
   },
   "xq55-docs-v10.1-84": {
    "app": "xq55-docs",
-   "count": 191
+   "count": 194
   },
   "xq55-file-manager-v1.18.1-41": {
    "app": "xq55-file-manager",
@@ -938,15 +938,15 @@
   },
   "xq55-system-info-v5.4-47": {
    "app": "xq55-system-info",
-   "count": 301
+   "count": 312
   },
   "xq55-keyboard-v0.16.6-77": {
    "app": "xq55-keyboard",
-   "count": 28
+   "count": 31
   },
   "xq55-browser-v5.15-48": {
    "app": "xq55-browser",
-   "count": 69
+   "count": 72
   },
   "xq55-launcher-v14.9-140": {
    "app": "xq55-launcher",
@@ -966,23 +966,23 @@
   },
   "xq55-docs-v10.2-85": {
    "app": "xq55-docs",
-   "count": 708
+   "count": 727
   },
   "xq55-browser-v5.16-49": {
    "app": "xq55-browser",
-   "count": 308
+   "count": 318
   },
   "xq55-launcher-v15.1-142": {
    "app": "xq55-launcher",
-   "count": 23
+   "count": 26
   },
   "xq55-click-v5.12-48": {
    "app": "xq55-click",
-   "count": 192
+   "count": 219
   },
   "xq55-launcher-v15.2-143": {
    "app": "xq55-launcher",
-   "count": 104
+   "count": 111
   },
   "xq55-news-v1.12-32": {
    "app": "xq55-news",
@@ -998,18 +998,38 @@
   },
   "xq55-news-v1.13-35": {
    "app": "xq55-news",
-   "count": 56
+   "count": 59
   },
   "xq55-news-v1.13.1-36": {
    "app": "xq55-news",
-   "count": 157
+   "count": 199
   },
   "xq55-file-manager-v1.19.1-43": {
    "app": "xq55-file-manager",
-   "count": 110
+   "count": 112
   },
   "xq55-file-manager-v1.20.0-44": {
    "app": "xq55-file-manager",
+   "count": 41
+  },
+  "xq55-keyboard-v0.16.8-80": {
+   "app": "xq55-keyboard",
+   "count": 0
+  },
+  "xq55-docs-v10.3-86": {
+   "app": "xq55-docs",
+   "count": 0
+  },
+  "xq55-click-v5.13-49": {
+   "app": "xq55-click",
+   "count": 0
+  },
+  "xq55-browser-v5.17-50": {
+   "app": "xq55-browser",
+   "count": 0
+  },
+  "store-v1.0.56": {
+   "app": "store",
    "count": 0
   }
  },
@@ -1077,18 +1097,18 @@
    "xq55-website": 1382
   },
   "2027-01-01": {
-   "store": 5355,
-   "xq55-browser": 2318,
-   "xq55-calendar": 1656,
-   "xq55-click": 1944,
-   "xq55-docs": 6213,
-   "xq55-file-manager": 727,
-   "xq55-guard": 612,
-   "xq55-keyboard": 613,
-   "xq55-launcher": 1608,
-   "xq55-news": 1564,
-   "xq55-system-info": 1151,
-   "xq55-website": 1446
+   "store": 5427,
+   "xq55-browser": 2331,
+   "xq55-calendar": 1665,
+   "xq55-click": 1981,
+   "xq55-docs": 6235,
+   "xq55-file-manager": 770,
+   "xq55-guard": 615,
+   "xq55-keyboard": 616,
+   "xq55-launcher": 1618,
+   "xq55-news": 1609,
+   "xq55-system-info": 1165,
+   "xq55-website": 1458
   }
  }
 }
