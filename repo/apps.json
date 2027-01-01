@@ -571,8 +571,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 35,
-      "versionName": "1.13",
+      "versionCode": 36,
+      "versionName": "1.13.1",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -581,14 +581,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 982659274,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.13-35/xq55-news-1.13.apk",
+      "assetId": 983129396,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.13.1-36/xq55-news-1.13.1.apk",
       "size": 7181726,
-      "sha256": "5b94460b29c0b7058835b3d9453f124464af7f831920bd815834dbef2a67dab3",
-      "changelog": "Swipe between your sources, each list keeps its own place, the bars make room for the news while you scroll, and the large Arabic sites are now in the ready list, with Al-Ain, Al Bayan and Youm7",
-      "changelogAr": "السحب يمينا ويسارا بين المصادر، ولكل قائمة مكانها، ومساحة أكبر للأخبار، والمواقع العربية الكبيرة ظاهرة في القائمة الجاهزة ومعها العين الإخبارية والبيان واليوم السابع.",
-      "updatedAt": "2027-01-01T08:24:33Z",
-      "release": "xq55-news-v1.13-35",
+      "sha256": "aa8e08b2a0b5e324bc88c7dbe71b1e6b34ab0d04ce43ed9481c948e94f0e2688",
+      "changelog": "With a refresh every few hours, opening the app no longer fetches the news. They come at their time only",
+      "changelogAr": "من اختار تحديث الأخبار كل مدة لا تتحدث أخباره عند فتح التطبيق، بل في موعدها فقط.",
+      "updatedAt": "2027-01-01T10:25:37Z",
+      "release": "xq55-news-v1.13.1-36",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -774,5 +774,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T08:24:37Z"
+  "generatedAt": "2027-01-01T10:25:44Z"
 }
