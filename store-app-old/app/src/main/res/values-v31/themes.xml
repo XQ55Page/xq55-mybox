@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window in the phone's colours until the store is drawn. The phone remembers the opening
+         screen by the style's name: in 1.0.51 and 1.0.52 this name was kept for everyone who had not
+         chosen, so its colours are the phone's here and an update opens in them at once. -->
+    <style name="Theme.XQ55Apps" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/system_neutral1_10</item>
+        <item name="android:statusBarColor">@android:color/system_neutral1_10</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@android:color/system_neutral1_10</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <!-- Kept by the phone for whoever chose its colours in an earlier version. -->
+    <style name="Theme.XQ55Apps.Phone" />
+    <!-- Whoever chose XQ55's colours. -->
+    <style name="Theme.XQ55Apps.Brand">
+        <item name="android:windowBackground">@color/bg_surface</item>
+        <item name="android:statusBarColor">@color/bar_status</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/bar_navigation</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

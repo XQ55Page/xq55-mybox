@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XQ55 colours, light theme (the default). Every background has its own text colour.
+     The dark theme overrides these in values-night/colors.xml. -->
+<resources>
+    <!-- Screen -->
+    <color name="bg_surface">#FFFFFFFF</color>
+    <color name="text_on_surface">#FF141414</color>
+    <color name="text_on_surface_variant">#FF55504A</color>
+    <!-- Cards -->
+    <color name="bg_muted">#FFF3F0E9</color>
+    <color name="text_on_muted">#FF141414</color>
+    <!-- Menus -->
+    <color name="bg_elevated">#FFFAF8F3</color>
+    <color name="text_on_elevated">#FF141414</color>
+    <!-- Main buttons, checkboxes, progress -->
+    <color name="bg_primary">#FF6E5312</color>
+    <color name="text_on_primary">#FFFFFFFF</color>
+    <!-- Gold fill, black text -->
+    <color name="bg_secondary">#FFE8CB82</color>
+    <color name="text_on_secondary">#FF141414</color>
+    <!-- Errors -->
+    <color name="bg_danger">#FFB3261E</color>
+    <color name="text_on_danger">#FFFFFFFF</color>
+    <!-- Borders of buttons and checkboxes, and dividers -->
+    <color name="outline">#FF7A7368</color>
+    <color name="outline_variant">#FFD8D2C6</color>
+
+    <!-- Header: black with gold in both themes, as in XQ55 Website -->
+    <color name="bg_header">#FF0B0B0D</color>
+    <color name="text_on_header">#FFF8FAFC</color>
+    <color name="accent_on_header">#FFE8CB82</color>
+    <color name="header_glow">#FF1C1C21</color>
+    <!-- Brand art: header watermark, gold thread and logo badge -->
+    <color name="brand_gold_light">#FFF1D894</color>
+    <color name="brand_gold_mid">#FFD4AF5A</color>
+    <color name="brand_gold_dark">#FF9A7424</color>
+
+    <!-- System bars -->
+    <color name="bar_status">#FF0B0B0D</color>
+    <color name="bar_navigation">#FFFFFFFF</color>
+</resources>

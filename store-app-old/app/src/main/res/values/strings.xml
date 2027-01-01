@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+    <string name="app_name" translatable="false">XQ55 My Box</string>
+    <!-- Under the launcher icon only: the short name (XQ, not XQ55) -->
+    <string name="launcher_name" translatable="false">XQ My Box</string>
+    <!-- Full name, shown inside the app -->
+    <string name="store_title" translatable="false">XQ55 My Box</string>
+    <string name="refresh">Refresh</string>
+    <string name="auto_update">Auto-update</string>
+    <string name="wifi_only">Over Wi-Fi only</string>
+    <string name="silent_update">Update silently</string>
+    <string name="update_all">Update all: %d</string>
+    <string name="load_error">Couldn\'t load the store: %s</string>
+    <string name="no_apps">No apps yet.</string>
+    <string name="version">Version %s</string>
+    <string name="size_mb">%s MB</string>
+    <string name="working">Working…</string>
+    <string name="incompatible">Not supported</string>
+    <string name="cancel">Cancel</string>
+    <string name="install">Install</string>
+    <string name="update">Update</string>
+    <string name="open">Open</string>
+    <string name="install_failed">Install failed, code %d</string>
+    <string name="channel_updates">Updates</string>
+    <plurals name="notif_updated">
+        <item quantity="one">Updated 1 app</item>
+        <item quantity="other">Updated %d apps</item>
+    </plurals>
+    <plurals name="notif_new_app">
+        <item quantity="one">New app in the store</item>
+        <item quantity="other">%d new apps in the store</item>
+    </plurals>
+    <string name="notif_available">Updates available: %d</string>
+    <string name="list_separator">",\u0020"</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_phone">Same as device</string>
+    <string name="xq55_colors">XQ55 colours</string>
+    <string name="color_icons">Coloured icons</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="language">Language</string>
+    <string name="coming_soon">Soon</string>
+    <!-- Badge beside the name of an app that is still being finished -->
+    <string name="beta">Beta</string>
+    <string name="more_options">More options</string>
+    <string name="whats_new">What\'s new</string>
+    <string name="saved_list">Couldn\'t refresh the list. This is the last saved one.</string>
+    <string name="retry">Retry</string>
+    <string name="load_reason_network">check the internet connection and try again.</string>
+    <string name="load_reason_data">the app list could not be read.</string>
+    <string name="download_failed">Download failed. Check the connection and try again.</string>
+    <string name="verify_failed">The downloaded file failed the safety check, so it was not installed.</string>
+    <string name="install_error">Couldn\'t start the install. Try again.</string>
+    <string name="no_space">Not enough free space. Free some up and try again.</string>
+    <string name="install_blocked">The device blocked the install, usually by Google Play Protect.</string>
+    <string name="install_conflict">The copy on this device is signed differently. Uninstall it first, which erases its data, then install again.</string>
+    <string name="install_incompatible">This version does not work on this device.</string>
+    <!-- An app's own page -->
+    <string name="details">Details</string>
+    <string name="released">Released %s</string>
+    <string name="installed_now">You have version %s</string>
+    <string name="back">Back</string>
+    <string name="features">Features</string>
+    <string name="pictures">Pictures</string>
+    <string name="picture_of">Picture %1$d of %2$d</string>
+    <string name="access">Permissions</string>
+    <string name="access_none">Asks for no permissions.</string>
+    <string name="article">Full guide on XQ55.com</string>
+    <string name="note">Quick note</string>
+    <string name="note_text">Your note</string>
+    <string name="note_email">Email for a reply, optional</string>
+    <string name="note_email_wrong">Check the address, or leave it empty</string>
+    <string name="note_with">These details go with it. Nothing is sent until you tap Send.</string>
+    <string name="note_send">Send</string>
+    <string name="note_sending">Sending…</string>
+    <string name="note_sent">Your note was sent. Thank you.</string>
+    <string name="note_failed">Couldn\'t send it. Your note is still here: try again, or copy it to the contact page.</string>
+    <string name="note_busy">Many notes arrived just now. Try again in an hour, or copy it to the contact page.</string>
+    <string name="note_copy">Copy and open contact page</string>
+    <string name="close">Close</string>
+    <string name="report_app">App: %s</string>
+    <string name="report_not_installed">%s, not installed</string>
+    <string name="report_device">Device: %s</string>
+    <string name="report_android">Android: %s</string>
+    <string name="report_store">XQ55 My Box: %s</string>
+    <string name="no_browser">There is no browser to open the link.</string>
+</resources>

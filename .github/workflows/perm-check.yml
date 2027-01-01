@@ -1,19 +1,15 @@
 name: Permission check
-
 on:
   workflow_dispatch:
-    inputs:
-      url:
-        description: APK URL, or "build" to build the store from this branch
-        required: true
-      api:
-        description: Android API level
-        default: "36"
-
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        code: [store-app-old, store-app]
+        api: ["31", "35"]
     steps:
       - name: Enable KVM
         run: |
@@ -25,20 +21,15 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Get the APK
+      - name: Build the store
         run: |
-          if [ "${{ inputs.url }}" = build ]; then
-            mkdir -p ~/.gradle/init.d && cp builders/maven-mirror.gradle ~/.gradle/init.d/
-            cd store-app && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q && cp app/build/outputs/apk/debug/app-debug.apk ../app.apk
-          else
-            curl -sSLo app.apk "${{ inputs.url }}"
-          fi
-      - run: mv app.apk store.apk && curl -sSLfo old.apk "$(curl -s https://api.github.com/repos/XQ55Page/xq55-mybox/releases/tags/xq55-click-v5.9-45 | grep -o 'https://[^\"]*\.apk')" && curl -sSLfo old2.apk "$(curl -s https://api.github.com/repos/XQ55Page/xq55-mybox/releases/tags/xq55-launcher-v14.3-134 | grep -o 'https://[^\"]*\.apk')" && ls -l *.apk
+          mkdir -p ~/.gradle/init.d && cp builders/maven-mirror.gradle ~/.gradle/init.d/
+          cd ${{ matrix.code }} && chmod +x gradlew && STORE_BRANCH=main ./gradlew assembleDebug --no-daemon -q && cp app/build/outputs/apk/debug/app-debug.apk ../store.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ inputs.api }}
+          api-level: ${{ matrix.api }}
           arch: x86_64
           target: google_apis
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: python3 scripts/tap_check.py
+          script: python3 -u scripts/round.py

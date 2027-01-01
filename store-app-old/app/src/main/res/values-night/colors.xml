@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XQ55 colours, dark theme: charcoal background, off-white text,
+     raised surfaces slightly lighter than the background. -->
+<resources>
+    <color name="bg_surface">#FF121212</color>
+    <color name="text_on_surface">#FFE2E8F0</color>
+    <color name="text_on_surface_variant">#FFB4B9C0</color>
+    <color name="bg_muted">#FF1E1E1E</color>
+    <color name="text_on_muted">#FFE2E8F0</color>
+    <color name="bg_elevated">#FF2A2A2A</color>
+    <color name="text_on_elevated">#FFE2E8F0</color>
+    <color name="bg_primary">#FFE8CB82</color>
+    <color name="text_on_primary">#FF141414</color>
+    <color name="bg_secondary">#FF6E5312</color>
+    <color name="text_on_secondary">#FFF8FAFC</color>
+    <color name="bg_danger">#FFF2B8B5</color>
+    <color name="text_on_danger">#FF601410</color>
+    <color name="outline">#FF8E9196</color>
+    <color name="outline_variant">#FF3A3A3A</color>
+    <color name="bar_navigation">#FF121212</color>
+</resources>
