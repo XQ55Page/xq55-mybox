@@ -242,5 +242,17 @@
   "xq55-file-manager-v1.20.1-45": {
     "en": "Works when the device is completely full and tells you when there is no space, shows the recycle bin with its contents at once, and leaves no empty file behind when a copy is cut off",
     "ar": "يعمل التطبيق والجهاز ممتلئ تماما ويخبرك إذا لم تكف المساحة، وتظهر محتويات سلة المحذوفات مباشرة، ولا يبقى ملف فارغ إذا انقطع النسخ"
+  },
+  "xq55-calendar-v3.7.3-65": {
+    "en": "If the time zone changes while an event is open for editing, the event keeps its right time when you save it. The app no longer stops when a very long text is pasted, events are read as soon as calendar access is allowed, and coordinates in Arabic digits are accepted"
+  },
+  "xq55-guard-v1.42-43": {
+    "en": "An app allowed to use the microphone loses it behind the lock screen and when XQ55 Guard opens. Muting the microphone with the screen off works while constant protection is off, and the notification takes you back to the screen you left"
+  },
+  "xq55-system-info-v5.5-48": {
+    "en": "Fixes a saved measurement that was lost when the app was opened from the widget, and the app saying that the signal or the SIM card is not available on the device when it is only without a connection. Search also works without the hamza"
+  },
+  "xq55-website-v3.3.3-43": {
+    "en": "Search finds a word pasted from another app, one written with diacritics, and one joined to a number. Two quick taps open an article once. Related topics and tags always show at the end of an article when you are online"
   }
 }
