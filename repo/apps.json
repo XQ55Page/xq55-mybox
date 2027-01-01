@@ -363,8 +363,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 42,
-      "versionName": "1.41",
+      "versionCode": 43,
+      "versionName": "1.42",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -377,14 +377,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 975943327,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.41-42/xq55-guard-1.41.apk",
+      "assetId": 985214725,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.42-43/xq55-guard-1.42.apk",
       "size": 3450290,
-      "sha256": "b657874a765d0fd49f91c75f81175100d6172f48d7d82c3514728e8c1ca5cf13",
-      "changelog": "Clearing the log also clears the last use of the camera and microphone from the apps page",
-      "changelogAr": "مسح السجل يمسح أيضا آخر استخدام للكاميرا والمايك من صفحة التطبيقات",
-      "updatedAt": "2026-12-31T04:32:32Z",
-      "release": "xq55-guard-v1.41-42",
+      "sha256": "611ec99034216f96f93954c328773d50bc5b20ce93c6a2f4525a82a520340b42",
+      "changelog": "1.42: an allowed app has the mic only while it really is on screen",
+      "changelogAr": "التطبيق المسموح له بالمايك يفقده خلف شاشة القفل وعند فتح XQ55 Guard، وكتم المايك مع إطفاء الشاشة يعمل والحماية الدائمة متوقفة، والإشعار يعيدك إلى الشاشة التي تركتها",
+      "updatedAt": "2027-01-01T18:26:01Z",
+      "release": "xq55-guard-v1.42-43",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -751,8 +751,8 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 42,
-      "versionName": "3.3.2",
+      "versionCode": 43,
+      "versionName": "3.3.3",
       "name": "XQ55 Website",
       "minSdk": 29,
       "permissions": [
@@ -760,14 +760,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 975271247,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.3.2-42/xq55-website-3.3.2.apk",
+      "assetId": 985214538,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.3.3-43/xq55-website-3.3.3.apk",
       "size": 1644959,
-      "sha256": "f9d6e933f6eba17df7d74be88e05645d7e9b665ddd036c763a2b9f6fbfeee8a1",
-      "changelog": "Every alert and every link opens its own article; the second one sometimes showed the article before it. The search word and the open page stay after you change the text size or come back to the app. If your device is full, pictures still show, and the app tells you when an article could not be saved.",
-      "changelogAr": "كل تنبيه وكل رابط يفتح مقالته، وكان الثاني يعرض المقالة السابقة أحيانا. وتبقى كلمة البحث والصفحة المفتوحة بعد تغيير حجم الخط أو العودة إلى التطبيق. وإذا امتلأ جهازك تظهر الصور، ويخبرك التطبيق إن لم تحفظ المقالة",
-      "updatedAt": "2026-12-31T01:42:59Z",
-      "release": "xq55-website-v3.3.2-42",
+      "sha256": "7b4809674da1a9ed7e88de6cc5c3d38993efe1e17056241364ac3408254bbb2c",
+      "changelog": "3.3.3: search finds pasted and joined words, and two quick taps open one article",
+      "changelogAr": "البحث يجد الكلمة التي تلصقها من تطبيق آخر، والمكتوبة بالتشكيل، والملاصقة للرقم مثل أندرويد12. والضغط مرتين بسرعة يفتح المقالة مرة واحدة. والمواضيع ذات الصلة والوسوم تظهر دائما في آخر المقالة عند الاتصال بالإنترنت",
+      "updatedAt": "2027-01-01T18:25:57Z",
+      "release": "xq55-website-v3.3.3-43",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app, in Arabic"
@@ -815,5 +815,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T18:02:21Z"
+  "generatedAt": "2027-01-01T18:26:10Z"
 }
