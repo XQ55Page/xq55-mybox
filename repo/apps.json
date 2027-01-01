@@ -478,8 +478,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 145,
-      "versionName": "15.4",
+      "versionCode": 146,
+      "versionName": "15.5",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -488,14 +488,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 986241421,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.4-145/xq55-launcher-15.4.apk",
-      "size": 1495635,
-      "sha256": "256dd5305d423bec67d891b393a105870d64a1bb5ca0f397ad3bc3d10b5403b0",
-      "changelog": "15.4: The number of messages on an icon no longer starts again from one when Android stops the launcher in the background.",
-      "changelogAr": "عدد الرسائل على الأيقونة لم يعد يبدأ من جديد عندما يوقف أندرويد اللانشر في الخلفية.",
-      "updatedAt": "2027-01-01T22:30:34Z",
-      "release": "xq55-launcher-v15.4-145",
+      "assetId": 986548430,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.5-146/xq55-launcher-15.5.apk",
+      "size": 1495691,
+      "sha256": "428de7f5388c8f20d07d98433d27d25e9e6a9b7936dadd2f742f3017ec639cab",
+      "changelog": "15.5: Choose how many apps the bottom bar holds, from 3 to 8, in Settings under Grid. Apps that no longer fit move to the pages.",
+      "changelogAr": "خيار جديد لعدد تطبيقات الشريط السفلي من 3 إلى 8، من قسم الشبكة في الإعدادات. والتطبيقات التي لا يتسع لها الشريط تنتقل إلى الصفحات.",
+      "updatedAt": "2027-01-01T23:49:56Z",
+      "release": "xq55-launcher-v15.5-146",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -822,5 +822,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T22:31:51Z"
+  "generatedAt": "2027-01-01T23:50:04Z"
 }
