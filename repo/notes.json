@@ -221,5 +221,9 @@
   },
   "xq55-file-manager-v1.20.0-44": {
     "en": "Duplicates keeps your files apart from the files of apps such as WhatsApp, and selects those only when you ask, with a warning. Each file shows its full path, and the preview works for pictures and videos whose names have no ending"
+  },
+  "xq55-cleanlink-v1.2.2-5": {
+    "en": "First release: share a link to the app from any app, and it copies the link without tracking marks. Works offline and without any permission",
+    "ar": "الإصدار الأول: شارك الرابط إلى التطبيق من أي تطبيق، فينسخه دون علامات التتبع. يعمل دون إنترنت ودون أي صلاحية"
   }
 }

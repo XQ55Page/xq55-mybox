@@ -9,5 +9,6 @@
   {"repo": "XQ55Page/xq55-guard", "build": "gradle"},
   {"repo": "XQ55Page/xq55-system-info", "build": "gradle"},
   {"repo": "XQ55Page/xq55-news", "build": "gradle"},
-  {"repo": "XQ55Page/xq55-file-manager", "build": "gradle"}
+  {"repo": "XQ55Page/xq55-file-manager", "build": "gradle"},
+  {"repo": "XQ55Page/xq55-cleanlink", "build": "gradle"}
 ]
