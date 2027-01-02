@@ -478,8 +478,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 146,
-      "versionName": "15.5",
+      "versionCode": 147,
+      "versionName": "15.6",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -488,14 +488,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 986548430,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.5-146/xq55-launcher-15.5.apk",
-      "size": 1495691,
-      "sha256": "428de7f5388c8f20d07d98433d27d25e9e6a9b7936dadd2f742f3017ec639cab",
-      "changelog": "15.5: Choose how many apps the bottom bar holds, from 3 to 8, in Settings under Grid. Apps that no longer fit move to the pages.",
-      "changelogAr": "خيار جديد لعدد تطبيقات الشريط السفلي من 3 إلى 8، من قسم الشبكة في الإعدادات. والتطبيقات التي لا يتسع لها الشريط تنتقل إلى الصفحات.",
-      "updatedAt": "2027-01-01T23:49:56Z",
-      "release": "xq55-launcher-v15.5-146",
+      "assetId": 987392202,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.6-147/xq55-launcher-15.6.apk",
+      "size": 1500067,
+      "sha256": "a577371b0ff35244c5dce92327aab69318394e3dd0061307a096f85f0e20251b",
+      "changelog": "15.6: Change several apps at once: press and hold an app, touch Select, then move them to a page or a folder, or hide them. The pages window now moves pages left and right, and Settings has a choice for up and down.",
+      "changelogAr": "تحديد أكثر من تطبيق معا. اضغط مطولا على تطبيق ثم المس تحديد، وانقل التطبيقات معا إلى صفحة أو مجلد أو أخفها. ونافذة الصفحات تنقل الصفحات الآن يمينا ويسارا، وفي الإعدادات خيار فوق وتحت.",
+      "updatedAt": "2027-01-02T03:26:52Z",
+      "release": "xq55-launcher-v15.6-147",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -822,5 +822,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T23:50:04Z"
+  "generatedAt": "2027-01-02T03:26:59Z"
 }
