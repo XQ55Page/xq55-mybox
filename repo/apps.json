@@ -236,7 +236,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.4-87/xq55-docs-10.4.apk",
       "size": 8219335,
       "sha256": "4bfa4ca05b0b014750a73b4a5af6c2efe79771974d32f16dc9e4ee25eb8d5135",
-      "changelog": "10.4 Keep the dots of Arabic letters below the line",
+      "changelog": "The dots of Arabic letters are no longer cut off in text files, tables, added text and form fields.",
       "changelogAr": "لم تعد نقاط الحروف العربية تُقص في الملفات النصية والجداول والنص المضاف وحقول النماذج",
       "updatedAt": "2027-01-02T07:12:54Z",
       "release": "xq55-docs-v10.4-87",
@@ -388,7 +388,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.44-45/xq55-guard-1.44.apk",
       "size": 3450290,
       "sha256": "6d48ee0db470ac6c02565812fe07f8c86c04ec2abb2f36de782bd5c5814194cb",
-      "changelog": "1.44: a background behind the three navigation buttons",
+      "changelog": "A background behind the three navigation buttons, so text no longer runs into them.",
       "changelogAr": "خلفية خلف أزرار التنقل الثلاثة، فلا يتداخل النص معها",
       "updatedAt": "2027-01-02T07:13:03Z",
       "release": "xq55-guard-v1.44-45",
@@ -439,8 +439,8 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.9-82/xq55-keyboard-0.16.9.apk",
       "size": 33219405,
       "sha256": "7411c70c8598fb420e8a2bfa858e36f9e7628c62e906393ed7ac608b8a08dffd",
-      "changelog": "0.16.9: drop a version check below the minimum SDK",
-      "changelogAr": "",
+      "changelog": "The area under the keyboard, where the navigation buttons are, takes the keyboard's colour, with dark buttons on a light one. The device colours style no longer moves to another style, and only a colour that is hard to read becomes slightly darker or lighter.",
+      "changelogAr": "المنطقة تحت اللوحة حيث أزرار التنقل بلون اللوحة، وأزرارها داكنة على اللون الفاتح. ونمط ألوان الجهاز لم يعد ينتقل إلى نمط آخر، واللون غير الواضح وحده يصير أغمق أو أفتح قليلا.",
       "updatedAt": "2027-01-02T07:12:59Z",
       "release": "xq55-keyboard-v0.16.9-82",
       "about": {
@@ -828,5 +828,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-02T07:13:13Z"
+  "generatedAt": "2027-01-02T07:15:43Z"
 }
