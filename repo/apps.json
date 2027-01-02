@@ -537,11 +537,13 @@
         "pictures": {
           "ar": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-ar-1.webp?v=fd92e84d81",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-ar-2.webp?v=174cf7a124"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-ar-2.webp?v=174cf7a124",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-ar-3.webp?v=2bc284fa94"
           ],
           "en": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-en-1.webp?v=69476695e3",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-en-2.webp?v=afe16dcae5"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-en-2.webp?v=afe16dcae5",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-en-3.webp?v=d0a3390ebd"
           ]
         }
       }
@@ -822,5 +824,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-02T03:44:08Z"
+  "generatedAt": "2027-01-02T04:07:44Z"
 }
