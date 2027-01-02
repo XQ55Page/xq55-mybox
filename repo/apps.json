@@ -47,11 +47,13 @@
         "pictures": {
           "ar": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.browser-ar-1.webp?v=025af80a9b",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.browser-ar-2.webp?v=eb5d4dc3a2"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.browser-ar-2.webp?v=eb5d4dc3a2",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.browser-ar-3.webp?v=f48e6a600c"
           ],
           "en": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.browser-en-1.webp?v=abd817375c",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.browser-en-2.webp?v=4b7c1c6d03"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.browser-en-2.webp?v=4b7c1c6d03",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.browser-en-3.webp?v=d8b1d57659"
           ]
         }
       }
@@ -828,5 +830,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-02T07:52:28Z"
+  "generatedAt": "2027-01-02T08:00:47Z"
 }
