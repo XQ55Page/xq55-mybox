@@ -264,5 +264,18 @@
   },
   "xq55-guard-v1.43-44": {
     "en": "After the device restarts, the microphone is muted before the first unlock. It always opens for calls, so that an emergency call is never blocked"
+  },
+  "xq55-system-info-v5.6-49": {
+    "en": "The app's texts say \"device\" instead of \"phone\", so they suit tablets too."
+  },
+  "xq55-docs-v10.4-87": {
+    "en": "The dots of Arabic letters are no longer cut off in text files, tables, added text and form fields."
+  },
+  "xq55-keyboard-v0.16.9-82": {
+    "en": "The area under the keyboard, where the navigation buttons are, takes the keyboard's colour, with dark buttons on a light one. The device colours style no longer moves to another style, and only a colour that is hard to read becomes slightly darker or lighter.",
+    "ar": "المنطقة تحت اللوحة حيث أزرار التنقل بلون اللوحة، وأزرارها داكنة على اللون الفاتح. ونمط ألوان الجهاز لم يعد ينتقل إلى نمط آخر، واللون غير الواضح وحده يصير أغمق أو أفتح قليلا."
+  },
+  "xq55-guard-v1.44-45": {
+    "en": "A background behind the three navigation buttons, so text no longer runs into them."
   }
 }

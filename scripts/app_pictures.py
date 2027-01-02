@@ -226,6 +226,10 @@ def browser(pkg, lang):
     time.sleep(20)
     tap("القائمة", "Menu", highest=True)  # the browser's own, above the page and its menu
     picture(pkg, lang, 2, outside)
+    if not tap("الإعدادات", "Settings"):
+        raise RuntimeError("the settings did not open")
+    time.sleep(3)
+    picture(pkg, lang, 3, outside)
 
 
 def launcher(pkg, lang):
