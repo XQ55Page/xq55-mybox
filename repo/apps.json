@@ -285,8 +285,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 46,
-      "versionName": "1.21.0",
+      "versionCode": 47,
+      "versionName": "1.22.0",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -298,14 +298,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 985515599,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.21.0-46/xq55-file-manager-1.21.0.apk",
-      "size": 50161696,
-      "sha256": "24bc62ff8789315ba7078de4c02ec01f02c736cafec790bb1620484acf8d944a",
-      "changelog": "If there is not enough space to move a file to the recycle bin, the app asks whether to delete it forever, and deletes nothing without your approval",
-      "changelogAr": "إذا لم تكف المساحة لنقل الملف إلى سلة المحذوفات، يسألك التطبيق عن حذفه نهائيا، ولا يحذف شيئا دون موافقتك",
-      "updatedAt": "2027-01-01T19:36:15Z",
-      "release": "xq55-file-manager-v1.21.0-46",
+      "assetId": 988325328,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.22.0-47/xq55-file-manager-1.22.0.apk",
+      "size": 50161808,
+      "sha256": "f5865818c05c9019fab442516037b14ebd70483c7d681982040df76317b44d5b",
+      "changelog": "1.22.0 A shortcut on the home screen that leads to the files of the vault",
+      "changelogAr": "أضف من شاشة الخزنة اختصارا إلى الشاشة الرئيسية، يصل بك إلى ملفات الخزنة مباشرة بعد البصمة أو كلمة المرور",
+      "updatedAt": "2027-01-02T07:38:07Z",
+      "release": "xq55-file-manager-v1.22.0-47",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -828,5 +828,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-02T07:15:43Z"
+  "generatedAt": "2027-01-02T07:38:16Z"
 }
