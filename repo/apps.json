@@ -706,7 +706,7 @@
       "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.6-49/xq55-system-info-5.6.apk",
       "size": 4211133,
       "sha256": "1ec0d5d136fbbca1dbc921277574ab04a11ed9fa6c0239ea13c2886031432bdc",
-      "changelog": "5.6: Texts that suit tablets too",
+      "changelog": "The app's texts say \"device\" instead of \"phone\", so they suit tablets too.",
       "changelogAr": "نصوص التطبيق تقول «الجهاز» بدل «الهاتف»، فتناسب التابلت أيضا.",
       "updatedAt": "2027-01-02T06:39:44Z",
       "release": "xq55-system-info-v5.6-49",
@@ -750,14 +750,14 @@
         ],
         "pictures": {
           "ar": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-1.webp?v=a508268773",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-2.webp?v=d2a6e93e12",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-3.webp?v=499297e197"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-1.webp?v=30ddb0740d",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-2.webp?v=8b05807b16",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-ar-3.webp?v=81d9bb3617"
           ],
           "en": [
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-1.webp?v=a9e981b895",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-2.webp?v=9dc5b38c1d",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-3.webp?v=c380a1f0f2"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-1.webp?v=a27d2cfc48",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-2.webp?v=6fd9c45be3",
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.systeminfo-en-3.webp?v=836030dc14"
           ]
         }
       }
@@ -828,5 +828,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-02T06:39:51Z"
+  "generatedAt": "2027-01-02T06:42:31Z"
 }
