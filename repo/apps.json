@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 50,
-      "versionName": "5.17",
+      "versionCode": 51,
+      "versionName": "5.18",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 985102641,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.17-50/xq55-browser-5.17.apk",
-      "size": 1819255,
-      "sha256": "417c028e9a2ce544426df9258635262a184bc653d6ef5f645b8d36d8b3fe7d1d",
-      "changelog": "Links to sign in, reset a password or pay open as they were sent, and other fixes",
-      "changelogAr": "روابط الدخول واستعادة كلمة المرور والدفع تفتح كما أرسلت، وإصلاحات أخرى",
-      "updatedAt": "2027-01-01T18:00:00Z",
-      "release": "xq55-browser-v5.17-50",
+      "assetId": 987855626,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.18-51/xq55-browser-5.18.apk",
+      "size": 1819318,
+      "sha256": "4a1c64a5bb66711b1301326cf33ed617fc57efa0a5ffd8b8a574f7a1fa78f2f4",
+      "changelog": "5.18: YouTube videos start without ads",
+      "changelogAr": "إزالة إعلانات الفيديو في يوتيوب",
+      "updatedAt": "2027-01-02T05:33:12Z",
+      "release": "xq55-browser-v5.18-51",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -828,5 +828,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-02T05:20:41Z"
+  "generatedAt": "2027-01-02T05:33:20Z"
 }
