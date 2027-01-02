@@ -223,8 +223,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 86,
-      "versionName": "10.3",
+      "versionCode": 87,
+      "versionName": "10.4",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -232,14 +232,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 985102877,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.3-86/xq55-docs-10.3.apk",
+      "assetId": 988232098,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.4-87/xq55-docs-10.4.apk",
       "size": 8219335,
-      "sha256": "6f411482520cccc8cc0350eecfc9f038f39de5ad6bf69660069f172b9b054f63",
-      "changelog": "Hidden layers stay hidden and the chapter list stays after you edit pages or merge files, and pictures of other pages no longer stay in a page taken out of an old file",
-      "changelogAr": "الطبقات المخفية تبقى مخفية وفهرس الفصول يبقى بعد تحرير الصفحات والدمج، وصور الصفحات الأخرى لا تبقى في الصفحة المستخرجة من الملفات القديمة",
-      "updatedAt": "2027-01-01T18:00:05Z",
-      "release": "xq55-docs-v10.3-86",
+      "sha256": "4bfa4ca05b0b014750a73b4a5af6c2efe79771974d32f16dc9e4ee25eb8d5135",
+      "changelog": "10.4 Keep the dots of Arabic letters below the line",
+      "changelogAr": "لم تعد نقاط الحروف العربية تُقص في الملفات النصية والجداول والنص المضاف وحقول النماذج",
+      "updatedAt": "2027-01-02T07:12:54Z",
+      "release": "xq55-docs-v10.4-87",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -370,8 +370,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 44,
-      "versionName": "1.43",
+      "versionCode": 45,
+      "versionName": "1.44",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -384,14 +384,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 986241611,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.43-44/xq55-guard-1.43.apk",
+      "assetId": 988233492,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.44-45/xq55-guard-1.44.apk",
       "size": 3450290,
-      "sha256": "103200d7c69747bccb07ce3f1b0e8a64daa6fd3ef867ae96e1e72a0c22f211c5",
-      "changelog": "After the device restarts, the microphone is muted before the first unlock. It always opens for calls, so that an emergency call is never blocked",
-      "changelogAr": "بعد إعادة تشغيل الجهاز يكتم المايك قبل أول فتح للقفل، ويفتح للمكالمات دائما حتى لا تمنع مكالمة الطوارئ",
-      "updatedAt": "2027-01-01T22:30:39Z",
-      "release": "xq55-guard-v1.43-44",
+      "sha256": "6d48ee0db470ac6c02565812fe07f8c86c04ec2abb2f36de782bd5c5814194cb",
+      "changelog": "1.44: a background behind the three navigation buttons",
+      "changelogAr": "خلفية خلف أزرار التنقل الثلاثة، فلا يتداخل النص معها",
+      "updatedAt": "2027-01-02T07:13:03Z",
+      "release": "xq55-guard-v1.44-45",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -427,22 +427,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 80,
-      "versionName": "0.16.8",
+      "versionCode": 82,
+      "versionName": "0.16.9",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 985103252,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.8-80/xq55-keyboard-0.16.8.apk",
+      "assetId": 988233242,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.9-82/xq55-keyboard-0.16.9.apk",
       "size": 33219405,
-      "sha256": "875da380180f70cf3e43030f359c36c3cb889cba74fd92dd2336c41d6b7d6688",
-      "changelog": "Restarting the same field no longer corrects again a word you had undone, and a change of the device clock does not reveal a copied password",
-      "changelogAr": "إعادة بدء الخانة نفسها لا تعيد تصحيح كلمة تراجع عنها المستخدم، وتغير ساعة الجهاز لا يكشف كلمة مرور منسوخة",
-      "updatedAt": "2027-01-01T18:00:22Z",
-      "release": "xq55-keyboard-v0.16.8-80",
+      "sha256": "7411c70c8598fb420e8a2bfa858e36f9e7628c62e906393ed7ac608b8a08dffd",
+      "changelog": "0.16.9: drop a version check below the minimum SDK",
+      "changelogAr": "",
+      "updatedAt": "2027-01-02T07:12:59Z",
+      "release": "xq55-keyboard-v0.16.9-82",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -828,5 +828,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-02T06:43:43Z"
+  "generatedAt": "2027-01-02T07:13:13Z"
 }
