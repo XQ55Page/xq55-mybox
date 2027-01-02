@@ -264,5 +264,8 @@
   },
   "xq55-guard-v1.43-44": {
     "en": "After the device restarts, the microphone is muted before the first unlock. It always opens for calls, so that an emergency call is never blocked"
+  },
+  "xq55-system-info-v5.6-49": {
+    "en": "The app's texts say \"device\" instead of \"phone\", so they suit tablets too."
   }
 }
