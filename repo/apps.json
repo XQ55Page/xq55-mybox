@@ -693,8 +693,8 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 48,
-      "versionName": "5.5",
+      "versionCode": 49,
+      "versionName": "5.6",
       "name": "XQ55 System Info",
       "minSdk": 29,
       "permissions": [
@@ -702,14 +702,14 @@
         "android.permission.NFC",
         "android.permission.READ_BASIC_PHONE_STATE"
       ],
-      "assetId": 985263207,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.5-48/xq55-system-info-5.5.apk",
+      "assetId": 988110686,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.6-49/xq55-system-info-5.6.apk",
       "size": 4211133,
-      "sha256": "cabc263fece51feac96d1a8df0887f22d39b8730857c5d06e2efe26700539280",
-      "changelog": "Fixes a saved measurement that was lost when the app was opened from the widget, and the app saying that the signal or the SIM card is not available on the device when it is only without a connection. Search also works without the hamza",
-      "changelogAr": "إصلاح ضياع قياس محفوظ عند فتح التطبيق من الأداة، وقول التطبيق إن الإشارة أو بطاقة SIM غير متاحة في الجهاز وهو بلا اتصال، والبحث بلا همزة.",
-      "updatedAt": "2027-01-01T18:37:24Z",
-      "release": "xq55-system-info-v5.5-48",
+      "sha256": "1ec0d5d136fbbca1dbc921277574ab04a11ed9fa6c0239ea13c2886031432bdc",
+      "changelog": "5.6: Texts that suit tablets too",
+      "changelogAr": "نصوص التطبيق تقول «الجهاز» بدل «الهاتف»، فتناسب التابلت أيضا.",
+      "updatedAt": "2027-01-02T06:39:44Z",
+      "release": "xq55-system-info-v5.6-49",
       "about": {
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
@@ -828,5 +828,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-02T05:33:20Z"
+  "generatedAt": "2027-01-02T06:39:51Z"
 }
