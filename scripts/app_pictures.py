@@ -242,6 +242,16 @@ def launcher(pkg, lang):
     picture(pkg, lang, 1)
     launch(pkg)
     picture(pkg, lang, 2)
+    sh(f"am start -a android.intent.action.MAIN -c android.intent.category.HOME -p {pkg}")
+    time.sleep(4)
+    # Several apps chosen together: hold one, Select, then touch two more.
+    x, y = next((x, y) for text, x, y in screen() if text == "Drive")
+    sh(f"input swipe {x} {y} {x} {y} 1200")
+    time.sleep(3)
+    print("  held:", [t for t, _, _ in screen()][:25], flush=True)
+    if not (tap("تحديد", "Select") and tap("Maps") and tap("YouTube")):
+        raise RuntimeError("several apps could not be chosen")
+    picture(pkg, lang, 3)
 
 
 def website(pkg, lang):

@@ -1,57 +1,62 @@
 {
   "XQ55Page/xq55-click": {
-    "sha": "ce14cbeca5f7102c9197722b3c18e96b26eb9844",
+    "sha": "7f9d673d93c02349f3092cb0a16ffcf0f8d66272",
     "package": "com.xq55.click",
-    "versionCode": 48
-  },
-  "XQ55Page/xq55-browser": {
-    "sha": "7b26c314259ab5aef9d828b6cb68874764097030",
-    "package": "com.xq55.browser",
     "versionCode": 49
   },
+  "XQ55Page/xq55-browser": {
+    "sha": "8b62be98e499bcff5de91471f526f0caaac4ac42",
+    "package": "com.xq55.browser",
+    "versionCode": 50
+  },
   "XQ55Page/xq55-docs": {
-    "sha": "641017b44f2f7489d244e64c91f2e0f34d56999e",
+    "sha": "4ac185bb9949cf8e95f616561f687f53ae776d18",
     "package": "com.xq55.docs",
-    "versionCode": 85
+    "versionCode": 86
   },
   "XQ55Page/xq55-website": {
-    "sha": "fa95fb6189a29c073cca79e5c815fedea6b1dccd",
+    "sha": "efed1befc7dd52b5ed1a93390bf2764647a2ab33",
     "package": "com.xq55.website",
-    "versionCode": 42
+    "versionCode": 43
   },
   "XQ55Page/xq55-launcher": {
-    "sha": "2feb6624f0d7d3474642983ff4242cfad0bf7ae9",
+    "sha": "c5046d474228519711f7f63b309573b81df904c6",
     "package": "com.xq55.launcher",
-    "versionCode": 143
+    "versionCode": 147
   },
   "XQ55Page/xq55-keyboard": {
-    "sha": "307e637cff6a2f8978a8d9a8919c9cadbc8006b1",
+    "sha": "e7c449370e302298018cf9b4a1e3911367647c0d",
     "package": "com.xq55.keyboard",
-    "versionCode": 78
+    "versionCode": 80
   },
   "XQ55Page/xq55-calendar": {
-    "sha": "8f3d841dadaec66d7745629a485f55b72a438eb8",
+    "sha": "0d6db5f5f11edcc90ccb8247ac4ffd16d998a305",
     "package": "com.xq55.calendar",
-    "versionCode": 64
+    "versionCode": 65
   },
   "XQ55Page/xq55-guard": {
-    "sha": "55a9848634ddde83400a7df9176a818b5a9cd5a0",
+    "sha": "39b7b23b6c44997438144923966bd798cad16e80",
     "package": "com.xq55.guard",
-    "versionCode": 42
+    "versionCode": 44
   },
   "XQ55Page/xq55-system-info": {
-    "sha": "e141d7d2be59415f8714207557ad1d9948c24e84",
+    "sha": "4c451f14c35acf6e6f6688e2dc66e406a8eeb995",
     "package": "com.xq55.systeminfo",
-    "versionCode": 47
+    "versionCode": 48
   },
   "XQ55Page/xq55-news": {
-    "sha": "b70b772387d1875c2f46ecbc850c919343c47641",
+    "sha": "cfd9eee30e9fd96e63040971da41413eacef47ca",
     "package": "com.xq55.news",
-    "versionCode": 36
+    "versionCode": 37
   },
   "XQ55Page/xq55-file-manager": {
-    "sha": "e58a0aa38924f8ddb1022bd44e56b65b15f28b70",
+    "sha": "ab10b07457ef2ab24f37c14dc6f02a9ef992e986",
     "package": "com.xq55.filemanager",
-    "versionCode": 44
+    "versionCode": 46
+  },
+  "XQ55Page/xq55-cleanlink": {
+    "sha": "dad99fbbe82e4fed20c66bcd4de718228ffa98ee",
+    "package": "com.xq55.cleanlink",
+    "versionCode": 6
   }
 }

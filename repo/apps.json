@@ -3,21 +3,21 @@
   "apps": [
     {
       "packageName": "com.xq55.browser",
-      "versionCode": 49,
-      "versionName": "5.16",
+      "versionCode": 50,
+      "versionName": "5.17",
       "name": "XQ55 Browser",
       "minSdk": 30,
       "permissions": [
         "android.permission.INTERNET"
       ],
-      "assetId": 977130484,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.16-49/xq55-browser-5.16.apk",
+      "assetId": 985102641,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-browser-v5.17-50/xq55-browser-5.17.apk",
       "size": 1819255,
-      "sha256": "df7aaadd008c83e30f35239614f5de38a6b39d486def9c25f297b0654d578956",
-      "changelog": "A new settings screen that stays open and shows the value of each setting under its name",
-      "changelogAr": "شاشة إعدادات جديدة تبقى مفتوحة وتعرض قيمة كل إعداد تحت اسمه",
-      "updatedAt": "2026-12-31T09:28:25Z",
-      "release": "xq55-browser-v5.16-49",
+      "sha256": "417c028e9a2ce544426df9258635262a184bc653d6ef5f645b8d36d8b3fe7d1d",
+      "changelog": "Links to sign in, reset a password or pay open as they were sent, and other fixes",
+      "changelogAr": "روابط الدخول واستعادة كلمة المرور والدفع تفتح كما أرسلت، وإصلاحات أخرى",
+      "updatedAt": "2027-01-01T18:00:00Z",
+      "release": "xq55-browser-v5.17-50",
       "about": {
         "ar": "متصفح للمشاهدة فقط، لا يجمع أي معلومات",
         "en": "View-only browser that collects nothing"
@@ -58,8 +58,8 @@
     },
     {
       "packageName": "com.xq55.calendar",
-      "versionCode": 64,
-      "versionName": "3.7.2",
+      "versionCode": 65,
+      "versionName": "3.7.3",
       "name": "XQ55 Calendar",
       "minSdk": 29,
       "permissions": [
@@ -67,14 +67,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.WRITE_CALENDAR"
       ],
-      "assetId": 976019533,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.7.2-64/xq55-calendar-3.7.2.apk",
+      "assetId": 985263020,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-calendar-v3.7.3-65/xq55-calendar-3.7.3.apk",
       "size": 2944383,
-      "sha256": "9717b84a53ef5ffadff596cbe33c9a9033589f969b5d5f5394b64f1a3bc524c7",
-      "changelog": "The tasks calendar you chose in Settings stays chosen if you change its name in Google Calendar or move to another device. A task you wrote but did not add is still there when you open Tasks again.",
-      "changelogAr": "يبقى تقويم المهام الذي اخترته في الإعدادات كما هو إذا غيرت اسمه في تقويم قوقل أو انتقلت إلى جهاز آخر. وتبقى المهمة التي كتبتها ولم تضفها في مكانها عند فتح المهام من جديد.",
-      "updatedAt": "2026-12-31T04:52:21Z",
-      "release": "xq55-calendar-v3.7.2-64",
+      "sha256": "9b48befc6167d38632f4e9ef623c04b84c23f1d23bf010f4f85d2df5c50424fd",
+      "changelog": "If the time zone changes while an event is open for editing, the event keeps its right time when you save it. The app no longer stops when a very long text is pasted, events are read as soon as calendar access is allowed, and coordinates in Arabic digits are accepted",
+      "changelogAr": "إذا تغيرت المنطقة الزمنية وموعد مفتوح للتعديل، يبقى الموعد في وقته الصحيح عند حفظه. ولا يتوقف التطبيق عند لصق نص طويل جدا، ويُقرأ الموعد فور السماح بالوصول إلى التقويم، وتُقبل الإحداثيات بالأرقام العربية.",
+      "updatedAt": "2027-01-01T18:37:20Z",
+      "release": "xq55-calendar-v3.7.3-65",
       "about": {
         "ar": "تقويم شهري متزامن مع تقويم قوقل",
         "en": "Monthly calendar synced with Google Calendar"
@@ -123,17 +123,23 @@
     },
     {
       "packageName": "com.xq55.cleanlink",
-      "versionCode": 3,
-      "versionName": "1.2",
-      "minSdk": 29,
+      "versionCode": 6,
+      "versionName": "1.2.3",
       "name": "XQ55 Clean Link",
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases",
-      "size": 0,
+      "minSdk": 29,
+      "permissions": [],
+      "assetId": 985438643,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-cleanlink-v1.2.3-6/xq55-cleanlink-1.2.3.apk",
+      "size": 1923462,
+      "sha256": "033d71d52c0d9bae1ce2335a237af40c9484a1b178484d3e5957bb456ea50867",
+      "changelog": "First release: share a link to the app from any app, and it copies the link without tracking marks. Works offline and without any permission",
+      "changelogAr": "الإصدار الأول: شارك الرابط إلى التطبيق من أي تطبيق، فينسخه دون علامات التتبع. يعمل دون إنترنت ودون أي صلاحية",
+      "updatedAt": "2027-01-01T19:18:52Z",
+      "release": "xq55-cleanlink-v1.2.3-6",
       "about": {
         "ar": "ينظف الروابط من علامات التتبع",
         "en": "Removes tracking marks from links"
       },
-      "available": false,
       "iconUrl": "https://xq55page.github.io/xq55-mybox/icons/com.xq55.cleanlink.png?v=789d6d25b2",
       "page": {
         "features": [
@@ -150,6 +156,7 @@
             "en": "Works without internet and without any permission"
           }
         ],
+        "access": [],
         "pictures": {
           "ar": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.cleanlink-ar-1.webp?v=ed53e24187",
@@ -164,19 +171,19 @@
     },
     {
       "packageName": "com.xq55.click",
-      "versionCode": 48,
-      "versionName": "5.12",
+      "versionCode": 49,
+      "versionName": "5.13",
       "name": "XQ55 Click",
       "minSdk": 29,
       "permissions": [],
-      "assetId": 979998410,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.12-48/xq55-click-5.12.apk",
+      "assetId": 985102427,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-click-v5.13-49/xq55-click-5.13.apk",
       "size": 1223644,
-      "sha256": "7f7eda358104d15079dc4a51a85ff0ffc7b6a8828f17016035df0c76469e4e85",
-      "changelog": "A pasted local number of another country stays in the box until you change the country code, a pasted number replaces the one before it, and from a text with more than one number the first valid one is taken",
-      "changelogAr": "لصق رقم محلي لدولة أخرى يبقى في المربع حتى تغير رمز الدولة، والرقم الملصق يحل محل السابق، والنص الذي فيه أكثر من رقم يؤخذ أول رقم صحيح منه.",
-      "updatedAt": "2026-12-31T20:09:43Z",
-      "release": "xq55-click-v5.12-48",
+      "sha256": "3aafb21c26dfc9b51965d4148ec31b39c94f7fcdbebc9b729b26eacbc57a7e60",
+      "changelog": "A building number, time or date in a text no longer mixes with the phone number when you paste or select it. A number with a 0 after the country code is accepted, and so are several numbers with a line or a comma between them",
+      "changelogAr": "رقم المبنى والوقت والتاريخ في النص لا تختلط برقم الهاتف عند اللصق أو التحديد، ويقبل لصق رقم فيه 0 بعد رمز الدولة، وأكثر من رقم بينها سطر أو فاصلة",
+      "updatedAt": "2027-01-01T17:59:57Z",
+      "release": "xq55-click-v5.13-49",
       "about": {
         "ar": "راسل رقما غير محفوظ عبر واتساب",
         "en": "Message an unsaved number on WhatsApp"
@@ -216,8 +223,8 @@
     },
     {
       "packageName": "com.xq55.docs",
-      "versionCode": 85,
-      "versionName": "10.2",
+      "versionCode": 86,
+      "versionName": "10.3",
       "name": "XQ55 Docs",
       "minSdk": 30,
       "permissions": [
@@ -225,14 +232,14 @@
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 977130667,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.2-85/xq55-docs-10.2.apk",
-      "size": 8215239,
-      "sha256": "f66e2a6ff21a4c74564db2b11e9086da15791dda8f9c87dc07378773045ae205",
-      "changelog": "Custom sharing opens when you tap Share, saves your mail app along with the address and message, and lists only mail apps",
-      "changelogAr": "المشاركة المخصصة تظهر عند الضغط على مشاركة، وتحفظ تطبيق البريد مع العنوان والرسالة، ولا تعرض إلا تطبيقات البريد",
-      "updatedAt": "2026-12-31T09:28:28Z",
-      "release": "xq55-docs-v10.2-85",
+      "assetId": 985102877,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-docs-v10.3-86/xq55-docs-10.3.apk",
+      "size": 8219335,
+      "sha256": "6f411482520cccc8cc0350eecfc9f038f39de5ad6bf69660069f172b9b054f63",
+      "changelog": "Hidden layers stay hidden and the chapter list stays after you edit pages or merge files, and pictures of other pages no longer stay in a page taken out of an old file",
+      "changelogAr": "الطبقات المخفية تبقى مخفية وفهرس الفصول يبقى بعد تحرير الصفحات والدمج، وصور الصفحات الأخرى لا تبقى في الصفحة المستخرجة من الملفات القديمة",
+      "updatedAt": "2027-01-01T18:00:05Z",
+      "release": "xq55-docs-v10.3-86",
       "about": {
         "ar": "كل مستنداتك في مكان واحد",
         "en": "All your documents in one place"
@@ -278,8 +285,8 @@
     },
     {
       "packageName": "com.xq55.filemanager",
-      "versionCode": 44,
-      "versionName": "1.20.0",
+      "versionCode": 46,
+      "versionName": "1.21.0",
       "name": "XQ55 File Manager",
       "minSdk": 30,
       "permissions": [
@@ -291,14 +298,14 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 984751983,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.20.0-44/xq55-file-manager-1.20.0.apk",
-      "size": 50145312,
-      "sha256": "40c0f9db4ad8d4dd45cb9925301cd6208ec0191b43bfb18740a50d27e43cc66f",
-      "changelog": "1.20.0 Duplicates: files of apps apart, whole paths, and pictures without an ending",
-      "changelogAr": "المكررات تفصل ملفاتك عن ملفات التطبيقات مثل واتساب ولا تحددها إلا بطلبك ومع تنبيه، ويظهر مسار كل ملف كاملا، وتعمل معاينة الصور والمقاطع التي لا امتداد لها",
-      "updatedAt": "2027-01-01T16:40:38Z",
-      "release": "xq55-file-manager-v1.20.0-44",
+      "assetId": 985515599,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-file-manager-v1.21.0-46/xq55-file-manager-1.21.0.apk",
+      "size": 50161696,
+      "sha256": "24bc62ff8789315ba7078de4c02ec01f02c736cafec790bb1620484acf8d944a",
+      "changelog": "If there is not enough space to move a file to the recycle bin, the app asks whether to delete it forever, and deletes nothing without your approval",
+      "changelogAr": "إذا لم تكف المساحة لنقل الملف إلى سلة المحذوفات، يسألك التطبيق عن حذفه نهائيا، ولا يحذف شيئا دون موافقتك",
+      "updatedAt": "2027-01-01T19:36:15Z",
+      "release": "xq55-file-manager-v1.21.0-46",
       "about": {
         "ar": "إدارة ملفاتك وأرشيفاتك دون إنترنت",
         "en": "Your files and archives, offline"
@@ -363,8 +370,8 @@
     },
     {
       "packageName": "com.xq55.guard",
-      "versionCode": 42,
-      "versionName": "1.41",
+      "versionCode": 44,
+      "versionName": "1.43",
       "name": "XQ55 Guard",
       "minSdk": 29,
       "permissions": [
@@ -377,14 +384,14 @@
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_BIOMETRIC"
       ],
-      "assetId": 975943327,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.41-42/xq55-guard-1.41.apk",
+      "assetId": 986241611,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-guard-v1.43-44/xq55-guard-1.43.apk",
       "size": 3450290,
-      "sha256": "b657874a765d0fd49f91c75f81175100d6172f48d7d82c3514728e8c1ca5cf13",
-      "changelog": "Clearing the log also clears the last use of the camera and microphone from the apps page",
-      "changelogAr": "مسح السجل يمسح أيضا آخر استخدام للكاميرا والمايك من صفحة التطبيقات",
-      "updatedAt": "2026-12-31T04:32:32Z",
-      "release": "xq55-guard-v1.41-42",
+      "sha256": "103200d7c69747bccb07ce3f1b0e8a64daa6fd3ef867ae96e1e72a0c22f211c5",
+      "changelog": "After the device restarts, the microphone is muted before the first unlock. It always opens for calls, so that an emergency call is never blocked",
+      "changelogAr": "بعد إعادة تشغيل الجهاز يكتم المايك قبل أول فتح للقفل، ويفتح للمكالمات دائما حتى لا تمنع مكالمة الطوارئ",
+      "updatedAt": "2027-01-01T22:30:39Z",
+      "release": "xq55-guard-v1.43-44",
       "about": {
         "ar": "يقفل الكاميرا والمايك والموقع تلقائيا",
         "en": "Locks the camera, mic and location automatically"
@@ -420,22 +427,22 @@
     },
     {
       "packageName": "com.xq55.keyboard",
-      "versionCode": 78,
-      "versionName": "0.16.7",
+      "versionCode": 80,
+      "versionName": "0.16.8",
       "name": "XQ55 Keyboard",
       "minSdk": 29,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.RECORD_AUDIO"
       ],
-      "assetId": 976903479,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.7-78/xq55-keyboard-0.16.7.apk",
+      "assetId": 985103252,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-keyboard-v0.16.8-80/xq55-keyboard-0.16.8.apk",
       "size": 33219405,
-      "sha256": "6ff07b45227fc1723c82e9d8909c2e2cfeb21215573a7723e5630cbb02445b77",
-      "changelog": "Space corrects dont to don't, and deleting after the correction brings back the word as you typed it",
-      "changelogAr": "المسافة تصحح dont إلى don't، والحذف بعد التصحيح يعيد الكلمة كما كُتبت",
-      "updatedAt": "2026-12-31T08:35:15Z",
-      "release": "xq55-keyboard-v0.16.7-78",
+      "sha256": "875da380180f70cf3e43030f359c36c3cb889cba74fd92dd2336c41d6b7d6688",
+      "changelog": "Restarting the same field no longer corrects again a word you had undone, and a change of the device clock does not reveal a copied password",
+      "changelogAr": "إعادة بدء الخانة نفسها لا تعيد تصحيح كلمة تراجع عنها المستخدم، وتغير ساعة الجهاز لا يكشف كلمة مرور منسوخة",
+      "updatedAt": "2027-01-01T18:00:22Z",
+      "release": "xq55-keyboard-v0.16.8-80",
       "about": {
         "ar": "لوحة مفاتيح عربية وإنجليزية",
         "en": "Arabic and English keyboard"
@@ -471,8 +478,8 @@
     },
     {
       "packageName": "com.xq55.launcher",
-      "versionCode": 143,
-      "versionName": "15.2",
+      "versionCode": 147,
+      "versionName": "15.6",
       "name": "XQ55 Launcher",
       "minSdk": 31,
       "permissions": [
@@ -481,14 +488,14 @@
         "android.permission.EXPAND_STATUS_BAR",
         "android.permission.REQUEST_DELETE_PACKAGES"
       ],
-      "assetId": 980033437,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.2-143/xq55-launcher-15.2.apk",
-      "size": 1479251,
-      "sha256": "4455b2f3970f0713de6518ba9c7b106f97de00dc0a08f508797ff758f204e759",
-      "changelog": "The number on an icon now goes up with every new message, even in apps whose notification shows only the last message, such as Google Messages. The count starts again when you open the messages or clear the notification.",
-      "changelogAr": "يزيد الرقم على الأيقونة الآن مع كل رسالة جديدة، حتى في التطبيقات التي يعرض إشعارها آخر رسالة فقط، مثل رسائل قوقل. ويبدأ العد من جديد عند فتح الرسائل أو مسح الإشعار.",
-      "updatedAt": "2026-12-31T20:19:08Z",
-      "release": "xq55-launcher-v15.2-143",
+      "assetId": 987392202,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-launcher-v15.6-147/xq55-launcher-15.6.apk",
+      "size": 1500067,
+      "sha256": "a577371b0ff35244c5dce92327aab69318394e3dd0061307a096f85f0e20251b",
+      "changelog": "15.6: Change several apps at once: press and hold an app, touch Select, then move them to a page or a folder, or hide them. The pages window now moves pages left and right, and Settings has a choice for up and down.",
+      "changelogAr": "تحديد أكثر من تطبيق معا. اضغط مطولا على تطبيق ثم المس تحديد، وانقل التطبيقات معا إلى صفحة أو مجلد أو أخفها. ونافذة الصفحات تنقل الصفحات الآن يمينا ويسارا، وفي الإعدادات خيار فوق وتحت.",
+      "updatedAt": "2027-01-02T03:26:52Z",
+      "release": "xq55-launcher-v15.6-147",
       "about": {
         "ar": "لانشر لأندرويد بلا درج تطبيقات",
         "en": "Android launcher without an app drawer"
@@ -530,19 +537,19 @@
         "pictures": {
           "ar": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-ar-1.webp?v=fd92e84d81",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-ar-2.webp?v=1fa20f6f54"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-ar-2.webp?v=174cf7a124"
           ],
           "en": [
             "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-en-1.webp?v=69476695e3",
-            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-en-2.webp?v=a49f672e07"
+            "https://xq55page.github.io/xq55-mybox/pictures/com.xq55.launcher-en-2.webp?v=afe16dcae5"
           ]
         }
       }
     },
     {
       "packageName": "com.xq55.mybox",
-      "versionCode": 55,
-      "versionName": "1.0.55",
+      "versionCode": 56,
+      "versionName": "1.0.56",
       "name": "XQ55 My Box",
       "minSdk": 29,
       "permissions": [
@@ -551,14 +558,14 @@
         "android.permission.RECEIVE_BOOT_COMPLETED",
         "android.permission.REQUEST_INSTALL_PACKAGES"
       ],
-      "assetId": 975808988,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.55/xq55-mybox.apk",
+      "assetId": 985069666,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/store-v1.0.56/xq55-mybox.apk",
       "size": 1915453,
-      "sha256": "b87715457db9967b0538156c26ea7f10cceeb768dfa8481d070463e28a39a424",
-      "changelog": "One tap on Update is enough, Update all updates the store last so it no longer stops the others, installing goes on by itself once you allow it, a quick note that fails after you close it is kept, and Arabic lines and numbers read correctly",
-      "changelogAr": "ضغطة واحدة على تحديث تكفي، وتحديث الكل يؤخر تحديث المتجر إلى النهاية فلا يقطع بقية التطبيقات، ويكمل التثبيت وحده بعد أن تسمح به، والملاحظة السريعة التي تفشل بعد إغلاقها تبقى محفوظة، والأسطر والأرقام العربية تظهر بشكل صحيح",
-      "updatedAt": "2026-12-31T03:59:08Z",
-      "release": "store-v1.0.55",
+      "sha256": "6d35534afb2fd041cbc5bde2e398fdecc5868148501a5166ea5b8e2c59a514a8",
+      "changelog": "An app released twice in a few minutes now downloads, a full phone is named as the reason, your tap no longer waits behind an automatic update, the store does not close by itself while you are using it, and Back keeps your note",
+      "changelogAr": "التطبيق الذي صدر مرتين خلال دقائق صار ينزل، وامتلاء التخزين يظهر سببا واضحا، وضغطتك لا تنتظر خلف تحديث تلقائي، ولا يغلق المتجر نفسه وأنت تستخدمه، وزر الرجوع يحفظ ملاحظتك",
+      "updatedAt": "2027-01-01T17:52:04Z",
+      "release": "store-v1.0.56",
       "about": {
         "ar": "متجر تطبيقات XQ55 وتحديثاتها",
         "en": "Get and update XQ55 apps"
@@ -612,8 +619,8 @@
     },
     {
       "packageName": "com.xq55.news",
-      "versionCode": 36,
-      "versionName": "1.13.1",
+      "versionCode": 37,
+      "versionName": "1.13.2",
       "name": "XQ55 News",
       "minSdk": 29,
       "permissions": [
@@ -622,14 +629,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 983129396,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.13.1-36/xq55-news-1.13.1.apk",
-      "size": 7181726,
-      "sha256": "aa8e08b2a0b5e324bc88c7dbe71b1e6b34ab0d04ce43ed9481c948e94f0e2688",
-      "changelog": "With a refresh every few hours, opening the app no longer fetches the news. They come at their time only",
-      "changelogAr": "من اختار تحديث الأخبار كل مدة لا تتحدث أخباره عند فتح التطبيق، بل في موعدها فقط.",
-      "updatedAt": "2027-01-01T10:25:37Z",
-      "release": "xq55-news-v1.13.1-36",
+      "assetId": 985514838,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-news-v1.13.2-37/xq55-news-1.13.2.apk",
+      "size": 7177630,
+      "sha256": "4fa895f83a036b9c0f4cd87c6ea4cbcf4ac1e89528f915fe2289ffac1262f89a",
+      "changelog": "Podcasts go on by themselves after a call or a lost connection, and the news of sites with a wrong encoding or wrong dates now show correctly",
+      "changelogAr": "البودكاست يكمل وحده بعد المكالمات وانقطاع الشبكة، والمصادر ذات الترميز أو التاريخ الخاطئ تظهر أخبارها صحيحة",
+      "updatedAt": "2027-01-01T19:36:11Z",
+      "release": "xq55-news-v1.13.2-37",
       "about": {
         "ar": "أخبار التقنية من مواقعها، بلا ما لا تريد",
         "en": "Tech news from its sites, minus what you hide"
@@ -682,8 +689,8 @@
     },
     {
       "packageName": "com.xq55.systeminfo",
-      "versionCode": 47,
-      "versionName": "5.4",
+      "versionCode": 48,
+      "versionName": "5.5",
       "name": "XQ55 System Info",
       "minSdk": 29,
       "permissions": [
@@ -691,14 +698,14 @@
         "android.permission.NFC",
         "android.permission.READ_BASIC_PHONE_STATE"
       ],
-      "assetId": 976476958,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.4-47/xq55-system-info-5.4.apk",
+      "assetId": 985263207,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-system-info-v5.5-48/xq55-system-info-5.5.apk",
       "size": 4211133,
-      "sha256": "b041e2f00996efb39820d8a53dd35ead7181db2ea4e905c19af58c1aa509ab71",
-      "changelog": "Fixes the app saying that the phone cannot record 8K when its camera can, and the same for 4K, slow motion and RAW pictures",
-      "changelogAr": "إصلاح قول التطبيق إن الهاتف لا يصور 8K وكاميرته تصوره، ومثله 4K والتصوير البطيء وصور RAW.",
-      "updatedAt": "2026-12-31T06:48:29Z",
-      "release": "xq55-system-info-v5.4-47",
+      "sha256": "cabc263fece51feac96d1a8df0887f22d39b8730857c5d06e2efe26700539280",
+      "changelog": "Fixes a saved measurement that was lost when the app was opened from the widget, and the app saying that the signal or the SIM card is not available on the device when it is only without a connection. Search also works without the hamza",
+      "changelogAr": "إصلاح ضياع قياس محفوظ عند فتح التطبيق من الأداة، وقول التطبيق إن الإشارة أو بطاقة SIM غير متاحة في الجهاز وهو بلا اتصال، والبحث بلا همزة.",
+      "updatedAt": "2027-01-01T18:37:24Z",
+      "release": "xq55-system-info-v5.5-48",
       "about": {
         "ar": "تفاصيل جهازك وقطعه وحالته الآن",
         "en": "Your device, its parts and live state"
@@ -751,8 +758,8 @@
     },
     {
       "packageName": "com.xq55.website",
-      "versionCode": 42,
-      "versionName": "3.3.2",
+      "versionCode": 43,
+      "versionName": "3.3.3",
       "name": "XQ55 Website",
       "minSdk": 29,
       "permissions": [
@@ -760,14 +767,14 @@
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
-      "assetId": 975271247,
-      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.3.2-42/xq55-website-3.3.2.apk",
+      "assetId": 985214538,
+      "apkUrl": "https://github.com/XQ55Page/xq55-mybox/releases/download/xq55-website-v3.3.3-43/xq55-website-3.3.3.apk",
       "size": 1644959,
-      "sha256": "f9d6e933f6eba17df7d74be88e05645d7e9b665ddd036c763a2b9f6fbfeee8a1",
-      "changelog": "Every alert and every link opens its own article; the second one sometimes showed the article before it. The search word and the open page stay after you change the text size or come back to the app. If your device is full, pictures still show, and the app tells you when an article could not be saved.",
-      "changelogAr": "كل تنبيه وكل رابط يفتح مقالته، وكان الثاني يعرض المقالة السابقة أحيانا. وتبقى كلمة البحث والصفحة المفتوحة بعد تغيير حجم الخط أو العودة إلى التطبيق. وإذا امتلأ جهازك تظهر الصور، ويخبرك التطبيق إن لم تحفظ المقالة",
-      "updatedAt": "2026-12-31T01:42:59Z",
-      "release": "xq55-website-v3.3.2-42",
+      "sha256": "7b4809674da1a9ed7e88de6cc5c3d38993efe1e17056241364ac3408254bbb2c",
+      "changelog": "Search finds a word pasted from another app, one written with diacritics, and one joined to a number. Two quick taps open an article once. Related topics and tags always show at the end of an article when you are online",
+      "changelogAr": "البحث يجد الكلمة التي تلصقها من تطبيق آخر، والمكتوبة بالتشكيل، والملاصقة للرقم مثل أندرويد12. والضغط مرتين بسرعة يفتح المقالة مرة واحدة. والمواضيع ذات الصلة والوسوم تظهر دائما في آخر المقالة عند الاتصال بالإنترنت",
+      "updatedAt": "2027-01-01T18:25:57Z",
+      "release": "xq55-website-v3.3.3-43",
       "about": {
         "ar": "تطبيق موقع XQ55.com",
         "en": "The XQ55.com website app, in Arabic"
@@ -815,5 +822,5 @@
       }
     }
   ],
-  "generatedAt": "2027-01-01T16:40:43Z"
+  "generatedAt": "2027-01-02T03:44:08Z"
 }
